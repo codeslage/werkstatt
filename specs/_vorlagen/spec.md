@@ -19,9 +19,11 @@ Was soll erreicht werden und warum?
 
 ## Akzeptanzkriterien
 
-| ID   | Kriterium | Nachweis (Testart)      |
-| ---- | --------- | ----------------------- |
-| AK-1 |           | automatisiert / manuell |
+| ID   | Kriterium | Nachweis (Testart)                                       |
+| ---- | --------- | -------------------------------------------------------- |
+| AK-1 |           | automatisiert / automatisiert (Oberfläche) / manuell (…) |
+
+Nachweis: „(Oberfläche)“ markiert AKs, die Nutzer in der Oberfläche sehen oder bedienen; dafür entsteht vor der Umsetzung ein Browser-Test (`sdd-ablauf.md`, „Abnahmetests zuerst“). „manuell“ nur mit Grund, warum es sich nicht automatisieren lässt.
 
 ## Constitution-Check
 

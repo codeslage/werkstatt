@@ -23,9 +23,22 @@ Welche Apps, Pakete und Module werden angelegt oder geändert? Erlaubte Abhängi
 
 ## Teststrategie
 
-| AK   | Testart                                    | Wo  |
-| ---- | ------------------------------------------ | --- |
-| AK-1 | Unit / Integration / E2E / Infra / manuell |     |
+| AK   | Testart                                                      | Wo  |
+| ---- | ------------------------------------------------------------ | --- |
+| AK-1 | Unit / API / Browser / Integration / Infra / manuell (Grund) |     |
+
+## Abnahmetests
+
+Vorgaben für den Agent `test-autor`, der je PR-Gruppe vor der Umsetzung die Abnahmetests schreibt (`sdd-ablauf.md`, „Abnahmetests zuerst“). Er sieht nur Spec und Plan, deshalb müssen die Schnittstellen oben so genau sein, dass sich dagegen testen lässt (Endpunkte, Felder, Fehlerfälle; in der Oberfläche die sichtbaren Bezeichnungen der Bedienelemente).
+
+| Punkt               | Festlegung                                                                                     |
+| ------------------- | ---------------------------------------------------------------------------------------------- |
+| Werkzeug API        | z. B. Vitest gegen den laufenden Dienst                                                        |
+| Werkzeug Browser    | z. B. Playwright; für jedes AK mit „(Oberfläche)“ Pflicht                                      |
+| Ort der Testdateien | z. B. `apps/<app>/abnahme/pr-xx.spec.ts`                                                       |
+| Befehl              | eigener Befehl, nicht Teil von `pnpm test` (rote Abnahmetests brechen sonst jede Task-Prüfung) |
+| CI                  | Job, der den Befehl in jedem PR ausführt                                                       |
+| Neue Abhängigkeit   | keine / welche, mit Begründung (Artikel XI)                                                    |
 
 ## Constitution-Check
 

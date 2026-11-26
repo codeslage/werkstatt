@@ -5,9 +5,11 @@
 
 ## Abnahme (Stufe 7)
 
-| AK   | Nachweis         | Ergebnis |
-| ---- | ---------------- | -------- |
-| AK-1 | Test / Protokoll | ✅ / ❌  |
+| AK   | Nachweis                                     | Ergebnis |
+| ---- | -------------------------------------------- | -------- |
+| AK-1 | Test (Datei › Name) / Protokoll (Grund, Ort) | ✅ / ❌  |
+
+Jedes AK wird über einen Test nachgewiesen, bei Vorhaben mit Abnahmetests über den Test aus der Zuordnung in `tasks.md`. „Implizit abgedeckt“ ist kein Nachweis. Manuell nur, was sich nicht automatisieren lässt, mit Grund und Protokoll.
 
 Abgenommen durch den Inhaber am: JJJJ-MM-TT
 

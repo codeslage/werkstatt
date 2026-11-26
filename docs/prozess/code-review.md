@@ -1,6 +1,6 @@
 # Code-Review
 
-> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-11-22 (Vorschlag: Review je PR-Gruppe; vorher: Hinweis Abnahme auf `main` bis Phase S)
+> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-11-26 (Vorschlag: Prüfpunkt 3 prüft freigegebene Abnahmetests; Vorschlag 2026-11-22: Review je PR-Gruppe; vorher: Hinweis Abnahme auf `main` bis Phase S)
 > Verbindlich über `CONSTITUTION.md`, Abschnitt „Verbindliche Prozesse“. Gilt für jeden PR und für SDD-Stufe 7 (Verify).
 
 ## Ziel
@@ -44,20 +44,20 @@ Vorerst nicht nötig, weil der Agent fest im SDD-Ablauf und in `/change` eingepl
 
 ## Checkliste (Ebene 2, wird vom Agent abgearbeitet)
 
-| #   | Prüfpunkt                                                                                                                                                                                     | Artikel       |
-| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| 1   | **Auftrag:** Jede Änderung gehört zu einer Task/einem AK. Nichts darüber hinaus, nichts fehlt.                                                                                                | I, XV         |
-| 2   | **Korrektheit:** Logik, Randfälle, leere/ungültige Eingaben, Fehlerpfade                                                                                                                      | II, XVI       |
-| 3   | **Tests:** decken das AK ab, prüfen Verhalten statt Implementierung, wurden nicht abgeschwächt                                                                                                | II            |
-| 4   | **Eingaben:** alles von außen (inkl. KI-Antworten) wird per Schema validiert                                                                                                                  | VII           |
-| 5   | **Sicherheit:** keine Secrets, Rechteprüfung vorhanden, Least Privilege, nichts Admin-artiges öffentlich; im öffentlichen Repo nichts aus der Liste „Öffentlich vs. intern“ (`governance.md`) | VI, VII, VIII |
-| 6   | **Datenschutz:** personenbezogene Daten nur zweckgebunden, nicht in Logs, Dienstleister erfasst                                                                                               | VIII          |
-| 7   | **Mensch im Loop:** KI-Ausgaben an Kunden/Öffentlichkeit nur nach Freigabe, Kostenlimit gesetzt                                                                                               | IX            |
-| 8   | **Zerstörerisches:** Löschende Migrationen, `destroy`, Daten-Löschungen sind markiert und freigegeben                                                                                         | V             |
-| 9   | **Code-Qualität:** kein toter Code, klare Modulgrenzen, lesbar, Überflüssiges entfernt                                                                                                        | XV            |
-| 10  | **Abhängigkeiten:** neue Pakete begründet, gepflegt, Lizenz passt                                                                                                                             | XI            |
-| 11  | **Fehler:** nichts verschluckt, Logs ohne sensible Daten, kritische Fehler melden sich                                                                                                        | XVI           |
-| 12  | **Doku:** Specs, Doku und Runbooks im selben PR aktualisiert                                                                                                                                  | XII           |
+| #   | Prüfpunkt                                                                                                                                                                                                                                            | Artikel       |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| 1   | **Auftrag:** Jede Änderung gehört zu einer Task/einem AK. Nichts darüber hinaus, nichts fehlt.                                                                                                                                                       | I, XV         |
+| 2   | **Korrektheit:** Logik, Randfälle, leere/ungültige Eingaben, Fehlerpfade                                                                                                                                                                             | II, XVI       |
+| 3   | **Tests:** decken das AK ab, prüfen Verhalten statt Implementierung, wurden nicht abgeschwächt; freigegebene Abnahmetests (`tasks.md`, „Abnahmetests“) sind seit dem Freigabe-Commit unverändert oder die Änderung ist dort mit AK-Bezug freigegeben | II            |
+| 4   | **Eingaben:** alles von außen (inkl. KI-Antworten) wird per Schema validiert                                                                                                                                                                         | VII           |
+| 5   | **Sicherheit:** keine Secrets, Rechteprüfung vorhanden, Least Privilege, nichts Admin-artiges öffentlich; im öffentlichen Repo nichts aus der Liste „Öffentlich vs. intern“ (`governance.md`)                                                        | VI, VII, VIII |
+| 6   | **Datenschutz:** personenbezogene Daten nur zweckgebunden, nicht in Logs, Dienstleister erfasst                                                                                                                                                      | VIII          |
+| 7   | **Mensch im Loop:** KI-Ausgaben an Kunden/Öffentlichkeit nur nach Freigabe, Kostenlimit gesetzt                                                                                                                                                      | IX            |
+| 8   | **Zerstörerisches:** Löschende Migrationen, `destroy`, Daten-Löschungen sind markiert und freigegeben                                                                                                                                                | V             |
+| 9   | **Code-Qualität:** kein toter Code, klare Modulgrenzen, lesbar, Überflüssiges entfernt                                                                                                                                                               | XV            |
+| 10  | **Abhängigkeiten:** neue Pakete begründet, gepflegt, Lizenz passt                                                                                                                                                                                    | XI            |
+| 11  | **Fehler:** nichts verschluckt, Logs ohne sensible Daten, kritische Fehler melden sich                                                                                                                                                               | XVI           |
+| 12  | **Doku:** Specs, Doku und Runbooks im selben PR aktualisiert                                                                                                                                                                                         | XII           |
 
 ## Schweregrade
 

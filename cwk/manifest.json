@@ -145,6 +145,12 @@
       "mode": "exact"
     },
     {
+      "source": ".claude/agents/test-autor.md",
+      "target": ".claude/agents/test-autor.md",
+      "part": "rules",
+      "mode": "exact"
+    },
+    {
       "source": "cwk/files/CLAUDE.md",
       "target": "CLAUDE.md",
       "part": "rules",
