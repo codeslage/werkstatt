@@ -1,6 +1,6 @@
 # Code-Review
 
-> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-11-26 (Vorschlag: Prüfpunkt 3 prüft freigegebene Abnahmetests; Vorschlag 2026-11-22: Review je PR-Gruppe; vorher: Hinweis Abnahme auf `main` bis Phase S)
+> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-11-26 (Vorschlag: Klassennamen Mini · Change · Vorhaben; Vorschlag: Prüfpunkt 3 prüft freigegebene Abnahmetests; Vorschlag 2026-11-22: Review je PR-Gruppe; vorher: Hinweis Abnahme auf `main` bis Phase S)
 > Verbindlich über `CONSTITUTION.md`, Abschnitt „Verbindliche Prozesse“. Gilt für jeden PR und für SDD-Stufe 7 (Verify).
 
 ## Ziel
@@ -28,9 +28,9 @@ Der Agent schreibt nicht selbst. Die aufrufende Sitzung übernimmt seine Ausgabe
 
 | Klasse (`aenderungsklassen.md`) | Ablage                                                                                                               |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| V – Vorhaben                    | `specs/NN-name/reviews/PR-xx.md` je PR-Gruppe (bei mehreren Durchläufen: `PR-xx-2.md` …; ältere Vorhaben: `T-xx.md`) |
-| K – Kleine Änderung             | Abschnitt „Review“ der Change-Seite in `changes/`                                                                    |
-| M – Mini                        | Zusammenfassung in der PR-Beschreibung                                                                               |
+| Vorhaben                        | `specs/NN-name/reviews/PR-xx.md` je PR-Gruppe (bei mehreren Durchläufen: `PR-xx-2.md` …; ältere Vorhaben: `T-xx.md`) |
+| Change                          | Abschnitt „Review“ der Change-Seite in `changes/`                                                                    |
+| Mini                            | Zusammenfassung in der PR-Beschreibung                                                                               |
 
 So kann die Retro die Reviews auswerten (z. B. „welche Befunde kamen wiederholt?“).
 
@@ -73,7 +73,7 @@ Jeder Befund nennt **Datei/Zeile** und einen **konkreten Fehlerfall** („bei Ei
 
 Gilt nach `docs/prozess/release.md`. Kurz:
 
-- **Nach `main` (= dev):** automatisch, wenn die CI grün ist, das Review keine offenen 🔴-Befunde hat und bei Klasse K die Change-Seite freigegeben ist. Änderungen an `CONSTITUTION.md` und `docs/prozess/` brauchen immer die Freigabe des Inhabers.
+- **Nach `main` (= dev):** automatisch, wenn die CI grün ist, das Review keine offenen 🔴-Befunde hat und bei einem Change die Change-Seite freigegeben ist. Änderungen an `CONSTITUTION.md` und `docs/prozess/` brauchen immer die Freigabe des Inhabers.
 - **Nach prod:** nur über `/release` mit Abnahme auf int und Freigabe des Inhabers.
 
 ## Was der Inhaber prüft (Ebene 3)

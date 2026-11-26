@@ -1,10 +1,10 @@
 # Change: Schlanke Steuerung in Stufe 6, Verify meldet, Retro hält fest
 
-> Klasse: **K** · Status: **Entwurf** · Stand: 2026-11-22
+> Klasse: **Change** · Status: **Entwurf** · Stand: 2026-11-22
 > Bezug: `CONSTITUTION.md` (v1.1.0), `docs/prozess/sdd-ablauf.md`, `docs/prozess/code-review.md`, `docs/prozess/governance.md` („Änderungen“)
 > Notfall: nein
 
-**Einstufung K:** Die Änderung betrifft Prozessdokumente, Vorlagen und `/sdd-*`-Befehle, also das Vorgehen in jedem Vorhaben, bringt aber keine neuen AKs für Nutzer. Laut `governance.md` braucht sie einen PR mit Begründung und die Freigabe des Inhabers. Der Inhaber darf auf V hochstufen.
+**Einstufung Change:** Die Änderung betrifft Prozessdokumente, Vorlagen und `/sdd-*`-Befehle, also das Vorgehen in jedem Vorhaben, bringt aber keine neuen AKs für Nutzer. Laut `governance.md` braucht sie einen PR mit Begründung und die Freigabe des Inhabers. Der Inhaber darf auf Vorhaben hochstufen.
 
 ## Ziel
 
@@ -74,7 +74,7 @@ Umgebung: `SDD_CLAUDE` (Programm), `SDD_CLAUDE_ARGS` (zusätzliche Argumente, z.
 
 ## Offene Punkte für die Freigabe
 
-- Klasse K oder Hochstufung auf V?
+- Klasse Change oder Hochstufung auf Vorhaben?
 - ADR für das neue Werkzeug nötig, oder reicht diese Change-Seite?
 - Spätere Variante: Review durch ein günstigeres Modell (größter verbleibender Kostenposten), eigener Change nach Messung.
 

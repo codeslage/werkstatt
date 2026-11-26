@@ -31,7 +31,7 @@ Ein R2-Token zeigt beim Anlegen oder Rollen **drei** Werte: Token value, Access 
    - CI-Tokens: eine Datei `.env.ci-ro` anlegen (von `.env.*` in `.gitignore` erfasst) mit den Zeilen `CF_API_TOKEN_RO=`, `R2_STATE_RO_ACCESS_KEY_ID=`, `R2_STATE_RO_SECRET_ACCESS_KEY=`, ausfüllen, dann
      `for app in actions dependabot; do gh secret set -f .env.ci-ro --app $app --repo codeslage/werkstatt; done`
      und die Datei danach löschen.
-5. `docs/secrets.md`: Spalte „Läuft ab“ und Stand anpassen (eigener PR, Klasse M).
+5. `docs/secrets.md`: Spalte „Läuft ab“ und Stand anpassen (eigener PR, Klasse Mini).
 
 ## 4. Prüfen
 

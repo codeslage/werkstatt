@@ -15,7 +15,7 @@ Verify **weist nach und meldet**. Es baut keine eigenen Hilfsskripte und reparie
    - Manuell nur, was sich nicht automatisieren lässt (z. B. zweites Gerät), mit Grund und Protokoll des Prüfschritts.
 3. Stelle sicher, dass für jeden PR ein Code-Review nach `docs/prozess/code-review.md` vorliegt und keine 🔴-Befunde offen sind. Fehlt es, starte den Agent `code-reviewer` und nenne ihm **nur** Branch/PR und Vorhaben – keine eigene Einschätzung.
 4. Lege `specs/<NN-name>/retro.md` aus `specs/_vorlagen/retro.md` an und fülle den Abschnitt „Abnahme“: je AK der Nachweis und, wo der Nachweis manuell ist, ein **Prüfschritt für den Inhaber** (was tun, was muss passieren).
-5. Findest du einen Fehler: nicht hier beheben, sondern als Befund mit AK-Bezug in `retro.md` notieren und dem Inhaber melden. Behoben wird in Stufe 6 bzw. als Änderung der Klasse K.
+5. Findest du einen Fehler: nicht hier beheben, sondern als Befund mit AK-Bezug in `retro.md` notieren und dem Inhaber melden. Behoben wird in Stufe 6 bzw. als Change.
 6. Ende mit der Bitte um Abnahme auf int durch den Inhaber (Gate ⛔). Die Abnahme ist die Freigabe für prod; danach `/release` fortsetzen. Ohne int: Abnahme auf `main`, danach direkt Stufe 8.
 
 Zeit: Trage die Zeit dieser Stufe in `specs/<NN-name>/zeiten.md` ein (Systemuhr, Wartezeit auf den Inhaber in eigenen Zeilen, Spalte „Art“).

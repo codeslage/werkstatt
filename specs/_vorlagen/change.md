@@ -1,6 +1,6 @@
 # Change: Titel
 
-> Klasse: **K** · Status: **Entwurf** | Freigegeben | Umgesetzt · Stand: JJJJ-MM-TT
+> Klasse: **Change** · Status: **Entwurf** | Freigegeben | Umgesetzt · Stand: JJJJ-MM-TT
 > Bezug: `CONSTITUTION.md` (vX.Y.Z), `docs/prozess/aenderungsklassen.md`
 > Notfall: nein | ja (Seite bis JJJJ-MM-TT vervollständigen)
 

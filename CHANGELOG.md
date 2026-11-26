@@ -2,7 +2,7 @@
 
 Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen oben.
 
-- **Pflege:** Bei Klasse M ist ein Eintrag unter „Unveröffentlicht“ im selben PR Pflicht (`docs/prozess/aenderungsklassen.md`). K- und V-Änderungen werden spätestens beim `/release` nachgetragen, gern schon im eigenen PR. Ein Eintrag besteht aus Datum, Kurzbeschreibung und PR-Nummer. Ausnahme Dependabot: Die Updates sammelt Claude in einem Eintrag im nächsten eigenen PR, spätestens beim `/release` (`aenderungsklassen.md`).
+- **Pflege:** Bei Klasse Mini ist ein Eintrag unter „Unveröffentlicht“ im selben PR Pflicht (`docs/prozess/aenderungsklassen.md`). Changes und Vorhaben werden spätestens beim `/release` nachgetragen, gern schon im eigenen PR. Ein Eintrag besteht aus Datum, Kurzbeschreibung und PR-Nummer. Ausnahme Dependabot: Die Updates sammelt Claude in einem Eintrag im nächsten eigenen PR, spätestens beim `/release` (`aenderungsklassen.md`).
 - **Release:** `/release` macht aus „Unveröffentlicht“ einen Abschnitt mit Versionsnummer und Datum (`docs/prozess/release.md`). Der Release-Ablauf mit int und prod greift erst ab Phase S (ADR 0009).
 - **Rubriken:** Hinzugefügt · Geändert · Behoben · Entfernt · Sicherheit
 
@@ -11,6 +11,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 ### Hinzugefügt
 
 - 2026-11-26 – Abnahmetests zuerst: Agent `test-autor` schreibt je PR-Gruppe vor der Umsetzung die Abnahmetests aus Spec und Plan (Browser-Test für jedes Oberflächen-AK), neues Gate „Abnahmetests freigegeben“, der Umsetzer entwickelt dagegen und ändert sie nicht, Verify weist jedes AK über einen Test nach; `tools/sdd-dirigent` mit Abnahmetest-Schritt und Schutzprüfung (Change `changes/2026-11-26-abnahmetests-zuerst.md`, Entwurf).
+- 2026-11-26 – Änderungsklassen heißen Mini · Change · Vorhaben statt M · K · V; Constitution 1.1.1 (nur Formulierung), ältere Unterlagen behalten die Buchstaben (Change `changes/2026-11-26-klassennamen.md`, Entwurf).
 - 2026-11-22 – Schlanke Steuerung in Stufe 6: eine Sitzung je Task mit Kontextpaket, Review je PR-Gruppe, Werkzeug `tools/sdd-dirigent`; Verify meldet nur, Retro setzt nicht um; neue Spalten in der tasks-Vorlage (Change `changes/2026-11-22-schlanke-steuerung.md`, Entwurf).
 - 2026-11-21 – Phase 1.5, Schritt 1 (PR-1, T-01 bis T-06, T-47): CodeslageWerkzeugKasten in werkstatt – `tools/cwk` (Schema, `check`, `ci-ok`, `settings`), `cwk/manifest.json` mit Regel- und Code-Teil, wiederverwendbare Workflows `cwk-rules.yml` und `cwk-code.yml`; einziger Pflicht-Check ist `ci-ok` (#62).
 - 2026-11-20 – Phase 2, Schritt 2 (PR-5, T-10, Text-PR): Logo-Zeichen und zweiteilige Wortmarke `codeslage_` im Header, Touch-Icon; Test für Logo, Favicon und Touch-Icon (#61).

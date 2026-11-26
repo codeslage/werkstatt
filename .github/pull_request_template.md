@@ -1,5 +1,5 @@
-**Klasse:** M · K · V (`docs/prozess/aenderungsklassen.md`)
-**Bezug:** Vorhaben `specs/…` mit Task T-xx und AK-xx · Change-Seite `changes/…` · bei M: kurz Was/Warum
+**Klasse:** Mini · Change · Vorhaben (`docs/prozess/aenderungsklassen.md`)
+**Bezug:** Vorhaben `specs/…` mit Task T-xx und AK-xx · Change-Seite `changes/…` · bei Mini: kurz Was/Warum
 
 ## Was
 
@@ -23,5 +23,5 @@
 - [ ] **Zerstörerisches:** keine zerstörerische Aktion, oder sie ist hier genannt und vom Inhaber freigegeben (V)
 - [ ] **Kein unnötiger Code:** kein toter Code; neue Abhängigkeiten sind begründet, und `pnpm-workspace.yaml` enthält keine neue Ausnahme (XI, XV)
 - [ ] **Neue CI-Jobs** stehen in `needs` von `ci-ok`, dem einzigen Pflicht-Check
-- [ ] **Doku im selben PR:** Specs, Tasks, Protokolle, Runbooks, Changelog (bei M Pflicht) (XII)
+- [ ] **Doku im selben PR:** Specs, Tasks, Protokolle, Runbooks, Changelog (bei Mini Pflicht) (XII)
 - [ ] **Review-Agent** `code-reviewer` gelaufen, kein offenes 🔴, Ergebnis abgelegt (`docs/prozess/code-review.md`)

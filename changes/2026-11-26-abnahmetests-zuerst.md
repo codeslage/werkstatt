@@ -1,10 +1,10 @@
 # Change: Abnahmetests zuerst durch den Agent `test-autor`
 
-> Klasse: **K** · Status: **Entwurf** · Stand: 2026-11-26
+> Klasse: **Change** · Status: **Entwurf** · Stand: 2026-11-26
 > Bezug: `CONSTITUTION.md` (v1.1.0, Artikel II und XI), `docs/prozess/sdd-ablauf.md`, `docs/prozess/code-review.md`, `docs/prozess/governance.md` („Änderungen“), `changes/2026-11-22-schlanke-steuerung.md`
 > Notfall: nein
 
-**Einstufung K:** Die Änderung betrifft Prozessdokumente, Vorlagen, `/sdd-*`-Befehle, einen Agent und `tools/sdd-dirigent`, bringt aber keine neuen AKs für Nutzer. Laut `governance.md` braucht sie einen PR mit Begründung und die Freigabe des Inhabers. Sie baut auf der schlanken Steuerung auf und liegt auf demselben Branch.
+**Einstufung Change:** Die Änderung betrifft Prozessdokumente, Vorlagen, `/sdd-*`-Befehle, einen Agent und `tools/sdd-dirigent`, bringt aber keine neuen AKs für Nutzer. Laut `governance.md` braucht sie einen PR mit Begründung und die Freigabe des Inhabers. Sie baut auf der schlanken Steuerung auf und liegt auf demselben Branch.
 
 ## Ziel
 
