@@ -31,10 +31,22 @@ export function column(task: Task, ...names: string[]): string {
   return '';
 }
 
-/** Zeilennummer der Kopfzeile der ersten Tabelle unter „## Tasks“, sonst -1. */
-function headerLine(lines: string[]): number {
-  const start = lines.findIndex((line) => line.trim() === '## Tasks');
-  return start === -1 ? -1 : lines.findIndex((line, i) => i > start && line.startsWith('|'));
+/** Zeilennummer der Kopfzeile der ersten Tabelle unter der Überschrift (vor der nächsten „## “), sonst -1. */
+function headerLine(lines: string[], heading: string): number {
+  const start = lines.findIndex((line) => line.trim() === heading);
+  if (start === -1) return -1;
+  const index = lines.findIndex((line, i) => i > start && (line.startsWith('|') || line.startsWith('## ')));
+  return index !== -1 && (lines[index] ?? '').startsWith('|') ? index : -1;
+}
+
+/** Kopf und Datenzeilen der ersten Tabelle unter einer Überschrift (z. B. „## Tasks“). */
+export function tableUnder(text: string, heading: string): { header: string[]; rows: string[][] } {
+  const lines = text.split(/\r?\n/);
+  const headerIndex = headerLine(lines, heading);
+  if (headerIndex === -1) return { header: [], rows: [] };
+  const end = lines.findIndex((line, i) => i > headerIndex && !line.startsWith('|'));
+  const rows = lines.slice(headerIndex + 2, end === -1 ? undefined : end).map(cellsOf);
+  return { header: cellsOf(lines[headerIndex] ?? ''), rows };
 }
 
 function toTask(header: string[], values: string[]): Task {
@@ -47,12 +59,7 @@ function toTask(header: string[], values: string[]): Task {
 
 /** Die erste Tabelle unter „## Tasks“ in tasks.md. */
 export function parseTasks(text: string): TaskTable {
-  const lines = text.split(/\r?\n/);
-  const headerIndex = headerLine(lines);
-  if (headerIndex === -1) return { header: [], tasks: [] };
-  const header = cellsOf(lines[headerIndex] ?? '');
-  const end = lines.findIndex((line, i) => i > headerIndex && !line.startsWith('|'));
-  const rows = lines.slice(headerIndex + 2, end === -1 ? undefined : end).map(cellsOf);
+  const { header, rows } = tableUnder(text, '## Tasks');
   const tasks = rows.filter((values) => (values[0] ?? '').startsWith('T-')).map((values) => toTask(header, values));
   return { header, tasks };
 }
