@@ -26,3 +26,6 @@ playwright-report/
 # Betriebssystem
 .DS_Store
 Thumbs.db
+
+# Testordner von packages/config (project-extension.test.ts), falls ein Lauf abbricht
+packages/config/test/.tmp-*/
