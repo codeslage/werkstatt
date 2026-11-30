@@ -10,7 +10,6 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Hinzugefügt
 
-- 2026-11-30 – CWK: `knip.json` kennt die optionalen Projektdateien `eslint.project.js` und `prettier.project.js` als Einstiegspunkte, damit Knip sie und ihre Plugins nicht als ungenutzt meldet.
 - 2026-11-30 – CWK: `eslint.config.js` und `prettier.config.js` laden eine optionale Projektdatei (`eslint.project.js`, `prettier.project.js`); die Grenzwerte nach Artikel XV bleiben verbindlich; Runbook `neues-projekt.md` ergänzt (Change `2026-11-27-cwk-projekt-ergaenzung`).
 - 2026-11-27 – Phase 1.5, Schritt 3 (PR-3b, T-19, T-45, T-48, T-20): erster echter Lauf von `sync.yml` mit Sync-PRs in `project-template`, `cwk-sample` und `quiz`; `cwk sync` löscht gestrichene CWK-Dateien; Probe-Dateien und Infra-Test `cwk-sync.test.ts`; Öffentlich-Scan in privaten Repos nur auf Secrets (`public-scan --secrets-only`); `governance.md`: Sync automatisch nur in öffentliche Repos.
 - 2026-11-27 – Phase 1.5, Schritt 3 (PR-3a, T-16 bis T-19): Repo `codeslage/platform`, GitHub Apps `codeslage-cwk-read` und `codeslage-cwk`, `cwk sync` (Sync-PR auf `cwk/sync` ohne Force-Push, Projektblock und eigene Commits bleiben), `sync.yml` in `platform`, Runbook `cwk-sync.md`; `cwk new` lässt `platform` zu und streicht ohne Code den docker-Eintrag in `dependabot.yml`; Claude GitHub App ohne `platform` (P1 c).
@@ -68,6 +67,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Behoben
 
+- 2026-11-30 – CWK: `knip.json` kennt die optionalen Projektdateien `eslint.project.js` und `prettier.project.js` als Einstiegspunkte (neben Knips Standard-Startdateien), damit Knip sie und ihre Plugins nicht als ungenutzt meldet; Nachzug zu #91.
 - 2026-11-27 – Spec-Check übergeht Dateien unter `specs/*/reviews/`; ein Review darf jetzt `spec.md` oder `plan.md` heißen, ohne dass die CI rot wird (Change `2026-11-27-spec-check-reviews`).
 - 2026-11-27 – Lock-Dateien in `infra/tofu/live` und `infra/tofu/bootstrap`: Einschränkung auf 5.29.0 nachgezogen und fehlenden `zh:`-Hash ergänzt; der Dependabot-PR #22 hatte nur die Version gehoben (Retro Phase 2, Vorschlag 6, #86).
 - 2026-11-26 – `cwk new` und `cwk secrets` setzen `PUBLIC_BLOCKLIST` auch als Dependabot-Secret; ohne es war in neuen Projekt-Repos jeder Dependabot-PR im Scan rot (Review PR-2, #78).
