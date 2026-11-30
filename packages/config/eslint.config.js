@@ -17,6 +17,15 @@ const MAX_FILE_LINES = 300;
 const projectFile = join(import.meta.dirname, 'eslint.project.js');
 const project = existsSync(projectFile) ? (await import(pathToFileURL(projectFile).href)).default : [];
 
+// no-restricted-syntax ist im Block mit den Grenzwerten belegt. Ein Projektwert würde dort still ersetzt und
+// wirkte nicht; deshalb bricht das Laden sichtbar ab (Artikel XVI).
+if (project.some((config) => config.rules && 'no-restricted-syntax' in config.rules)) {
+  throw new Error(
+    'eslint.project.js: no-restricted-syntax ist im CWK belegt und würde überschrieben. ' +
+      'Verbote mit no-restricted-properties, no-restricted-imports oder einem Plugin formulieren.',
+  );
+}
+
 export default defineConfig(
   { ignores: ['**/node_modules/**', '**/dist/**', '**/coverage/**'] },
   js.configs.recommended,

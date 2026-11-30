@@ -51,6 +51,13 @@ describe('eslint.config.js mit Projektdatei', () => {
     expect(await ruleIds(dir, 'export var a = 1;\n')).toContain('no-var');
   });
 
+  it('bricht sichtbar ab, wenn die Projektdatei das belegte no-restricted-syntax setzt', async () => {
+    const dir = projectDir({
+      'eslint.project.js': "export default [{ rules: { 'no-restricted-syntax': ['error', 'WithStatement'] } }];\n",
+    });
+    await expect(ruleIds(dir, 'export const a = 1;\n')).rejects.toThrow(/no-restricted-syntax/);
+  });
+
   it('lässt die Grenzwerte nach Artikel XV nicht abschalten', async () => {
     const dir = projectDir({
       'eslint.project.js': "export default [{ rules: { complexity: 'off', 'no-empty': 'off' } }];\n",
@@ -71,6 +78,15 @@ describe('prettier.config.js mit Projektdatei', () => {
     expect(config.plugins).toEqual(['example-plugin']);
     expect(config.overrides).toEqual([{ files: '*.x', options: { parser: 'babel' } }]);
     expect(config.printWidth).toBe(120);
+  });
+
+  it('entfernt gemeinsame Einstellungen aus den overrides', async () => {
+    const dir = projectDir({
+      'prettier.project.js':
+        "export default { overrides: [{ files: '*', options: { printWidth: 40, singleQuote: false, parser: 'babel' } }] };\n",
+    });
+    const resolved = await prettier.resolveConfig(join(dir, 'example.js'), { config: join(dir, 'prettier.config.js') });
+    expect(resolved).toMatchObject({ printWidth: 120, singleQuote: true, parser: 'babel' });
   });
 
   it('ist ohne Projektdatei unverändert', async () => {
