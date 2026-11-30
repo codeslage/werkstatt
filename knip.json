@@ -1,4 +1,5 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreBinaries": ["gitleaks", "tflint", "tofu"]
+  "ignoreBinaries": ["gitleaks", "tflint", "tofu"],
+  "entry": ["eslint.project.js", "prettier.project.js"]
 }
