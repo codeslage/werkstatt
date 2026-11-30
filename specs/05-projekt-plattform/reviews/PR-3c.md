@@ -1,0 +1,32 @@
+## Review: feature/cwk-sync-3c · Vorhaben 05-projekt-plattform · Tasks T-20, T-40 (PR-3c)
+
+Ergebnis: ✅ mergebar (keine 🔴 offen)
+
+### Befunde
+
+| #   | Grad | Datei:Zeile                                                                                                           | Befund | Fehlerfall | Artikel |
+| --- | ---- | --------------------------------------------------------------------------------------------------------------------- | ------ | ---------- | ------- |
+| 1   | 🟡   | specs/05-projekt-plattform/tasks.md:52 (T-40), docs/protokolle/2026-11-27-05-t-16-t-46-platform-sync.md:71 (Punkt 21) | T-40 steht auf ✅. Der Testnachweis in derselben Zeile lautet aber „nächtlicher Sync danach grün“, und einen nächtlichen Lauf gibt es noch nicht. `gh run list -R codeslage/platform -w sync.yml` zeigt nur Läufe mit `workflow_dispatch`, der letzte ist 46385920624 um 08:55 UTC. Der Zeitplan (`17 3 * * *`, platform#8, gemergt um 08:53 UTC) greift frühestens am 2026-12-01 um 03:17 UTC. Punkt 21 belegt nur, dass der Zeitplan eingetragen ist, nicht dass er läuft. | Wer tasks.md liest, hält den nächtlichen Lauf für belegt. Scheitert der erste Lauf mit `schedule`, etwa an Secrets oder am Kontext, steht T-40 trotzdem als erledigt da. | II, XIV |
+| 2   | 🟡   | specs/05-projekt-plattform/tasks.md:51–52 (Spalte Ist)                                                                | Die Ist-Werte passen nicht zu `zeiten.md`. Für PR-3c sind nur 0:11 Arbeit erfasst (09:46–09:53 und 09:53–09:57), trotzdem steht T-40 auf 0,5 h und T-20 auf 1,0 h. Laut tasks.md:9 kommt das Ist aus `zeiten.md`, auf Viertelstunden gerundet. Die Ist-Werte aller PR-3-Tasks ergeben zusammen 3,25 h, `zeiten.md` nennt für „Implement PR-3“ 2:20 h Arbeit. | Die Retro rechnet für Schritt 3 rund eine Stunde mehr, als gemessen wurde. Soll/Ist für T-40 (0,75 gegen 0,5) täuscht eine Messung vor, die es so nicht gibt. | XIV |
+| 3   | ⚪   | docs/protokolle/2026-11-27-05-t-16-t-46-platform-sync.md:67 (Punkt 20)                                                | „geändert haben sich nur die Trennzeilen der Tabellen“ stimmt nicht ganz. In internal#2 hat Prettier in den 4 Dateien jede Tabellenzeile neu aufgefüllt, also auch Kopf- und Inhaltszeilen. Die Zeichen sind gleich geblieben, nur die Leerzeichen sind neu. Inhaltlich hat sich also nichts geändert. | Wer internal#2 gegen das Protokoll prüft, sieht deutlich mehr geänderte Zeilen als beschrieben. Vorschlag: „nur die Ausrichtung der Tabellen (Leerzeichen)“. | XII |
+
+### Checkliste
+
+| #   | Prüfpunkt       | ✅/❌/– | Anmerkung |
+| --- | --------------- | ------- | --------- |
+| 1   | Auftrag         | ✅      | Der Diff enthält nur Doku zu T-20 und T-40 (Protokoll Punkte 18–22, tasks.md, zeiten.md, CHANGELOG) und nichts darüber hinaus. Die Nachweise habe ich auf GitHub geprüft: #89 gemergt um 08:43 UTC (09:43 MEZ), #90 gemergt um 08:55 UTC und ändert nur `.cwk/probe.md` und `.cwk/probe-code.md`. Die Runs 46384617159 und 46385920624 sind beide `success`. Die Sync-PRs project-template#10, cwk-sample#40 und quiz#9 sind offen, stammen von `app/codeslage-cwk` und wurden um 08:56 UTC aktualisiert. Auf `cwk/sync` in `cwk-sample` liegt 63a2bd4 („Eigener Commit …“) unter dem neuen Sync-Commit b66ce1c, dazu `notizen/sync-test.md` und „Stand der Probe: 2“. internal#2 und internal#3 sind gemergt, 705159f liegt in #3, `cwk.json` in internal hat `"code": false, "docs": "none"`. platform#8 ist gemergt, Cron `17 3 * * *`. |
+| 2   | Korrektheit     | ✅      | Die Angaben in Punkt 18–22 stimmen mit GitHub überein (Uhrzeiten in MEZ). Ausnahmen sind Befund 1 und die Formulierung in Befund 3. |
+| 3   | Tests           | ✅      | `GITHUB_TOKEN=$(gh auth token) CWK_OWN_COMMIT=cwk-sample:63a2bd4 pnpm test:infra infra/tests/cwk-sync.test.ts`: 8 von 8 grün. Der Test liest nur. Abgeschwächt wurde nichts. Bei T-40 fehlt der Nachweis für den nächtlichen Lauf (Befund 1). Die CI von internal#3 ist grün: alle Regel-Jobs grün, Code-Jobs übersprungen, `ci-ok` pass, wie es die Spalte Test von T-40 verlangt. |
+| 4   | Eingaben        | –       | Der Diff enthält nur Doku. |
+| 5   | Sicherheit      | ✅      | Keine Secrets. Aus `codeslage/internal` stehen nur Metadaten im Diff: PR-Nummern, Dateiarten, „24 Fachwörter“, Commit-SHA. Keine Inhalte, keine Konten, keine Kontaktdaten, keine Namen aus der Liste „Öffentlich vs. intern“ (governance.md:36–46). Die Formatierungsänderung habe ich nur maskiert angesehen, nichts davon steht im öffentlichen Repo. |
+| 6   | Datenschutz     | ✅      | Keine personenbezogenen Daten im Diff. |
+| 7   | Mensch im Loop  | ✅      | Die Sync-PRs werden ausdrücklich dem Inhaber zum Prüfen und Mergen übergeben (Punkt 22). Die Merges von #89 und #90 hat der Inhaber selbst gemacht (`mergedBy` ist das Konto des Inhabers). |
+| 8   | Zerstörerisches | ✅      | Nichts Zerstörerisches. Für den eigenen Commit in #40 ist ausdrücklich „ohne Force-Push“ als Weg genannt. |
+| 9   | Code-Qualität   | –       | Kein Code im Diff. |
+| 10  | Abhängigkeiten  | –       | Keine neuen in werkstatt. In internal#2 kommen Prettier und cspell dazu, das gehört zu T-40 und steht im Protokoll. |
+| 11  | Fehler          | ✅      | Der rote Rechtschreib-Lauf in internal#3 ist mit Ursache und Behebung protokolliert. Die widerlegte Vermutung aus Punkt 9 ist offen benannt. |
+| 12  | Doku            | ✅      | CHANGELOG, tasks.md (Stand, Status), zeiten.md (Einträge und Summe 2:09 + 0:11 = 2:20 stimmen) und das Protokoll sind angepasst. `pnpm spellcheck` meldet 0 Fehler, Prettier-Prüfung der 4 Dateien grün. Zum Ist siehe Befund 2. |
+
+### Zusammenfassung für den Inhaber
+
+Diese Änderung trägt nur nach, was am 30.11. passiert ist. Die Probe des CWK ist über zwei Stände bis in die Projekt-Repos gelaufen. Der Sync-Test ist 8 von 8 grün (habe ich selbst nachgeprüft). `internal` ist angebunden, und der Sync soll künftig jede Nacht laufen. Ich habe alles auf GitHub nachgesehen und bis auf eine Formulierung als richtig gefunden. Aus `internal` steht nichts Vertrauliches im öffentlichen Repo. Zwei Kleinigkeiten sollten noch korrigiert werden: Der nächtliche Lauf ist zwar eingetragen, hat aber noch nie stattgefunden, und die Stundenangaben für T-20 und T-40 sind höher als die erfasste Zeit. Ausprobieren: Morgen früh in `platform` unter Actions prüfen, ob der Lauf um 04:17 MEZ grün war, und danach die drei offenen Sync-PRs prüfen und mergen. In `cwk-sample#40` vorher entscheiden, ob die Test-Notiz `notizen/sync-test.md` drinbleiben soll.
