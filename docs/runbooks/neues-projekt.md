@@ -1,6 +1,6 @@
 # Runbook: Neues Projekt-Repo anlegen
 
-> Stand: 2026-11-27 · Bezug: `specs/05-projekt-plattform/` (AK-1, AK-4, AK-6, AK-27), Plan 05 Schritt 2, ADR 0011, `platform-setup.md`
+> Stand: 2026-11-30 (Abschnitt 4: Projekt-Ergänzung für ESLint und Prettier) · Bezug: `specs/05-projekt-plattform/` (AK-1, AK-4, AK-6, AK-27), Plan 05 Schritt 2, ADR 0011, `platform-setup.md`
 > Wer: der Inhaber, lokal in einem Checkout von `werkstatt` auf aktuellem `main`
 
 ## 1. Voraussetzungen
@@ -46,6 +46,7 @@ Fehlen die Schreib-App oder `platform` noch, meldet `cwk new` einen Hinweis und 
 
 - **Secrets für Deployments nur in Environments, die auf `main` beschränkt sind** (Settings → Environments → Deployment branches: `main`). Repo-Secrets stehen jedem Workflow offen, auch dem eines PR-Branches.
 - CWK-Dateien (Liste in `cwk/manifest.json`) werden im Projekt nicht geändert, außer im Projektblock. Änderungen gehören nach `werkstatt`, sie kommen dann per Sync-PR.
+- **Prüfungen ergänzen:** Braucht ein Projekt zusätzliche ESLint- oder Prettier-Einstellungen (z. B. Plugins für Astro, eigene Verbote), legt es `eslint.project.js` (Default-Export: Liste von Konfigurationsobjekten) bzw. `prettier.project.js` (nur `plugins` und `overrides`) neben die CWK-Dateien. Die Grenzwerte nach Artikel XV gelten immer. Andere gemeinsame Regeln abzuschalten ist nicht erlaubt; das prüft das Review.
 - Private Repos bekommen keinen automatischen Sync. Der Inhaber rollt neue CWK-Stände selbst aus (Schritt 3, `cwk sync --private`).
 - **Claude GitHub App:** Sie ist nur für ausgewählte Repos installiert, damit sie `platform` nicht erreicht (`platform-setup.md`, P1 c). Soll eine Cloud-Sitzung im neuen Repo arbeiten, nimmt der Inhaber es dort in die Auswahl auf.
 
