@@ -88,6 +88,7 @@ Methode:
 | Implement PR-3     | Arbeit    | 2026-11-27 22:12 | 2026-11-27 22:44 | 0:32  | 21:09–22:12 nicht gezählt (Sitzung neu gestartet, Review abgebrochen). Review PR-3b neu, 🔴 1 und 🟡 2 mit Test zuerst, Infra-Test robuster, dritter Lauf `sync.yml`, Doku                                                                                                                                      |
 | Implement PR-3     | Arbeit    | 2026-11-27 22:44 | 2026-11-27 23:30 | 0:46  | Ende ohne Ablesung (geschätzt), 23:30–00:34 nicht gezählt. Nachreview PR-3b abgewartet, PR #89 geöffnet, 🟡 (zwei Umbenennungen) mit Test zuerst, Doku                                                                                                                                                          |
 | Implement PR-3     | Arbeit    | 2026-11-30 09:46 | 2026-11-30 09:53 | 0:07  | PR-3c: Sync mit Probe, Infra-Test, eigener Commit, werkstatt#90, T-40 (internal#2, #3), nächtlicher Zeitplan (platform#8)                                                                                                                                                                                       |
+| Implement PR-3     | Arbeit    | 2026-11-30 09:53 | 2026-11-30 09:57 | 0:04  | Merge #90 abgewartet, Sync-Lauf, Infra-Test 8/8, Protokoll Punkt 22, CHANGELOG                                                                                                                                                                                                                                  |
 
 ## Summen
 
@@ -100,7 +101,7 @@ Methode:
 | Tasks + Analyze    | 0:19   | 0:53      | 1:12   |
 | Implement PR-1     | 0:39   | 0:12      | 0:51   |
 | Implement PR-2     | 1:36   | 1:03      | 2:39   |
-| Implement PR-3     | 2:16   | 0:02      | 2:18   |
+| Implement PR-3     | 2:20   | 0:02      | 2:22   |
 | Dependabot #67–#71 | 0:17   | 0:33      | 0:50   |
 
 `M #50` ist die Klasse-M-Änderung an der Zeiterfassung, die aus Stufe 1 entstand.
