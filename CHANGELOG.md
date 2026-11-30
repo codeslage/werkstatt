@@ -10,6 +10,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Hinzugefügt
 
+- 2026-11-30 – Phase 1.5, Schritt 3 (PR-3c, T-20, T-40): Sync-Test vollständig (Probe, zweite Änderung im selben PR, eigener Commit bleibt; Probe auf Stand 2 in #90); `codeslage/internal` an den CWK angebunden; nächtlicher Sync in `platform`.
 - 2026-11-30 – CWK: `eslint.config.js` und `prettier.config.js` laden eine optionale Projektdatei (`eslint.project.js`, `prettier.project.js`); die Grenzwerte nach Artikel XV bleiben verbindlich; Runbook `neues-projekt.md` ergänzt (Change `2026-11-27-cwk-projekt-ergaenzung`).
 - 2026-11-27 – Phase 1.5, Schritt 3 (PR-3b, T-19, T-45, T-48, T-20): erster echter Lauf von `sync.yml` mit Sync-PRs in `project-template`, `cwk-sample` und `quiz`; `cwk sync` löscht gestrichene CWK-Dateien; Probe-Dateien und Infra-Test `cwk-sync.test.ts`; Öffentlich-Scan in privaten Repos nur auf Secrets (`public-scan --secrets-only`); `governance.md`: Sync automatisch nur in öffentliche Repos.
 - 2026-11-27 – Phase 1.5, Schritt 3 (PR-3a, T-16 bis T-19): Repo `codeslage/platform`, GitHub Apps `codeslage-cwk-read` und `codeslage-cwk`, `cwk sync` (Sync-PR auf `cwk/sync` ohne Force-Push, Projektblock und eigene Commits bleiben), `sync.yml` in `platform`, Runbook `cwk-sync.md`; `cwk new` lässt `platform` zu und streicht ohne Code den docker-Eintrag in `dependabot.yml`; Claude GitHub App ohne `platform` (P1 c).
