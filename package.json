@@ -25,7 +25,7 @@
   },
   "devDependencies": {
     "@codeslage/config": "workspace:*",
-    "@cspell/dict-de-de": "4.1.3",
+    "@cspell/dict-de-de": "4.1.4",
     "@types/node": "24.19.2",
     "cspell": "10.5.2",
     "dependency-cruiser": "18.9.0",
