@@ -20,7 +20,7 @@ export const PAGES: readonly Page[] = [
     label: 'Start',
     title: 'codeslage – KI-getriebene Entwicklung für Startups',
     description:
-      'Prototypen, Infrastruktur und KI-Automatisierung für Startups in frühen Phasen: spec-driven, offen dokumentiert, ein Mensch gibt frei.',
+      'KI-Softwareentwicklung für Startups in frühen Phasen: Prototypen und Infrastruktur, spec-driven, nachvollziehbar dokumentiert, ein Mensch gibt frei.',
     nav: 'none',
   },
   {
@@ -40,11 +40,19 @@ export const PAGES: readonly Page[] = [
     nav: 'main',
   },
   {
+    path: '/projekte/wir-bauen-erst-wenn-wir-es-brauchen/',
+    label: 'Case Study',
+    title: 'Wir bauen erst, wenn wir es brauchen – codeslage',
+    description:
+      'Case Study zu Phase 1: Claude schätzte 50 Stunden fürs Fundament, gebraucht hat es gut 14 – ohne eigenen Server, mit 0 € zusätzlichen laufenden Kosten.',
+    nav: 'none',
+  },
+  {
     path: '/ueber-mich/',
     label: 'Über mich',
     title: 'Über mich – codeslage',
     description:
-      'Wer hinter codeslage steht und wie gearbeitet wird: spec-driven mit KI, offen dokumentiert, und jeden Entwurf gibt ein Mensch frei.',
+      'Wer hinter codeslage steht und wie gearbeitet wird: spec-driven mit KI, nachvollziehbar dokumentiert, und jeden Entwurf gibt ein Mensch frei.',
     nav: 'main',
   },
   {
