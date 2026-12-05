@@ -48,10 +48,10 @@ Ein PR wird **automatisch** gemergt und nach dev deployt, wenn:
 2. das Review des Agents `code-reviewer` keine offenen 🔴-Befunde hat,
 3. bei Klasse K die Change-Seite freigegeben ist.
 
-Ausnahmen, die immer die Freigabe des Inhabers brauchen und nie automatisch gemergt werden:
+Ausnahmen:
 
-- Änderungen an `CONSTITUTION.md` und `docs/prozess/`,
-- PRs, die etwas veröffentlichen oder künftige Veröffentlichungen prägen (`code-review.md`, Merge-Regel); Claude mergt sie auch nicht selbst.
+- Änderungen an `CONSTITUTION.md` und `docs/prozess/` brauchen immer die Freigabe des Inhabers.
+- PRs, die etwas veröffentlichen oder künftige Veröffentlichungen prägen, werden nie automatisch gemergt; sie mergt nur der Inhaber, Claude auch nicht selbst (`code-review.md`, Merge-Regel).
 
 ## Release (`/release`)
 
