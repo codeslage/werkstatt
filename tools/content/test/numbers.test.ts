@@ -1,0 +1,81 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import { checkNumbers, extractNumbers, readSources } from '../src/numbers.ts';
+
+const SOURCE = 'Soll 35,75 h, Ist 12,0 h. Drei Wochen waren geplant. Es gab 1.000 Besuche.';
+
+describe('Zahlen und Zahlwörter finden (AK-2)', () => {
+  it('liest Ziffern im deutschen Format', () => {
+    expect(extractNumbers('35,75 h und 12,0 h, 1.000 Besuche, 34 %, Version 2.5')).toEqual([35.75, 12, 1000, 34, 2.5]);
+  });
+
+  it('liest Zahlwörter, aber nicht den Artikel „ein“', () => {
+    expect(extractNumbers('Drei Wochen, zwölf Tasks, zwanzig Minuten, ein Post, eine Idee')).toEqual([3, 12, 20]);
+  });
+});
+
+describe('Zahlen gegen Quellen und Rechnungen prüfen (AK-2)', () => {
+  it('akzeptiert Zahlen, die in den Quellen stehen, auch als Zahlwort', () => {
+    expect(checkNumbers('In 12 Stunden statt drei Wochen, 1.000 Besuche.', [SOURCE], [])).toEqual([]);
+  });
+
+  it('meldet eine Zahl ohne Beleg', () => {
+    expect(checkNumbers('Wir waren 5-mal schneller.', [SOURCE], [])).toEqual(['Zahl ohne Beleg: 5']);
+  });
+
+  it('meldet ein Zahlwort ohne Beleg', () => {
+    expect(checkNumbers('Nach vier Wochen war es fertig.', [SOURCE], [])).toEqual(['Zahl ohne Beleg: vier (4)']);
+  });
+
+  it('akzeptiert das Ergebnis einer Rechnung mit belegten Eingaben', () => {
+    expect(checkNumbers('Nur 34 % der Zeit.', [SOURCE], ['12,0 h von 35,75 h = 34 %'])).toEqual([]);
+    expect(checkNumbers('Gut 23 Stunden gespart.', [SOURCE], ['35,75 h - 12,0 h = 23,75 h'])).toEqual([
+      'Zahl ohne Beleg: 23',
+    ]);
+    expect(checkNumbers('23,75 Stunden gespart.', [SOURCE], ['35,75 h - 12,0 h = 23,75 h'])).toEqual([]);
+  });
+
+  it('lehnt eine Rechnung mit falschem Ergebnis ab', () => {
+    expect(checkNumbers('Nur 40 % der Zeit.', [SOURCE], ['12,0 h von 35,75 h = 40 %'])).toContain(
+      'Rechnung falsch: „12,0 h von 35,75 h = 40 %“ ergibt 34 %',
+    );
+  });
+
+  it('lehnt eine Rechnung mit unbelegter Eingabe ab', () => {
+    expect(checkNumbers('Nur 50 %.', [SOURCE], ['6 h von 12,0 h = 50 %'])).toContain(
+      'Rechnung „6 h von 12,0 h = 50 %“: Eingabe ohne Beleg: 6',
+    );
+  });
+
+  it('lehnt eine Rechnung ab, die es nicht lesen kann', () => {
+    expect(checkNumbers('Text ohne Zahl.', [SOURCE], ['ungefähr die Hälfte'])).toContain(
+      'Rechnung nicht lesbar: „ungefähr die Hälfte“',
+    );
+  });
+});
+
+describe('Quellen aus werkstatt lesen (AK-2)', () => {
+  const repo = mkdtempSync(join(tmpdir(), 'content-numbers-'));
+  afterAll(() => rmSync(repo, { recursive: true, force: true }));
+  const git = (...args: string[]): string => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8' }).trim();
+  git('init', '-q');
+  git('config', 'user.email', 'test@example.com');
+  git('config', 'user.name', 'Test');
+  writeFileSync(join(repo, 'retro.md'), SOURCE);
+  git('add', '.');
+  git('commit', '-q', '-m', 'Quelle');
+  const sha = git('rev-parse', '--short', 'HEAD');
+
+  it('liest eine Quelle am angegebenen Commit', () => {
+    expect(readSources(repo, [`werkstatt@${sha}:retro.md`])).toEqual([SOURCE]);
+  });
+
+  it('meldet eine Quelle, die es nicht gibt, mit Angabe', () => {
+    expect(() => readSources(repo, [`werkstatt@${sha}:fehlt.md`])).toThrow(
+      `Quelle nicht lesbar: werkstatt@${sha}:fehlt.md`,
+    );
+  });
+});

@@ -10,6 +10,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Hinzugefügt
 
+- 2026-12-05 – Vorhaben 09, T-04: `tools/content` prüft Zahlen und Zahlwörter eines Posts gegen die Quellen (`werkstatt@<sha>:<pfad>`, gelesen per `git show`) und rechnet die Einträge im Feld `rechnungen` nach.
 - 2026-12-05 – Vorhaben 09, T-03: `tools/content` liest die prüfbaren Regeln aus dem Styleguide (JSON-Block) und prüft Texte auf Länge, Hashtags, Emojis, verbotene Floskeln und Sprache.
 - 2026-12-05 – Vorhaben 09, T-02: Werkzeug `tools/content` mit `content check` (Post-Datei lesen, Frontmatter gegen das Schema prüfen, Zeitpunkt nur im Abendfenster 16:00–22:45 Uhr deutscher Zeit).
 - 2026-11-30 – Phase 1.5, Schritt 3 (PR-3c, T-20, T-40): Sync-Test vollständig (Probe, zweite Änderung im selben PR, eigener Commit bleibt; Probe auf Stand 2 in #90); `codeslage/internal` an den CWK angebunden; nächtlicher Sync in `platform`.
