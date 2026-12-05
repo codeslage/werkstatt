@@ -1,6 +1,6 @@
 # Code-Review
 
-> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-11-19 (Hinweis Abnahme auf `main` bis Phase S)
+> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-05 (kein Auto-Merge für veröffentlichende PRs, Spec 09); 2026-11-19 (Hinweis Abnahme auf `main` bis Phase S)
 > Verbindlich über `CONSTITUTION.md`, Abschnitt „Verbindliche Prozesse“. Gilt für jeden PR und für SDD-Stufe 7 (Verify).
 
 ## Ziel
@@ -74,6 +74,7 @@ Jeder Befund nennt **Datei/Zeile** und einen **konkreten Fehlerfall** („bei Ei
 Gilt nach `docs/prozess/release.md`. Kurz:
 
 - **Nach `main` (= dev):** automatisch, wenn die CI grün ist, das Review keine offenen 🔴-Befunde hat und bei Klasse K die Change-Seite freigegeben ist. Änderungen an `CONSTITUTION.md` und `docs/prozess/` brauchen immer die Freigabe des Inhabers.
+- **Was veröffentlicht oder künftige Posts prägt** (Content-Pipeline, Spec 09: Post, öffentliche Ablage unter `docs/content/posts/`, Styleguide): mergt nur der Inhaber, auch bei grüner CI. Claude schaltet dafür kein Auto-Merge ein und mergt solche PRs nicht selbst. Das gilt in allen Repos, auch in `codeslage/internal`. Geprüft wird es nicht technisch, der Merge auf `main` gilt als Abnahme (ADR 0017).
 - **Nach prod:** nur über `/release` mit Abnahme auf int und Freigabe des Inhabers.
 
 ## Was der Inhaber prüft (Ebene 3)
