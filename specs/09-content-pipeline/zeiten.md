@@ -42,6 +42,7 @@ Methode:
 | T-01    | Arbeit    | 2026-12-05 16:02 | 2026-12-05 16:04 | 0:02  | Review 2, Befunde umgesetzt, PR-Text, Review abgelegt                                                                                                                                       |
 | T-02    | Wartezeit | 2026-12-05 16:04 | 2026-12-05 16:06 | 0:02  | Antwort „parallel anfangen“; Ende = erste Ablesung danach                                                                                                                                   |
 | T-02    | Arbeit    | 2026-12-05 16:06 | 2026-12-05 16:14 | 0:08  | Tests, Parser, Schema, CLI, PR #102, Review 1, Befunde umgesetzt                                                                                                                            |
+| T-02    | Arbeit    | 2026-12-05 16:14 | 2026-12-05 16:17 | 0:03  | Review 2, Befunde umgesetzt, Review abgelegt                                                                                                                                                |
 
 ## Summen
 
@@ -53,4 +54,4 @@ Methode:
 | Tasks   | 0:01   | 0:17      | 0:18   |
 | Analyze | 0:04   | 0:00      | 0:04   |
 | T-01    | 0:07   | 0:04      | 0:11   |
-| T-02    | 0:08   | 0:02      | 0:10   |
+| T-02    | 0:11   | 0:02      | 0:13   |
