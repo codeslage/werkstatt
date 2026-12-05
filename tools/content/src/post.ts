@@ -1,0 +1,76 @@
+/** Wert eines Frontmatter-Felds: Text, Liste von Texten oder flache Zuordnung. */
+export type FieldValue = string | string[] | Record<string, string>;
+
+export interface Post {
+  fields: Record<string, FieldValue>;
+  body: string;
+}
+
+const FRONTMATTER = /^---\n([\s\S]*?)\n---\n\n?([\s\S]*)$/;
+const KEY_LINE = /^([a-z_]+):(?:\s+(.*))?$/;
+const LIST_ITEM = /^ {2}- (.*)$/;
+
+/** Entfernt einen Kommentar (` # …`), aber nicht innerhalb von Anführungszeichen. */
+function stripComment(raw: string): string {
+  let quote = '';
+  for (let i = 0; i < raw.length; i++) {
+    const char = raw[i];
+    if (quote !== '') {
+      if (char === quote) quote = '';
+    } else if (char === "'" || char === '"') {
+      quote = char;
+    } else if (char === '#' && (i === 0 || raw[i - 1] === ' ')) {
+      return raw.slice(0, i).trimEnd();
+    }
+  }
+  return raw.trimEnd();
+}
+
+function unquote(raw: string): string {
+  const value = stripComment(raw).trim();
+  const quoted = /^(['"])(.*)\1$/.exec(value);
+  return quoted ? (quoted[2] ?? '') : value;
+}
+
+/** `{ am: …, link: … }` – nur flach, Werte ohne Kommas. */
+function parseInlineMap(value: string, lineNo: number): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const part of value.slice(1, -1).split(',')) {
+    const match = /^\s*([a-z_]+):\s*(.*?)\s*$/.exec(part);
+    if (!match?.[1]) throw new Error(`Zeile ${lineNo}: Zuordnung nicht lesbar`);
+    map[match[1]] = unquote(match[2] ?? '');
+  }
+  return map;
+}
+
+function parseValue(value: string, lineNo: number): FieldValue {
+  if (value === '') return [];
+  if (value.startsWith('{') && value.endsWith('}')) return parseInlineMap(value, lineNo);
+  return unquote(value);
+}
+
+/**
+ * Liest eine Post-Datei: Frontmatter (Teilmenge von YAML: `feld: wert`, Listen mit `  - `,
+ * `{ a: b }`) und Text. Was nicht in diese Teilmenge passt, wird abgelehnt, nicht geraten.
+ */
+export function parsePost(text: string): Post {
+  const match = FRONTMATTER.exec(text);
+  if (!match) throw new Error('Frontmatter fehlt (Datei beginnt nicht mit ---)');
+  const fields: Record<string, FieldValue> = {};
+  let openList: string[] | undefined;
+  (match[1] ?? '').split('\n').forEach((line, index) => {
+    const lineNo = index + 2;
+    const item = LIST_ITEM.exec(line);
+    if (item && openList) {
+      openList.push(unquote(item[1] ?? ''));
+      return;
+    }
+    const keyLine = KEY_LINE.exec(line);
+    if (!keyLine?.[1]) throw new Error(`Zeile ${lineNo}: nicht lesbar: „${line}“`);
+    if (keyLine[1] in fields) throw new Error(`Zeile ${lineNo}: Feld ${keyLine[1]} doppelt`);
+    const value = parseValue(stripComment(keyLine[2] ?? '').trim(), lineNo);
+    fields[keyLine[1]] = value;
+    openList = Array.isArray(value) ? value : undefined;
+  });
+  return { fields, body: match[2] ?? '' };
+}

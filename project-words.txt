@@ -211,3 +211,13 @@ winget
 workerd
 worktrees
 zeiten
+MESZ
+abend
+aufhaenger
+entwurf
+feld
+kanal
+linkedin
+pfad
+prioritaet
+rechnungen
