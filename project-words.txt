@@ -2,6 +2,7 @@ abend
 Abmahnrisiko
 Anbieterkennzeichnung
 Anbieterwahl
+anlass
 Anschriftzeile
 aufhaenger
 Autodiscover
@@ -31,6 +32,8 @@ Formatprüfung
 Formatzeichen
 Frontmatter
 Frontmatters
+Gamechanger
+gamechanger
 GITHUB
 Generatortext
 Gratisversion
@@ -71,11 +74,15 @@ rechnungen
 Redaktionssystem
 Resolvern
 SERVFAIL
+sprache
 STACKIT
 Scaleway
 Segoe
 Signalgelb
 Startprompt
+Styleguide
+styleguide
+Styleguides
 TFLINT
 Tailnet
 Umami
