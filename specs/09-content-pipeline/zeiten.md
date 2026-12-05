@@ -27,10 +27,12 @@ Methode:
 | Clarify | Arbeit    | 2026-12-04 17:31 | 2026-12-04 17:32 | 0:01  | Antworten eingetragen, AK-23, Commit; danach Pause bis 2026-12-05 (zählt nicht)                                                                                                             |
 | Clarify | Arbeit    | 2026-12-05 13:41 | 2026-12-05 13:42 | 0:01  | Sprache eingetragen, Status Geklärt, Roadmap, Protokoll                                                                                                                                     |
 | Clarify | Arbeit    | 2026-12-05 13:42 | 2026-12-05 13:47 | 0:05  | Commit, Review 3, Befunde umgesetzt, Review abgelegt                                                                                                                                        |
+| Clarify | Wartezeit | 2026-12-05 13:47 | 2026-12-05 13:58 | 0:11  | Bestätigung zu Frage 20; Ende = erste Ablesung nach der Antwort                                                                                                                             |
+| Clarify | Arbeit    | 2026-12-05 13:58 | 2026-12-05 14:00 | 0:02  | Bestätigung eingetragen, PR                                                                                                                                                                 |
 
 ## Summen
 
 | Was     | Arbeit | Wartezeit | Gesamt |
 | ------- | ------ | --------- | ------ |
 | Spec    | 0:54   | 0:02      | 0:56   |
-| Clarify | 0:09   | 0:36      | 0:45   |
+| Clarify | 0:11   | 0:47      | 0:58   |
