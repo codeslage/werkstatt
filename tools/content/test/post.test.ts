@@ -46,3 +46,27 @@ describe('Post-Datei lesen (Plan, Datenmodell)', () => {
     expect(() => parsePost(validPost.replace('  - werkstatt@', '- werkstatt@'))).toThrow(/Zeile/);
   });
 });
+
+describe('Post-Datei lesen: Grenzfälle (Review T-02)', () => {
+  it('lehnt ein nicht geschlossenes Anführungszeichen ab', () => {
+    expect(() => parsePost(validPost.replace("'Ich hätte mit drei Wochen gerechnet.'", "'Ich hätte"))).toThrow(
+      /Anführungszeichen/,
+    );
+  });
+
+  it('lehnt YAML-Escapes ab, statt sie falsch zu übernehmen', () => {
+    expect(() => parsePost(validPost.replace("'Ich hätte mit drei Wochen gerechnet.'", "'It''s'"))).toThrow(
+      /Anführungszeichen/,
+    );
+  });
+
+  it('lehnt doppelte Schlüssel in einer Zuordnung ab', () => {
+    const text = validPost.replace('status: geplant', 'status: geplant\nveroeffentlicht: { am: a, am: b }');
+    expect(() => parsePost(text)).toThrow(/am doppelt/);
+  });
+
+  it('meldet Felder wie constructor nicht als doppelt', () => {
+    const text = validPost.replace('status: geplant', 'status: geplant\nconstructor: x');
+    expect(parsePost(text).fields['constructor']).toBe('x');
+  });
+});

@@ -26,19 +26,25 @@ function stripComment(raw: string): string {
   return raw.trimEnd();
 }
 
-function unquote(raw: string): string {
+function unquote(raw: string, lineNo: number): string {
   const value = stripComment(raw).trim();
-  const quoted = /^(['"])(.*)\1$/.exec(value);
-  return quoted ? (quoted[2] ?? '') : value;
+  const quote = value[0];
+  if (quote !== "'" && quote !== '"') return value;
+  const inner = value.slice(1, -1);
+  if (value.length < 2 || !value.endsWith(quote) || inner.includes(quote)) {
+    throw new Error(`Zeile ${lineNo}: Anführungszeichen nicht geschlossen oder Escape (nicht unterstützt)`);
+  }
+  return inner;
 }
 
-/** `{ am: …, link: … }` – nur flach, Werte ohne Kommas. */
+/** `{ am: …, link: … }` – nur flach, Werte ohne Kommas, jeder Schlüssel einmal. */
 function parseInlineMap(value: string, lineNo: number): Record<string, string> {
   const map: Record<string, string> = {};
   for (const part of value.slice(1, -1).split(',')) {
     const match = /^\s*([a-z_]+):\s*(.*?)\s*$/.exec(part);
     if (!match?.[1]) throw new Error(`Zeile ${lineNo}: Zuordnung nicht lesbar`);
-    map[match[1]] = unquote(match[2] ?? '');
+    if (Object.hasOwn(map, match[1])) throw new Error(`Zeile ${lineNo}: Schlüssel ${match[1]} doppelt`);
+    map[match[1]] = unquote(match[2] ?? '', lineNo);
   }
   return map;
 }
@@ -46,7 +52,7 @@ function parseInlineMap(value: string, lineNo: number): Record<string, string> {
 function parseValue(value: string, lineNo: number): FieldValue {
   if (value === '') return [];
   if (value.startsWith('{') && value.endsWith('}')) return parseInlineMap(value, lineNo);
-  return unquote(value);
+  return unquote(value, lineNo);
 }
 
 /**
@@ -62,12 +68,12 @@ export function parsePost(text: string): Post {
     const lineNo = index + 2;
     const item = LIST_ITEM.exec(line);
     if (item && openList) {
-      openList.push(unquote(item[1] ?? ''));
+      openList.push(unquote(item[1] ?? '', lineNo));
       return;
     }
     const keyLine = KEY_LINE.exec(line);
     if (!keyLine?.[1]) throw new Error(`Zeile ${lineNo}: nicht lesbar: „${line}“`);
-    if (keyLine[1] in fields) throw new Error(`Zeile ${lineNo}: Feld ${keyLine[1]} doppelt`);
+    if (Object.hasOwn(fields, keyLine[1])) throw new Error(`Zeile ${lineNo}: Feld ${keyLine[1]} doppelt`);
     const value = parseValue(stripComment(keyLine[2] ?? '').trim(), lineNo);
     fields[keyLine[1]] = value;
     openList = Array.isArray(value) ? value : undefined;

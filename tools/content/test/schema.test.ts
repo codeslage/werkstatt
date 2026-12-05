@@ -56,12 +56,53 @@ describe('Frontmatter prüfen (AK-6, Artikel VII)', () => {
   });
 });
 
+describe('Frontmatter prüfen: Grenzfälle (Review T-02)', () => {
+  it.each(['2026-02-30T19:00:00+01:00', '2026-04-31T19:00:00+02:00', '2026-12-09T24:00:00+01:00'])(
+    'lehnt den Zeitpunkt %s ab, den es nicht gibt',
+    (value) => {
+      expect(errorsOf(withField(validPost, 'publish_at', `publish_at: ${value}`))).toContain(
+        `publish_at: ${value} ist kein Zeitpunkt mit Zeitzone (z. B. 2026-12-09T19:00:00+01:00)`,
+      );
+    },
+  );
+
+  it('lehnt eine ID mit unmöglichem Datum ab', () => {
+    expect(errorsOf(withField(validPost, 'id', 'id: 2026-99-99-x'))).toContain(
+      'id: „2026-99-99-x“ ist keine ID der Form JJJJ-MM-TT-name',
+    );
+  });
+
+  it('lehnt leere Listeneinträge ab', () => {
+    const text = validPost.replace("'Ich hätte mit drei Wochen gerechnet.'", "''");
+    expect(errorsOf(text)).toContain('interview: leerer Eintrag');
+  });
+
+  const published = (map: string): string =>
+    validPost.replace('status: geplant', `status: veroeffentlicht\nveroeffentlicht: ${map}`);
+
+  it('akzeptiert veroeffentlicht mit Zeitpunkt und Link', () => {
+    expect(
+      errorsOf(published('{ am: 2026-12-09T19:05:00+01:00, link: https://www.linkedin.com/feed/update/1 }')),
+    ).toEqual([]);
+  });
+
+  it.each([
+    ['{ foo: bar }', 'veroeffentlicht: unbekannter Schlüssel foo'],
+    ['{ am: 2026-12-09T19:05:00+01:00 }', 'veroeffentlicht: link fehlt'],
+    ['{ am: morgen, link: https://example.com/1 }', 'veroeffentlicht: am ist kein Zeitpunkt mit Zeitzone'],
+    ['{ am: 2026-12-09T19:05:00+01:00, link: kein-link }', 'veroeffentlicht: link ist keine https-Adresse'],
+  ])('lehnt veroeffentlicht %s ab', (map, error) => {
+    expect(errorsOf(published(map))).toContain(error);
+  });
+});
+
 describe('Abendfenster 16:00–22:45 Uhr deutscher Zeit (AK-19, P4)', () => {
   it.each([
     ['2026-12-09T15:00:00Z', true], // Winter: 16:00 MEZ
     ['2026-12-09T21:45:00Z', true], // Winter: 22:45 MEZ
     ['2026-12-09T14:59:00Z', false], // Winter: 15:59 MEZ
     ['2026-12-09T21:46:00Z', false], // Winter: 22:46 MEZ
+    ['2026-12-09T21:45:01Z', false], // Winter: 22:45:01 MEZ, nach dem Fenster
     ['2026-07-09T14:00:00Z', true], // Sommer: 16:00 MESZ
     ['2026-07-09T20:45:00Z', true], // Sommer: 22:45 MESZ
     ['2026-07-09T13:59:00Z', false], // Sommer: 15:59 MESZ
