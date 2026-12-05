@@ -44,6 +44,7 @@ Methode:
 | T-02    | Arbeit    | 2026-12-05 16:06 | 2026-12-05 16:14 | 0:08  | Tests, Parser, Schema, CLI, PR #102, Review 1, Befunde umgesetzt                                                                                                                            |
 | T-02    | Arbeit    | 2026-12-05 16:14 | 2026-12-05 16:17 | 0:03  | Review 2, Befunde umgesetzt, Review abgelegt                                                                                                                                                |
 | T-03    | Arbeit    | 2026-12-05 16:17 | 2026-12-05 16:23 | 0:06  | Tests, `style.ts`, Review 1, Befunde umgesetzt, Review abgelegt                                                                                                                             |
+| T-04    | Arbeit    | 2026-12-05 16:23 | 2026-12-05 16:45 | 0:22  | Tests, `numbers.ts`, `number-words.ts`, vier Reviews, Befunde umgesetzt, Reviews abgelegt, Annahme zu Frage 21                                                                              |
 
 ## Summen
 
@@ -57,3 +58,4 @@ Methode:
 | T-01    | 0:07   | 0:04      | 0:11   |
 | T-02    | 0:11   | 0:02      | 0:13   |
 | T-03    | 0:06   | 0:00      | 0:06   |
+| T-04    | 0:22   | 0:00      | 0:22   |
