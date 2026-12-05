@@ -191,6 +191,7 @@ describe('Grenzfälle (Review T-04, dritter Durchlauf)', () => {
       'Zahl ohne Beleg: zwanzigste (20)',
       'Zahl ohne Beleg: siebte (7)',
     ]);
+    expect(checkNumbers('Zum sechsten Mal.', ['Soll 10 h.'], [])).toEqual(['Zahl ohne Beleg: sechsten (6)']);
     expect(checkNumbers('Zum ersten Mal, der zweite Punkt.', [source], [])).toEqual([]);
   });
 });

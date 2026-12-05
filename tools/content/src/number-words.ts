@@ -136,6 +136,7 @@ export function parseOrdinal(word: string): number | undefined {
   const stem = word.toLowerCase().replace(/(?:e|em|en|er|es)$/, '');
   const irregular = lookup(IRREGULAR_ORDINALS, stem);
   if (irregular !== undefined) return irregular;
-  if (stem.endsWith('st')) return parseCardinal(stem.slice(0, -2));
-  return stem.endsWith('t') ? parseCardinal(stem.slice(0, -1)) : undefined;
+  if (!stem.endsWith('t')) return undefined;
+  // "sechste" is "sechs" + "te", "zwanzigste" is "zwanzig" + "ste".
+  return parseCardinal(stem.slice(0, -1)) ?? (stem.endsWith('st') ? parseCardinal(stem.slice(0, -2)) : undefined);
 }
