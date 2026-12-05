@@ -111,3 +111,12 @@ describe('Abendfenster 16:00–22:45 Uhr deutscher Zeit (AK-19, P4)', () => {
     expect(isInEveningWindow(new Date(iso))).toBe(expected);
   });
 });
+
+describe('Prototyp-Felder (Review T-02, zweiter Durchlauf)', () => {
+  it('lehnt __proto__ als unbekanntes Feld ab und lässt kein Pflichtfeld darüber durch', () => {
+    const text = withField(validPost, 'id', '__proto__: { id: 2026-12-09-x }');
+    const errors = errorsOf(text);
+    expect(errors).toContain('Unbekanntes Feld: __proto__');
+    expect(errors).toContain('Pflichtfeld fehlt: id');
+  });
+});

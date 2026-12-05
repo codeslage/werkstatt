@@ -10,6 +10,9 @@ const FRONTMATTER = /^---\n([\s\S]*?)\n---\n\n?([\s\S]*)$/;
 const KEY_LINE = /^([a-z_]+):(?:\s+(.*))?$/;
 const LIST_ITEM = /^ {2}- (.*)$/;
 
+/** Ein Anführungszeichen öffnet nur am Anfang eines Werts (nicht in „geht's“). */
+const QUOTE_OPENS_AFTER = new Set([undefined, ' ', '{', ',']);
+
 /** Entfernt einen Kommentar (` # …`), aber nicht innerhalb von Anführungszeichen. */
 function stripComment(raw: string): string {
   let quote = '';
@@ -17,7 +20,7 @@ function stripComment(raw: string): string {
     const char = raw[i];
     if (quote !== '') {
       if (char === quote) quote = '';
-    } else if (char === "'" || char === '"') {
+    } else if ((char === "'" || char === '"') && QUOTE_OPENS_AFTER.has(raw[i - 1])) {
       quote = char;
     } else if (char === '#' && (i === 0 || raw[i - 1] === ' ')) {
       return raw.slice(0, i).trimEnd();
@@ -39,7 +42,8 @@ function unquote(raw: string, lineNo: number): string {
 
 /** `{ am: …, link: … }` – nur flach, Werte ohne Kommas, jeder Schlüssel einmal. */
 function parseInlineMap(value: string, lineNo: number): Record<string, string> {
-  const map: Record<string, string> = {};
+  // Ohne Prototyp, damit `__proto__` ein gewöhnlicher (und damit unbekannter) Schlüssel ist.
+  const map: Record<string, string> = Object.create(null) as Record<string, string>;
   for (const part of value.slice(1, -1).split(',')) {
     const match = /^\s*([a-z_]+):\s*(.*?)\s*$/.exec(part);
     if (!match?.[1]) throw new Error(`Zeile ${lineNo}: Zuordnung nicht lesbar`);
@@ -62,7 +66,7 @@ function parseValue(value: string, lineNo: number): FieldValue {
 export function parsePost(text: string): Post {
   const match = FRONTMATTER.exec(text);
   if (!match) throw new Error('Frontmatter fehlt (Datei beginnt nicht mit ---)');
-  const fields: Record<string, FieldValue> = {};
+  const fields: Record<string, FieldValue> = Object.create(null) as Record<string, FieldValue>;
   let openList: string[] | undefined;
   (match[1] ?? '').split('\n').forEach((line, index) => {
     const lineNo = index + 2;

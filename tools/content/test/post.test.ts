@@ -70,3 +70,18 @@ describe('Post-Datei lesen: Grenzfälle (Review T-02)', () => {
     expect(parsePost(text).fields['constructor']).toBe('x');
   });
 });
+
+describe('Post-Datei lesen: Grenzfälle (Review T-02, zweiter Durchlauf)', () => {
+  it.each(['__proto__: x', '__proto__: { id: 2026-12-09-x }', '__proto__:\n  - x'])(
+    'speichert %s als eigenes Feld, statt den Prototyp zu ändern',
+    (line) => {
+      const post = parsePost(validPost.replace('status: geplant', `status: geplant\n${line}`));
+      expect(Object.keys(post.fields)).toContain('__proto__');
+    },
+  );
+
+  it('behandelt einen Apostroph im Wort nicht als Anführungszeichen', () => {
+    const text = validPost.replace("  - 'Ich hätte mit drei Wochen gerechnet.'", "  - Das geht's schneller # Notiz");
+    expect(parsePost(text).fields['interview']).toEqual(["Das geht's schneller"]);
+  });
+});
