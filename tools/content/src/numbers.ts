@@ -9,10 +9,14 @@ interface NumberToken {
 
 // A dot followed by exactly three digits separates thousands (1.000), any other dot is a decimal point (2.5).
 const DIGITS = String.raw`\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[,.]\d+)?`;
-// Letters right after the digits do not hide the number: "5x", "24h", "3fach".
-const TOKEN = new RegExp(String.raw`(?<!\d)(${DIGITS})|\p{L}+`, 'gu');
+// Letters right after the digits do not hide the number ("5x", "24h", "3fach"); digits inside
+// identifiers ("Q3", commit hashes) are no claims.
+const TOKEN = new RegExp(String.raw`(?<![\p{L}\d])(${DIGITS})(?!\d)|\p{L}+`, 'gu');
 // "außer Acht lassen" is an idiom, not the number eight.
-const IDIOM_BEFORE_EIGHT = /außer\s+$/i;
+const IDIOM_BEFORE = /außer\s+$/;
+const IDIOM_AFTER = /^\s+(?:zu\s+)?(?:ge)?la(?:ss|ß)en\b/;
+// Number words like "Drittel" are compared at the precision of a calculation result (two decimals).
+const WORD_TOLERANCE = 0.005;
 const UNIT = String.raw`(?:\s*[\p{L}%€]+)?`;
 const CALCULATION = new RegExp(
   String.raw`^(${DIGITS})${UNIT}\s*(von|[-−+*×/:])\s*(${DIGITS})${UNIT}\s*=\s*(${DIGITS})(${UNIT})$`,
@@ -26,12 +30,16 @@ function parseDigits(raw: string): number {
   return Number(normalized.replace(',', '.'));
 }
 
+function isIdiom(raw: string, text: string, index: number): boolean {
+  return raw === 'Acht' && IDIOM_BEFORE.test(text.slice(0, index)) && IDIOM_AFTER.test(text.slice(index + raw.length));
+}
+
 function toToken(match: RegExpExecArray, text: string): NumberToken | undefined {
   const [raw, digits] = match;
   if (digits !== undefined) return { raw: digits, value: parseDigits(digits), isWord: false };
   const value = parseNumberWord(raw);
   if (value === undefined) return undefined;
-  if (value === 8 && IDIOM_BEFORE_EIGHT.test(text.slice(0, match.index))) return undefined;
+  if (isIdiom(raw, text, match.index)) return undefined;
   return { raw, value, isWord: true };
 }
 
@@ -43,8 +51,8 @@ export function extractNumbers(text: string): number[] {
   return tokenize(text).map((token) => token.value);
 }
 
-function isBacked(value: number, evidence: number[]): boolean {
-  return evidence.some((known) => Math.abs(known - value) < EPSILON);
+function isBacked(value: number, evidence: number[], tolerance = EPSILON): boolean {
+  return evidence.some((known) => Math.abs(known - value) < tolerance);
 }
 
 function compute(left: number, operator: string, right: number): number {
@@ -66,6 +74,10 @@ function compute(left: number, operator: string, right: number): number {
 
 function decimalsOf(raw: string): number {
   return raw.split(',')[1]?.length ?? 0;
+}
+
+function formatWordValue(value: number): string {
+  return String(Number(value.toFixed(2))).replace('.', ',');
 }
 
 function formatGerman(value: number, decimals: number): string {
@@ -112,8 +124,8 @@ export function checkNumbers(text: string, sources: string[], calculations: stri
   }
   const reported = new Set<string>();
   for (const token of tokenize(text)) {
-    if (isBacked(token.value, evidence)) continue;
-    const label = token.isWord ? `${token.raw} (${String(token.value)})` : token.raw;
+    if (isBacked(token.value, evidence, token.isWord ? WORD_TOLERANCE : EPSILON)) continue;
+    const label = token.isWord ? `${token.raw} (${formatWordValue(token.value)})` : token.raw;
     if (!reported.has(label)) errors.push(`Zahl ohne Beleg: ${label}`);
     reported.add(label);
   }

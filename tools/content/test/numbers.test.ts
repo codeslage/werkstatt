@@ -96,7 +96,7 @@ describe('Grenzfälle (Review T-04)', () => {
   });
 
   it('liest weder „ein“, „einmal“, „einfach“ noch Wörter, die nur so beginnen', () => {
-    expect(extractNumbers('einmal einfach eins Achtung Elfmeter Vierteln Neunte')).toEqual([]);
+    expect(extractNumbers('einmal einfach eins Achtung Elfmeter Viertelfinale Neunte')).toEqual([]);
   });
 
   it('liest „außer Acht“ nicht als Zahl', () => {
@@ -119,5 +119,55 @@ describe('Aufzählungen ohne Leerzeichen (Review T-04)', () => {
       'Zahl ohne Beleg: 1,2',
       'Zahl ohne Beleg: 99',
     ]);
+  });
+});
+
+describe('Grenzfälle (Review T-04, zweiter Durchlauf)', () => {
+  const source = 'Soll 10 h, Ist 6 h.';
+
+  it('erkennt Vielfache, Bruchteile und Zusammensetzungen mit Zahl als Stamm', () => {
+    expect(
+      extractNumbers(
+        'doppelt, verdoppelt, Verdopplung, verdreifacht, halbiert, Hälfte, Drittel, Vierteln, dreiwöchiger, zweitägiger, zwanzigjährige, vierstündig',
+      ),
+    ).toEqual([2, 2, 2, 3, 0.5, 0.5, 1 / 3, 0.25, 3, 2, 20, 4]);
+    for (const text of [
+      'Wir waren doppelt so schnell.',
+      'Die Zeit hat sich verdreifacht.',
+      'Wir haben die Zeit halbiert.',
+      'Ein Drittel weniger Aufwand.',
+      'Nach dreiwöchiger Arbeit.',
+      'Ein zweitägiger Sprint.',
+      'Zwanzigjährige Erfahrung.',
+    ]) {
+      expect(checkNumbers(text, [source], []), text).toHaveLength(1);
+    }
+  });
+
+  it('belegt einen Bruchteil mit einer Rechnung auf zwei Stellen', () => {
+    expect(checkNumbers('Ein Drittel weniger.', ['Soll 9 h, Ist 3 h.'], ['3 h / 9 h = 0,33'])).toEqual([]);
+  });
+
+  it('liest Genitiv und ss-Schreibung', () => {
+    expect(extractNumbers('binnen zweier Wochen, DREISSIG Tage')).toEqual([2, 30]);
+  });
+
+  it('liest lange Nachkommastellen nach einem Punkt als eine Zahl', () => {
+    expect(extractNumbers('Das kostete 3.14159 Euro, Wert 0.12345')).toEqual([3.14159, 0.12345]);
+    expect(checkNumbers('Wert 1.2345', ['1234'], [])).toEqual(['Zahl ohne Beleg: 1.2345']);
+  });
+
+  it('nimmt nur „außer Acht lassen“ aus, nicht „außer acht“', () => {
+    expect(checkNumbers('Das bleibt außer Acht. Wir ließen es außer Acht.', [source], [])).toEqual([
+      'Zahl ohne Beleg: Acht (8)',
+    ]);
+    expect(checkNumbers('Alle stimmten zu, außer acht Einwänden.', [source], [])).toEqual([
+      'Zahl ohne Beleg: acht (8)',
+    ]);
+    expect(checkNumbers('Das wurde außer Acht gelassen.', [source], [])).toEqual([]);
+  });
+
+  it('liest Ziffern in Kennungen wie Q3 oder Commit-Hashes nicht als Zahl', () => {
+    expect(extractNumbers('In Q3 mit Commit c70a7b0.')).toEqual([]);
   });
 });

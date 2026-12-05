@@ -1,3 +1,4 @@
+// Regex word stems below are no words of their own: cspell:ignore verdopp halbier wöchig monatig
 // German cardinal numbers written as one word, e.g. "fünfundzwanzig", "einhundertzwölf", "dreitausend".
 const UNITS: Record<string, number> = {
   ein: 1,
@@ -34,8 +35,30 @@ const TENS: Record<string, number> = {
   achtzig: 80,
   neunzig: 90,
 };
-// "zweimal", "dreifach", "dreifache" carry the number as well.
-const SUFFIX = /(?:mal|fach(?:em|en|er|es|e)?)$/;
+const INFLECTION = '(?:e|em|en|er|es)?';
+// Words that carry a cardinal as their stem: "zweimal", "dreifache", "dreiwöchiger", "zwanzigjährige".
+const SUFFIX = new RegExp(`(?:mal(?:ig)?|fach|tägig|wöchig|stündig|jährig|monatig|minütig)${INFLECTION}$`);
+// "verdreifacht", "vervierfachen", "Verdreifachung"
+const MULTIPLIED = new RegExp(`^ver(.+)fach(?:t${INFLECTION}|en|ung)$`);
+const SPECIAL: [RegExp, number][] = [
+  [new RegExp(`^doppelt${INFLECTION}$`), 2],
+  [new RegExp(`^verdopp(?:el|l)(?:t${INFLECTION}|n|ung)$`), 2],
+  [new RegExp(`^(?:halb${INFLECTION}|hälfte|halbier(?:t${INFLECTION}|en|ung))$`), 0.5],
+];
+const FRACTIONS: Record<string, number> = {
+  drittel: 3,
+  viertel: 4,
+  fünftel: 5,
+  sechstel: 6,
+  siebtel: 7,
+  achtel: 8,
+  neuntel: 9,
+  zehntel: 10,
+  hundertstel: 100,
+  tausendstel: 1000,
+};
+// Genitive forms: "binnen zweier Wochen".
+const GENITIVE: Record<string, number> = { zweier: 2, dreier: 3 };
 // "ein", "eins", "einmal", "einfach" … are left out: in German they are mostly articles or idioms, not claims.
 const ONE = new Set(['ein', 'eine', 'eins']);
 
@@ -74,9 +97,23 @@ function parseBelowThousand(word: string): number | undefined {
   return parseScaled(word, 'hundert', 100, (head) => lookup(UNITS, head), parseBelowHundred);
 }
 
+function parseCardinal(stem: string): number | undefined {
+  if (stem === '' || ONE.has(stem)) return undefined;
+  return lookup(GENITIVE, stem) ?? parseScaled(stem, 'tausend', 1000, parseBelowThousand, parseBelowThousand);
+}
+
+function parseFraction(word: string): number | undefined {
+  const denominator = lookup(FRACTIONS, word.replace(/n$/, ''));
+  return denominator === undefined ? undefined : 1 / denominator;
+}
+
 /** Returns the value of a German number word, or `undefined` if the word is no number (or just "ein"). */
 export function parseNumberWord(word: string): number | undefined {
-  const stem = word.toLowerCase().replace(SUFFIX, '');
-  if (stem === '' || ONE.has(stem)) return undefined;
-  return parseScaled(stem, 'tausend', 1000, parseBelowThousand, parseBelowThousand);
+  // "DREISSIG" is how "dreißig" is written in capitals or without ß.
+  const lower = word.toLowerCase().replaceAll('ss', 'ß');
+  const special = SPECIAL.find(([pattern]) => pattern.test(lower));
+  if (special !== undefined) return special[1];
+  const multiplied = MULTIPLIED.exec(lower);
+  if (multiplied !== null) return parseCardinal(multiplied[1] ?? '');
+  return parseFraction(lower) ?? parseCardinal(lower.replace(SUFFIX, ''));
 }

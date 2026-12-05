@@ -44,6 +44,7 @@ HSTS
 Healthcheck
 Healthchecks
 Hotfixes
+hälfte
 Härtungs
 IONOS
 IVXL
@@ -228,4 +229,5 @@ weur
 winget
 workerd
 worktrees
+zehntel
 zeiten
