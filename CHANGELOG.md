@@ -10,7 +10,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Hinzugefügt
 
-- 2026-12-05 – Vorhaben 09, Stufe 3 (Plan): Plan Content-Pipeline mit Redaktionskonferenz, Prüfwerkzeug `tools/content` und Veröffentlichung per GitHub Actions; ADR 0016 (Aufteilung öffentlich/intern) und ADR 0017 (LinkedIn-Veröffentlichung) (#100).
+- 2026-12-05 – Vorhaben 09, Stufe 3 (Plan): Plan Content-Pipeline (freigegeben, Abnahme per Merge ohne Prüfung des Merge-Kontos) mit Redaktionskonferenz, Prüfwerkzeug `tools/content` und Veröffentlichung per GitHub Actions; ADR 0016 (Aufteilung öffentlich/intern) und ADR 0017 (LinkedIn-Veröffentlichung) (#100).
 - 2026-12-05 – Vorhaben 09, Stufe 2 (Clarify): Spec Content-Pipeline geklärt (Deutsch, Abnahme nur durch den Inhaber, Formate, öffentliche Ablage, AK-23 Reichweite); Roadmap-Eintrag „2.5 – Content-Pipeline“ (#100).
 - 2026-11-30 – Phase 1.5, Schritt 3 (PR-3c, T-20, T-40): Sync-Test vollständig (Probe, zweite Änderung im selben PR, eigener Commit bleibt; Probe auf Stand 2 in #90); `codeslage/internal` an den CWK angebunden; nächtlicher Sync in `platform`.
 - 2026-11-30 – CWK: `eslint.config.js` und `prettier.config.js` laden eine optionale Projektdatei (`eslint.project.js`, `prettier.project.js`); die Grenzwerte nach Artikel XV bleiben verbindlich; Runbook `neues-projekt.md` ergänzt (Change `2026-11-27-cwk-projekt-ergaenzung`).

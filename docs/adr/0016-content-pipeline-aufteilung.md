@@ -1,6 +1,6 @@
 # ADR 0016 – Content-Pipeline: Code und Rollen öffentlich, Daten privat, KI nur in der Sitzung
 
-> Status: **Vorgeschlagen** (mit `specs/09-content-pipeline/plan.md`) · Stand: 2026-12-05
+> Status: **Angenommen** am 2026-12-05 (mit `specs/09-content-pipeline/plan.md`) · Stand: 2026-12-05
 > Bezug: `specs/09-content-pipeline/spec.md` (G10–G13, AK-5, AK-17, AK-20), Constitution IX, XI, XII, XIII
 
 ## Kontext
