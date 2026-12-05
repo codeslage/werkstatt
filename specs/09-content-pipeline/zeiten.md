@@ -39,6 +39,7 @@ Methode:
 | Analyze | Arbeit    | 2026-12-05 15:50 | 2026-12-05 15:53 | 0:03  | Review 5, Befunde umgesetzt, Commit                                                                                                                                                         |
 | T-01    | Wartezeit | 2026-12-05 15:53 | 2026-12-05 15:57 | 0:04  | Go für die Umsetzung                                                                                                                                                                        |
 | T-01    | Arbeit    | 2026-12-05 15:57 | 2026-12-05 16:02 | 0:05  | Regel, PR #101, Review 1, Befunde umgesetzt, Review abgelegt                                                                                                                                |
+| T-01    | Arbeit    | 2026-12-05 16:02 | 2026-12-05 16:04 | 0:02  | Review 2, Befunde umgesetzt, PR-Text, Review abgelegt                                                                                                                                       |
 
 ## Summen
 
@@ -49,4 +50,4 @@ Methode:
 | Plan    | 0:15   | 1:16      | 1:31   |
 | Tasks   | 0:01   | 0:17      | 0:18   |
 | Analyze | 0:04   | 0:00      | 0:04   |
-| T-01    | 0:05   | 0:04      | 0:09   |
+| T-01    | 0:07   | 0:04      | 0:11   |
