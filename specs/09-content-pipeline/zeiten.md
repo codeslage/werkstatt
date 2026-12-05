@@ -36,6 +36,7 @@ Methode:
 | Tasks   | Wartezeit | 2026-12-05 15:31 | 2026-12-05 15:48 | 0:17  | Go für die Tasks; Ende = erste Ablesung nach der Antwort                                                                                                                                    |
 | Tasks   | Arbeit    | 2026-12-05 15:48 | 2026-12-05 15:49 | 0:01  | `tasks.md` mit 28 Tasks                                                                                                                                                                     |
 | Analyze | Arbeit    | 2026-12-05 15:49 | 2026-12-05 15:50 | 0:01  | Abgleich AK ↔ Tasks, Lücken behoben, Roadmap-Soll, Protokoll, Commit                                                                                                                        |
+| Analyze | Arbeit    | 2026-12-05 15:50 | 2026-12-05 15:53 | 0:03  | Review 5, Befunde umgesetzt, Commit                                                                                                                                                         |
 
 ## Summen
 
@@ -45,4 +46,4 @@ Methode:
 | Clarify | 0:11   | 0:47      | 0:58   |
 | Plan    | 0:15   | 1:16      | 1:31   |
 | Tasks   | 0:01   | 0:17      | 0:18   |
-| Analyze | 0:01   | 0:00      | 0:01   |
+| Analyze | 0:04   | 0:00      | 0:04   |

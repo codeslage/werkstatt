@@ -31,7 +31,7 @@ Leitlinien:
 
 ```
 tools/content/                    # CLI `content`, keine npm-Pakete; zur Laufzeit Node 24 und gitleaks (über public-scan)
-  src/cli.ts                      # Unterbefehle: check, lauf, nacharbeit, due, publish, remind, diff, archive
+  src/cli.ts                      # Unterbefehle: check, lauf, nacharbeit, publish, remind, diff, archive
   src/post.ts                     # Post-Datei lesen/schreiben (Frontmatter-Teilmenge, eigener Parser)
   src/schema.ts                   # Prüfung des Frontmatters und der Konferenz-/Lauf-Dateien (Artikel VII)
   src/style.ts                    # prüfbare Styleguide-Regeln (AK-6)
@@ -200,7 +200,7 @@ Post-Parser und Schema, Styleguide-Regeln, Belege für Zahlen (inkl. Zahlwörter
 
 ### Schritt 3 (PR-3, werkstatt) – `tools/content`: Veröffentlichung
 
-`content due`, `content publish`, `content remind`; Zustände, LinkedIn-Client, 24-h-Grenze ab Abnahme, Tageslimit, Rückzug und Verschieben. LinkedIn und GitHub in Tests nachgestellt, inkl. Wettlauf, 401, Netzfehler, unklarer Ausgang und mehrere fällige Posts mit einem Fehler (AK-8 bis AK-14, AK-19). Runbook `linkedin-zugang.md` inkl. Klärung von `in-arbeit`.
+`content publish`, `content remind`; Zustände, LinkedIn-Client, 24-h-Grenze ab Abnahme, Tageslimit, Rückzug und Verschieben. LinkedIn und GitHub in Tests nachgestellt, inkl. Wettlauf, 401, Netzfehler, unklarer Ausgang und mehrere fällige Posts mit einem Fehler (AK-8 bis AK-14, AK-19). Runbook `linkedin-zugang.md` inkl. Klärung von `in-arbeit`.
 
 ### Schritt 4 (PR-4, internal) – Workflows, Zugang, Doku
 
@@ -255,7 +255,7 @@ Die KI-Rollen selbst werden nicht automatisiert bewertet. Automatisiert geprüft
 | I Spec zuerst                    | ✅        | Spec geklärt und freigegeben                                                                                                                                                                      |
 | II Tests beweisen die Spec       | ✅        | jedes AK mit Test (Tabelle); KI-Anteile über Form- und Regelprüfung, Qualität über AK-22                                                                                                          |
 | III Kleine Schritte              | ✅        | 6 PRs + 1 manueller Schritt; `main` in beiden Repos nur per PR, der Zustand liegt auf einem eigenen Branch                                                                                        |
-| IV Fragen statt raten            | ✅        | Plan-Fragen P1–P4 unten; LinkedIn-Details vor der Umsetzung gegen die Doku prüfen                                                                                                                 |
+| IV Fragen statt raten            | ✅        | Plan-Fragen P1–P5 unten, beantwortet; LinkedIn-Details vor der Umsetzung gegen die Doku prüfen                                                                                                    |
 | V Keine zerstörerischen Aktionen | ✅        | nichts wird gelöscht; Rückzug nur vor der Veröffentlichung                                                                                                                                        |
 | VI Secrets nie ins Repo          | ✅        | `LINKEDIN_TOKEN` und `PUBLIC_BLOCKLIST` als Secrets im internen Repo; kein KI-Schlüssel                                                                                                           |
 | VII Sicher als Standard          | ✅        | Zugang nur `w_member_social` (+ OpenID für die Autor-Kennung); `GITHUB_TOKEN` mit den nötigsten Rechten; Frontmatter, Protokolle und KI-Ergebnisse gegen ein Schema geprüft, Ungültiges abgelehnt |
