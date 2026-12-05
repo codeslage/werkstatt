@@ -12,17 +12,24 @@ Methode:
 - **Summen:** Unter der Tabelle stehen je Stufe bzw. Task Arbeit, Wartezeit und Gesamt.
 - **Auswertung:** Das **Ist ist die Gesamtzeit** (Arbeit + Wartezeit), weil auch das Soll die Abstimmung enthält. Die Summe je Task wird auf Viertelstunden gerundet (mindestens 0,25 h) und in `tasks.md` als Ist eingetragen. Retro und eine spätere Abrechnung weisen Arbeit und Wartezeit zusätzlich getrennt aus; dafür zählen die genauen Minuten aus dieser Tabelle.
 
-| Was  | Art       | Start            | Ende             | Dauer | Bemerkung                                                                                                                                                                                   |
-| ---- | --------- | ---------------- | ---------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spec | Arbeit    | 2026-11-25 18:53 | 2026-11-25 18:57 | 0:04  | Grundlagen gelesen, Entwurf `spec.md`, Protokoll, Prüfungen, Commit                                                                                                                         |
-| Spec | Arbeit    | 2026-11-25 18:57 | 2026-11-25 19:00 | 0:03  | Review-Agent, Befunde umgesetzt, Review abgelegt                                                                                                                                            |
-| Spec | Arbeit    | 2026-11-26 18:44 | 2026-11-26 19:27 | 0:43  | Antworten eingetragen, Abstimmung Formate, Rhythmus, Variante B, Agents, Spec neu gefasst; Wartezeit auf Antworten nicht getrennt abgelesen, als Arbeit gezählt (Ausnahme, Protokoll Nr. 9) |
-| Spec | Arbeit    | 2026-11-26 19:27 | 2026-11-26 19:31 | 0:04  | Review 2, Befunde umgesetzt, Review 1 im Wortlaut neu abgelegt                                                                                                                              |
-| Spec | Wartezeit | 2026-11-26 19:31 | 2026-11-26 19:33 | 0:02  | Freigabe der Spec; Ende = erste Ablesung nach der Antwort                                                                                                                                   |
-| Spec | Arbeit    | 2026-11-26 19:33 | 2026-11-26 19:33 | 0:00  | Freigabe eingetragen, Commit                                                                                                                                                                |
+| Was     | Art       | Start            | Ende             | Dauer | Bemerkung                                                                                                                                                                                   |
+| ------- | --------- | ---------------- | ---------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec    | Arbeit    | 2026-11-25 18:53 | 2026-11-25 18:57 | 0:04  | Grundlagen gelesen, Entwurf `spec.md`, Protokoll, Prüfungen, Commit                                                                                                                         |
+| Spec    | Arbeit    | 2026-11-25 18:57 | 2026-11-25 19:00 | 0:03  | Review-Agent, Befunde umgesetzt, Review abgelegt                                                                                                                                            |
+| Spec    | Arbeit    | 2026-11-26 18:44 | 2026-11-26 19:27 | 0:43  | Antworten eingetragen, Abstimmung Formate, Rhythmus, Variante B, Agents, Spec neu gefasst; Wartezeit auf Antworten nicht getrennt abgelesen, als Arbeit gezählt (Ausnahme, Protokoll Nr. 9) |
+| Spec    | Arbeit    | 2026-11-26 19:27 | 2026-11-26 19:31 | 0:04  | Review 2, Befunde umgesetzt, Review 1 im Wortlaut neu abgelegt                                                                                                                              |
+| Spec    | Wartezeit | 2026-11-26 19:31 | 2026-11-26 19:33 | 0:02  | Freigabe der Spec; Ende = erste Ablesung nach der Antwort                                                                                                                                   |
+| Spec    | Arbeit    | 2026-11-26 19:33 | 2026-11-26 19:33 | 0:00  | Freigabe eingetragen, Commit                                                                                                                                                                |
+| Clarify | Arbeit    | 2026-12-04 16:53 | 2026-12-04 16:55 | 0:02  | `main` geholt, Konflikte gelöst, Lücken gesucht, Fragen gestellt                                                                                                                            |
+| Clarify | Wartezeit | 2026-12-04 16:55 | 2026-12-04 17:05 | 0:10  | Antworten auf die Fragen 1–5; Ende = erste Ablesung nach der Antwort (Speichern der Notiz)                                                                                                  |
+| Clarify | Arbeit    | 2026-12-04 17:05 | 2026-12-04 17:05 | 0:00  | Antworten eingetragen, Commit                                                                                                                                                               |
+| Clarify | Wartezeit | 2026-12-04 17:05 | 2026-12-04 17:31 | 0:26  | Antworten auf Merge-Weg und übrige Fragen                                                                                                                                                   |
+| Clarify | Arbeit    | 2026-12-04 17:31 | 2026-12-04 17:32 | 0:01  | Antworten eingetragen, AK-23, Commit; danach Pause bis 2026-12-05 (zählt nicht)                                                                                                             |
+| Clarify | Arbeit    | 2026-12-05 13:41 | 2026-12-05 13:42 | 0:01  | Sprache eingetragen, Status Geklärt, Roadmap, Protokoll                                                                                                                                     |
 
 ## Summen
 
-| Was  | Arbeit | Wartezeit | Gesamt |
-| ---- | ------ | --------- | ------ |
-| Spec | 0:54   | 0:02      | 0:56   |
+| Was     | Arbeit | Wartezeit | Gesamt |
+| ------- | ------ | --------- | ------ |
+| Spec    | 0:54   | 0:02      | 0:56   |
+| Clarify | 0:04   | 0:36      | 0:40   |
