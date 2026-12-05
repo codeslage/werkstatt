@@ -18,10 +18,10 @@ Claude hat konservativ geschätzt (bei ~20 h/Woche). Der Inhaber wettet, dass es
 | 1 – Fundament (lokal)             | **2–3 Wochen** (≈ 50 h laut `tasks.md`; zuvor ~1 Woche, ursprünglich 1–2 Wochen mit Server) | **≈ 14,4 h** in 2 Wochen nebenbei (7 Arbeitstage; Retro `specs/04-fundament/retro.md`)                                        | 2026-11-05 | 2026-11-19 |
 | 1.5 – Projekt-Plattform           | **~3 Wochen** (≈ 58 h laut `tasks.md`; zuvor ~1 Woche)                                      |                                                                                                                               | 2026-11-19 |            |
 | 2 – Webseite (Klick-Dummy)        | 1–2 Wochen (≈ 35,75 h laut `tasks.md`; vorher 2–3 Wochen mit Formular und Coolify)          | **≈ 12,0 h** in 9 Tagen nebenbei (6 Arbeitstage), davon 5,8 h Arbeit und 6,2 h Wartezeit (Retro `specs/06-webseite/retro.md`) | 2026-11-19 | 2026-11-27 |
+| 2.5 – Content-Pipeline            | nach den Tasks                                                                              |                                                                                                                               | 2026-11-25 |            |
 | S – Server & Betrieb (bei Bedarf) | ~1 Woche                                                                                    |                                                                                                                               |            |            |
 | 3 – Erste KI-Automation           | 2–4 Wochen                                                                                  |                                                                                                                               |            |            |
 | 4 – Demo-Kundenportal             | 3–4 Wochen                                                                                  |                                                                                                                               |            |            |
-| 2.5 – Content-Pipeline            | nach den Tasks                                                                              |                                                                                                                               | 2026-11-25 |            |
 | Quiz-Plattform (`codeslage/quiz`) | nach dem Plan                                                                               |                                                                                                                               | 2026-11-26 |            |
 
 Die Soll-Werte für Phase 1 und 2 wurden am 2026-11-05 wegen des geänderten Umfangs angepasst; die ursprünglichen Werte stehen in Klammern. Phase 1 wurde vor dem Start ein zweites Mal korrigiert: Die Summe der Tasks (≈ 50 h) passte nicht zur Schätzung „~1 Woche“. Der Inhaber wettet ausdrücklich dagegen. Phase 1.5 wurde am 2026-11-20 nach der Analyse genauso korrigiert: Die Summe der 47 Tasks (58,25 h) passte nicht zu „~1 Woche“ (Entscheidung des Inhabers).
@@ -66,6 +66,15 @@ Spec-Ordner: `specs/06-webseite/`
 - Erste Case Study: „Wir bauen erst, wenn wir es brauchen“
 - **Fertig, wenn:** die Seite auf `codeslage.de` live ist, Lighthouse ≥ 90, Web Analytics Besuche zählt und Aufrufe der Kontaktseite als Kontakt-Interesse ausweist (Spec 06, Frage 8) und die E2E-Tests in der CI grün sind.
 
+### Phase 2.5 – Content-Pipeline
+
+Spec-Ordner: `specs/09-content-pipeline/`
+
+- KI-Entwürfe für LinkedIn-Posts in der Stimme des Inhabers aus dem öffentlichen Werkstatt-Material, mit Interview, Redaktionskonferenz aus KI-Rollen mit Veto und Lernschleife
+- Entwürfe intern bis zum Post, Abnahme per Merge nur durch den Inhaber, Veröffentlichung zeitgesteuert ohne Server; danach Ablage der Entstehung in `werkstatt`
+- Gleichrangig zur Quiz-Plattform (Entscheidung des Inhabers, Spec 09, Frage 2)
+- **Fertig, wenn:** die Akzeptanzkriterien der Spec nachgewiesen sind und ein echter Post die ganze Kette durchlaufen hat (AK-22).
+
 ### Phase S – Server & Betrieb (bei Bedarf)
 
 Spec-Ordner: wird bei Anlage nummeriert
@@ -98,15 +107,6 @@ Spec-Ordner: `specs/08-portal/`
 - Klick-/Interessenmessung: Nutzen Besucher die Demo? Fragen sie danach an?
 - Öffentliche Demo für Kunden → setzt Phase S voraus
 - **Fertig, wenn:** Friendly User die Demo nutzen und Feedback geben können.
-
-### Phase 2.5 – Content-Pipeline
-
-Spec-Ordner: `specs/09-content-pipeline/`
-
-- KI-Entwürfe für LinkedIn-Posts in der Stimme des Inhabers aus dem öffentlichen Werkstatt-Material, mit Interview, Redaktionskonferenz aus KI-Rollen mit Veto und Lernschleife
-- Entwürfe intern bis zum Post, Abnahme per Merge nur durch den Inhaber, Veröffentlichung zeitgesteuert ohne Server; danach Ablage der Entstehung in `werkstatt`
-- Gleichrangig zur Quiz-Plattform; baut die Reichweite auf, die deren Nachfrage-Test braucht
-- **Fertig, wenn:** die Akzeptanzkriterien der Spec nachgewiesen sind und ein echter Post die ganze Kette durchlaufen hat (AK-22).
 
 ### Vorhaben Quiz-Plattform
 
