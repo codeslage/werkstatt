@@ -99,3 +99,48 @@ describe('Text gegen die Regeln prüfen (AK-6)', () => {
     expect(checkStyle(english, RULES)).toContain('Sprache: Text ist nicht auf Deutsch');
   });
 });
+
+describe('Text gegen die Regeln prüfen: Grenzfälle (Review T-03)', () => {
+  it('erlaubt genau minZeichen Zeichen', () => {
+    expect(checkStyle(GOOD, { ...RULES, minZeichen: GOOD.length })).toEqual([]);
+    expect(checkStyle(GOOD, { ...RULES, minZeichen: GOOD.length + 1 })).toHaveLength(1);
+  });
+
+  it.each([
+    ['👨‍💻', 1],
+    ['🇩🇪', 1],
+    ['1️⃣', 1],
+    ['❤️', 1],
+    ['© ™ ↔', 0],
+  ])('zählt %s als %i Emoji (sichtbare Zeichen)', (emoji, count) => {
+    const errors = checkStyle(`${GOOD} ${emoji}`, { ...RULES, maxEmojis: 0 });
+    expect(errors.filter((error) => error.startsWith('Emojis'))).toEqual(
+      count === 0 ? [] : [`Emojis: ${count}, höchstens 0`],
+    );
+  });
+
+  it('findet eine Floskel auch über Zeilenumbruch und doppelte Leerzeichen', () => {
+    const text = `${GOOD} In der heutigen\nschnelllebigen  Zeit.`;
+    expect(checkStyle(text, RULES)).toContain('Verbotene Floskel: „in der heutigen schnelllebigen Zeit“');
+  });
+
+  it('findet eine Floskel nicht als Teil eines längeren Worts', () => {
+    expect(checkStyle(`${GOOD} Ein entspannender Abend.`, { ...RULES, verboten: ['spannend'] })).toEqual([]);
+    expect(checkStyle(`${GOOD} Das ist spannend.`, { ...RULES, verboten: ['spannend'] })).toHaveLength(1);
+  });
+
+  it('zählt URL-Anker und Platzierungen nicht als Hashtag', () => {
+    const text = `${GOOD} Mehr unter https://codeslage.de/#kontakt, Platz #1.`;
+    expect(checkStyle(text, { ...RULES, maxHashtags: 1 })).toEqual([]);
+  });
+
+  it('akzeptiert einen deutschen Text ohne Funktionswörter aus der Liste', () => {
+    const text = 'Neues Release: Version 2.0 veröffentlicht. Danke allen Beteiligten, großartige Arbeit!';
+    expect(checkStyle(text, RULES)).toEqual([]);
+  });
+
+  it('akzeptiert einen deutschen Text mit englischen Fachbegriffen', () => {
+    const text = 'Ich habe das Deployment mit Pull Requests und Auto-Merge für dich gebaut, und es läuft.';
+    expect(checkStyle(text, RULES)).toEqual([]);
+  });
+});

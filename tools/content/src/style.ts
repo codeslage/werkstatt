@@ -14,8 +14,11 @@ const COUNTS = ['minZeichen', 'maxZeichen', 'maxHashtags', 'maxEmojis'] as const
 const LISTS = ['verboten', 'anlassKriterien'] as const;
 const KNOWN = new Set<string>([...COUNTS, ...LISTS, 'sprache']);
 
-const HASHTAG = /(?<![\p{L}\p{N}_])#[\p{L}\p{N}_]+/gu;
-const EMOJI = /\p{Extended_Pictographic}/gu;
+// Ein Hashtag steht am Anfang oder nach Leerraum und beginnt mit einem Buchstaben (nicht `#1`, nicht in Adressen).
+const HASHTAG = /(?<=^|\s)#\p{L}[\p{L}\p{N}_]*/gu;
+// Ein sichtbares Zeichen gilt als Emoji, wenn es bunt dargestellt wird (auch Flaggen und Ziffern-Emojis).
+const EMOJI = /\p{Emoji_Presentation}|\uFE0F|\u20E3|\p{Regional_Indicator}/u;
+const GRAPHEMES = new Intl.Segmenter('de', { granularity: 'grapheme' });
 const WORD = /\p{L}+/gu;
 // Häufige Funktionswörter; ein deutscher Text enthält mehr deutsche als englische.
 const GERMAN = new Set([
@@ -113,26 +116,39 @@ export function parseStyleRules(markdown: string): StyleRules {
   return raw as unknown as StyleRules;
 }
 
+function countEmojis(text: string): number {
+  return [...GRAPHEMES.segment(text)].filter(({ segment }) => EMOJI.test(segment)).length;
+}
+
+const normalizeSpace = (text: string): string => text.replace(/\s+/g, ' ').toLowerCase();
+const escapeRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Kommt die Floskel als ganze Wortfolge vor (Leerraum vereinheitlicht, Groß-/Kleinschreibung egal)? */
+function containsPhrase(text: string, phrase: string): boolean {
+  const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegExp(normalizeSpace(phrase))}(?![\\p{L}\\p{N}])`, 'u');
+  return pattern.test(normalizeSpace(text));
+}
+
+/** Nicht deutsch ist ein Text erst, wenn englische Funktionswörter überwiegen. */
 function isGerman(text: string): boolean {
   const words = text.toLowerCase().match(WORD) ?? [];
   const german = words.filter((word) => GERMAN.has(word)).length;
   const english = words.filter((word) => ENGLISH.has(word)).length;
-  return german > english;
+  return german >= english;
 }
 
 /** Prüft den Text eines Posts gegen die Regeln; Ergebnis: Verstöße, leer = gültig. */
 export function checkStyle(text: string, rules: StyleRules): string[] {
   const length = [...text.trim()].length;
   const hashtags = text.match(HASHTAG)?.length ?? 0;
-  const emojis = text.match(EMOJI)?.length ?? 0;
-  const lower = text.toLowerCase();
+  const emojis = countEmojis(text);
   const checks: [boolean, string][] = [
     [length < rules.minZeichen, `Länge: ${length} Zeichen, mindestens ${rules.minZeichen}`],
     [length > rules.maxZeichen, `Länge: ${length} Zeichen, höchstens ${rules.maxZeichen}`],
     [hashtags > rules.maxHashtags, `Hashtags: ${hashtags}, höchstens ${rules.maxHashtags}`],
     [emojis > rules.maxEmojis, `Emojis: ${emojis}, höchstens ${rules.maxEmojis}`],
     ...rules.verboten.map((phrase): [boolean, string] => [
-      lower.includes(phrase.toLowerCase()),
+      containsPhrase(text, phrase),
       `Verbotene Floskel: „${phrase}“`,
     ]),
     [!isGerman(text), 'Sprache: Text ist nicht auf Deutsch'],
