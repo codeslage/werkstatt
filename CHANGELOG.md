@@ -10,6 +10,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Hinzugefügt
 
+- 2026-12-05 – Vorhaben 09, Stufen 4 und 5 (Tasks, Analyze): 28 Tasks in 7 Schritten, Soll ≈ 42 h; Analyse ohne offene Lücke; Roadmap-Soll für Phase 2.5 (#100).
 - 2026-12-05 – Vorhaben 09, Stufe 3 (Plan): Plan Content-Pipeline (freigegeben, Abnahme per Merge ohne Prüfung des Merge-Kontos) mit Redaktionskonferenz, Prüfwerkzeug `tools/content` und Veröffentlichung per GitHub Actions; ADR 0016 (Aufteilung öffentlich/intern) und ADR 0017 (LinkedIn-Veröffentlichung) (#100).
 - 2026-12-05 – Vorhaben 09, Stufe 2 (Clarify): Spec Content-Pipeline geklärt (Deutsch, Abnahme nur durch den Inhaber, Formate, öffentliche Ablage, AK-23 Reichweite); Roadmap-Eintrag „2.5 – Content-Pipeline“ (#100).
 - 2026-11-30 – Phase 1.5, Schritt 3 (PR-3c, T-20, T-40): Sync-Test vollständig (Probe, zweite Änderung im selben PR, eigener Commit bleibt; Probe auf Stand 2 in #90); `codeslage/internal` an den CWK angebunden; nächtlicher Sync in `platform`.

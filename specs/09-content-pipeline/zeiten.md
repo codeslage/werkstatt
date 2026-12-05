@@ -33,6 +33,9 @@ Methode:
 | Plan    | Arbeit    | 2026-12-05 14:05 | 2026-12-05 14:13 | 0:08  | Review 4, Befunde umgesetzt, Commit                                                                                                                                                         |
 | Plan    | Wartezeit | 2026-12-05 14:13 | 2026-12-05 15:29 | 1:16  | Freigabe des Plans; Ende = erste Ablesung nach der Antwort                                                                                                                                  |
 | Plan    | Arbeit    | 2026-12-05 15:29 | 2026-12-05 15:31 | 0:02  | Abnahme ohne Prüfung des Merge-Kontos, AK-8, Freigabe eingetragen, Commit                                                                                                                   |
+| Tasks   | Wartezeit | 2026-12-05 15:31 | 2026-12-05 15:48 | 0:17  | Go für die Tasks; Ende = erste Ablesung nach der Antwort                                                                                                                                    |
+| Tasks   | Arbeit    | 2026-12-05 15:48 | 2026-12-05 15:49 | 0:01  | `tasks.md` mit 28 Tasks                                                                                                                                                                     |
+| Analyze | Arbeit    | 2026-12-05 15:49 | 2026-12-05 15:50 | 0:01  | Abgleich AK ↔ Tasks, Lücken behoben, Roadmap-Soll, Protokoll, Commit                                                                                                                        |
 
 ## Summen
 
@@ -41,3 +44,5 @@ Methode:
 | Spec    | 0:54   | 0:02      | 0:56   |
 | Clarify | 0:11   | 0:47      | 0:58   |
 | Plan    | 0:15   | 1:16      | 1:31   |
+| Tasks   | 0:01   | 0:17      | 0:18   |
+| Analyze | 0:01   | 0:00      | 0:01   |
