@@ -171,3 +171,26 @@ describe('Grenzfälle (Review T-04, zweiter Durchlauf)', () => {
     expect(extractNumbers('In Q3 mit Commit c70a7b0.')).toEqual([]);
   });
 });
+
+describe('Grenzfälle (Review T-04, dritter Durchlauf)', () => {
+  const source = 'Soll 10 h, Ist 6 h.';
+
+  it('liest „-einhalb“ und „anderthalb“', () => {
+    expect(extractNumbers('zweieinhalb, Eineinhalb, dreieinhalb, Anderthalb')).toEqual([2.5, 1.5, 3.5, 1.5]);
+    expect(checkNumbers('Wir haben zweieinhalb Stunden gebraucht.', [source], [])).toEqual([
+      'Zahl ohne Beleg: zweieinhalb (2,5)',
+    ]);
+    expect(checkNumbers('Statt zweieinhalb Stunden.', ['Es waren 2,5 h.'], [])).toEqual([]);
+  });
+
+  it('prüft Ordnungszahlen vor „Mal“, aber nicht „zum ersten Mal“', () => {
+    expect(checkNumbers('Zum dritten Mal lag die Schätzung daneben.', [source], [])).toEqual([
+      'Zahl ohne Beleg: dritten (3)',
+    ]);
+    expect(checkNumbers('Das zwanzigste Mal, das siebte Mal.', [source], [])).toEqual([
+      'Zahl ohne Beleg: zwanzigste (20)',
+      'Zahl ohne Beleg: siebte (7)',
+    ]);
+    expect(checkNumbers('Zum ersten Mal, der zweite Punkt.', [source], [])).toEqual([]);
+  });
+});

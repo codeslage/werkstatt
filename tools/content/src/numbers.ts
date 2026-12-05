@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { parseNumberWord } from './number-words.ts';
+import { parseNumberWord, parseOrdinal } from './number-words.ts';
 
 interface NumberToken {
   raw: string;
@@ -14,6 +14,8 @@ const DIGITS = String.raw`\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[,.]\d+)?`;
 const TOKEN = new RegExp(String.raw`(?<![\p{L}\d])(${DIGITS})(?!\d)|\p{L}+`, 'gu');
 // "außer Acht lassen" is an idiom, not the number eight.
 const IDIOM_BEFORE = /außer\s+$/;
+// Ordinals are no counts ("der zweite Punkt"), except right before "Mal": "zum dritten Mal".
+const BEFORE_MAL = /^\s+Mal\b/;
 const IDIOM_AFTER = /^\s+(?:zu\s+)?(?:ge)?la(?:ss|ß)en\b/;
 // Number words like "Drittel" are compared at the precision of a calculation result (two decimals).
 const WORD_TOLERANCE = 0.005;
@@ -37,7 +39,8 @@ function isIdiom(raw: string, text: string, index: number): boolean {
 function toToken(match: RegExpExecArray, text: string): NumberToken | undefined {
   const [raw, digits] = match;
   if (digits !== undefined) return { raw: digits, value: parseDigits(digits), isWord: false };
-  const value = parseNumberWord(raw);
+  const value =
+    parseNumberWord(raw) ?? (BEFORE_MAL.test(text.slice(match.index + raw.length)) ? parseOrdinal(raw) : undefined);
   if (value === undefined) return undefined;
   if (isIdiom(raw, text, match.index)) return undefined;
   return { raw, value, isWord: true };

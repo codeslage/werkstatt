@@ -44,6 +44,7 @@ const SPECIAL: [RegExp, number][] = [
   [new RegExp(`^doppelt${INFLECTION}$`), 2],
   [new RegExp(`^verdopp(?:el|l)(?:t${INFLECTION}|n|ung)$`), 2],
   [new RegExp(`^(?:halb${INFLECTION}|hälfte|halbier(?:t${INFLECTION}|en|ung))$`), 0.5],
+  [/^anderthalb$/, 1.5],
 ];
 const FRACTIONS: Record<string, number> = {
   drittel: 3,
@@ -59,6 +60,10 @@ const FRACTIONS: Record<string, number> = {
 };
 // Genitive forms: "binnen zweier Wochen".
 const GENITIVE: Record<string, number> = { zweier: 2, dreier: 3 };
+// "zweieinhalb", "eineinhalb"
+const AND_A_HALF = /^(.+)einhalb$/;
+// Ordinals whose stem is not the cardinal plus "t" / "st".
+const IRREGULAR_ORDINALS: Record<string, number> = { dritt: 3, siebt: 7, acht: 8 };
 // "ein", "eins", "einmal", "einfach" … are left out: in German they are mostly articles or idioms, not claims.
 const ONE = new Set(['ein', 'eine', 'eins']);
 
@@ -113,7 +118,24 @@ export function parseNumberWord(word: string): number | undefined {
   const lower = word.toLowerCase().replaceAll('ss', 'ß');
   const special = SPECIAL.find(([pattern]) => pattern.test(lower));
   if (special !== undefined) return special[1];
+  const andAHalf = AND_A_HALF.exec(lower)?.[1];
+  if (andAHalf !== undefined) {
+    const whole = andAHalf === 'ein' ? 1 : parseCardinal(andAHalf);
+    return whole === undefined ? undefined : whole + 0.5;
+  }
   const multiplied = MULTIPLIED.exec(lower);
   if (multiplied !== null) return parseCardinal(multiplied[1] ?? '');
   return parseFraction(lower) ?? parseCardinal(lower.replace(SUFFIX, ''));
+}
+
+/**
+ * Returns the value of a German ordinal ("dritten", "zwanzigste"); "erste" is left out because
+ * "zum ersten Mal" is no claim about a count.
+ */
+export function parseOrdinal(word: string): number | undefined {
+  const stem = word.toLowerCase().replace(/(?:e|em|en|er|es)$/, '');
+  const irregular = lookup(IRREGULAR_ORDINALS, stem);
+  if (irregular !== undefined) return irregular;
+  if (stem.endsWith('st')) return parseCardinal(stem.slice(0, -2));
+  return stem.endsWith('t') ? parseCardinal(stem.slice(0, -1)) : undefined;
 }
