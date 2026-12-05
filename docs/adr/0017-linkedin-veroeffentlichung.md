@@ -9,20 +9,23 @@ Abgenommene Posts sollen ohne Server zum Zeitpunkt erscheinen, nur nach Merge du
 
 ## Optionen
 
-| Frage            | Gewählt                                                                                    | Verworfen                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| Freigabe sichern | Veröffentlichungslauf prüft, dass der PR zum Merge-Commit vom Inhaber gemergt wurde        | Branch-Regel (nur mit GitHub Team, Kosten); reine Absprache (nicht prüfbar)                              |
-| Doppelte Posts   | Vermerk „in Arbeit“ auf Branch `content-state` vor dem Aufruf, nie automatisch wiederholen | Status nur auf `main` (Lücke bis zum Merge des Status-PRs); direkter Push auf `main` (gegen Artikel III) |
-| Zeitplan         | alle 15 min von 15:00 bis 21:45 UTC + bei jedem Merge von Posts                            | alle 15 min rund um die Uhr (≈ 2.900 Minuten, über dem Freikontingent)                                   |
-| Benachrichtigung | roter Lauf mit Grund → Mail von GitHub (wie T-41)                                          | eigene Mail über SMTP (Secret, mehr Aufwand); Fallback, falls der Grund in der Mail fehlt                |
-| Schnittstelle    | LinkedIn Posts-API mit `w_member_social`, Zugang 60 Tage, Erinnerung ab Tag −7             | Werkzeuge Dritter (G1)                                                                                   |
+| Frage            | Gewählt                                                                                                                                                          | Verworfen                                                                                                                                              |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Freigabe sichern | Prüfung beim Gebrauch: PR vom Inhaber gemergt, ohne Auto-Merge; für die Ablage in `werkstatt` Pflicht-Check vor dem Merge; Sperre gegen Merge-Befehle für Claude | Branch-Regel (nur mit GitHub Team, Kosten); reine Absprache (nicht prüfbar)                                                                            |
+| Doppelte Posts   | Vermerk „in Arbeit“ auf Branch `content-state` vor dem Aufruf, nie automatisch wiederholen                                                                       | Status nur auf `main` (Lücke bis zum Merge eines Status-PRs, der dann automatisch gemergt werden müsste); direkter Push auf `main` (gegen Artikel III) |
+| Zeitplan         | alle 15 min von 14:00 bis 21:45 UTC (Abendfenster 16:00–22:45 deutscher Zeit, Sommer und Winter) + bei jedem Merge von Posts                                     | alle 15 min rund um die Uhr (≈ 2.900 Minuten, über dem Freikontingent)                                                                                 |
+| Benachrichtigung | roter Lauf mit Grund → Mail von GitHub (wie T-41)                                                                                                                | eigene Mail über SMTP (Secret, mehr Aufwand); Fallback, falls der Grund in der Mail fehlt                                                              |
+| Schnittstelle    | LinkedIn Posts-API mit `w_member_social`, Zugang 60 Tage, Erinnerung ab Tag −7                                                                                   | Werkzeuge Dritter (G1)                                                                                                                                 |
 
 ## Entscheidung
 
-Wie in der Spalte „Gewählt“. Der Status-PR nach einer Veröffentlichung darf automatisch gemergt werden, weil er nichts veröffentlicht; bis dahin gilt der Zustands-Branch.
+Wie in der Spalte „Gewählt“. Der Zustands-Branch ist die einzige Quelle für „veröffentlicht“; den Status in der Post-Datei trägt `/post` in einem PR nach, den der Inhaber mergt. Es gibt keinen automatisch gemergten PR. Zustände je Post: `in-arbeit`, `veroeffentlicht`, `fehlgeschlagen` (neuer Versuch erlaubt), `verworfen` (mehr als 24 h nach dem Zeitpunkt abgenommen).
+
+Grenze: Claude arbeitet mit dem GitHub-Konto des Inhabers. Ein direkter Merge durch Claude ist für GitHub nicht von einem Merge des Inhabers zu unterscheiden; dagegen stehen die Prozessregel und die Sperre in `.claude/settings.json`.
 
 ## Folgen
 
-- Variablen `OWNER_LOGIN`, `LINKEDIN_AUTHOR`, `LINKEDIN_TOKEN_EXPIRES` und Secret `LINKEDIN_TOKEN` im internen Repo; Erneuern alle 60 Tage nach Runbook.
-- Ein Vermerk „in Arbeit“ ohne Ergebnis (Abbruch zwischen Aufruf und Rückschreiben) braucht eine Prüfung von Hand; dafür kommt eine Mail.
+- Variablen `OWNER_LOGIN`, `LINKEDIN_AUTHOR`, `LINKEDIN_TOKEN_EXPIRES` und Secrets `LINKEDIN_TOKEN` und `PUBLIC_BLOCKLIST` im internen Repo; Erneuern des Zugangs alle 60 Tage nach Runbook.
+- Die Workflows installieren `gitleaks` und rufen die Öffentlich-Prüfung mit `--require-blocklist` auf.
+- Ein Vermerk `in-arbeit` mit unklarem Ausgang braucht eine Prüfung von Hand nach Runbook; bis dahin sind die Läufe rot.
 - Actions-Minuten im privaten Repo erscheinen in `docs/kosten.md`.

@@ -22,24 +22,26 @@ Leitlinien:
 - **Code und Rollen öffentlich, Daten privat** (ADR 0016): Alles, was wiederverwendbar ist und die Arbeitsweise zeigt, liegt in `werkstatt`. Entwürfe, Interview-Antworten, Styleguide, Beispieltexte und der Veröffentlichungs-Zustand liegen in `internal` (G10).
 - **KI nur in der Sitzung** (G11): Alle KI-Arbeit läuft über das Abo in der Sitzung des Inhabers. Workflows rufen keine KI auf; damit gibt es keinen API-Schlüssel und keine variablen KI-Kosten (AK-20).
 - **Deterministisch prüfen, was prüfbar ist:** Jede Regel, die sich ohne KI prüfen lässt, ist Code mit Tests. Die KI-Rollen urteilen nur über das, was sich nicht zählen lässt (Neuigkeitswert, Stimme, Verständlichkeit).
-- **Veröffentlichen höchstens einmal** (ADR 0017): Vor dem Aufruf von LinkedIn wird ein Vermerk „in Arbeit“ auf einen eigenen Zustands-Branch gepusht. Steht dort schon ein Vermerk, wird nie automatisch erneut gepostet.
+- **Veröffentlichen höchstens einmal** (ADR 0017): Vor dem Aufruf von LinkedIn wird ein Vermerk „in Arbeit“ auf einen eigenen Zustands-Branch gepusht. Steht dort schon ein Vermerk, wird nie automatisch erneut gepostet. Der Zustands-Branch ist die einzige Quelle für „veröffentlicht“; einen Status-PR gibt es nicht.
+- **Abnahme technisch prüfen, wo sie wirkt** (AK-8): Was veröffentlicht oder künftige Posts prägt, wird beim Gebrauch geprüft (Post beim Veröffentlichen, Styleguide beim Lauf) bzw. per Pflicht-Check vor dem Merge (Ablage in `werkstatt`). Grenzen dieser Prüfung stehen unter „Freigabe-Prüfung“.
 
 ## Bausteine & Struktur
 
 ### In `codeslage/werkstatt`
 
 ```
-tools/content/                    # CLI `content`, ohne Abhängigkeiten außer Node 24
-  src/cli.ts                      # Unterbefehle: check, due, publish, remind, diff, archive
+tools/content/                    # CLI `content`, keine npm-Pakete; zur Laufzeit Node 24 und gitleaks (über public-scan)
+  src/cli.ts                      # Unterbefehle: check, lauf, nacharbeit, freigabe, due, publish, remind, diff, archive
   src/post.ts                     # Post-Datei lesen/schreiben (Frontmatter-Teilmenge, eigener Parser)
   src/schema.ts                   # Prüfung des Frontmatters und der Konferenz-/Lauf-Dateien (Artikel VII)
   src/style.ts                    # prüfbare Styleguide-Regeln (AK-6)
   src/numbers.ts                  # Zahlen und Zahlwörter gegen Quellen und Rechnungen (AK-2)
   src/leak.ts                     # Interview-Antworten außerhalb des Posts (AK-17)
   src/public.ts                   # Aufruf der bestehenden Öffentlich-Prüfung (`tools/public-scan` als Prozess, AK-7)
-  src/schedule.ts                 # Fälligkeit, Abend-Slots, 1 pro Tag, 2 pro Woche, 24-h-Grenze (AK-9, AK-10, AK-19)
-  src/approval.ts                 # Merge-Konto über die GitHub-API prüfen (AK-8)
-  src/state.ts                    # Zustands-Branch: Vermerk „in Arbeit“, Ergebnis (AK-11)
+  src/schedule.ts                 # Fälligkeit, Abendfenster, 1 pro Tag, 2 pro Woche, 24-h-Grenze ab Abnahme (AK-9, AK-10, AK-19)
+  src/approval.ts                 # Freigabe-Prüfung über die GitHub-API: Merge-Konto, kein Auto-Merge (AK-8, AK-15, AK-17)
+  src/run.ts                      # Lauf: Laufprotokoll und Ergebnis prüfen, Styleguide-Stand, offene Nacharbeit (AK-1, AK-3, AK-15, AK-20, AK-23)
+  src/state.ts                    # Zustands-Branch: in Arbeit, veröffentlicht, fehlgeschlagen, verworfen (AK-10, AK-11, AK-13)
   src/linkedin.ts                 # Posts-API, nur fetch (AK-9, AK-13)
   src/diff.ts                     # Wort-Unterschied und Abweichungsmaß (AK-15, AK-16)
   src/archive.ts                  # Ablage-Dateien für werkstatt erzeugen (AK-17)
@@ -48,6 +50,7 @@ tools/content/                    # CLI `content`, ohne Abhängigkeiten außer N
 docs/content/posts/<datum-slug>/  # öffentliche Ablage nach dem Post (AK-17)
 docs/runbooks/linkedin-zugang.md  # Zugang einrichten und erneuern (AK-14)
 docs/prozess/code-review.md       # Ausnahme vom Auto-Merge (Frage 20)
+.github/workflows/content-freigabe.yml  # Pflicht-Check: kein Auto-Merge für die Ablage (AK-8, AK-17)
 ```
 
 Abhängigkeitsrichtung: `tools/content` importiert nichts aus anderen `tools/` (Regel `nur-nach-packages`). Die Öffentlich-Prüfung wird deshalb als Prozess (`node tools/public-scan/src/cli.ts`) aufgerufen, nicht importiert. Neue Pakete: keine.
@@ -67,12 +70,12 @@ content/
   reichweite.json                 # Aufrufe und Reaktionen je Post (AK-23)
 .claude/commands/post.md          # Befehl `/post` (Ablauf, lädt die Rollen aus der werkstatt-Kopie)
 .github/workflows/content-check.yml    # PR-Prüfung der Posts
-.github/workflows/content-publish.yml  # Veröffentlichung (abends + bei Merge)
+.github/workflows/content-publish.yml  # Veröffentlichung (Abendfenster + bei Merge)
 .github/workflows/content-remind.yml   # Erinnerung an den Zugang (täglich)
-Branch content-state: veroeffentlicht.json   # Zustand „in Arbeit“/„veröffentlicht“ (nicht main)
+Branch content-state: zustand.json   # Zustand je Post-ID (nicht main)
 ```
 
-Die Workflows im internen Repo checken `werkstatt` (öffentlich, ohne Token) an einem festen Commit aus und rufen `tools/content` auf. Der Befehl `/post` steht nur im internen Repo, nicht im CWK-Manifest, damit er nicht in Projekt-Repos verteilt wird.
+Die Workflows im internen Repo checken `werkstatt` (öffentlich, ohne Token) an einem festen Commit aus, installieren `gitleaks` in der festgeschriebenen Version mit dem Skript aus `werkstatt` und rufen `tools/content` auf. Die Öffentlich-Prüfung läuft dort immer mit `--require-blocklist`; die Sperrliste kommt aus dem Secret `PUBLIC_BLOCKLIST` im internen Repo. Fehlt sie, bricht die Prüfung ab, statt nur zu warnen (AK-7). Der Befehl `/post` steht nur im internen Repo, nicht im CWK-Manifest, damit er nicht in Projekt-Repos verteilt wird.
 
 ## Datenmodell & Schnittstellen
 
@@ -83,7 +86,7 @@ Die Workflows im internen Repo checken `werkstatt` (öffentlich, ohne Token) an 
 id: 2026-12-09-zahl-der-woche
 kanal: linkedin
 format: zahl-der-woche
-publish_at: 2026-12-09T19:00:00+01:00 # optional; ohne = sofort nach der Abnahme (G3)
+publish_at: 2026-12-09T19:00:00+01:00 # optional; ohne = sofort nach der Abnahme (G3); nur im Abendfenster
 status: geplant # geplant | zurueckgezogen | veroeffentlicht
 quellen:
   - werkstatt@<sha>:specs/06-webseite/retro.md
@@ -92,13 +95,32 @@ rechnungen:
 interview:
   - '<Satz aus dem Post, der auf eine Interview-Antwort zurückgeht>'
 aufhaenger: https://… # optional, nur öffentliche Quelle oder Fundstück (AK-18)
-veroeffentlicht: { am: …, link: … } # schreibt der Status-PR
+veroeffentlicht: { am: …, link: … } # trägt `/post` bei der Nacharbeit aus `content-state` nach
 ---
 
 Text des Posts
 ```
 
-Der Parser kennt nur diese Felder und Typen; Unbekanntes oder Fehlendes wird abgelehnt (Artikel VII). Die Konferenz- und Laufprotokolle haben ein festes Gerüst mit Pflichtabschnitten bzw. Pflichtfeldern, das `content check` ebenso prüft.
+Der Parser kennt nur diese Felder und Typen; Unbekanntes oder Fehlendes wird abgelehnt (Artikel VII). Die Konferenz- und Laufprotokolle haben ein festes Gerüst mit Pflichtabschnitten bzw. Pflichtfeldern, das `content check` ebenso prüft. Pflichtfelder des Laufprotokolls: Start, Ende, Ergebnis (`entwurf` | `kein-post` | `frage`), Begründung, Styleguide-Stand (Commit von `styleguide.md` auf `main`), Material (Pfade, keine Interview-Antworten im Wortlaut), Rollen und Runden.
+
+`publish_at` muss im **Abendfenster** liegen: 16:00 bis 22:45 Uhr deutscher Zeit (`Europe/Berlin`), sonst lehnt `content check` den Post ab (AK-19, P4).
+
+### Zustand (`content-state`, `zustand.json`)
+
+Je Post-ID genau ein Eintrag:
+
+| Zustand           | Bedeutung                                                                      | Nächster Lauf                                                                |
+| ----------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| `in-arbeit`       | Vermerk gesetzt, Ausgang von LinkedIn unbekannt (Zeitüberschreitung, 5xx)      | postet nicht, Lauf rot bis zur Klärung von Hand (Runbook)                    |
+| `veroeffentlicht` | Kennung und Link von LinkedIn                                                  | postet nicht                                                                 |
+| `fehlgeschlagen`  | eindeutige Ablehnung, bevor ein Post entstand (z. B. 401, 403, 422), mit Grund | neuer Versuch, sobald die Ursache behoben ist (AK-13); ein Lauf rot je Grund |
+| `verworfen`       | mehr als 24 h nach dem Zeitpunkt abgenommen (AK-10)                            | postet nicht, kein weiterer roter Lauf                                       |
+
+Das Runbook `linkedin-zugang.md` beschreibt, wie ein Eintrag `in-arbeit` geklärt wird: auf LinkedIn nachsehen, dann `veroeffentlicht` mit Link oder `fehlgeschlagen` eintragen.
+
+### Abweichungsmaß (AK-16)
+
+Wörter sind Folgen von Buchstaben und Ziffern, Groß- und Kleinschreibung zählt, Satzzeichen nicht. Das Maß ist der Wort-Levenshtein-Abstand (Einfügen, Löschen, Ersetzen je 1) zwischen KI-Entwurf und abgenommener Fassung, geteilt durch die Wortzahl des längeren Textes, in ganzen Prozent (0 % = unverändert, 100 % = neu geschrieben). Beispiel: ein ersetztes Wort in 100 Wörtern = 1 %.
 
 ### Styleguide-Regeln (JSON-Block in `styleguide.md`)
 
@@ -106,23 +128,25 @@ Der Parser kennt nur diese Felder und Typen; Unbekanntes oder Fehlendes wird abg
 
 ### Schnittstellen nach außen
 
-| Schnittstelle                      | Zweck                                                                     | Recht/Secret                                                 |
-| ---------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| LinkedIn Posts-API (`/rest/posts`) | Post im Namen des Inhabers anlegen; Antwort enthält die Kennung des Posts | `w_member_social`; Secret `LINKEDIN_TOKEN` im internen Repo  |
-| LinkedIn `userinfo` (OpenID)       | einmalig die Kennung des Inhabers als Autor ermitteln (Runbook)           | `openid`, `profile`; Ergebnis als Variable `LINKEDIN_AUTHOR` |
-| GitHub REST (internes Repo)        | PR zum Merge-Commit und dessen `merged_by` lesen (AK-8); Zustands-Branch  | `GITHUB_TOKEN` mit `contents: write`, `pull-requests: read`  |
-| Variablen                          | `OWNER_LOGIN`, `LINKEDIN_TOKEN_EXPIRES` (Datum), `LINKEDIN_AUTHOR`        | keine Secrets                                                |
+| Schnittstelle                       | Zweck                                                                                   | Recht/Secret                                                 |
+| ----------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| LinkedIn Posts-API (`/rest/posts`)  | Post im Namen des Inhabers anlegen; Antwort enthält die Kennung des Posts               | `w_member_social`; Secret `LINKEDIN_TOKEN` im internen Repo  |
+| LinkedIn `userinfo` (OpenID)        | einmalig die Kennung des Inhabers als Autor ermitteln (Runbook)                         | `openid`, `profile`; Ergebnis als Variable `LINKEDIN_AUTHOR` |
+| GitHub REST (internes Repo)         | PR zum Merge-Commit, `merged_by` und Zeitleiste lesen (AK-8); Zustands-Branch schreiben | `GITHUB_TOKEN` mit `contents: write`, `pull-requests: read`  |
+| GitHub REST (`werkstatt`)           | Pflicht-Check `content-freigabe` liest den PR (Auto-Merge an?)                          | `GITHUB_TOKEN` mit `pull-requests: read`                     |
+| Öffentlich-Prüfung im internen Repo | Sperrliste für `public-scan --require-blocklist` (AK-7)                                 | Secret `PUBLIC_BLOCKLIST` im internen Repo                   |
+| Variablen                           | `OWNER_LOGIN`, `LINKEDIN_TOKEN_EXPIRES` (Datum), `LINKEDIN_AUTHOR`                      | keine Secrets                                                |
 
 Die API-Details (Version-Header, Feldnamen) werden vor der Umsetzung gegen die aktuelle LinkedIn-Doku geprüft (Risiken).
 
 ## Redaktionskonferenz (G12, AK-4, AK-5)
 
-Die Rollen liegen als Markdown in `tools/content/roles/` (öffentlich). Der Befehl `/post` ist der **Chefredakteur**: Er schreibt nicht, er führt den Ablauf und entscheidet am Ende. Jede andere Rolle läuft als eigener Subagent mit eigenem Kontext.
+Die Rollen liegen als Markdown in `tools/content/roles/` (öffentlich). Der Befehl `/post` ist der **Chefredakteur**: Er schreibt nicht, er führt den Ablauf und entscheidet am Ende. Jede andere Rolle läuft als eigener Subagent mit eigenem Kontext. Subagents können den Inhaber nicht selbst fragen: Der Interviewer liefert die Fragen, der Chefredakteur stellt sie im Chat und gibt die Antworten an den Ghostwriter weiter.
 
 | Rolle (v1)        | Aufgabe                                                                                                                                                                    | Darf             |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
 | **Scout**         | Material seit dem letzten Lauf in `werkstatt` sichten, Fundstücke und öffentliche Trend-Quellen lesen, 1–3 Anlässe mit Format vorschlagen oder „kein Anlass“ (AK-3, AK-18) | vorschlagen      |
-| **Interviewer**   | 3 (höchstens 5) kurze Fragen an den Inhaber zum gewählten Anlass (AK-4)                                                                                                    | fragen           |
+| **Interviewer**   | 3 (höchstens 5) kurze Fragen an den Inhaber zum gewählten Anlass formulieren; gestellt werden sie vom Chefredakteur (AK-4)                                                 | Fragen liefern   |
 | **Ghostwriter**   | einziger Schreiber; Entwurf aus Material, Interview, Styleguide und Beispieltexten; antwortet in Runde 2 auf Einwände                                                      | schreiben        |
 | **Party-Pooper**  | Was ist neu? Würde ich stoppen beim Scrollen? Könnte das jeder posten?                                                                                                     | **Veto** (AK-5)  |
 | **Prüfer**        | Fakten gegen Quellen, Stimme gegen Beispieltexte, Verständlichkeit für die Zielgruppe (KMU, Startups im DACH-Raum); dazu das Ergebnis von `content check`                  | Befunde          |
@@ -130,60 +154,80 @@ Die Rollen liegen als Markdown in `tools/content/roles/` (öffentlich). Der Befe
 
 Ablauf eines Laufs von `/post`:
 
-1. **Nacharbeit** für Posts, die seit dem letzten Lauf veröffentlicht wurden: Unterschied und Abweichungsmaß (`content diff`, AK-16), Styleguide-Vorschlag des Stil-Archivars als PR im internen Repo (AK-15), Ablage als PR in `werkstatt` nach `content check --ablage` (AK-7, AK-17), Reichweite nach 7 Tagen vom Inhaber erfragen oder gemeinsam im Browser ablesen, sonst „nicht erhoben“ (AK-23).
+0. **Start:** `content lauf --start` prüft die Freigabe des Styleguides (siehe „Freigabe-Prüfung“) und hält seinen Stand im Laufprotokoll fest (AK-15). Ist der Styleguide nicht freigegeben, endet der Lauf mit „Frage an Inhaber“.
+1. **Nacharbeit** (`content nacharbeit` listet sie) für Posts, die seit dem letzten Lauf veröffentlicht wurden: Unterschied und Abweichungsmaß (`content diff`, AK-16), Styleguide-Vorschlag des Stil-Archivars als PR im internen Repo (AK-15), Status `veroeffentlicht` aus `content-state` in die Post-Datei übernehmen, Ablage als PR in `werkstatt` nach `content check --ablage` (AK-7, AK-17), Reichweite nach 7 Tagen vom Inhaber erfragen oder gemeinsam im Browser ablesen, sonst „nicht erhoben“ (AK-23).
 2. **Scout** schlägt Anlässe vor; ohne Anlass endet der Lauf mit Vermerk „kein Post“ (AK-3).
-3. **Interviewer** fragt den Inhaber; ohne Antworten kein Entwurf (AK-4).
+3. **Interviewer** formuliert die Fragen, der Chefredakteur stellt sie; ohne Antworten kein Entwurf (AK-4).
 4. **Ghostwriter** schreibt; `content check` läuft (AK-2, AK-6); bei Regelverstoß wird der Entwurf verworfen und neu geschrieben, nicht von Hand repariert.
 5. **Runde 1:** Party-Pooper und Prüfer bewerten unabhängig, ohne die Bewertungen der anderen (AK-5).
 6. **Runde 2:** Ghostwriter antwortet auf die Einwände und überarbeitet; die Kritiker sehen Antwort und Fassung und bleiben bei ihrem Urteil oder ändern es. Höchstens 2 Überarbeitungsrunden.
 7. **Chefredakteur** entscheidet: Entwurf zur Abnahme (PR mit Post, Entwurf, Konferenz-Protokoll und Slot-Vorschlag, AK-1, AK-19), kein Post (Vermerk mit Begründung) oder Frage an den Inhaber.
-8. **Laufprotokoll** nach `content/laeufe/` (AK-20).
+8. **Laufprotokoll** nach `content/laeufe/`; `content lauf --ende` prüft Gerüst und Ergebnis (AK-1, AK-3, AK-20).
 
 ## Veröffentlichung (ADR 0017)
 
-`content-publish.yml` läuft im internen Repo bei jedem Push auf `main`, der `content/posts/**` ändert, und zeitgesteuert alle 15 Minuten von 15:00 bis 21:45 UTC (abends in Deutschland, Sommer- und Winterzeit). Ablauf je Post (`content publish`):
+`content-publish.yml` läuft im internen Repo bei jedem Push auf `main`, der `content/posts/**` ändert, und zeitgesteuert alle 15 Minuten von 14:00 bis 21:45 UTC. Das deckt das Abendfenster 16:00–22:45 Uhr deutscher Zeit im Sommer (14:00–20:45 UTC) wie im Winter (15:00–21:45 UTC) ab; ein Post im Fenster ist damit höchstens 15 Minuten nach seinem Zeitpunkt dran (AK-9). Ein Post ohne Zeitpunkt wird vom Push-Lauf beim Merge erfasst, auch außerhalb des Fensters (G3). `content publish` bearbeitet jeden fälligen Post für sich; ein Fehler bei einem Post hält die anderen nicht auf, der Lauf endet am Schluss rot, wenn einer gescheitert ist. Ablauf je Post:
 
-1. **Fällig?** Status `geplant`, `publish_at` erreicht oder leer (AK-9); mehr als 24 h überfällig → nicht posten, Fehler (AK-10).
-2. **Abgenommen?** Der letzte Commit, der die Post-Datei auf `main` geändert hat, gehört zu einem PR, den `OWNER_LOGIN` gemergt hat; ein direkter Push oder ein anderes Konto → nicht posten, Fehler (AK-8).
-3. **Zustand prüfen:** Steht für die `id` auf `content-state` schon ein Vermerk, wird nicht gepostet; ein Vermerk „in Arbeit“ ohne Ergebnis führt zu einem Fehler zur Prüfung von Hand (AK-11).
-4. **Öffentlich-Prüfung** des Textes (AK-7).
-5. **Vermerk „in Arbeit“** pushen; scheitert der Push (Wettlauf), abbrechen.
-6. **LinkedIn aufrufen**, Kennung und Link als Ergebnis auf `content-state` schreiben.
-7. **Status-PR** auf `main` (Status `veroeffentlicht`, Zeitpunkt, Link). Er veröffentlicht nichts und darf automatisch gemergt werden; bis dahin schützt der Zustands-Branch vor einem zweiten Post (Frage 19).
+1. **Fällig?** Status `geplant`, `publish_at` erreicht oder leer (AK-9).
+2. **Abgenommen?** Freigabe-Prüfung für die Post-Datei (siehe unten); sonst nicht posten, Fehler (AK-8).
+3. **Zustand prüfen:** `veroeffentlicht`, `verworfen` oder `in-arbeit` → nicht posten (AK-11); `in-arbeit` macht den Lauf rot bis zur Klärung.
+4. **Zu spät?** Liegt die Abnahme (`merged_at` des PRs) mehr als 24 h nach `publish_at`, wird `verworfen` eingetragen und der Lauf einmal rot (AK-10). Gemessen wird bei der Abnahme, nicht beim Lauf.
+5. **Tageslimit:** Ist am selben Tag (deutsche Zeit) schon ein Post `veroeffentlicht` oder `in-arbeit`, wird nicht gepostet, Fehler (AK-19). So kann ein Post ohne Zeitpunkt keinen zweiten am selben Tag erzeugen.
+6. **Öffentlich-Prüfung** des Textes mit Sperrliste (AK-7).
+7. **Vermerk `in-arbeit`** pushen; scheitert der Push (Wettlauf), abbrechen.
+8. **LinkedIn aufrufen:** Erfolg → `veroeffentlicht` mit Kennung und Link. Eindeutige Ablehnung → `fehlgeschlagen` mit Grund, damit ein späterer Lauf es neu versucht, sobald die Ursache behoben ist (AK-13). Unklarer Ausgang → `in-arbeit` bleibt (AK-11).
 
-Fehler (AK-10, AK-11, AK-13) beenden den Lauf rot, mit Post-ID und Grund als Fehlermeldung und in der Zusammenfassung des Laufs. Die Mail kommt über die bestehende Benachrichtigung von GitHub bei fehlgeschlagenen Läufen (wie Drift-Check und Historien-Scan, T-41). `content-concurrency` als `concurrency`-Gruppe verhindert parallele Läufe.
+Den Status `veroeffentlicht` in der Post-Datei trägt `/post` bei der Nacharbeit nach (in einem PR, den der Inhaber mergt). Bis dahin ist `content-state` maßgeblich. So gibt es keinen automatisch gemergten PR und keine Ausnahme von der Merge-Regel.
+
+Fehler (AK-10, AK-11, AK-13) beenden den Lauf rot, mit Post-ID und Grund als Fehlermeldung und in der Zusammenfassung des Laufs. Die Mail kommt über die bestehende Benachrichtigung von GitHub bei fehlgeschlagenen Läufen (wie Drift-Check und Historien-Scan, T-41). Ein Eintrag `fehlgeschlagen` macht nur den Lauf rot, in dem er entsteht, und danach erst wieder, wenn sich der Grund ändert; so entsteht keine Mailflut. `content-concurrency` als `concurrency`-Gruppe verhindert parallele Läufe.
+
+### Freigabe-Prüfung (AK-8, AK-15, AK-17)
+
+PRs entstehen unter dem GitHub-Konto des Inhabers, auch wenn Claude sie anlegt. Das Merge-Konto allein unterscheidet deshalb nicht zwischen dem Inhaber und einem automatischen Merge. Die Prüfung (`content freigabe`, `approval.ts`) verlangt für die letzte Änderung einer Datei auf `main`:
+
+- sie kam per PR (kein direkter Push),
+- `merged_by` ist `OWNER_LOGIN`,
+- in der Zeitleiste des PRs steht kein `auto_merge_enabled`.
+
+| Was                                           | Wann geprüft                                                                                    | Folge                                                                              |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Post (`internal`)                             | vor dem Veröffentlichen                                                                         | kein Post, roter Lauf                                                              |
+| Styleguide (`internal`)                       | zu Beginn jedes `/post`-Laufs                                                                   | kein Entwurf, Frage an den Inhaber                                                 |
+| Ablage (`werkstatt`, `docs/content/posts/**`) | vor dem Merge: Pflicht-Check `content-freigabe` in `ci-ok`, läuft auch bei `auto_merge_enabled` | Check rot, solange Auto-Merge an ist; der PR kann nicht automatisch gemergt werden |
+
+**Grenze:** Mergt eine Claude-Sitzung einen solchen PR direkt unter dem Konto des Inhabers, sieht GitHub das wie einen Merge des Inhabers. Dagegen stehen die Regel in `code-review.md` (PR-1) und eine Sperre in `.claude/settings.json` beider Repos, die Merge-Befehle für Claude verbietet (`gh pr merge`, Merge-Endpunkt der API). Das ist die stärkste Sperre ohne zweites Konto und ohne Kosten (P5).
 
 `content-remind.yml` läuft täglich und schlägt ab 7 Tagen vor `LINKEDIN_TOKEN_EXPIRES` fehl, bis die Variable nach dem Erneuern neu gesetzt ist (AK-14). Ein 401 von LinkedIn führt ebenso zu einem roten Lauf.
 
-**Actions-Minuten:** 28 Läufe pro Tag × höchstens 1 Minute + Erinnerung + PR-Prüfungen ≈ 900 Minuten im Monat, unter dem Freikontingent von 2.000 Minuten für private Repos (G9, `docs/kosten.md`).
+**Actions-Minuten:** 32 Läufe pro Tag × höchstens 1 Minute + Erinnerung + PR-Prüfungen ≈ 1.000 Minuten im Monat, unter dem Freikontingent von 2.000 Minuten für private Repos (G9, `docs/kosten.md`).
 
-**PR-Prüfung** (`content-check.yml`): Bei jedem PR auf `main` im internen Repo laufen `content check` für alle geänderten Posts und Protokolle (AK-2, AK-6, AK-7, AK-19).
+**PR-Prüfung** (`content-check.yml`): Bei jedem PR auf `main` im internen Repo laufen `content check` für alle geänderten Posts und Protokolle (AK-2, AK-6, AK-7, AK-19). Ein Post ohne Zeitpunkt zählt dabei für den Tag der Prüfung; die endgültige Prüfung macht `content publish` (Schritt 5 oben).
 
 ## Schritte (je ein PR)
 
 ### Schritt 1 (PR-1, werkstatt) – Prozess: kein Auto-Merge für veröffentlichende PRs
 
-`docs/prozess/code-review.md`: PRs, die etwas veröffentlichen oder künftige Posts prägen (Post, öffentliche Ablage, Styleguide), mergt nur der Inhaber; Claude aktiviert dafür kein Auto-Merge. Änderung nach `governance.md` mit Freigabe des Inhabers. ADR 0016 und 0017 sind schon mit diesem Plan da.
+`docs/prozess/code-review.md`: PRs, die etwas veröffentlichen oder künftige Posts prägen (Post, öffentliche Ablage, Styleguide), mergt nur der Inhaber; Claude aktiviert dafür kein Auto-Merge und mergt sie nicht. Änderung nach `governance.md` mit Freigabe des Inhabers. Dazu die Sperre gegen Merge-Befehle in `.claude/settings.json` (P5). ADR 0016 und 0017 sind schon mit diesem Plan da.
 
 ### Schritt 2 (PR-2, werkstatt) – `tools/content`: Format und Prüfungen
 
-Post-Parser und Schema, Styleguide-Regeln, Belege für Zahlen (inkl. Zahlwörter und Rechnungen), Öffentlich-Prüfung per Prozessaufruf, Interview-Leck, Rhythmus und Slots, Unterschied und Abweichungsmaß; `content check`, `content diff`. Tests zuerst, mit Fixtures (AK-2, AK-3-Kriterien, AK-6, AK-7, AK-16, AK-19, Teil von AK-17).
+Post-Parser und Schema, Styleguide-Regeln, Belege für Zahlen (inkl. Zahlwörter und Rechnungen), Öffentlich-Prüfung per Prozessaufruf, Interview-Leck, Rhythmus, Abendfenster und Slots, Unterschied und Abweichungsmaß, Freigabe-Prüfung; `content check`, `content diff`, `content freigabe`. In `werkstatt` der Pflicht-Check `content-freigabe.yml` in `ci-ok`. Tests zuerst, mit Fixtures (AK-2, AK-3-Kriterien, AK-6, AK-7, AK-8, AK-16, AK-19, Teil von AK-17).
 
 ### Schritt 3 (PR-3, werkstatt) – `tools/content`: Veröffentlichung
 
-`content due`, `content publish`, `content remind`; Merge-Konto, Zustands-Branch, LinkedIn-Client, 24-h-Grenze, Rückzug und Verschieben. LinkedIn und GitHub in Tests nachgestellt, inkl. Wettlauf, 401, Netzfehler und Vermerk ohne Ergebnis (AK-8 bis AK-14). Runbook `linkedin-zugang.md`.
+`content due`, `content publish`, `content remind`; Zustände, LinkedIn-Client, 24-h-Grenze ab Abnahme, Tageslimit, Rückzug und Verschieben. LinkedIn und GitHub in Tests nachgestellt, inkl. Wettlauf, 401, Netzfehler, unklarer Ausgang und mehrere fällige Posts mit einem Fehler (AK-8 bis AK-14, AK-19). Runbook `linkedin-zugang.md` inkl. Klärung von `in-arbeit`.
 
 ### Schritt 4 (PR-4, internal) – Workflows, Zugang, Doku
 
-`content-check.yml`, `content-publish.yml`, `content-remind.yml`, Ordner `content/`, Branch `content-state`, Variablen und Secret. 👤 V1: Inhaber legt die LinkedIn-App mit „Share on LinkedIn“ und „Sign In with LinkedIn (OpenID)“ an und erzeugt den Zugang nach Runbook. Negativtests: direkter Push und Merge durch anderes Konto posten nicht, abgelaufener Zugang meldet sich (AK-8, AK-13, AK-14). In `werkstatt` (eigener kleiner PR im selben Schritt): `docs/dsgvo.md` (LinkedIn), `docs/secrets.md`, `docs/kosten.md` (Actions-Minuten im privaten Repo) (AK-21).
+`content-check.yml`, `content-publish.yml`, `content-remind.yml` (mit `gitleaks` und `--require-blocklist`), Ordner `content/`, Branch `content-state`, Variablen und Secrets (`LINKEDIN_TOKEN`, `PUBLIC_BLOCKLIST`), Sperre in `.claude/settings.json`. 👤 V1: Inhaber legt die LinkedIn-App mit „Share on LinkedIn“ und „Sign In with LinkedIn (OpenID)“ an und erzeugt den Zugang nach Runbook. Negativtests: direkter Push, Merge durch anderes Konto und Auto-Merge posten nicht, fehlende Sperrliste bricht ab, abgelaufener Zugang meldet sich (AK-7, AK-8, AK-13, AK-14). In `werkstatt` (eigener kleiner PR im selben Schritt): `docs/dsgvo.md` (LinkedIn), `docs/secrets.md`, `docs/kosten.md` (Actions-Minuten im privaten Repo) (AK-21).
 
 ### Schritt 5 (PR-5, werkstatt + internal) – Redaktion
 
-Rollen in `tools/content/roles/`, Befehl `/post` im internen Repo, Styleguide-Gerüst mit Regeln, Beispieltext aus V2, `fundstuecke.md`. Tests: Gerüst-Prüfung von Konferenz- und Laufprotokoll, „kein Anlass“ bei leerem Material, Interview-Pflicht (AK-1, AK-3, AK-4, AK-5, AK-18, AK-20). Probelauf mit Material aus der Retro von Phase 2, ohne Merge.
+Rollen in `tools/content/roles/`, `content lauf` (`run.ts`), Befehl `/post` im internen Repo, Styleguide-Gerüst mit Regeln, Beispieltext aus V2, `fundstuecke.md`. Tests: Gerüst-Prüfung von Konferenz- und Laufprotokoll, „kein Anlass“ bei leerem Material, Interview-Pflicht, Styleguide-Stand im Protokoll (AK-1, AK-3, AK-4, AK-5, AK-18, AK-20). Probelauf mit Material aus der Retro von Phase 2, ohne Merge.
 
 ### Schritt 6 (PR-6, werkstatt + internal) – Lernschleife, Ablage, Reichweite
 
-Nacharbeit in `/post`: Styleguide-Vorschlag (AK-15), Ablage (`content archive`, AK-17), Reichweite (AK-23). Tests: Ablage enthält Styleguide nicht, Interview-Leck schlägt an, nächster Lauf nutzt den gültigen Styleguide.
+Nacharbeit in `/post` und `content nacharbeit`: Status aus `content-state`, Styleguide-Vorschlag (AK-15), Ablage (`content archive`, AK-17), Reichweite (AK-23). Tests: Ablage enthält Styleguide nicht, Interview-Leck schlägt an, nächster Lauf nutzt den gültigen Styleguide, nicht freigegebener Styleguide stoppt den Lauf.
 
 ### Schritt 7 (manuell) – Ende-zu-Ende
 
@@ -191,31 +235,31 @@ Erster echter Post über die ganze Kette, Urteil des Inhabers über die Stimme, 
 
 ## Teststrategie
 
-| AK    | Testart                                                                                                    | Wo                                                    |
-| ----- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| AK-1  | Unit (PR-Inhalt aus Lauf-Ergebnis) + manuell (Probelauf, AK-22)                                            | `tools/content/test/run.test.ts`, Protokoll Schritt 5 |
-| AK-2  | Unit: Zahl ohne Beleg, Zahlwort, Rechnung mit belegten Eingaben                                            | `numbers.test.ts`                                     |
-| AK-3  | Unit: „kein Anlass“ bei Material ohne Kriterium; manuell im Probelauf                                      | `run.test.ts`                                         |
-| AK-4  | Unit: Entwurf ohne gekennzeichnete Interview-Aussage oder ohne Antworten wird abgelehnt                    | `schema.test.ts`                                      |
-| AK-5  | Unit: Gerüst des Konferenz-Protokolls (Runde 1 unabhängig, Veto, ≤ 2 Runden, Ergebnis) + manuell           | `schema.test.ts`, Protokoll Schritt 5                 |
-| AK-6  | Unit: Länge, Sprache, Floskeln, Hashtags, Emojis, unbekannte Felder                                        | `style.test.ts`, `schema.test.ts`                     |
-| AK-7  | Unit mit Negativtest (Sperrbegriff, Mail-Adresse, IP) über `public-scan`                                   | `public.test.ts`                                      |
-| AK-8  | Unit (GitHub nachgestellt): Merge durch Inhaber, anderes Konto, direkter Push + Negativtest live           | `approval.test.ts`, Protokoll Schritt 4               |
-| AK-9  | Unit: Zeitlogik (Zeitpunkt, sofort, späterer von Zeitpunkt und Abnahme)                                    | `schedule.test.ts`                                    |
-| AK-10 | Unit: 24-h-Grenze                                                                                          | `schedule.test.ts`                                    |
-| AK-11 | Unit: doppelter Lauf, Wettlauf beim Vermerk, Vermerk ohne Ergebnis                                         | `state.test.ts`, `publish.test.ts`                    |
-| AK-12 | Unit: Status `zurueckgezogen`, neuer Zeitpunkt                                                             | `schedule.test.ts`                                    |
-| AK-13 | Unit: 401, Netzfehler, Öffentlich-Treffer → roter Lauf mit Post-ID und Grund; live einmal mit Mail-Eingang | `publish.test.ts`, Protokoll Schritt 4                |
-| AK-14 | Unit: Erinnerung ab Tag −7 täglich; Runbook                                                                | `remind.test.ts`, `docs/runbooks/linkedin-zugang.md`  |
-| AK-15 | Unit: Vorschlag entsteht als Datei-Änderung, nächster Lauf liest den gemergten Styleguide                  | `run.test.ts`                                         |
-| AK-16 | Unit: Abweichungsmaß                                                                                       | `diff.test.ts`                                        |
-| AK-17 | Unit: Ablage-Dateien, Styleguide nicht enthalten, Interview-Leck (Negativtest)                             | `archive.test.ts`, `leak.test.ts`                     |
-| AK-18 | Unit: Aufhänger nur mit Quelle, LinkedIn-Adressen als Quelle abgelehnt, Werkstatt-Bezug Pflicht            | `schema.test.ts`                                      |
-| AK-19 | Unit: 1 pro Tag (Abnahme und Verschieben), Slot-Vorschlag 2 pro Woche, nur Abend-Fenster                   | `schedule.test.ts`                                    |
-| AK-20 | Unit: Gerüst des Laufprotokolls, keine Interview-Antworten im Wortlaut                                     | `schema.test.ts`                                      |
-| AK-21 | manuell (Review)                                                                                           | `docs/dsgvo.md`, `docs/secrets.md`, `docs/kosten.md`  |
-| AK-22 | manuell, protokolliert                                                                                     | `docs/protokolle/…-09-ende-zu-ende.md`                |
-| AK-23 | Unit: Eintrag oder „nicht erhoben“ nach 7 Tagen; Erhebung manuell                                          | `run.test.ts`                                         |
+| AK    | Testart                                                                                                                                                                                 | Wo                                                    |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| AK-1  | Unit: `content lauf --ende` verlangt bei `entwurf` Post, Entwurf, Konferenz-Protokoll und Slot + manuell (Probelauf, AK-22)                                                             | `tools/content/test/run.test.ts`, Protokoll Schritt 5 |
+| AK-2  | Unit: Zahl ohne Beleg, Zahlwort, Rechnung mit belegten Eingaben                                                                                                                         | `numbers.test.ts`                                     |
+| AK-3  | Unit: `kein-post` nur mit Begründung; Material ohne Kriterium ergibt „kein Anlass“; manuell im Probelauf                                                                                | `run.test.ts`                                         |
+| AK-4  | Unit: Entwurf ohne gekennzeichnete Interview-Aussage oder ohne Antworten wird abgelehnt                                                                                                 | `schema.test.ts`                                      |
+| AK-5  | Unit: Gerüst des Konferenz-Protokolls (Runde 1 unabhängig, Veto, ≤ 2 Runden, Ergebnis) + manuell                                                                                        | `schema.test.ts`, Protokoll Schritt 5                 |
+| AK-6  | Unit: Länge, Sprache, Floskeln, Hashtags, Emojis, unbekannte Felder                                                                                                                     | `style.test.ts`, `schema.test.ts`                     |
+| AK-7  | Unit mit Negativtest (Sperrbegriff, Mail-Adresse, IP) über `public-scan`                                                                                                                | `public.test.ts`                                      |
+| AK-8  | Unit (GitHub nachgestellt): Merge durch Inhaber, anderes Konto, direkter Push, Auto-Merge; Pflicht-Check der Ablage + Negativtest live                                                  | `approval.test.ts`, Protokoll Schritt 4               |
+| AK-9  | Unit: Zeitlogik (Zeitpunkt, sofort, späterer von Zeitpunkt und Abnahme); Cron deckt Fensterrand 16:00 und 22:45 im Sommer und Winter                                                    | `schedule.test.ts`                                    |
+| AK-10 | Unit: 24-h-Grenze ab Abnahme, `verworfen` nur einmal rot                                                                                                                                | `schedule.test.ts`, `publish.test.ts`                 |
+| AK-11 | Unit: doppelter Lauf, Wettlauf beim Vermerk, unklarer Ausgang bleibt `in-arbeit`                                                                                                        | `state.test.ts`, `publish.test.ts`                    |
+| AK-12 | Unit: Status `zurueckgezogen`, neuer Zeitpunkt                                                                                                                                          | `schedule.test.ts`                                    |
+| AK-13 | Unit: 401 → `fehlgeschlagen` und neuer Versuch; Netzfehler, Öffentlich-Treffer → roter Lauf mit Post-ID und Grund; ein Fehler hält andere Posts nicht auf; live einmal mit Mail-Eingang | `publish.test.ts`, Protokoll Schritt 4                |
+| AK-14 | Unit: Erinnerung ab Tag −7 täglich; Runbook                                                                                                                                             | `remind.test.ts`, `docs/runbooks/linkedin-zugang.md`  |
+| AK-15 | Unit: Styleguide-Stand im Laufprotokoll = Stand auf `main`; nicht freigegebener Styleguide stoppt den Lauf                                                                              | `run.test.ts`, `approval.test.ts`                     |
+| AK-16 | Unit: Abweichungsmaß nach Formel (0 %, 1 Wort in 100 = 1 %, neu geschrieben = 100 %)                                                                                                    | `diff.test.ts`                                        |
+| AK-17 | Unit: Ablage-Dateien, Styleguide nicht enthalten, Interview-Leck (Negativtest)                                                                                                          | `archive.test.ts`, `leak.test.ts`                     |
+| AK-18 | Unit: Aufhänger nur mit Quelle, LinkedIn-Adressen als Quelle abgelehnt, Werkstatt-Bezug Pflicht                                                                                         | `schema.test.ts`                                      |
+| AK-19 | Unit: 1 pro Tag (Abnahme, Verschieben und beim Veröffentlichen ohne Zeitpunkt), Slot-Vorschlag 2 pro Woche, Zeitpunkt nur im Abendfenster                                               | `schedule.test.ts`, `publish.test.ts`                 |
+| AK-20 | Unit: Gerüst des Laufprotokolls, keine Interview-Antworten im Wortlaut                                                                                                                  | `schema.test.ts`, `run.test.ts`                       |
+| AK-21 | manuell (Review)                                                                                                                                                                        | `docs/dsgvo.md`, `docs/secrets.md`, `docs/kosten.md`  |
+| AK-22 | manuell, protokolliert                                                                                                                                                                  | `docs/protokolle/…-09-ende-zu-ende.md`                |
+| AK-23 | Unit: `content nacharbeit` listet Posts ab 7 Tagen ohne Eintrag; Eintrag oder „nicht erhoben“; Erhebung manuell                                                                         | `run.test.ts`                                         |
 
 Die KI-Rollen selbst werden nicht automatisiert bewertet. Automatisiert geprüft wird, dass ihr Ergebnis die Form und die Regeln einhält.
 
@@ -228,10 +272,10 @@ Die KI-Rollen selbst werden nicht automatisiert bewertet. Automatisiert geprüft
 | III Kleine Schritte              | ✅        | 6 PRs + 1 manueller Schritt; `main` in beiden Repos nur per PR, der Zustand liegt auf einem eigenen Branch                                                                                        |
 | IV Fragen statt raten            | ✅        | Plan-Fragen P1–P4 unten; LinkedIn-Details vor der Umsetzung gegen die Doku prüfen                                                                                                                 |
 | V Keine zerstörerischen Aktionen | ✅        | nichts wird gelöscht; Rückzug nur vor der Veröffentlichung                                                                                                                                        |
-| VI Secrets nie ins Repo          | ✅        | `LINKEDIN_TOKEN` als Secret im internen Repo; Sperrliste wie bisher als Secret; kein KI-Schlüssel                                                                                                 |
+| VI Secrets nie ins Repo          | ✅        | `LINKEDIN_TOKEN` und `PUBLIC_BLOCKLIST` als Secrets im internen Repo; kein KI-Schlüssel                                                                                                           |
 | VII Sicher als Standard          | ✅        | Zugang nur `w_member_social` (+ OpenID für die Autor-Kennung); `GITHUB_TOKEN` mit den nötigsten Rechten; Frontmatter, Protokolle und KI-Ergebnisse gegen ein Schema geprüft, Ungültiges abgelehnt |
 | VIII Datenschutz & EU            | ⚠️        | wie Spec: LinkedIn außerhalb der EU, nur Daten des Inhabers; Interview-Antworten bleiben intern                                                                                                   |
-| IX Mensch im Loop                | ✅        | Veröffentlichung prüft das Merge-Konto (AK-8); Ablage und Styleguide nur per Merge des Inhabers; KI nur in der Sitzung mit dem Inhaber                                                            |
+| IX Mensch im Loop                | ✅        | Freigabe-Prüfung für Post, Styleguide und Ablage (AK-8); Grenze bei Merges unter dem Konto des Inhabers mit Sperre in Claude abgefangen (P5); KI nur in der Sitzung                               |
 | X Reproduzierbar                 | ✅        | Workflows, Rollen, Befehl und Regeln im Repo; LinkedIn-App und Zugang als Runbook                                                                                                                 |
 | XI Einfach vor vollständig       | ✅        | keine neuen Pakete, kein Server, keine KI-API; eigener kleiner Frontmatter-Parser statt YAML-Paket; Mail über bestehende GitHub-Benachrichtigung                                                  |
 | XII Offen dokumentieren          | ✅        | ADR 0016 und 0017; Rollen und Code öffentlich; Ablage jedes Posts                                                                                                                                 |
@@ -245,15 +289,17 @@ Die KI-Rollen selbst werden nicht automatisiert bewertet. Automatisiert geprüft
 - **Mail ohne Grund:** Die Benachrichtigung von GitHub bei roten Läufen zeigt eventuell nur den Lauf, nicht den Grund. Prüfung im Schritt 4; reicht der Link zum Lauf nicht für AK-13, kommt eine eigene Mail über Google Workspace (dann ADR-Nachtrag, Secret).
 - **Benachrichtigung geht an den letzten Bearbeiter des Crons** (T-41): Ändert ein anderes Konto die Workflows, gehen die Mails dorthin.
 - **LinkedIn-API ändert sich** (Version-Header, Felder): Prüfung gegen die Doku vor Schritt 3; der Client ist eine kleine Datei.
+- **Freigabe unter einem Konto:** Claude arbeitet mit dem GitHub-Konto des Inhabers. Ein direkter Merge durch Claude wäre technisch nicht vom Inhaber zu unterscheiden; Sperre in `.claude/settings.json` und Prozessregel (P5). Ein zweites Konto würde das lösen, kostet aber Aufwand.
 - **GitHub-Cron verzögert sich:** Bei Lastspitzen kann ein Lauf ausfallen; der nächste 15-Minuten-Lauf holt nach. Die 30 Minuten aus AK-9 können in Ausnahmen überschritten werden; das wird im Laufprotokoll sichtbar.
 - **Zwei Repos in einer Sitzung:** `/post` braucht `internal` und `werkstatt`. Auf dem Mac liegen beide nebeneinander; in einer Cloud-Sitzung müssen beide angehängt sein (Runbook-Hinweis in `post.md`).
 - **Abo-Kontingent:** Eine Konferenz mit 4–5 Subagents verbraucht spürbar. Gemessen über AK-20; bei Engpass weniger Rollen in Runde 2.
 
 ## Plan-Fragen
 
-| #   | Frage                                                                                                                                       | Vorschlag                                             | Antwort |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ------- |
-| P1  | Rollen v1 wie oben (Scout, Interviewer, Ghostwriter, Party-Pooper, Prüfer, Stil-Archivar; Chefredakteur = Befehl)? Weitere erst bei Bedarf. | ja                                                    |         |
-| P2  | Mail bei Fehlern zuerst über die GitHub-Benachrichtigung, eigene Mail nur, wenn der Grund dort fehlt?                                       | ja                                                    |         |
-| P3  | Befehl `/post` im internen Repo, Rollen öffentlich in `werkstatt`?                                                                          | ja (Rollen sind Teil der Story, Daten bleiben privat) |         |
-| P4  | Abend-Fenster 16:00–22:45 deutscher Zeit, Standard-Slot 19:00?                                                                              | ja                                                    |         |
+| #   | Frage                                                                                                                                                        | Vorschlag                                             | Antwort |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- | ------- |
+| P1  | Rollen v1 wie oben (Scout, Interviewer, Ghostwriter, Party-Pooper, Prüfer, Stil-Archivar; Chefredakteur = Befehl)? Weitere erst bei Bedarf.                  | ja                                                    |         |
+| P2  | Mail bei Fehlern zuerst über die GitHub-Benachrichtigung, eigene Mail nur, wenn der Grund dort fehlt?                                                        | ja                                                    |         |
+| P3  | Befehl `/post` im internen Repo, Rollen öffentlich in `werkstatt`?                                                                                           | ja (Rollen sind Teil der Story, Daten bleiben privat) |         |
+| P4  | Abend-Fenster 16:00–22:45 deutscher Zeit, Standard-Slot 19:00? Zeitpunkte außerhalb werden abgelehnt; Posts ohne Zeitpunkt gehen sofort nach dem Merge raus. | ja                                                    |         |
+| P5  | Freigabe ohne zweites Konto: Prüfung von Merge-Konto und Auto-Merge plus Sperre gegen Merge-Befehle für Claude (siehe „Freigabe-Prüfung“)?                   | ja                                                    |         |

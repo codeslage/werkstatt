@@ -29,7 +29,8 @@ Methode:
 | Clarify | Arbeit    | 2026-12-05 13:42 | 2026-12-05 13:47 | 0:05  | Commit, Review 3, Befunde umgesetzt, Review abgelegt                                                                                                                                        |
 | Clarify | Wartezeit | 2026-12-05 13:47 | 2026-12-05 13:58 | 0:11  | Bestätigung zu Frage 20; Ende = erste Ablesung nach der Antwort                                                                                                                             |
 | Clarify | Arbeit    | 2026-12-05 13:58 | 2026-12-05 14:00 | 0:02  | Bestätigung eingetragen, PR                                                                                                                                                                 |
-| Plan    | Arbeit    | 2026-12-05 13:59 | 2026-12-05 14:05 | 0:06  | Plan, ADR 0016 und 0017, Protokoll, Commit                                                                                                                                                  |
+| Plan    | Arbeit    | 2026-12-05 14:00 | 2026-12-05 14:05 | 0:05  | Plan, ADR 0016 und 0017, Protokoll, Commit                                                                                                                                                  |
+| Plan    | Arbeit    | 2026-12-05 14:05 | 2026-12-05 14:14 | 0:09  | Review 4, Befunde umgesetzt, Commit                                                                                                                                                         |
 
 ## Summen
 
@@ -37,4 +38,4 @@ Methode:
 | ------- | ------ | --------- | ------ |
 | Spec    | 0:54   | 0:02      | 0:56   |
 | Clarify | 0:11   | 0:47      | 0:58   |
-| Plan    | 0:06   | 0:00      | 0:06   |
+| Plan    | 0:14   | 0:00      | 0:14   |
