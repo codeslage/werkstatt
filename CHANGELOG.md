@@ -10,6 +10,9 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Hinzugefügt
 
+- 2026-12-05 – Vorhaben 09, T-04: `tools/content` prüft Zahlen und Zahlwörter eines Posts gegen die Quellen (`werkstatt@<sha>:<pfad>`, gelesen per `git show`) und rechnet die Einträge im Feld `rechnungen` nach.
+- 2026-12-05 – Vorhaben 09, T-03: `tools/content` liest die prüfbaren Regeln aus dem Styleguide (JSON-Block) und prüft Texte auf Länge, Hashtags, Emojis, verbotene Floskeln und Sprache.
+- 2026-12-05 – Vorhaben 09, T-02: Werkzeug `tools/content` mit `content check` (Post-Datei lesen, Frontmatter gegen das Schema prüfen, Zeitpunkt nur im Abendfenster 16:00–22:45 Uhr deutscher Zeit).
 - 2026-12-05 – Vorhaben 09, Stufen 4 und 5 (Tasks, Analyze): 28 Tasks in 7 Schritten, Soll ≈ 42 h; Analyse ohne offene Lücke; Roadmap-Soll für Phase 2.5 (#100).
 - 2026-12-05 – Vorhaben 09, Stufe 3 (Plan): Plan Content-Pipeline (freigegeben, Abnahme per Merge ohne Prüfung des Merge-Kontos) mit Redaktionskonferenz, Prüfwerkzeug `tools/content` und Veröffentlichung per GitHub Actions; ADR 0016 (Aufteilung öffentlich/intern) und ADR 0017 (LinkedIn-Veröffentlichung) (#100).
 - 2026-12-05 – Vorhaben 09, Stufe 2 (Clarify): Spec Content-Pipeline geklärt (Deutsch, Abnahme nur durch den Inhaber, Formate, öffentliche Ablage, AK-23 Reichweite); Roadmap-Eintrag „2.5 – Content-Pipeline“ (#100).
