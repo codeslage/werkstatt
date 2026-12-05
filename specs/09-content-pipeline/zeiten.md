@@ -1,0 +1,61 @@
+# 09 – Content-Pipeline (Building in Public): Zeitprotokoll
+
+> Bezug: `tasks.md` (Spalte Ist), `retro.md` (Soll/Ist), Constitution Artikel XIV, `docs/prozess/sdd-ablauf.md` („Zeiterfassung“)
+
+Methode:
+
+- **Ab Stufe 1:** Jede Stufe und jede Task bekommt Zeilen, auch Specify, Plan, Analyze, Verify und Retro. In der Spalte „Was“ steht die Task (`T-xx`) oder der Name der Stufe (z. B. `Spec`, `Plan`, `Verify`, `Retro`).
+- **Art:** `Arbeit` oder `Wartezeit`. Wartezeit auf den Inhaber (Antworten, Freigaben, Schritte 👤) zählt mit, so wie in einem echten Projekt, steht aber in **eigenen Zeilen**. Eine Zeile enthält nie beides: Die Wartezeit endet mit der ersten Ablesung der Systemuhr nach der Antwort, danach beginnt eine neue Zeile `Arbeit`.
+- **Start und Ende** nach der Systemuhr (`date`), nicht geschätzt. Ende heißt: Test grün, Protokoll geschrieben bzw. Stufe abgeschlossen.
+- **Pausen** zwischen Sitzungen zählen nicht: Eine Task oder Stufe kann mehrere Zeilen haben.
+- **Parallele Tasks:** Die Zeit zählt nur einmal. Sie gehört der Task, an der die Sitzung gerade arbeitet; die Zeilen überlappen sich nicht.
+- **Summen:** Unter der Tabelle stehen je Stufe bzw. Task Arbeit, Wartezeit und Gesamt.
+- **Auswertung:** Das **Ist ist die Gesamtzeit** (Arbeit + Wartezeit), weil auch das Soll die Abstimmung enthält. Die Summe je Task wird auf Viertelstunden gerundet (mindestens 0,25 h) und in `tasks.md` als Ist eingetragen. Retro und eine spätere Abrechnung weisen Arbeit und Wartezeit zusätzlich getrennt aus; dafür zählen die genauen Minuten aus dieser Tabelle.
+
+| Was     | Art       | Start            | Ende             | Dauer | Bemerkung                                                                                                                                                                                   |
+| ------- | --------- | ---------------- | ---------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spec    | Arbeit    | 2026-11-25 18:53 | 2026-11-25 18:57 | 0:04  | Grundlagen gelesen, Entwurf `spec.md`, Protokoll, Prüfungen, Commit                                                                                                                         |
+| Spec    | Arbeit    | 2026-11-25 18:57 | 2026-11-25 19:00 | 0:03  | Review-Agent, Befunde umgesetzt, Review abgelegt                                                                                                                                            |
+| Spec    | Arbeit    | 2026-11-26 18:44 | 2026-11-26 19:27 | 0:43  | Antworten eingetragen, Abstimmung Formate, Rhythmus, Variante B, Agents, Spec neu gefasst; Wartezeit auf Antworten nicht getrennt abgelesen, als Arbeit gezählt (Ausnahme, Protokoll Nr. 9) |
+| Spec    | Arbeit    | 2026-11-26 19:27 | 2026-11-26 19:31 | 0:04  | Review 2, Befunde umgesetzt, Review 1 im Wortlaut neu abgelegt                                                                                                                              |
+| Spec    | Wartezeit | 2026-11-26 19:31 | 2026-11-26 19:33 | 0:02  | Freigabe der Spec; Ende = erste Ablesung nach der Antwort                                                                                                                                   |
+| Spec    | Arbeit    | 2026-11-26 19:33 | 2026-11-26 19:33 | 0:00  | Freigabe eingetragen, Commit                                                                                                                                                                |
+| Clarify | Arbeit    | 2026-12-04 16:53 | 2026-12-04 16:55 | 0:02  | `main` geholt, Konflikte gelöst, Lücken gesucht, Fragen gestellt                                                                                                                            |
+| Clarify | Wartezeit | 2026-12-04 16:55 | 2026-12-04 17:05 | 0:10  | Antworten auf die Fragen 1–5; Ende = erste Ablesung nach der Antwort (Speichern der Notiz)                                                                                                  |
+| Clarify | Arbeit    | 2026-12-04 17:05 | 2026-12-04 17:05 | 0:00  | Antworten eingetragen, Commit                                                                                                                                                               |
+| Clarify | Wartezeit | 2026-12-04 17:05 | 2026-12-04 17:31 | 0:26  | Antworten auf Merge-Weg und übrige Fragen                                                                                                                                                   |
+| Clarify | Arbeit    | 2026-12-04 17:31 | 2026-12-04 17:32 | 0:01  | Antworten eingetragen, AK-23, Commit; danach Pause bis 2026-12-05 (zählt nicht)                                                                                                             |
+| Clarify | Arbeit    | 2026-12-05 13:41 | 2026-12-05 13:42 | 0:01  | Sprache eingetragen, Status Geklärt, Roadmap, Protokoll                                                                                                                                     |
+| Clarify | Arbeit    | 2026-12-05 13:42 | 2026-12-05 13:47 | 0:05  | Commit, Review 3, Befunde umgesetzt, Review abgelegt                                                                                                                                        |
+| Clarify | Wartezeit | 2026-12-05 13:47 | 2026-12-05 13:58 | 0:11  | Bestätigung zu Frage 20; Ende = erste Ablesung nach der Antwort                                                                                                                             |
+| Clarify | Arbeit    | 2026-12-05 13:58 | 2026-12-05 14:00 | 0:02  | Bestätigung eingetragen, PR                                                                                                                                                                 |
+| Plan    | Arbeit    | 2026-12-05 14:00 | 2026-12-05 14:05 | 0:05  | Plan, ADR 0016 und 0017, Protokoll, Commit                                                                                                                                                  |
+| Plan    | Arbeit    | 2026-12-05 14:05 | 2026-12-05 14:13 | 0:08  | Review 4, Befunde umgesetzt, Commit                                                                                                                                                         |
+| Plan    | Wartezeit | 2026-12-05 14:13 | 2026-12-05 15:29 | 1:16  | Freigabe des Plans; Ende = erste Ablesung nach der Antwort                                                                                                                                  |
+| Plan    | Arbeit    | 2026-12-05 15:29 | 2026-12-05 15:31 | 0:02  | Abnahme ohne Prüfung des Merge-Kontos, AK-8, Freigabe eingetragen, Commit                                                                                                                   |
+| Tasks   | Wartezeit | 2026-12-05 15:31 | 2026-12-05 15:48 | 0:17  | Go für die Tasks; Ende = erste Ablesung nach der Antwort                                                                                                                                    |
+| Tasks   | Arbeit    | 2026-12-05 15:48 | 2026-12-05 15:49 | 0:01  | `tasks.md` mit 28 Tasks                                                                                                                                                                     |
+| Analyze | Arbeit    | 2026-12-05 15:49 | 2026-12-05 15:50 | 0:01  | Abgleich AK ↔ Tasks, Lücken behoben, Roadmap-Soll, Protokoll, Commit                                                                                                                        |
+| Analyze | Arbeit    | 2026-12-05 15:50 | 2026-12-05 15:53 | 0:03  | Review 5, Befunde umgesetzt, Commit                                                                                                                                                         |
+| T-01    | Wartezeit | 2026-12-05 15:53 | 2026-12-05 15:57 | 0:04  | Go für die Umsetzung                                                                                                                                                                        |
+| T-01    | Arbeit    | 2026-12-05 15:57 | 2026-12-05 16:02 | 0:05  | Regel, PR #101, Review 1, Befunde umgesetzt, Review abgelegt                                                                                                                                |
+| T-01    | Arbeit    | 2026-12-05 16:02 | 2026-12-05 16:04 | 0:02  | Review 2, Befunde umgesetzt, PR-Text, Review abgelegt                                                                                                                                       |
+| T-02    | Wartezeit | 2026-12-05 16:04 | 2026-12-05 16:06 | 0:02  | Antwort „parallel anfangen“; Ende = erste Ablesung danach                                                                                                                                   |
+| T-02    | Arbeit    | 2026-12-05 16:06 | 2026-12-05 16:14 | 0:08  | Tests, Parser, Schema, CLI, PR #102, Review 1, Befunde umgesetzt                                                                                                                            |
+| T-02    | Arbeit    | 2026-12-05 16:14 | 2026-12-05 16:17 | 0:03  | Review 2, Befunde umgesetzt, Review abgelegt                                                                                                                                                |
+| T-03    | Arbeit    | 2026-12-05 16:17 | 2026-12-05 16:23 | 0:06  | Tests, `style.ts`, Review 1, Befunde umgesetzt, Review abgelegt                                                                                                                             |
+| T-04    | Arbeit    | 2026-12-05 16:23 | 2026-12-05 16:45 | 0:22  | Tests, `numbers.ts`, `number-words.ts`, vier Reviews, Befunde umgesetzt, Reviews abgelegt, Annahme zu Frage 21                                                                              |
+
+## Summen
+
+| Was     | Arbeit | Wartezeit | Gesamt |
+| ------- | ------ | --------- | ------ |
+| Spec    | 0:54   | 0:02      | 0:56   |
+| Clarify | 0:11   | 0:47      | 0:58   |
+| Plan    | 0:15   | 1:16      | 1:31   |
+| Tasks   | 0:01   | 0:17      | 0:18   |
+| Analyze | 0:04   | 0:00      | 0:04   |
+| T-01    | 0:07   | 0:04      | 0:11   |
+| T-02    | 0:11   | 0:02      | 0:13   |
+| T-03    | 0:06   | 0:00      | 0:06   |
+| T-04    | 0:22   | 0:00      | 0:22   |

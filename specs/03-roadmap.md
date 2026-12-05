@@ -1,7 +1,7 @@
 # 03 – Roadmap
 
 > Status: **Entwurf** – wartet auf Freigabe
-> Stand: 2026-11-27 (Vorhaben Quiz-Plattform im eigenen Repo `codeslage/quiz`, Spec freigegeben am 2026-11-26, Bau nach Phase 2); 2026-11-19 (Start Phase 2, Spec `specs/06-webseite/`; Frage 3 beantwortet, Kit-Sync; Start Phase 1.5, Spec `specs/05-projekt-plattform/`; Ist und Ende für Phase 1: Abnahme 2026-11-18, Retro 2026-11-19); 2026-11-05 (Server erst bei Bedarf, ADR 0009; Webseite zuerst als Klick-Dummy auf Cloudflare Pages)
+> Stand: 2026-12-05 (Phase 2.5 Content-Pipeline, Spec `specs/09-content-pipeline/` geklärt, gleichrangig zur Quiz-Plattform); 2026-11-27 (Vorhaben Quiz-Plattform im eigenen Repo `codeslage/quiz`, Spec freigegeben am 2026-11-26, Bau nach Phase 2); 2026-11-19 (Start Phase 2, Spec `specs/06-webseite/`; Frage 3 beantwortet, Kit-Sync; Start Phase 1.5, Spec `specs/05-projekt-plattform/`; Ist und Ende für Phase 1: Abnahme 2026-11-18, Retro 2026-11-19); 2026-11-05 (Server erst bei Bedarf, ADR 0009; Webseite zuerst als Klick-Dummy auf Cloudflare Pages)
 > Bezug: `CONSTITUTION.md` (v1.1.0), `01-vision.md`, `02-architektur.md`
 
 ## Ziel
@@ -18,6 +18,7 @@ Claude hat konservativ geschätzt (bei ~20 h/Woche). Der Inhaber wettet, dass es
 | 1 – Fundament (lokal)             | **2–3 Wochen** (≈ 50 h laut `tasks.md`; zuvor ~1 Woche, ursprünglich 1–2 Wochen mit Server) | **≈ 14,4 h** in 2 Wochen nebenbei (7 Arbeitstage; Retro `specs/04-fundament/retro.md`)                                        | 2026-11-05 | 2026-11-19 |
 | 1.5 – Projekt-Plattform           | **~3 Wochen** (≈ 58 h laut `tasks.md`; zuvor ~1 Woche)                                      |                                                                                                                               | 2026-11-19 |            |
 | 2 – Webseite (Klick-Dummy)        | 1–2 Wochen (≈ 35,75 h laut `tasks.md`; vorher 2–3 Wochen mit Formular und Coolify)          | **≈ 12,0 h** in 9 Tagen nebenbei (6 Arbeitstage), davon 5,8 h Arbeit und 6,2 h Wartezeit (Retro `specs/06-webseite/retro.md`) | 2026-11-19 | 2026-11-27 |
+| 2.5 – Content-Pipeline            | ≈ 42 h laut `tasks.md`                                                                      |                                                                                                                               | 2026-11-25 |            |
 | S – Server & Betrieb (bei Bedarf) | ~1 Woche                                                                                    |                                                                                                                               |            |            |
 | 3 – Erste KI-Automation           | 2–4 Wochen                                                                                  |                                                                                                                               |            |            |
 | 4 – Demo-Kundenportal             | 3–4 Wochen                                                                                  |                                                                                                                               |            |            |
@@ -64,6 +65,15 @@ Spec-Ordner: `specs/06-webseite/`
 - Impressum, Datenschutz, Cloudflare Web Analytics (cookielos)
 - Erste Case Study: „Wir bauen erst, wenn wir es brauchen“
 - **Fertig, wenn:** die Seite auf `codeslage.de` live ist, Lighthouse ≥ 90, Web Analytics Besuche zählt und Aufrufe der Kontaktseite als Kontakt-Interesse ausweist (Spec 06, Frage 8) und die E2E-Tests in der CI grün sind.
+
+### Phase 2.5 – Content-Pipeline
+
+Spec-Ordner: `specs/09-content-pipeline/`
+
+- KI-Entwürfe für LinkedIn-Posts in der Stimme des Inhabers aus dem öffentlichen Werkstatt-Material, mit Interview, Redaktionskonferenz aus KI-Rollen mit Veto und Lernschleife
+- Entwürfe intern bis zum Post, Abnahme per Merge nur durch den Inhaber, Veröffentlichung zeitgesteuert ohne Server; danach Ablage der Entstehung in `werkstatt`
+- Gleichrangig zur Quiz-Plattform (Entscheidung des Inhabers, Spec 09, Frage 2)
+- **Fertig, wenn:** die Akzeptanzkriterien der Spec nachgewiesen sind und ein echter Post die ganze Kette durchlaufen hat (AK-22).
 
 ### Phase S – Server & Betrieb (bei Bedarf)
 

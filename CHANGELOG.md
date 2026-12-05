@@ -10,6 +10,9 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Hinzugefügt
 
+- 2026-12-05 – Vorhaben 09, Stufen 4 und 5 (Tasks, Analyze): 28 Tasks in 7 Schritten, Soll ≈ 42 h; Analyse ohne offene Lücke; Roadmap-Soll für Phase 2.5 (#100).
+- 2026-12-05 – Vorhaben 09, Stufe 3 (Plan): Plan Content-Pipeline (freigegeben, Abnahme per Merge ohne Prüfung des Merge-Kontos) mit Redaktionskonferenz, Prüfwerkzeug `tools/content` und Veröffentlichung per GitHub Actions; ADR 0016 (Aufteilung öffentlich/intern) und ADR 0017 (LinkedIn-Veröffentlichung) (#100).
+- 2026-12-05 – Vorhaben 09, Stufe 2 (Clarify): Spec Content-Pipeline geklärt (Deutsch, Abnahme nur durch den Inhaber, Formate, öffentliche Ablage, AK-23 Reichweite); Roadmap-Eintrag „2.5 – Content-Pipeline“ (#100).
 - 2026-11-30 – Phase 1.5, Schritt 3 (PR-3c, T-20, T-40): Sync-Test vollständig (Probe, zweite Änderung im selben PR, eigener Commit bleibt; Probe auf Stand 2 in #90); `codeslage/internal` an den CWK angebunden; nächtlicher Sync in `platform`.
 - 2026-11-30 – CWK: `eslint.config.js` und `prettier.config.js` laden eine optionale Projektdatei (`eslint.project.js`, `prettier.project.js`); die Grenzwerte nach Artikel XV bleiben verbindlich; Runbook `neues-projekt.md` ergänzt (Change `2026-11-27-cwk-projekt-ergaenzung`).
 - 2026-11-27 – Phase 1.5, Schritt 3 (PR-3b, T-19, T-45, T-48, T-20): erster echter Lauf von `sync.yml` mit Sync-PRs in `project-template`, `cwk-sample` und `quiz`; `cwk sync` löscht gestrichene CWK-Dateien; Probe-Dateien und Infra-Test `cwk-sync.test.ts`; Öffentlich-Scan in privaten Repos nur auf Secrets (`public-scan --secrets-only`); `governance.md`: Sync automatisch nur in öffentliche Repos.
@@ -26,6 +29,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 - 2026-11-26 – Phase 2, Schritt 3 (PR-7, T-13, Text-PR): Startseite mit Kernsatz, Erklärung, „Schreib mir“, vier Leistungen in Kurzform und Teaser der Case Study (#74).
 - 2026-11-26 – Phase 2, Schritt 3 (PR-9, T-15, Text-PR): Seite „Projekte“ und Case Study „Wir bauen erst, wenn wir es brauchen“ mit den Soll/Ist-Zahlen aus Phase 1 (#73).
 - 2026-11-26 – Phase 2, Schritt 3 (PR-8, T-14, Text-PR): Seite „Leistungen“ mit vier Bereichen, Ablauf, Pilotprojekten (Preise auf Anfrage) und Abgrenzung (#72).
+- 2026-11-25 – Vorhaben 09, Stufe 1 (Specify): Spec Content-Pipeline für LinkedIn-Posts aus dem Werkstatt-Material mit Abnahme per Merge (freigegeben am 2026-11-26) (#100).
 - 2026-11-23 – Phase 2, Schritt 3 (PR-10, T-11, T-16, Text-PR): Seite „Über mich“ mit Foto (ohne Metadaten, ohne Arbeitgeber) und Werdegang (#66).
 - 2026-11-21 – Phase 2, Schritt 3 (PR-6, T-12, Text-PR): Kontaktseite mit Rollenadresse, Mail-Link und Link „Erstgespräch buchen“ (Google Kalender, nicht eingebettet), kein Formular; Tests für AK-3 (#63).
 - 2026-11-21 – Phase 1.5, Schritt 1 (PR-1, T-01 bis T-06, T-47): CodeslageWerkzeugKasten in werkstatt – `tools/cwk` (Schema, `check`, `ci-ok`, `settings`), `cwk/manifest.json` mit Regel- und Code-Teil, wiederverwendbare Workflows `cwk-rules.yml` und `cwk-code.yml`; einziger Pflicht-Check ist `ci-ok` (#62).
