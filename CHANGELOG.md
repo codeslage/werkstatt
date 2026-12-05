@@ -10,6 +10,9 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Hinzugefügt
 
+- 2026-12-05 – Vorhaben 09, T-04: `tools/content` prüft Zahlen und Zahlwörter eines Posts gegen die Quellen (`werkstatt@<sha>:<pfad>`, gelesen per `git show`) und rechnet die Einträge im Feld `rechnungen` nach.
+- 2026-12-05 – Vorhaben 09, T-03: `tools/content` liest die prüfbaren Regeln aus dem Styleguide (JSON-Block) und prüft Texte auf Länge, Hashtags, Emojis, verbotene Floskeln und Sprache.
+- 2026-12-05 – Vorhaben 09, T-02: Werkzeug `tools/content` mit `content check` (Post-Datei lesen, Frontmatter gegen das Schema prüfen, Zeitpunkt nur im Abendfenster 16:00–22:45 Uhr deutscher Zeit).
 - 2026-11-30 – Phase 1.5, Schritt 3 (PR-3c, T-20, T-40): Sync-Test vollständig (Probe, zweite Änderung im selben PR, eigener Commit bleibt; Probe auf Stand 2 in #90); `codeslage/internal` an den CWK angebunden; nächtlicher Sync in `platform`.
 - 2026-11-30 – CWK: `eslint.config.js` und `prettier.config.js` laden eine optionale Projektdatei (`eslint.project.js`, `prettier.project.js`); die Grenzwerte nach Artikel XV bleiben verbindlich; Runbook `neues-projekt.md` ergänzt (Change `2026-11-27-cwk-projekt-ergaenzung`).
 - 2026-11-27 – Phase 1.5, Schritt 3 (PR-3b, T-19, T-45, T-48, T-20): erster echter Lauf von `sync.yml` mit Sync-PRs in `project-template`, `cwk-sample` und `quiz`; `cwk sync` löscht gestrichene CWK-Dateien; Probe-Dateien und Infra-Test `cwk-sync.test.ts`; Öffentlich-Scan in privaten Repos nur auf Secrets (`public-scan --secrets-only`); `governance.md`: Sync automatisch nur in öffentliche Repos.
