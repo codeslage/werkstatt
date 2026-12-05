@@ -79,3 +79,45 @@ describe('Quellen aus werkstatt lesen (AK-2)', () => {
     );
   });
 });
+
+describe('Grenzfälle (Review T-04)', () => {
+  it('erkennt Ziffern mit Buchstaben direkt dahinter', () => {
+    expect(checkNumbers('Wir waren 5x schneller, in 24h, 3fach so gut.', [SOURCE], [])).toEqual([
+      'Zahl ohne Beleg: 5',
+      'Zahl ohne Beleg: 24',
+    ]);
+  });
+
+  it('liest zusammengesetzte Zahlwörter und -mal/-fach', () => {
+    expect(
+      extractNumbers('dreizehn, Fünfundzwanzig, zweihundert, einhundertzwölf, dreitausend, zweimal, dreifache'),
+    ).toEqual([13, 25, 200, 112, 3000, 2, 3]);
+    expect(checkNumbers('Wir waren zweimal schneller.', [SOURCE], [])).toEqual(['Zahl ohne Beleg: zweimal (2)']);
+  });
+
+  it('liest weder „ein“, „einmal“, „einfach“ noch Wörter, die nur so beginnen', () => {
+    expect(extractNumbers('einmal einfach eins Achtung Elfmeter Vierteln Neunte')).toEqual([]);
+  });
+
+  it('liest „außer Acht“ nicht als Zahl', () => {
+    expect(checkNumbers('Das haben wir außer Acht gelassen.', [SOURCE], [])).toEqual([]);
+  });
+
+  it('lehnt eine Rechnung ab, die durch 0 teilt', () => {
+    const source = 'Es gab 0 Fehler.';
+    expect(checkNumbers('Nur 99 %.', [source], ['0 h von 0 h = 99 %'])).toContain(
+      'Rechnung nicht berechenbar: „0 h von 0 h = 99 %“',
+    );
+    expect(checkNumbers('7', [source], ['0 / 0 = 7'])).toContain('Rechnung nicht berechenbar: „0 / 0 = 7“');
+  });
+});
+
+describe('Aufzählungen ohne Leerzeichen (Review T-04)', () => {
+  it('liest jede Zahl einer Aufzählung wie 1,2,99', () => {
+    expect(checkNumbers('Satz,5 und 1,2,99', [SOURCE], [])).toEqual([
+      'Zahl ohne Beleg: 5',
+      'Zahl ohne Beleg: 1,2',
+      'Zahl ohne Beleg: 99',
+    ]);
+  });
+});

@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { parseNumberWord } from './number-words.ts';
 
 interface NumberToken {
   raw: string;
@@ -6,35 +7,12 @@ interface NumberToken {
   isWord: boolean;
 }
 
-// "ein", "eine" … are left out on purpose: in German they are mostly articles, not numbers.
-const NUMBER_WORDS: Record<string, number> = {
-  zwei: 2,
-  drei: 3,
-  vier: 4,
-  fünf: 5,
-  sechs: 6,
-  sieben: 7,
-  acht: 8,
-  neun: 9,
-  zehn: 10,
-  elf: 11,
-  zwölf: 12,
-  zwanzig: 20,
-  dreißig: 30,
-  vierzig: 40,
-  fünfzig: 50,
-  sechzig: 60,
-  siebzig: 70,
-  achtzig: 80,
-  neunzig: 90,
-  hundert: 100,
-  tausend: 1000,
-};
-
 // A dot followed by exactly three digits separates thousands (1.000), any other dot is a decimal point (2.5).
 const DIGITS = String.raw`\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[,.]\d+)?`;
-const WORDS = Object.keys(NUMBER_WORDS).join('|');
-const TOKEN = new RegExp(String.raw`(?<![\p{L}\d])(?:(${DIGITS})|(${WORDS}))(?![\p{L}\d])`, 'giu');
+// Letters right after the digits do not hide the number: "5x", "24h", "3fach".
+const TOKEN = new RegExp(String.raw`(?<!\d)(${DIGITS})|\p{L}+`, 'gu');
+// "außer Acht lassen" is an idiom, not the number eight.
+const IDIOM_BEFORE_EIGHT = /außer\s+$/i;
 const UNIT = String.raw`(?:\s*[\p{L}%€]+)?`;
 const CALCULATION = new RegExp(
   String.raw`^(${DIGITS})${UNIT}\s*(von|[-−+*×/:])\s*(${DIGITS})${UNIT}\s*=\s*(${DIGITS})(${UNIT})$`,
@@ -48,12 +26,17 @@ function parseDigits(raw: string): number {
   return Number(normalized.replace(',', '.'));
 }
 
+function toToken(match: RegExpExecArray, text: string): NumberToken | undefined {
+  const [raw, digits] = match;
+  if (digits !== undefined) return { raw: digits, value: parseDigits(digits), isWord: false };
+  const value = parseNumberWord(raw);
+  if (value === undefined) return undefined;
+  if (value === 8 && IDIOM_BEFORE_EIGHT.test(text.slice(0, match.index))) return undefined;
+  return { raw, value, isWord: true };
+}
+
 function tokenize(text: string): NumberToken[] {
-  return [...text.matchAll(TOKEN)].map(([raw, digits]) =>
-    digits === undefined
-      ? { raw, value: NUMBER_WORDS[raw.toLowerCase()] ?? Number.NaN, isWord: true }
-      : { raw, value: parseDigits(digits), isWord: false },
-  );
+  return [...text.matchAll(TOKEN)].flatMap((match) => toToken(match, text) ?? []);
 }
 
 export function extractNumbers(text: string): number[] {
@@ -105,6 +88,10 @@ function checkCalculation(calculation: string, evidence: number[], errors: strin
   const decimals = decimalsOf(resultRaw);
   const expected = compute(parseDigits(leftRaw), operator, parseDigits(rightRaw));
   const result = parseDigits(resultRaw);
+  if (!Number.isFinite(expected)) {
+    errors.push(`Rechnung nicht berechenbar: „${calculation}“`);
+    return undefined;
+  }
   if (Math.abs(expected - result) > 0.5 * 10 ** -decimals + EPSILON) {
     errors.push(`Rechnung falsch: „${calculation}“ ergibt ${formatGerman(expected, decimals)}${resultUnit}`);
     return undefined;
