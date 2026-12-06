@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { evaluateStatus, type RepoState, renderOverview } from '../src/status.ts';
+import { evaluateStatus, parseState, type RepoState, renderOverview } from '../src/status.ts';
 
 // Plan 05, T-21 (AK-4, AK-7, AK-9, AK-10, AK-26): Bewertung der nächtlichen Übersicht. Die Uhr ist ein Parameter;
 // gezählt wird in Kalendertagen (UTC), weil geplante Läufe bei GitHub Stunden zu spät starten können.
@@ -125,5 +125,45 @@ describe('cwk status: Übersicht (AK-10)', () => {
         '',
       ].join('\n'),
     );
+  });
+});
+
+// Review PR-4a, Befunde 1, 4, 6: ein kaputtes Repo stoppt den Lauf nicht; Ungültiges im Zustand wird abgelehnt.
+describe('cwk status: Fehler einzelner Repos und Zustand', () => {
+  it('meldet ein Repo, dessen Daten nicht lesbar waren, und bewertet die übrigen weiter', () => {
+    const broken = { ...unbound('kaputt'), failure: 'Daten nicht lesbar: cwk.json ungültig' };
+    const result = run([broken, repo({ installed: false })], day(1));
+    expect(result.errors).toEqual([
+      'kaputt: Daten nicht lesbar: cwk.json ungültig',
+      'demo: öffentlich, aber nicht in der Installation von codeslage-cwk',
+    ]);
+  });
+
+  it('zeigt bei einem nicht angebundenen Repo auch Installation und Commits ohne PR', () => {
+    const state = { ...unbound('neu'), visibility: 'private' as const, installed: true, directCommits: ['abc1234'] };
+    expect(run([state], day(1)).errors).toEqual([
+      'neu: nicht angebunden, cwk.json fehlt',
+      'neu: privat, aber in der Installation von codeslage-cwk (P1)',
+      'neu: Commit abc1234 auf main ohne PR (P1)',
+    ]);
+  });
+
+  it('gibt den geprüften Stand von main je privatem Repo für den nächsten Lauf zurück', () => {
+    const state = repo({ visibility: 'private', installed: false, mainSha: 'f'.repeat(40) });
+    expect(run([state, repo({ name: 'offen' })], day(1)).checked).toEqual({ demo: 'f'.repeat(40) });
+  });
+
+  it('liest den Zustand und lehnt Ungültiges mit Pfad ab', () => {
+    expect(parseState(undefined, 'state.json')).toEqual({ reminders: {}, checked: {} });
+    const valid = JSON.stringify({ reminders: { 'quiz#9': '2026-12-04' }, checked: { internal: 'a'.repeat(40) } });
+    expect(parseState(valid, 'state.json')).toEqual(JSON.parse(valid));
+    for (const text of [
+      '{"reminders": {"quiz#9": "x"}, "checked": {}}',
+      '[]',
+      '{"reminders": {}, "checked": {"x": "kein-sha"}}',
+    ]) {
+      expect(() => parseState(text, 'state.json')).toThrow('state.json: ungültig');
+    }
+    expect(() => parseState('{', 'state.json')).toThrow('state.json: kein gültiges JSON');
   });
 });

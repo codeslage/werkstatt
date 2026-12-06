@@ -62,7 +62,11 @@ const GITHUB: NonNullable<Parameters<typeof fakeRun>[0]> = [
   ['gh api /repos/codeslage/internal/commits?', { stdout: 'c1\nc2\n' }],
   ['gh api /repos/codeslage/internal/commits/c1/pulls', { stdout: '1\n' }],
   ['gh api /repos/codeslage/internal/commits/c2/pulls', { stdout: '0\n' }],
-  ['gh api /repos/codeslage/platform/commits?', { stdout: 'p1\n' }],
+  ['gh api /repos/codeslage/internal/commits/main ', { stdout: 'i9\n' }],
+  ['gh api /repos/codeslage/platform/commits/main ', { stdout: 'p9\n' }],
+  ['gh api /repos/codeslage/platform/compare/p0...p9', { stdout: 'ahead p1,p2\n' }],
+  ['gh api /repos/codeslage/platform/commits/p2/pulls', { stdout: '0\n' }],
+  ['gh api /repos/codeslage/platform/commits/p2 ', { stdout: '["README.md"]\n' }],
   ['gh api /repos/codeslage/platform/commits/p1/pulls', { stdout: '0\n' }],
   ['gh api /repos/codeslage/platform/commits/p1 ', { stdout: '["blocklist-status.json"]\n' }],
 ];
@@ -79,7 +83,7 @@ function setup(rules: Parameters<typeof fakeRun>[0] = []) {
     now: NOW,
     readToken: 'lesen',
     writeToken: 'schreiben',
-    reminders: { 'cwk-sample#40': '2026-12-04' },
+    state: { reminders: { 'cwk-sample#40': '2026-12-04' }, checked: { platform: 'p0' } },
     source: {
       latest: LATEST,
       readSource: (_sha, path) => (path === 'CONSTITUTION.md' ? 'Verfassung\n' : undefined),
@@ -114,10 +118,25 @@ describe('cwk status: Daten sammeln (T-21)', () => {
   it('findet in privaten Repos Commits ohne PR; der Eintrag der Sperrliste in platform zählt nicht', () => {
     const repos = byName(setup().deps);
     expect(repos.internal?.directCommits).toEqual(['c2']);
-    expect(repos.platform?.directCommits).toEqual([]);
     expect(repos['cwk-sample']?.directCommits).toEqual([]);
   });
 
+  // Review PR-4a, Befund 2: ab dem zuletzt geprüften Stand von main, nicht nach Commit-Datum.
+  it('prüft ab dem zuletzt geprüften Stand von main und gibt den neuen Stand zurück', () => {
+    const repos = byName(setup().deps);
+    expect(repos.platform).toMatchObject({ directCommits: ['p2'], mainSha: 'p9' });
+    expect(repos.internal?.mainSha).toBe('i9');
+  });
+
+  it('meldet ein neu geschriebenes main (Force-Push) seit dem letzten Lauf', () => {
+    const { deps } = setup([['gh api /repos/codeslage/platform/compare/p0...p9', { stdout: 'diverged p2\n' }]]);
+    expect(byName(deps).platform?.checkErrors).toEqual([
+      'main wurde seit dem letzten Lauf (p0) neu geschrieben, z. B. per Force-Push (P1)',
+    ]);
+  });
+});
+
+describe('cwk status: Prüfung von außen und Tokens (T-21)', () => {
   it('meldet einen Pin außerhalb von werkstatt/main und Abweichungen aus cwk check', () => {
     const { deps } = setup();
     deps.source.isAncestor = () => false;
@@ -138,5 +157,36 @@ describe('cwk status: Daten sammeln (T-21)', () => {
     expect(calls.filter((call) => call.line.startsWith('gh ')).every((call) => call.env?.GH_TOKEN !== undefined)).toBe(
       true,
     );
+  });
+});
+
+// Review PR-4a, Befund 1: der echte Weg bei einem Pin aus einem Fork und bei ungültiger cwk.json.
+describe('cwk status: ein kaputtes Repo stoppt den Lauf nicht', () => {
+  it('meldet einen unbekannten Pin je Repo, ohne abzubrechen', () => {
+    const { deps } = setup();
+    deps.source.behindSince = () => {
+      throw new Error('fatal: Invalid revision range');
+    };
+    deps.source.isAncestor = () => {
+      throw new Error('fatal: Not a valid commit name');
+    };
+    deps.source.readManifest = () => undefined;
+    const repos = byName(deps);
+    expect(repos['cwk-sample']?.checkErrors).toEqual([
+      `cwk/manifest.json im Stand ${PIN.slice(0, 7)} nicht lesbar`,
+      `Pin ${PIN.slice(0, 7)} liegt nicht in werkstatt/main (z. B. aus einem Fork)`,
+    ]);
+    expect(Object.keys(repos)).toHaveLength(4);
+  });
+
+  it('meldet eine ungültige cwk.json nur für dieses Repo', () => {
+    FILES.neu = { 'cwk.json': '{ "cwk": "kein-sha" }\n' };
+    try {
+      const repos = byName(setup().deps);
+      expect(repos.neu?.failure).toMatch(/^Daten nicht lesbar: cwk.json ungültig/);
+      expect(repos['cwk-sample']?.pin).toBe(PIN);
+    } finally {
+      FILES.neu = { 'README.md': 'neu\n' };
+    }
   });
 });

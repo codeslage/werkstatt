@@ -62,10 +62,11 @@ Auf Anforderung, z. B. nach Änderungen an `cwk sync` oder `sync.yml`. Er prüft
 - ein Repo keine `cwk.json` hat,
 - ein öffentliches Projekt-Repo nicht in der Installation von `codeslage-cwk` ist oder ein privates darin ist,
 - der aktuelle `cwk check` gegen `main` eines Repos Abweichungen findet, der Pin nicht in `werkstatt/main` liegt oder der Projektblock von cspell alle Dateien ausnimmt,
-- ein Sync-PR 14 Tage offen ist (danach wöchentlich, Datum in `reminders.json` auf dem Branch `cwk-status`),
-- in einem privaten Repo ein Commit auf `main` ohne PR liegt (außer dem Eintrag von `cwk secrets` in `platform/blocklist-status.json`) oder es 14 Tage hinter dem neuesten Stand liegt, ohne dass ein Sync-PR offen ist.
+- ein Sync-PR 14 Tage offen ist (danach wöchentlich, Datum in `state.json` auf dem Branch `cwk-status`),
+- in einem privaten Repo seit dem letzten Lauf ein Commit auf `main` ohne PR dazukam (außer dem Eintrag von `cwk secrets` in `platform/blocklist-status.json`), `main` neu geschrieben wurde (Force-Push) oder das Repo 14 Tage hinter dem neuesten Stand liegt, ohne dass ein Sync-PR offen ist,
+- die Daten eines Repos nicht lesbar sind, z. B. eine ungültige `cwk.json`. Die übrigen Repos werden trotzdem bewertet.
 
-Ein neues Repo aus `cwk new` meldet seinen ersten Commit einmal als „ohne PR“, wenn es privat ist: erwartet, der nächste Lauf ist wieder grün.
+Den zuletzt geprüften Stand von `main` je privatem Repo hält `state.json` fest. Gibt es ihn noch nicht (erster Lauf, neues Repo), prüft der Lauf die Commits der letzten 48 Stunden. Ein neues privates Repo aus `cwk new` meldet seinen ersten Commit deshalb einmal als „ohne PR“: erwartet, der nächste Lauf ist wieder grün.
 
 ## 7. Sperrliste geändert
 

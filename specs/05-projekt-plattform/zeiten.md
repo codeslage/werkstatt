@@ -91,6 +91,7 @@ Methode:
 | Implement PR-3     | Arbeit    | 2026-11-30 09:53 | 2026-11-30 09:57 | 0:04  | Merge #90 abgewartet, Sync-Lauf, Infra-Test 8/8, Protokoll Punkt 22, CHANGELOG                                                                                                                                                                                                                                  |
 | Implement PR-3     | Arbeit    | 2026-11-30 09:57 | 2026-11-30 10:00 | 0:03  | Review PR-3c, Befunde umgesetzt                                                                                                                                                                                                                                                                                 |
 | Implement PR-4     | Arbeit    | 2026-12-06 12:15 | 2026-12-06 12:21 | 0:06  | Schritt 4 übernommen, T-40 nachgetragen, T-21 `cwk status` (Tests zuerst), Doku                                                                                                                                                                                                                                 |
+| Implement PR-4     | Arbeit    | 2026-12-06 12:21 | 2026-12-06 12:28 | 0:07  | Review PR-4a abgewartet und umgesetzt (Tests zuerst), T-22 vorbereitet (Branch in platform)                                                                                                                                                                                                                     |
 
 ## Summen
 
@@ -104,7 +105,7 @@ Methode:
 | Implement PR-1     | 0:39   | 0:12      | 0:51   |
 | Implement PR-2     | 1:36   | 1:03      | 2:39   |
 | Implement PR-3     | 2:23   | 0:02      | 2:25   |
-| Implement PR-4     | 0:06   | 0:00      | 0:06   |
+| Implement PR-4     | 0:13   | 0:00      | 0:13   |
 | Dependabot #67–#71 | 0:17   | 0:33      | 0:50   |
 
 `M #50` ist die Klasse-M-Änderung an der Zeiterfassung, die aus Stufe 1 entstand.

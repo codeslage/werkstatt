@@ -173,11 +173,14 @@ describe('cwk check: Projektblock schaltet keine Prüfung ab (AK-9)', () => {
     );
   };
 
-  it.each(["  - '**'", '  - "**/*"', '  - ./**', '  - "*"'])('lehnt %s in ignorePaths von cspell ab', (line) => {
-    expect(checkProject(withCspell([line]))).toEqual([
-      'cspell.config.yaml: Projektblock schaltet die Rechtschreibprüfung für alle Dateien ab',
-    ]);
-  });
+  it.each(["  - '**'", '  - "**/*"', '  - ./**', '  - "*"', "  - '**' # alles", '  - /**', "  - '**/*.*'"])(
+    'lehnt %s in ignorePaths von cspell ab',
+    (line) => {
+      expect(checkProject(withCspell([line]))).toEqual([
+        'cspell.config.yaml: Projektblock schaltet die Rechtschreibprüfung für alle Dateien ab',
+      ]);
+    },
+  );
 
   it('erlaubt einzelne Pfade im Projektblock', () => {
     expect(checkProject(withCspell(['  - docs/alt/**', "  - '*.svg'"]))).toEqual([]);

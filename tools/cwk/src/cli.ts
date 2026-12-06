@@ -13,7 +13,7 @@ import { parseConfig, parseManifest, type Visibility } from './schema.ts';
 import { syncSecrets } from './secrets.ts';
 import { checkSettings, CODEOWNERS_PATHS } from './settings.ts';
 import { behindSince, git, isAncestor, latestCwk, manifestAt, readIfExists, showSource, workflows } from './source.ts';
-import { evaluateStatus, renderOverview } from './status.ts';
+import { evaluateStatus, parseState, renderOverview } from './status.ts';
 import { collectStatus } from './status-collect.ts';
 import { type SyncScope, syncProjects } from './sync.ts';
 
@@ -157,30 +157,19 @@ function sync(args: string[]): string[] {
   }
 }
 
-/** Letzte Erinnerung je Sync-PR; fehlt die Datei, gab es noch keine. Ungültiges wird abgelehnt (Artikel VII). */
-function readReminders(path: string): Record<string, string> {
-  const text = readIfExists(path);
-  if (text === undefined) return {};
-  const value: unknown = JSON.parse(text);
-  const valid =
-    typeof value === 'object' && value !== null && Object.values(value).every((date) => typeof date === 'string');
-  if (!valid) throw new Error(`${path}: Objekt mit Datum je Sync-PR erwartet`);
-  return value as Record<string, string>;
-}
-
 /** Nächtlich in platform (status.yml): Übersicht schreiben, fällige Erinnerungen festhalten, bei Abweichung rot. */
 function status(args: string[]): string[] {
   const { values } = parseArgs({
     args,
-    options: { source: { type: 'string' }, reminders: { type: 'string' }, overview: { type: 'string' } },
+    options: { source: { type: 'string' }, state: { type: 'string' }, overview: { type: 'string' } },
   });
   const readToken = process.env.CWK_READ_TOKEN;
   const writeToken = process.env.CWK_WRITE_TOKEN;
   if (!readToken || !writeToken) return ['CWK_READ_TOKEN und CWK_WRITE_TOKEN fehlen: Tokens beider Apps'];
   const source = values.source ?? process.cwd();
-  const remindersPath = values.reminders ?? 'reminders.json';
+  const statePath = values.state ?? 'state.json';
   const latest = latestCwk(source);
-  const reminders = readReminders(remindersPath);
+  const state = parseState(readIfExists(statePath), statePath);
   const now = new Date().toISOString();
   const workDir = mkdtempSync(join(tmpdir(), 'cwk-status-'));
   try {
@@ -190,7 +179,7 @@ function status(args: string[]): string[] {
       now,
       readToken,
       writeToken,
-      reminders,
+      state,
       source: {
         latest,
         readSource: (sha, path) => showSource(source, sha, path),
@@ -200,8 +189,9 @@ function status(args: string[]): string[] {
       },
     });
     const result = evaluateStatus({ repos, now, latest });
-    for (const reminder of result.reminders) reminders[`${reminder.repo}#${reminder.pr}`] = reminder.date;
-    writeFileSync(remindersPath, `${JSON.stringify(reminders, null, 2)}\n`);
+    for (const reminder of result.reminders) state.reminders[`${reminder.repo}#${reminder.pr}`] = reminder.date;
+    Object.assign(state.checked, result.checked);
+    writeFileSync(statePath, `${JSON.stringify(state, null, 2)}\n`);
     writeFileSync(values.overview ?? 'status.md', renderOverview(result));
     return result.errors;
   } finally {

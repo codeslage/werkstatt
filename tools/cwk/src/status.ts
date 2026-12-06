@@ -28,6 +28,18 @@ export interface RepoState {
   directCommits: string[];
   /** Datum aus platform/blocklist-status.json. */
   blocklistDate?: string;
+  /** Nur private Repos: Stand von main, bis zu dem die Ersatzprüfung jetzt geprüft hat. */
+  mainSha?: string;
+  /** Die Daten des Repos waren nicht lesbar (z. B. ungültige cwk.json); die übrigen Repos laufen weiter. */
+  failure?: string;
+}
+
+/** Zustand zwischen den Läufen, auf dem Branch cwk-status von platform (Plan 05 v4.7). */
+export interface StatusState {
+  /** Letzte Erinnerung je Sync-PR, Schlüssel `<repo>#<pr>`, Wert JJJJ-MM-TT. */
+  reminders: Record<string, string>;
+  /** Zuletzt geprüfter Stand von main je privatem Repo (Ersatzprüfung P1). */
+  checked: Record<string, string>;
 }
 
 interface Reminder {
@@ -47,6 +59,8 @@ export interface StatusInput {
 export interface StatusResult extends StatusInput {
   errors: string[];
   reminders: Reminder[];
+  /** Neuer geprüfter Stand von main je privatem Repo. */
+  checked: Record<string, string>;
 }
 
 const REMINDER_AFTER_DAYS = 14;
@@ -87,7 +101,10 @@ function privateErrors(repo: RepoState, now: string): string[] {
 }
 
 function repoErrors(repo: RepoState, now: string): string[] {
-  if (repo.pin === undefined) return ['nicht angebunden, cwk.json fehlt'];
+  if (repo.failure !== undefined) return [repo.failure, ...installationErrors(repo)];
+  if (repo.pin === undefined) {
+    return ['nicht angebunden, cwk.json fehlt', ...installationErrors(repo), ...privateErrors(repo, now)];
+  }
   const pr = repo.syncPr;
   const reminder =
     pr !== undefined && reminderDue(pr, now)
@@ -103,12 +120,44 @@ export function evaluateStatus(input: StatusInput): StatusResult {
       ? [{ repo: repo.name, pr: repo.syncPr.number, date: dateOf(input.now) }]
       : [],
   );
-  return { ...input, errors, reminders };
+  const checked = Object.fromEntries(
+    input.repos.flatMap((repo) => (repo.mainSha === undefined ? [] : [[repo.name, repo.mainSha]])),
+  );
+  return { ...input, errors, reminders, checked };
+}
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const SHA = /^[0-9a-f]{40}$/;
+
+const isMap = (value: unknown, key: RegExp, entry: RegExp): value is Record<string, string> =>
+  typeof value === 'object' &&
+  value !== null &&
+  !Array.isArray(value) &&
+  Object.entries(value).every(([name, text]) => key.test(name) && typeof text === 'string' && entry.test(text));
+
+/** Liest den Zustand; fehlt er, gab es noch keinen Lauf. Ungültiges wird abgelehnt, nicht repariert (Artikel VII). */
+export function parseState(text: string | undefined, path: string): StatusState {
+  if (text === undefined) return { reminders: {}, checked: {} };
+  let value: unknown;
+  try {
+    value = JSON.parse(text);
+  } catch {
+    throw new Error(`${path}: kein gültiges JSON`);
+  }
+  const record = (typeof value === 'object' && value !== null ? value : {}) as Record<string, unknown>;
+  const valid =
+    !Array.isArray(value) && isMap(record.reminders, /^[\w.-]+#\d+$/, DATE) && isMap(record.checked, /^[\w.-]+$/, SHA);
+  if (!valid)
+    throw new Error(
+      `${path}: ungültig, erwartet { reminders: { "<repo>#<pr>": JJJJ-MM-TT }, checked: { <repo>: <SHA> } }`,
+    );
+  return { reminders: record.reminders as Record<string, string>, checked: record.checked as Record<string, string> };
 }
 
 function overviewRow(repo: RepoState, now: string): string {
   const visibility = repo.visibility === 'public' ? 'öffentlich' : 'privat';
-  const pin = repo.pin === undefined ? 'nicht angebunden' : repo.pin.slice(0, 7);
+  const pin =
+    repo.failure !== undefined ? 'nicht lesbar' : repo.pin === undefined ? 'nicht angebunden' : repo.pin.slice(0, 7);
   const behind =
     repo.pin === undefined
       ? '–'
