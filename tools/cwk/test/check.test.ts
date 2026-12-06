@@ -155,3 +155,34 @@ describe('cwk check: Pins und Rückstufung (AK-9)', () => {
     expect(checkProject(input({}, { baseCwk: SHA, isAncestor: () => false }))).toEqual([]);
   });
 });
+
+// Plan 05, T-21 (Review PR #62): Der Projektblock darf ergänzen, aber keine Prüfung abschalten.
+describe('cwk check: Projektblock schaltet keine Prüfung ab (AK-9)', () => {
+  const CSPELL = ['ignorePaths:', '  - .git/**', '  # cwk:project:start', '  # cwk:project:end', ''].join('\n');
+  const withCspell = (block: string[]) => {
+    const manifest = {
+      files: [
+        ...FILES,
+        { source: 'cspell.config.yaml', target: 'cspell.config.yaml', part: 'rules', mode: 'extendable' } as const,
+      ],
+    };
+    const text = CSPELL.replace('  # cwk:project:end', [...block, '  # cwk:project:end'].join('\n'));
+    return input(
+      { 'cspell.config.yaml': text },
+      { manifest, readSource: (path) => (path === 'cspell.config.yaml' ? CSPELL : SOURCE[path]) },
+    );
+  };
+
+  it.each(["  - '**'", '  - "**/*"', '  - ./**', '  - "*"', "  - '**' # alles", '  - /**', "  - '**/*.*'"])(
+    'lehnt %s in ignorePaths von cspell ab',
+    (line) => {
+      expect(checkProject(withCspell([line]))).toEqual([
+        'cspell.config.yaml: Projektblock schaltet die Rechtschreibprüfung für alle Dateien ab',
+      ]);
+    },
+  );
+
+  it('erlaubt einzelne Pfade im Projektblock', () => {
+    expect(checkProject(withCspell(['  - docs/alt/**', "  - '*.svg'"]))).toEqual([]);
+  });
+});

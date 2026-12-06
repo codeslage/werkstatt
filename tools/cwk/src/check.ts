@@ -71,10 +71,32 @@ function downgradeErrors(input: CheckInput): string[] {
   return [`cwk.json: Stand ${cwk} ist kein Nachfolger von ${baseCwk} auf dem Basis-Branch (Rückstufung)`];
 }
 
+/** Ein Eintrag, der alle Dateien trifft: jeder Teil des Pfads ist nur `*`, `**` oder `*.*` (Review PR-4a). */
+function matchesAll(line: string): boolean {
+  const entry = /^\s*-\s*(.*)$/.exec(line.replace(/\s+#.*$/, ''))?.[1]?.trim();
+  if (entry === undefined) return false;
+  const path = entry.replace(/^['"]|['"]$/g, '').replace(/^\.?\//, '');
+  return path !== '' && path.split('/').every((part) => ['*', '**', '*.*'].includes(part));
+}
+
+const CSPELL = 'cspell.config.yaml';
+
+/** Der Projektblock darf ergänzen, aber keine Prüfung abschalten (Plan 05, T-21; Review PR #62). */
+function disabledCheckErrors(input: CheckInput): string[] {
+  const text = input.readTarget(CSPELL);
+  if (text === undefined || !input.manifest.files.some((file) => file.target === CSPELL)) return [];
+  const lines = text.split('\n');
+  const start = lines.findIndex((line) => BLOCK_START.test(line));
+  const end = lines.findIndex((line) => BLOCK_END.test(line));
+  const block = start < 0 || end < start ? [] : lines.slice(start + 1, end);
+  return block.some(matchesAll) ? [`${CSPELL}: Projektblock schaltet die Rechtschreibprüfung für alle Dateien ab`] : [];
+}
+
 export function checkProject(input: CheckInput): string[] {
   const files = input.manifest.files.filter((file) => file.part === 'rules' || input.config.code);
   return [
     ...files.flatMap((file) => fileErrors(file, input)),
+    ...disabledCheckErrors(input),
     ...pinErrors(input.workflows, input.config.cwk),
     ...downgradeErrors(input),
   ];
