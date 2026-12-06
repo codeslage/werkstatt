@@ -148,6 +148,19 @@ describe('cwk status: Fehler einzelner Repos und Zustand', () => {
     ]);
   });
 
+  // Nachreview PR-4a, Befund 1: auch ohne cwk.json geht die Meldung zum Force-Push nicht verloren.
+  it('meldet bei einem nicht angebundenen Repo auch ein neu geschriebenes main', () => {
+    const rewritten = 'main wurde seit dem letzten Lauf (aaaaaaa) neu geschrieben, z. B. per Force-Push (P1)';
+    const state = { ...unbound('neu'), visibility: 'private' as const, installed: false, checkErrors: [rewritten] };
+    expect(run([state], day(1)).errors).toEqual(['neu: nicht angebunden, cwk.json fehlt', `neu: ${rewritten}`]);
+  });
+
+  // Nachreview PR-4a, Befund 3: ein Pin aus einem Fork ist in der Übersicht nicht „aktuell“.
+  it('zeigt bei einem Pin außerhalb von werkstatt/main den Rückstand als unbekannt', () => {
+    const fork = repo({ checkErrors: ['Pin aaaaaaa liegt nicht in werkstatt/main (z. B. aus einem Fork)'] });
+    expect(renderOverview(run([fork], day(1)))).toContain('| demo | öffentlich | aaaaaaa | unbekannt |');
+  });
+
   it('gibt den geprüften Stand von main je privatem Repo für den nächsten Lauf zurück', () => {
     const state = repo({ visibility: 'private', installed: false, mainSha: 'f'.repeat(40) });
     expect(run([state, repo({ name: 'offen' })], day(1)).checked).toEqual({ demo: 'f'.repeat(40) });

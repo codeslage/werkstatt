@@ -70,6 +70,10 @@ const WRITE_APP = 'codeslage-cwk';
 
 const dateOf = (iso: string) => iso.slice(0, 10);
 
+/** Meldung für einen Pin, der nicht in werkstatt/main liegt; die Übersicht zeigt den Rückstand dann als unbekannt. */
+export const pinNotInMain = (pin: string) =>
+  `Pin ${pin.slice(0, 7)} liegt nicht in werkstatt/main (z. B. aus einem Fork)`;
+
 /** Kalendertage zwischen zwei Zeitpunkten (UTC), unabhängig von der Uhrzeit. */
 function daysBetween(from: string, to: string): number {
   return Math.round((Date.parse(dateOf(to)) - Date.parse(dateOf(from))) / 86_400_000);
@@ -103,7 +107,12 @@ function privateErrors(repo: RepoState, now: string): string[] {
 function repoErrors(repo: RepoState, now: string): string[] {
   if (repo.failure !== undefined) return [repo.failure, ...installationErrors(repo)];
   if (repo.pin === undefined) {
-    return ['nicht angebunden, cwk.json fehlt', ...installationErrors(repo), ...privateErrors(repo, now)];
+    return [
+      'nicht angebunden, cwk.json fehlt',
+      ...installationErrors(repo),
+      ...repo.checkErrors,
+      ...privateErrors(repo, now),
+    ];
   }
   const pr = repo.syncPr;
   const reminder =
@@ -154,16 +163,17 @@ export function parseState(text: string | undefined, path: string): StatusState 
   return { reminders: record.reminders as Record<string, string>, checked: record.checked as Record<string, string> };
 }
 
+function behindText(repo: RepoState, now: string): string {
+  if (repo.pin === undefined) return '–';
+  if (repo.checkErrors.includes(pinNotInMain(repo.pin))) return 'unbekannt';
+  return repo.behindSince === undefined ? 'aktuell' : `${daysBetween(repo.behindSince, now)} Tage`;
+}
+
 function overviewRow(repo: RepoState, now: string): string {
   const visibility = repo.visibility === 'public' ? 'öffentlich' : 'privat';
   const pin =
     repo.failure !== undefined ? 'nicht lesbar' : repo.pin === undefined ? 'nicht angebunden' : repo.pin.slice(0, 7);
-  const behind =
-    repo.pin === undefined
-      ? '–'
-      : repo.behindSince === undefined
-        ? 'aktuell'
-        : `${daysBetween(repo.behindSince, now)} Tage`;
+  const behind = behindText(repo, now);
   const pr = repo.syncPr === undefined ? '–' : `#${repo.syncPr.number} seit ${dateOf(repo.syncPr.createdAt)}`;
   return `| ${repo.name} | ${visibility} | ${pin} | ${behind} | ${pr} | ${repo.blocklistDate ?? 'fehlt'} |`;
 }

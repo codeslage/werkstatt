@@ -6,7 +6,7 @@ import { checkProject } from './check.ts';
 import { must, ORG, type Run } from './gh.ts';
 import { isRecord, type Manifest, parseConfig, type Visibility } from './schema.ts';
 import { readIfExists, workflows } from './source.ts';
-import type { RepoState, StatusState, SyncPullRequest } from './status.ts';
+import { pinNotInMain, type RepoState, type StatusState, type SyncPullRequest } from './status.ts';
 import { installationRepos, isProjectRepo } from './sync-targets.ts';
 
 interface SourceAccess {
@@ -133,7 +133,7 @@ function outsideCheck(deps: CollectDeps, dir: string, pin: string, config: Retur
       return false;
     }
   })();
-  const pinErrors = inMain ? [] : [`Pin ${pin.slice(0, 7)} liegt nicht in werkstatt/main (z. B. aus einem Fork)`];
+  const pinErrors = inMain ? [] : [pinNotInMain(pin)];
   const manifest = source.readManifest(pin);
   if (manifest === undefined) return [`cwk/manifest.json im Stand ${pin.slice(0, 7)} nicht lesbar`, ...pinErrors];
   const fileErrors = checkProject({

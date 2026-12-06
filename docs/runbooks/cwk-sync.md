@@ -83,5 +83,6 @@ pnpm cwk secrets
 - **Datei aus dem CWK gestrichen oder umbenannt:** Der Sync löscht die alte Datei selbst, wenn sie im bisherigen Manifest stand (T-48). Dateien, die nur das Projekt hat, fasst er nicht an.
 - **Sync-PR ohne Merge geschlossen:** Liegt `cwk/sync` weiter vor `main`, legt der nächste Lauf wieder einen PR an. Einen CWK-Stand lehnt man deshalb nicht durch Schließen ab, sondern durch eine Änderung in `werkstatt`.
 - **Merge-Konflikt auf `cwk/sync`:** Ein eigener Commit auf dem Branch widerspricht `main`. Den Konflikt auf dem Branch per Hand lösen und pushen, danach den Sync erneut starten.
+- **`cwk status`: „Daten nicht lesbar“ mit `compare` und HTTP 404 bei einem privaten Repo:** Der in `state.json` gemerkte Stand von `main` existiert nicht mehr, z. B. weil das Repo gelöscht und neu angelegt wurde. Auf dem Branch `cwk-status` von `platform` in `state.json` unter `checked` den Eintrag des Repos löschen und committen. Der nächste Lauf prüft dann wie beim ersten Mal die letzten 48 Stunden.
 - **„CWK_READ_TOKEN fehlt“:** `cwk sync` ohne Option braucht das Token der Lese-App. Lokal `--private` oder `--repo` verwenden.
 - **Token-Schritt in `sync.yml` rot:** Client-ID oder Schlüssel der App stimmen nicht. Neuen Schlüssel erzeugen und das Secret neu setzen (`platform-setup.md`, Abschnitt 2).
