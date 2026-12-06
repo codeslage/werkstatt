@@ -1,6 +1,6 @@
-# Runbook: CWK ausrollen (Sync)
+# Runbook: CWK ausrollen (Sync) und Übersicht
 
-> Stand: 2026-11-27 · Bezug: `specs/05-projekt-plattform/` (AK-7, AK-8, AK-19, AK-25, AK-27), Plan 05 Schritt 3, ADR 0011, `platform-setup.md`
+> Stand: 2026-12-06 · Bezug: `specs/05-projekt-plattform/` (AK-7, AK-8, AK-19, AK-25, AK-27), Plan 05 Schritt 3, ADR 0011, `platform-setup.md`
 > Wer: in öffentliche Repos `sync.yml` in `platform`, in private Repos der Inhaber lokal
 
 Eine gemergte Änderung am CWK in `werkstatt` ist ein **CWK-Release**: Sie kommt per Sync-PR in die Projekte. `cwk sync` nimmt immer den neuesten Stand von `werkstatt/main`, nicht den Stand des lokalen Checkouts.
@@ -55,7 +55,19 @@ Auf Anforderung, z. B. nach Änderungen an `cwk sync` oder `sync.yml`. Er prüft
 4. Zwei Änderungen ergeben einen PR: Schritte 1 bis 3 wiederholen, ohne die Sync-PRs zu mergen. Der Test verlangt weiter genau einen PR je Repo.
 5. Eigener Commit bleibt: einen Commit auf `cwk/sync` eines Repos pushen, Schritte 1 und 2 wiederholen, dann mit `CWK_OWN_COMMIT=<repo>:<sha>` prüfen.
 
-## 6. Sperrliste geändert
+## 6. Übersicht und Erinnerung (`status.yml`)
+
+`cwk status` läuft jede Nacht in `platform` und schreibt die Übersicht in die Zusammenfassung des Laufs: je Projekt-Repo CWK-Stand, Rückstand, offener Sync-PR und Datum der Sperrliste. Rot wird der Lauf (und damit eine Mail an den Inhaber), wenn
+
+- ein Repo keine `cwk.json` hat,
+- ein öffentliches Projekt-Repo nicht in der Installation von `codeslage-cwk` ist oder ein privates darin ist,
+- der aktuelle `cwk check` gegen `main` eines Repos Abweichungen findet, der Pin nicht in `werkstatt/main` liegt oder der Projektblock von cspell alle Dateien ausnimmt,
+- ein Sync-PR 14 Tage offen ist (danach wöchentlich, Datum in `reminders.json` auf dem Branch `cwk-status`),
+- in einem privaten Repo ein Commit auf `main` ohne PR liegt (außer dem Eintrag von `cwk secrets` in `platform/blocklist-status.json`) oder es 14 Tage hinter dem neuesten Stand liegt, ohne dass ein Sync-PR offen ist.
+
+Ein neues Repo aus `cwk new` meldet seinen ersten Commit einmal als „ohne PR“, wenn es privat ist: erwartet, der nächste Lauf ist wieder grün.
+
+## 7. Sperrliste geändert
 
 Nach jeder Änderung an `.sperrliste` setzt `cwk secrets` das Secret `PUBLIC_BLOCKLIST` in allen Repos neu und trägt das Datum in `platform/blocklist-status.json` ein:
 
@@ -63,7 +75,7 @@ Nach jeder Änderung an `.sperrliste` setzt `cwk secrets` das Secret `PUBLIC_BLO
 pnpm cwk secrets
 ```
 
-## 7. Wenn etwas schiefgeht
+## 8. Wenn etwas schiefgeht
 
 - **„nicht angebunden, cwk.json fehlt“:** Das Repo hat keine `cwk.json`. Anbinden per PR mit `cwk.json` (`neues-projekt.md`) oder archivieren, wenn es nicht mehr gebraucht wird.
 - **„ist die CWK-Quelle, kein Ziel für den Sync“:** `--repo werkstatt` ist nicht vorgesehen.

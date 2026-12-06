@@ -71,10 +71,28 @@ function downgradeErrors(input: CheckInput): string[] {
   return [`cwk.json: Stand ${cwk} ist kein Nachfolger von ${baseCwk} auf dem Basis-Branch (Rückstufung)`];
 }
 
+// Ein Muster, das alle Dateien trifft: Stern, Doppelstern, Doppelstern mit Schrägstrich und Stern, ./ davor.
+const MATCHES_ALL = /^\s*-\s*['"]?(\.\/)?\*{1,2}(\/\*{1,2})?['"]?\s*$/;
+const CSPELL = 'cspell.config.yaml';
+
+/** Der Projektblock darf ergänzen, aber keine Prüfung abschalten (Plan 05, T-21; Review PR #62). */
+function disabledCheckErrors(input: CheckInput): string[] {
+  const text = input.readTarget(CSPELL);
+  if (text === undefined || !input.manifest.files.some((file) => file.target === CSPELL)) return [];
+  const lines = text.split('\n');
+  const start = lines.findIndex((line) => BLOCK_START.test(line));
+  const end = lines.findIndex((line) => BLOCK_END.test(line));
+  const block = start < 0 || end < start ? [] : lines.slice(start + 1, end);
+  return block.some((line) => MATCHES_ALL.test(line))
+    ? [`${CSPELL}: Projektblock schaltet die Rechtschreibprüfung für alle Dateien ab`]
+    : [];
+}
+
 export function checkProject(input: CheckInput): string[] {
   const files = input.manifest.files.filter((file) => file.part === 'rules' || input.config.code);
   return [
     ...files.flatMap((file) => fileErrors(file, input)),
+    ...disabledCheckErrors(input),
     ...pinErrors(input.workflows, input.config.cwk),
     ...downgradeErrors(input),
   ];
