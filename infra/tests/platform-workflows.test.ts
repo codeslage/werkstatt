@@ -54,8 +54,12 @@ describe.each(WORKFLOWS)('platform: %s (T-22)', (name) => {
   it('läuft nach Zeitplan und per Dispatch mit dem Eingang simulate_failure als erstem Schritt', async () => {
     const text = await workflow(name);
     expect(text).toMatch(/^ {2}schedule:\n {4}- cron: '[\d* ]+'$/m);
-    expect(text).toMatch(/workflow_dispatch:\n {4}inputs:\n {6}simulate_failure:\n/);
-    expect(text).toMatch(/steps:\n {6}- name: Absichtlicher Fehlschlag\n {8}if: inputs\.simulate_failure\n/);
+    expect(text).toMatch(
+      /workflow_dispatch:\n {4}inputs:\n {6}simulate_failure:\n {8}description: .+\n {8}type: boolean\n {8}default: false\n/,
+    );
+    expect(text).toMatch(
+      /steps:\n {6}- name: Absichtlicher Fehlschlag\n {8}if: inputs\.simulate_failure\n {8}run: .*&& exit 1\n/,
+    );
   });
 
   it('pinnt jede fremde Action auf einen Commit und nimmt den CWK aus werkstatt/main', async () => {

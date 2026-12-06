@@ -14,7 +14,7 @@ Manuell starten: Actions → „Historien-Scan“ → Run workflow. Mit Haken be
 
 ## 2. Wenn er rot ist
 
-GitHub schickt bei einem fehlgeschlagenen geplanten Lauf eine Mail (AK-27, nachgewiesen am 2026-11-18, Protokoll T-41). Im Log stehen Regel, Datei und Commit; der Treffer selbst ist geschwärzt.
+GitHub schickt bei einem fehlgeschlagenen geplanten Lauf eine Mail (AK-27, nachgewiesen am 2026-11-18, Protokoll T-41). Das Log nennt nur die Zahl der Treffer (`leaks found: N`), keine Details. Regel, Datei und Commit zeigt der lokale Lauf mit `--report <datei>`; daraus nur `RuleID`, `File`, `StartLine` und `Commit` ansehen, nie den Treffer selbst.
 
 1. **Fehlalarm?** Lokal mit demselben Befehl nachvollziehen. Ist der Treffer harmlos (z. B. eine Rollenadresse), die Ausnahme in `.gitleaks.toml` per PR ergänzen, mit Begründung. Betrifft er nur ein Projekt-Repo (z. B. einen Platzhalter in dessen `.env.example`), gibt das Repo ihn selbst per `.gitleaksignore` frei (Fingerprint aus dem Bericht, PR mit Begründung). Das gilt in seiner CI und im zentralen Scan.
 2. **Secret oder Token:** sofort widerrufen bzw. rollen (`docs/runbooks/token-erneuerung.md`), dann `docs/secrets.md` anpassen. Was öffentlich war, gilt als bekannt.
