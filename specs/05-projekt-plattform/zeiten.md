@@ -97,7 +97,7 @@ Methode:
 | Implement PR-4     | Arbeit    | 2026-12-06 12:51 | 2026-12-06 12:55 | 0:04  | Review PR-4b abgewartet und umgesetzt, PR geöffnet                                                                                                                                                                                                                                                              |
 | Implement PR-4     | Arbeit    | 2026-12-07 13:33 | 2026-12-07 13:34 | 0:01  | Start aus dem Lauf abgelesen. T-22: `history.yml` neu gestartet (grün), Infra-Test 9/9                                                                                                                                                                                                                          |
 | Implement PR-4     | Wartezeit | 2026-12-07 13:34 | 2026-12-07 13:35 | 0:01  | Entscheidung des Inhabers zum Kanarien-Test                                                                                                                                                                                                                                                                     |
-| Implement PR-4     | Arbeit    | 2026-12-07 13:35 | 2026-12-07 13:45 | 0:10  | Nachtrag T-22/T-23: Protokoll, Tasks, Plan v4.8, Zeiten, Review, PR                                                                                                                                                                                                                                             |
+| Implement PR-4     | Arbeit    | 2026-12-07 13:35 | 2026-12-07 13:40 | 0:05  | Nachtrag T-22/T-23: Protokoll, Tasks, Plan v4.8, Zeiten, Review, PR                                                                                                                                                                                                                                             |
 
 ## Summen
 
@@ -111,7 +111,7 @@ Methode:
 | Implement PR-1     | 0:39   | 0:12      | 0:51   |
 | Implement PR-2     | 1:36   | 1:03      | 2:39   |
 | Implement PR-3     | 2:23   | 0:02      | 2:25   |
-| Implement PR-4     | 0:51   | 0:01      | 0:52   |
+| Implement PR-4     | 0:46   | 0:01      | 0:47   |
 | Dependabot #67–#71 | 0:17   | 0:33      | 0:50   |
 
 `M #50` ist die Klasse-M-Änderung an der Zeiterfassung, die aus Stufe 1 entstand.
