@@ -71,6 +71,13 @@ describe('cwk CLI', () => {
     expect(noToken.stderr).toContain('CWK_READ_TOKEN fehlt');
   });
 
+  // Vor jedem Zugriff auf Git oder GitHub (T-21): beide App-Tokens sind Pflicht.
+  it('status verlangt die Tokens beider Apps', () => {
+    const result = run(project, ['status'], { CWK_READ_TOKEN: '', CWK_WRITE_TOKEN: '' });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('CWK_READ_TOKEN und CWK_WRITE_TOKEN fehlen');
+  });
+
   it('kennt nur die eigenen Befehle', () => {
     expect(run(project, ['unbekannt']).status).toBe(2);
   });

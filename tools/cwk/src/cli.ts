@@ -1,8 +1,7 @@
 // Einstieg für `cwk` (Plan 05, Unterbefehle). Hier liegen nur die Zugriffe auf Dateien, Git, Umgebung und
-// GitHub; die Logik steckt in check.ts, ci-ok.ts, settings.ts, new.ts, secrets.ts und sync.ts.
+// GitHub; die Logik steckt in check.ts, ci-ok.ts, settings.ts, new.ts, secrets.ts, sync.ts und status.ts.
 
-import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -13,21 +12,12 @@ import { createProject } from './new.ts';
 import { parseConfig, parseManifest, type Visibility } from './schema.ts';
 import { syncSecrets } from './secrets.ts';
 import { checkSettings, CODEOWNERS_PATHS } from './settings.ts';
+import { behindSince, git, isAncestor, latestCwk, manifestAt, readIfExists, showSource, workflows } from './source.ts';
+import { evaluateStatus, parseState, renderOverview } from './status.ts';
+import { collectStatus } from './status-collect.ts';
 import { type SyncScope, syncProjects } from './sync.ts';
 
-const readIfExists = (path: string) => (existsSync(path) ? readFileSync(path, 'utf8') : undefined);
 const visibility = (): Visibility => (process.env.CWK_VISIBILITY === 'public' ? 'public' : 'private');
-
-function git(dir: string, args: string[]) {
-  return spawnSync('git', ['-C', dir, ...args], { encoding: 'utf8' });
-}
-
-/** Kommt der Stand `newer` in werkstatt nach `older`? Exit 1 heißt nein, alles andere ist ein Fehler. */
-function isAncestor(source: string, older: string, newer: string): boolean {
-  const result = git(source, ['merge-base', '--is-ancestor', older, newer]);
-  if (result.status === 0 || result.status === 1) return result.status === 0;
-  throw new Error(`git merge-base in ${source}: ${result.stderr.trim()}`);
-}
 
 /** `cwk` aus cwk.json auf dem Basis-Branch; undefined, wenn es dort noch keine cwk.json gibt. */
 function baseCwk(project: string, baseRef: string | undefined): string | undefined {
@@ -38,14 +28,6 @@ function baseCwk(project: string, baseRef: string | undefined): string | undefin
     throw new Error(`cwk.json auf ${baseRef} nicht lesbar: ${result.stderr.trim()}`);
   }
   return parseConfig(result.stdout, visibility()).cwk;
-}
-
-function workflows(project: string) {
-  const dir = join(project, '.github', 'workflows');
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir)
-    .filter((name) => /\.ya?ml$/.test(name))
-    .map((name) => ({ path: `.github/workflows/${name}`, text: readFileSync(join(dir, name), 'utf8') }));
 }
 
 /** In werkstatt selbst: Manifest gültig, jede Quelle vorhanden. */
@@ -146,25 +128,6 @@ function syncScope(values: { private?: boolean; repo?: string }): SyncScope | st
   return readToken ? { kind: 'public', readToken } : 'CWK_READ_TOKEN fehlt: Token der Lese-App codeslage-cwk-read';
 }
 
-/** Datei aus werkstatt im Stand `sha`, unabhängig vom Arbeitsverzeichnis; undefined, wenn sie dort fehlt. */
-function showSource(source: string, sha: string, path: string): string | undefined {
-  const result = git(source, ['show', `${sha}:${path}`]);
-  if (result.status === 0) return result.stdout;
-  if (/does not exist|exists on disk, but not in/.test(result.stderr)) return undefined;
-  throw new Error(`git show ${sha}:${path}: ${result.stderr.trim()}`);
-}
-
-/** Neuester Stand von werkstatt/main, auch wenn der Checkout auf einem anderen Branch steht. */
-function latestCwk(source: string): string {
-  // Mit voller Historie: Für gestrichene Dateien liest der Sync auch das Manifest früherer Stände (T-48).
-  const shallow = git(source, ['rev-parse', '--is-shallow-repository']).stdout.trim() === 'true';
-  const fetched = git(source, ['fetch', '-q', ...(shallow ? ['--unshallow'] : []), 'origin', 'main']);
-  if (fetched.status !== 0) throw new Error(`git fetch in ${source}: ${fetched.stderr.trim()}`);
-  const sha = git(source, ['rev-parse', 'origin/main']).stdout.trim();
-  if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error(`origin/main in ${source} nicht lesbar`);
-  return sha;
-}
-
 function sync(args: string[]): string[] {
   const { values } = parseArgs({
     args,
@@ -184,15 +147,54 @@ function sync(args: string[]): string[] {
       manifest: parseManifest(manifestText),
       sha,
       readSource: (path) => showSource(source, sha, path),
-      readManifest: (old) => {
-        const text = showSource(source, old, 'cwk/manifest.json');
-        return text === undefined ? undefined : parseManifest(text);
-      },
+      readManifest: (old) => manifestAt(source, old),
     });
     printNotes(result.notes);
     return result.errors;
   } finally {
     // Klone privater Repos sollen nicht im Temp-Ordner liegen bleiben (Review PR-3a, Befund 5).
+    rmSync(workDir, { recursive: true, force: true });
+  }
+}
+
+/** Nächtlich in platform (status.yml): Übersicht schreiben, fällige Erinnerungen festhalten, bei Abweichung rot. */
+function status(args: string[]): string[] {
+  const { values } = parseArgs({
+    args,
+    options: { source: { type: 'string' }, state: { type: 'string' }, overview: { type: 'string' } },
+  });
+  const readToken = process.env.CWK_READ_TOKEN;
+  const writeToken = process.env.CWK_WRITE_TOKEN;
+  if (!readToken || !writeToken) return ['CWK_READ_TOKEN und CWK_WRITE_TOKEN fehlen: Tokens beider Apps'];
+  const source = values.source ?? process.cwd();
+  const statePath = values.state ?? 'state.json';
+  const latest = latestCwk(source);
+  const state = parseState(readIfExists(statePath), statePath);
+  const now = new Date().toISOString();
+  const workDir = mkdtempSync(join(tmpdir(), 'cwk-status-'));
+  try {
+    const repos = collectStatus({
+      run: spawnRun,
+      workDir,
+      now,
+      readToken,
+      writeToken,
+      state,
+      source: {
+        latest,
+        readSource: (sha, path) => showSource(source, sha, path),
+        readManifest: (sha) => manifestAt(source, sha),
+        isAncestor: (older, newer) => isAncestor(source, older, newer),
+        behindSince: (pin) => behindSince(source, pin, latest),
+      },
+    });
+    const result = evaluateStatus({ repos, now, latest });
+    for (const reminder of result.reminders) state.reminders[`${reminder.repo}#${reminder.pr}`] = reminder.date;
+    Object.assign(state.checked, result.checked);
+    writeFileSync(statePath, `${JSON.stringify(state, null, 2)}\n`);
+    writeFileSync(values.overview ?? 'status.md', renderOverview(result));
+    return result.errors;
+  } finally {
     rmSync(workDir, { recursive: true, force: true });
   }
 }
@@ -203,6 +205,7 @@ const COMMANDS: Record<string, (args: string[]) => string[] | Promise<string[]>>
   new: newProject,
   secrets,
   settings,
+  status,
   sync,
 };
 
