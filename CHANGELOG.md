@@ -10,6 +10,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Hinzugefügt
 
+- 2026-12-07 – Phase 1.5, Schritt 4 (Nachtrag T-22, T-23): `history.yml` grün, Mails bestätigt, Nachweis für AK-22 ist der echte Fund in `quiz` (Plan v4.8).
 - 2026-12-06 – Phase 1.5, Schritt 4 (PR-4b, T-22, T-23): `status.yml` und `history.yml` in `platform` (platform#9), Infra-Test `platform-workflows.test.ts`, provozierte Fehler; Ausnahme für Platzhalter-Adressen im Scan ohne Groß-/Kleinschreibung (Fehlalarm in `quiz`).
 - 2026-12-06 – Phase 1.5, Schritt 4 (PR-4a, T-21): `cwk status` mit Übersicht je Repo, Erinnerung an Sync-PRs nach 14 Tagen und wöchentlich, Prüfung von außen, Abgleich der Schreib-App, Ersatzprüfung und Rückstand privater Repos; `cwk check` lehnt einen Projektblock ab, der die Rechtschreibprüfung für alle Dateien abschaltet.
 - 2026-12-05 – Vorhaben 09, Stufen 4 und 5 (Tasks, Analyze): 28 Tasks in 7 Schritten, Soll ≈ 42 h; Analyse ohne offene Lücke; Roadmap-Soll für Phase 2.5 (#100).
@@ -56,6 +57,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Geändert
 
+- 2026-12-13 – Dependabot fasst in Projekt-Repos keine CWK-Dateien mehr an (`exclude-paths` für `ci.yml`, `.github/actions/setup`, `.github/actions/cwk-source` in der Vorlage und allen Projekt-Repos); Updates dafür kommen aus `werkstatt` per Sync; Test `action-pins.test.ts` hält die Pins in `cwk/files/.github/workflows/ci.yml` gleich denen in werkstatt (Change `2026-12-13-dependabot-cwk-dateien`).
 - 2026-11-26 – Phase 2, Nachtrag Stufe 6 (Text-PR): Texte nach der Abnahme korrigiert. Schwerpunkt jetzt KI-Softwareentwicklung, „nachvollziehbar“ statt „offen dokumentiert“, neuer Prototyp-Satz, „mit niedrigen laufenden Kosten“ statt „günstig“. Kennzeichnung „im Aufbau“ entfernt, eigener Link „Case Study lesen →“; Ist von T-10 korrigiert (#77).
 - 2026-11-26 – Abhängigkeits-Updates per Dependabot (Sammeleintrag, Dependabot schreibt keinen Changelog): vitest 5.1.0 → 5.1.1 (#69), cspell 10.5.1 → 10.5.2 (#70), dependency-cruiser 18.7.2 → 18.9.0 (#68), knip 6.45.1 → 6.48.0 (#71), typescript-eslint 8.72.2 → 8.73.0 (#67); geprüft (CI, Release Notes, Lockfile), freigegeben und gemergt vom Inhaber.
 - 2026-11-19 – Zeiterfassung: Wartezeit auf den Inhaber steht in eigenen Zeilen (Spalte „Art“), `zeiten.md` hat Summen für Arbeit, Wartezeit und Gesamt, das Ist ist die Gesamtzeit (Vorlage `zeiten.md` und `retro.md`, `sdd-ablauf.md`, `/sdd-*`-Befehle; Wunsch des Inhabers, #50).
