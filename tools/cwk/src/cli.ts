@@ -1,11 +1,12 @@
 // Einstieg für `cwk` (Plan 05, Unterbefehle). Hier liegen nur die Zugriffe auf Dateien, Git, Umgebung und
-// GitHub; die Logik steckt in check.ts, ci-ok.ts, settings.ts, new.ts, secrets.ts, sync.ts und status.ts.
+// GitHub; die Logik steckt in check.ts, ci-ok.ts, settings.ts, new.ts, secrets.ts, sync.ts, status.ts und collect.ts.
 
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { checkProject } from './check.ts';
+import { collectDocs } from './collect.ts';
 import { evaluateNeeds } from './ci-ok.ts';
 import { spawnRun } from './gh.ts';
 import { createProject } from './new.ts';
@@ -199,9 +200,38 @@ function status(args: string[]): string[] {
   }
 }
 
+/** Portal-Build in platform (portal.yml): Doku aller Repos für die öffentliche oder interne Site einsammeln. */
+function collect(args: string[]): string[] {
+  const { values } = parseArgs({
+    args,
+    options: { visibility: { type: 'string' }, out: { type: 'string' }, source: { type: 'string' } },
+  });
+  const site = values.visibility;
+  if (site !== 'public' && site !== 'internal') return ['--visibility public oder internal angeben'];
+  const readToken = process.env.CWK_READ_TOKEN;
+  if (!readToken) return ['CWK_READ_TOKEN fehlt: Token der Lese-App'];
+  const source = values.source;
+  if (source === undefined) return ['--source <Checkout von werkstatt> angeben'];
+  if (!existsSync(join(source, 'tools/public-scan/src/cli.ts')))
+    return [`--source ${source}: kein Checkout von werkstatt`];
+  const repos = collectDocs({
+    run: spawnRun,
+    readToken,
+    source,
+    workDir: mkdtempSync(join(tmpdir(), 'cwk-collect-')),
+    outDir: values.out ?? 'content',
+    visibility: site,
+    // Der Scan erbt die Umgebung (PUBLIC_BLOCKLIST in der CI) bzw. liest lokal .sperrliste in --source.
+    env: {},
+  });
+  console.log(`cwk collect: ${repos.length} Repos eingesammelt (${repos.join(', ')})`);
+  return [];
+}
+
 const COMMANDS: Record<string, (args: string[]) => string[] | Promise<string[]>> = {
   check,
   'ci-ok': ciOk,
+  collect,
   new: newProject,
   secrets,
   settings,

@@ -5,7 +5,8 @@ import { parseArgs } from 'node:util';
 import { blocklistRule, readBlocklist } from './blocklist.ts';
 
 const REPO_ROOT = join(import.meta.dirname, '..', '..', '..');
-const USAGE = 'Aufruf: cli.ts <dir|git|staged> [Pfad] [--report <Datei>] [--require-blocklist | --secrets-only]';
+const USAGE =
+  'Aufruf: cli.ts <dir|git|staged> [Pfad] [--report <Datei>] [--require-blocklist | --secrets-only] [--ignore-allow]';
 /** Nur die Secret-Regeln von gitleaks, ohne eigene Regeln und Sperrliste: für private Repos (Plan 05 v4.6). */
 const SECRETS_ONLY = '[extend]\nuseDefault = true\n';
 
@@ -37,6 +38,8 @@ function main(): void {
       report: { type: 'string' },
       'require-blocklist': { type: 'boolean', default: false },
       'secrets-only': { type: 'boolean', default: false },
+      // Inline-Ausnahmen (gitleaks:allow) nicht beachten: für fremden Inhalt, der erst durch das Portal öffentlich wird.
+      'ignore-allow': { type: 'boolean', default: false },
     },
   });
   if (values['secrets-only'] && values['require-blocklist']) {
@@ -45,7 +48,8 @@ function main(): void {
   }
   const [mode = '', path = REPO_ROOT] = positionals;
   const report = values.report ? ['--report-format', 'json', '--report-path', values.report] : [];
-  const args = [...gitleaksArgs(mode, path), '--no-banner', '--redact', '--exit-code', '1', ...report];
+  const ignoreAllow = values['ignore-allow'] ? ['--ignore-gitleaks-allow'] : [];
+  const args = [...gitleaksArgs(mode, path), '--no-banner', '--redact', '--exit-code', '1', ...report, ...ignoreAllow];
   const result = spawnSync('gitleaks', args, {
     stdio: 'inherit',
     env: {
