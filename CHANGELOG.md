@@ -57,6 +57,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Geändert
 
+- 2026-12-13 – Abhängigkeits-Updates per Dependabot (Sammeleintrag): `actions/setup-node` 7.1.0 → 7.2.0 in `.github/workflows`, `.github/actions/setup` und der CWK-Quelle `cwk/files/.github/workflows/ci.yml` (#106, ersetzt #108); erster Dependabot-PR für `github-actions`, Nachtrag AK-29 aus 04.
 - 2026-12-13 – Dependabot fasst in Projekt-Repos keine CWK-Dateien mehr an (`exclude-paths` für `ci.yml`, `.github/actions/setup`, `.github/actions/cwk-source` in der Vorlage und allen Projekt-Repos); Updates dafür kommen aus `werkstatt` per Sync; Test `action-pins.test.ts` hält die Pins in `cwk/files/.github/workflows/ci.yml` gleich denen in werkstatt (Change `2026-12-13-dependabot-cwk-dateien`).
 - 2026-11-26 – Phase 2, Nachtrag Stufe 6 (Text-PR): Texte nach der Abnahme korrigiert. Schwerpunkt jetzt KI-Softwareentwicklung, „nachvollziehbar“ statt „offen dokumentiert“, neuer Prototyp-Satz, „mit niedrigen laufenden Kosten“ statt „günstig“. Kennzeichnung „im Aufbau“ entfernt, eigener Link „Case Study lesen →“; Ist von T-10 korrigiert (#77).
 - 2026-11-26 – Abhängigkeits-Updates per Dependabot (Sammeleintrag, Dependabot schreibt keinen Changelog): vitest 5.1.0 → 5.1.1 (#69), cspell 10.5.1 → 10.5.2 (#70), dependency-cruiser 18.7.2 → 18.9.0 (#68), knip 6.45.1 → 6.48.0 (#71), typescript-eslint 8.72.2 → 8.73.0 (#67); geprüft (CI, Release Notes, Lockfile), freigegeben und gemergt vom Inhaber.
