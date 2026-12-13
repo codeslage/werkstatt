@@ -8,10 +8,21 @@ import { parseManifest } from '../src/schema.ts';
 // Pins denen in werkstatt gleichen, die Dependabot pflegt. Ein Update-PR in werkstatt wird sonst hier rot.
 
 const REPO_ROOT = join(import.meta.dirname, '..', '..', '..');
-const USES = /^\s*-?\s*uses:\s*([\w.-]+\/[\w./-]+)@([0-9a-f]{40})/gm;
+const USES = /^\s*-?\s*uses:\s*['"]?([^\s'"#]+)/gm;
+const PINNED = /^([\w.-]+\/[\w./-]+)@([0-9a-f]{40})$/;
+// Lokale Actions und die wiederverwendbaren Workflows von werkstatt (Pin per Sync) haben keinen SHA-Pin.
+const UNPINNED_ALLOWED = /^(\.\/|codeslage\/werkstatt\/.+@CWK_REF$)/;
 
-function pins(text: string): Map<string, string> {
-  return new Map([...text.matchAll(USES)].map((match) => [match[1] ?? '', match[2] ?? '']));
+/** Alle `uses:`-Ziele einer Datei, als Liste, damit doppelte Einträge mit verschiedenen Pins auffallen. */
+function uses(text: string): string[] {
+  return [...text.matchAll(USES)].map((match) => match[1] ?? '');
+}
+
+function pins(text: string): [string, string][] {
+  return uses(text).flatMap((target) => {
+    const match = PINNED.exec(target);
+    return match ? [[match[1] ?? '', match[2] ?? ''] as [string, string]] : [];
+  });
 }
 
 function maintainedPins(): Map<string, Set<string>> {
@@ -38,6 +49,13 @@ const hiddenSources = manifest.files
 describe('Action-Pins in CWK-Quellen unter cwk/files/', () => {
   it('es gibt mindestens eine solche Quelle (sonst ist der Test überflüssig)', () => {
     expect(hiddenSources.length).toBeGreaterThan(0);
+  });
+
+  it.each(hiddenSources.map((source) => [source]))('%s pinnt jede fremde Action per SHA', (source) => {
+    const loose = uses(readFileSync(join(REPO_ROOT, source), 'utf8')).filter(
+      (target) => !PINNED.test(target) && !UNPINNED_ALLOWED.test(target),
+    );
+    expect(loose).toEqual([]);
   });
 
   it.each(hiddenSources.map((source) => [source]))('%s pinnt jede Action wie werkstatt', (source) => {
