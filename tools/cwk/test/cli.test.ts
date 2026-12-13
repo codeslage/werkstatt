@@ -82,3 +82,14 @@ describe('cwk CLI', () => {
     expect(run(project, ['unbekannt']).status).toBe(2);
   });
 });
+
+describe('cwk CLI: collect', () => {
+  it('collect verlangt --visibility public oder internal und das Token der Lese-App', () => {
+    const wrong = run(project, ['collect', '--visibility', 'alle', '--out', 'content'], { CWK_READ_TOKEN: 'x' });
+    expect(wrong.status).toBe(1);
+    expect(wrong.stderr).toContain('--visibility public oder internal');
+    const noToken = run(project, ['collect', '--visibility', 'public', '--out', 'content'], { CWK_READ_TOKEN: '' });
+    expect(noToken.status).toBe(1);
+    expect(noToken.stderr).toContain('CWK_READ_TOKEN fehlt');
+  });
+});
