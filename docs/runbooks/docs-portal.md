@@ -1,6 +1,6 @@
 # Runbook: Docs-Portal
 
-> Stand: 2026-12-13 (Plan 05 Schritt 5, PR-5a: Gerüst und Einsammeln; Veröffentlichung folgt mit PR-5b) · Bezug: ADR 0013, `specs/05-projekt-plattform/plan.md` (Schritt 5), AK-11, AK-14, AK-15
+> Stand: 2026-12-13 (Plan 05 Schritt 5: Gerüst und Einsammeln in PR-5a, Veröffentlichung mit PR-5b) · Bezug: ADR 0013, `specs/05-projekt-plattform/plan.md` (Schritt 5), AK-11, AK-14, AK-15
 
 ## 1. Aufbau
 
@@ -29,7 +29,15 @@ pnpm --filter @codeslage/docs build
 
 `CWK_READ_TOKEN` ist ein Installations-Token der App `codeslage-cwk-read` (kein persönliches Token, siehe `docs/secrets.md`). Ohne dieses Token lässt sich nur der Build mit eigenem Inhalt prüfen: `DOCS_CONTENT_DIR=<Ordner> pnpm --filter @codeslage/docs build`. `--source` ist Pflicht und muss ein Checkout von `werkstatt` sein (von dort kommen die eigene Doku und `public-scan`). Lokal liest der Scan die Sperrliste aus `.sperrliste` in diesem Checkout, in der CI aus `PUBLIC_BLOCKLIST`.
 
-## 3. Bekannte Grenzen
+## 3. Veröffentlichung
+
+- `portal.yml` in `codeslage/platform` läuft jede Nacht um 04:07 UTC und auf Knopfdruck (Actions → Docs-Portal → Run workflow; mit Haken bei `simulate_failure` bricht er absichtlich ab, Test der Fehler-Mail). Schritte: Token der Lese-App, Checkout von `werkstatt/main`, `cwk collect --visibility public` mit `PUBLIC_BLOCKLIST`, Build von `apps/docs`, Upload mit `pnpm run deploy` (`wrangler pages deploy`).
+- Ziel ist das Pages-Projekt `codeslage-docs` mit der Domain `docs.codeslage.de` und dem DNS-Eintrag `docs` (`infra/tofu/live/docs.tf`). Das Projekt heißt mit Präfix, weil die `pages.dev`-Adresse kontoübergreifend eindeutig sein muss.
+- Secrets in `platform`: `CF_PAGES_TOKEN` (`codeslage-pages-platform`, nur Cloudflare Pages Edit) und `CLOUDFLARE_ACCOUNT_ID`, dazu die Lese-App und `PUBLIC_BLOCKLIST` (`docs/secrets.md`).
+- Live-Prüfung auf Anforderung: `pnpm test:infra docs-portal.test.ts` (HTTPS, eine Startseite je veröffentlichtem Repo, `internal` und `cwk-sample-no-code` fehlen).
+- Ein Fund im Scan oder ein anderer Fehler macht den Lauf rot und erzeugt eine Mail. Die zuletzt hochgeladene Fassung bleibt dann online, bis ein Lauf wieder grün ist.
+
+## 4. Bekannte Grenzen
 
 - Relative Links auf andere Markdown-Dateien (`[x](../prozess/release.md)`) zeigen im Portal ins Leere, weil Starlight Seiten ohne `.md` ausliefert. Stand 2026-12-13 betrifft das 20 von 50 Links in der Doku von `werkstatt`.
 - Dateien außerhalb von `docs/` und `specs/` (z. B. `CONSTITUTION.md`) sind nicht im Portal; AK-11 nennt genau diese beiden Ordner.

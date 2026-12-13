@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-// Plan 05, T-22/T-23 (AK-10, AK-16, AK-22, AK-26): die Workflows in codeslage/platform. Jeder läuft nach Zeitplan und per
+// Plan 05, T-22/T-23 (AK-10, AK-16, AK-22, AK-26) und T-28 (AK-11, AK-15): die Workflows in codeslage/platform. Jeder läuft nach Zeitplan und per
 // Dispatch, hat den Eingang simulate_failure als ersten Schritt, pinnt fremde Actions auf einen Commit und nimmt den
 // CWK aus werkstatt/main; der letzte echte Lauf (ohne simulate_failure) ist grün. Läuft auf Anforderung mit
 // GITHUB_TOKEN des Inhabers (gh auth token), weil platform privat ist.
@@ -9,7 +9,7 @@ import { describe, expect, it, vi } from 'vitest';
 vi.setConfig({ testTimeout: 60_000 });
 
 const REPO = 'codeslage/platform';
-const WORKFLOWS = ['sync.yml', 'status.yml', 'history.yml'];
+const WORKFLOWS = ['sync.yml', 'status.yml', 'history.yml', 'portal.yml'];
 const SIMULATE_STEP = 'Absichtlicher Fehlschlag';
 
 async function github(path: string, accept = 'application/vnd.github+json'): Promise<unknown> {
@@ -50,7 +50,7 @@ async function lastRealRun(name: string): Promise<Run | undefined> {
   return undefined;
 }
 
-describe.each(WORKFLOWS)('platform: %s (T-22)', (name) => {
+describe.each(WORKFLOWS)('platform: %s (T-22, T-28)', (name) => {
   it('läuft nach Zeitplan und per Dispatch mit dem Eingang simulate_failure als erstem Schritt', async () => {
     const text = await workflow(name);
     expect(text).toMatch(/^ {2}schedule:\n {4}- cron: '[\d* ]+'$/m);
