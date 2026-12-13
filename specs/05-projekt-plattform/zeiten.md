@@ -103,7 +103,7 @@ Methode:
 | Implement PR-5     | Wartezeit | 2026-12-13 21:05 | 2026-12-13 21:09 | 0:04  | Merge #112 und Secrets durch den Inhaber                                                                                                                                                                                                                                                                        |
 | Implement PR-5     | Arbeit    | 2026-12-13 21:09 | 2026-12-13 21:13 | 0:04  | PR-5b: `docs.tf`, `tofu plan`                                                                                                                                                                                                                                                                                   |
 | Implement PR-5     | Wartezeit | 2026-12-13 21:13 | 2026-12-13 21:26 | 0:13  | Freigabe und `tofu apply` durch den Inhaber                                                                                                                                                                                                                                                                     |
-| Implement PR-5     | Arbeit    | 2026-12-13 21:26 | 2026-12-13 21:33 | 0:07  | `plan` ohne Änderung, `portal.yml`, Infra-Tests, Doku, Review                                                                                                                                                                                                                                                   |
+| Implement PR-5     | Arbeit    | 2026-12-13 21:26 | 2026-12-13 21:38 | 0:12  | `plan` ohne Änderung, `portal.yml`, Infra-Tests, Doku, Review, Probe-Seite, PR                                                                                                                                                                                                                                  |
 
 ## Summen
 
@@ -118,7 +118,7 @@ Methode:
 | Implement PR-2     | 1:36   | 1:03      | 2:39   |
 | Implement PR-3     | 2:23   | 0:02      | 2:25   |
 | Implement PR-4     | 0:46   | 0:01      | 0:47   |
-| Implement PR-5     | 0:27   | 0:17      | 0:44   |
+| Implement PR-5     | 0:32   | 0:17      | 0:49   |
 | Dependabot #67–#71 | 0:17   | 0:33      | 0:50   |
 
 `M #50` ist die Klasse-M-Änderung an der Zeiterfassung, die aus Stufe 1 entstand.

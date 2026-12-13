@@ -21,6 +21,8 @@
 
 Die Secrets stehen auch für Dependabot bereit, damit der Drift-Check bei dessen PRs auf `infra/` (Provider-Updates) laufen kann. Dependabot bekommt dabei nur die Lese-Tokens.
 
+**Abweichung (Plan 05 T-26, Review PR-5b):** `CF_PAGES_TOKEN` in `platform` ist ein Repo-Secret, nicht wie im Plan vorgesehen ein Secret in einem auf `main` beschränkten Environment. Grund: Die Organisation ist im Free-Plan, dort gibt es für private Repos weder Environments noch Rulesets. Folge: Jeder Workflow auf jedem Branch von `platform` bekäme den Token, und „Pages Edit“ gilt für das ganze Konto, also auch für `codeslage-web`. Schreiben in `platform` kann nur der Inhaber: Die Schreib-App ist dort nicht installiert, die Claude GitHub App ist entfernt (P1 c), die Lese-App kann nur lesen. Wechselt die Organisation in einen bezahlten Plan, kommt der Token in ein Environment `production` mit Beschränkung auf `main`.
+
 ## Erweiterung (Plan 05 V3/V4, Plan 06 T-21) – angelegt in T-24 am 2026-11-26, außer dem Upload-Token für `platform`
 
 Die Tokens werden **einmal** erweitert, für beide Vorhaben zusammen: in Plan 06 T-24, das damit auch die Rechte aus Plan 05 V3 mitnimmt (Plan 05 T-26 prüft dann nur noch und legt den Upload-Token für `platform` an). Anlegen und Erweitern macht der Inhaber, Claude leitet an. Die Bezeichnungen unten sind die aus dem Dashboard (Stand T-24).
