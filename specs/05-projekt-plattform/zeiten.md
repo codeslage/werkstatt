@@ -99,7 +99,7 @@ Methode:
 | Implement PR-4     | Wartezeit | 2026-12-07 13:34 | 2026-12-07 13:35 | 0:01  | Entscheidung des Inhabers zum Kanarien-Test                                                                                                                                                                                                                                                                     |
 | Implement PR-4     | Arbeit    | 2026-12-07 13:35 | 2026-12-07 13:40 | 0:05  | Nachtrag T-22/T-23: Protokoll, Tasks, Plan v4.8, Zeiten, Review, PR                                                                                                                                                                                                                                             |
 | Implement PR-5     | Arbeit    | 2026-12-13 20:49 | 2026-12-13 20:56 | 0:07  | Schritt 5 übernommen, PR-5a: T-24 `apps/docs` und T-25 `cwk collect` (Tests zuerst), Probe mit echter Doku, Doku                                                                                                                                                                                                |
-| Implement PR-5     | Arbeit    | 2026-12-13 20:56 | 2026-12-13 21:03 | 0:07  | Review PR-5a abgewartet und umgesetzt (Tests zuerst), Doku, PR                                                                                                                                                                                                                                                  |
+| Implement PR-5     | Arbeit    | 2026-12-13 20:56 | 2026-12-13 21:05 | 0:09  | Review und Nachreview PR-5a umgesetzt (Tests zuerst), Doku, PR                                                                                                                                                                                                                                                  |
 
 ## Summen
 
@@ -114,7 +114,7 @@ Methode:
 | Implement PR-2     | 1:36   | 1:03      | 2:39   |
 | Implement PR-3     | 2:23   | 0:02      | 2:25   |
 | Implement PR-4     | 0:46   | 0:01      | 0:47   |
-| Implement PR-5     | 0:14   | 0:00      | 0:14   |
+| Implement PR-5     | 0:16   | 0:00      | 0:16   |
 | Dependabot #67–#71 | 0:17   | 0:33      | 0:50   |
 
 `M #50` ist die Klasse-M-Änderung an der Zeiterfassung, die aus Stufe 1 entstand.

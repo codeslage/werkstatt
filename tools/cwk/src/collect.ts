@@ -2,7 +2,8 @@
 // (apps/docs). Welche Site ein Repo bekommt, steht in `docs` seiner cwk.json; ohne Festlegung ist die Doku privater
 // Repos intern. Vor der öffentlichen Site läuft der Öffentlich-Scan mit Pflicht-Sperrliste; ein Fund bricht ab.
 
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { must, ORG, type Run } from './gh.ts';
 import { parseConfig, type Visibility } from './schema.ts';
@@ -103,14 +104,18 @@ function writeIndex(deps: CollectDocsDeps, repos: string[]) {
  * aus, das Portal veröffentlicht sie aber (Review PR-5a, Befund 1). Inline-Ausnahmen zählen nicht (Befund 2).
  */
 function scan(deps: CollectDocsDeps) {
-  const scanDir = join(deps.workDir, 'scan');
-  mkdirSync(scanDir, { recursive: true });
-  markdownFiles(deps.outDir).forEach((file, index) => {
-    writeFileSync(join(scanDir, `page-${index}.md`), readFileSync(file));
-  });
-  const cli = join(deps.source, 'tools/public-scan/src/cli.ts');
-  const args = [cli, 'dir', scanDir, '--require-blocklist', '--ignore-allow'];
-  if (deps.run('node', args, { env: deps.env }).status === 0) return;
+  // Eigener Ordner, nicht in workDir: dort liegen die Klone, ein Repo könnte `scan` heißen (Nachreview PR-5a).
+  const scanDir = mkdtempSync(join(tmpdir(), 'cwk-scan-'));
+  try {
+    markdownFiles(deps.outDir).forEach((file, index) => {
+      writeFileSync(join(scanDir, `page-${index}.md`), readFileSync(file));
+    });
+    const cli = join(deps.source, 'tools/public-scan/src/cli.ts');
+    const args = [cli, 'dir', scanDir, '--require-blocklist', '--ignore-allow'];
+    if (deps.run('node', args, { env: deps.env }).status === 0) return;
+  } finally {
+    rmSync(scanDir, { recursive: true, force: true });
+  }
   // Kein Fund-Inhalt in der Meldung: Details stehen nur im Bericht von gitleaks (Sperrliste, Artikel VII).
   throw new Error('Öffentlich-Scan: Fund im gesammelten Inhalt, nichts wird veröffentlicht');
 }

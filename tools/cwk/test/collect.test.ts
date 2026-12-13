@@ -183,8 +183,10 @@ describe('cwk collect: Öffentlich-Scan vor der Veröffentlichung (AK-15)', () =
     const { deps, lines } = setup('public');
     collectDocs(deps);
     const cli = join(deps.source, 'tools/public-scan/src/cli.ts');
-    const scanDir = join(deps.workDir, 'scan');
-    expect(lines()).toContain(`node ${cli} dir ${scanDir} --require-blocklist --ignore-allow`);
+    const scan = lines().find((entry) => entry.startsWith(`node ${cli} dir `)) ?? '';
+    expect(scan).toMatch(/ dir \S+ --require-blocklist --ignore-allow$/);
+    // Nachreview PR-5a, Befund 1: nicht im Ordner der Klone, damit kein Repo `scan` im Scan landet.
+    expect(scan.split(' ')[3]?.startsWith(deps.workDir)).toBe(false);
   });
 
   it('scannt die interne Site nicht gegen die Sperrliste', () => {
