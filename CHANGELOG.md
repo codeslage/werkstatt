@@ -10,6 +10,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Hinzugefügt
 
+- 2026-12-07 – Phase 1.5, Schritt 4 (Nachtrag T-22, T-23): `history.yml` grün, Mails bestätigt, Nachweis für AK-22 ist der echte Fund in `quiz` (Plan v4.8).
 - 2026-12-06 – Phase 1.5, Schritt 4 (PR-4b, T-22, T-23): `status.yml` und `history.yml` in `platform` (platform#9), Infra-Test `platform-workflows.test.ts`, provozierte Fehler; Ausnahme für Platzhalter-Adressen im Scan ohne Groß-/Kleinschreibung (Fehlalarm in `quiz`).
 - 2026-12-06 – Phase 1.5, Schritt 4 (PR-4a, T-21): `cwk status` mit Übersicht je Repo, Erinnerung an Sync-PRs nach 14 Tagen und wöchentlich, Prüfung von außen, Abgleich der Schreib-App, Ersatzprüfung und Rückstand privater Repos; `cwk check` lehnt einen Projektblock ab, der die Rechtschreibprüfung für alle Dateien abschaltet.
 - 2026-12-05 – Vorhaben 09, Stufen 4 und 5 (Tasks, Analyze): 28 Tasks in 7 Schritten, Soll ≈ 42 h; Analyse ohne offene Lücke; Roadmap-Soll für Phase 2.5 (#100).
