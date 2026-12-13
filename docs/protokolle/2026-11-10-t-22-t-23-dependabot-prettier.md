@@ -41,3 +41,7 @@
 ## Nachtrag 2026-11-18
 
 20. **`github-actions`:** Dependabot-Läufe „github_actions in /., /.github/actions/*“ am 2026-11-10, 2026-11-12 und 2026-11-17 erfolgreich, jeweils ohne Update-PR (alle Actions aktuell). Das ist der in Schritt 17 genannte „beobachtete Lauf ohne Updates“. PR #15 ist geschlossen. `docker` folgt mit T-27, `opentofu` ist in T-37 belegt. T-22 ✅.
+
+## Nachtrag 2026-12-13
+
+21. **`github-actions`, erster Update-PR:** #106 (`actions/setup-node` 7.1.0 → 7.2.0), von Dependabot am 2026-12-11 geöffnet. Dependabot hat das Update auf zwei PRs je Verzeichnis verteilt (#106 für `/`, #108 für `/.github/actions/setup`). Nach dem Change `2026-12-13-dependabot-cwk-dateien` verlangt `action-pins.test.ts` einen einheitlichen Pin, auch in der CWK-Quelle `cwk/files/.github/workflows/ci.yml`. Deshalb wurde #108 in #106 zusammengeführt und die Quelle mitgezogen. Review: `specs/04-fundament/reviews/dependabot-106.md`. Damit ist AK-29 für `github-actions` mit einem echten Update-PR belegt. `docker` und `docker-compose` bleiben offen; für `docker-compose` liegt #94 (postgres) vor.
