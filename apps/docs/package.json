@@ -4,12 +4,14 @@
   "type": "module",
   "scripts": {
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
-    "typecheck": "ASTRO_TELEMETRY_DISABLED=1 astro check"
+    "typecheck": "ASTRO_TELEMETRY_DISABLED=1 astro check",
+    "deploy": "wrangler pages deploy dist --project-name=codeslage-docs --branch=main"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@codeslage/config": "workspace:*",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "wrangler": "4.168.0"
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.3",
