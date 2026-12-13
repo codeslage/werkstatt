@@ -71,7 +71,6 @@ describe('cwk CLI', () => {
     expect(noToken.stderr).toContain('CWK_READ_TOKEN fehlt');
   });
 
-  // Vor jedem Zugriff auf Git oder GitHub (T-21): beide App-Tokens sind Pflicht.
   it('status verlangt die Tokens beider Apps', () => {
     const result = run(project, ['status'], { CWK_READ_TOKEN: '', CWK_WRITE_TOKEN: '' });
     expect(result.status).toBe(1);
@@ -92,4 +91,17 @@ describe('cwk CLI: collect', () => {
     expect(noToken.status).toBe(1);
     expect(noToken.stderr).toContain('CWK_READ_TOKEN fehlt');
   });
+
+  // Review PR-5a, Befund 7: ohne --source keine stille Annahme, das aktuelle Verzeichnis sei werkstatt.
+  it('collect verlangt --source mit tools/public-scan', () => {
+    const noSource = run(project, ['collect', '--visibility', 'public', '--out', 'content'], { CWK_READ_TOKEN: 'x' });
+    expect(noSource.stderr).toContain('--source');
+    const wrong = run(project, ['collect', '--visibility', 'public', '--out', 'content', '--source', project], {
+      CWK_READ_TOKEN: 'x',
+    });
+    expect(wrong.status).toBe(1);
+    expect(wrong.stderr).toContain('kein Checkout von werkstatt');
+  });
+
+  // Vor jedem Zugriff auf Git oder GitHub (T-21): beide App-Tokens sind Pflicht.
 });

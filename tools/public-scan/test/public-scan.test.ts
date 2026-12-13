@@ -33,6 +33,15 @@ function scanText(content: string, options: string[] = []): ScanResult {
   return { exitCode: result.status, ruleIds: findings.map((f: { RuleID: string }) => f.RuleID) };
 }
 
+// Plan 05, Review PR-5a, Befund 2: Für das Docs-Portal zählen Inline-Ausnahmen im eingesammelten Inhalt nicht.
+describe('public-scan --ignore-allow', () => {
+  it('meldet den Begriff trotz gitleaks:allow', () => {
+    const line = `${violations.blockTerm} # gitleaks:allow`;
+    expect(scanText(line).exitCode).toBe(0);
+    expect(scanText(line, ['--ignore-allow']).ruleIds).toContain('codeslage-blocklist');
+  });
+});
+
 describe('public-scan meldet Verstöße (AK-2, AK-24)', () => {
   it.each(Object.entries(violations))('%s', (_name, content) => {
     const result = scanText(content);

@@ -18,6 +18,7 @@ const REPOS = [
   line('notes', 'private'),
   line('freigegeben', 'private'),
   line('internal', 'private'),
+  line('ohne', 'private'),
 ].join('\n');
 
 const cwk = (extra = '') => `{ "cwk": "${PIN}"${extra} }\n`;
@@ -32,6 +33,7 @@ const FILES: Record<string, Record<string, string>> = {
   notes: { 'cwk.json': cwk(), 'docs/plan.md': '# Plan\n\nIntern.\n' },
   freigegeben: { 'cwk.json': cwk(', "docs": "public"'), 'docs/info.md': '# Info\n\nÖffentlich.\n' },
   internal: { 'cwk.json': cwk(', "docs": "none"'), 'docs/geheim.md': '# Geheim\n\nNie im Portal.\n' },
+  ohne: { 'docs/lose.md': '# Lose\n\nNicht angebunden.\n' },
 };
 
 function write(dir: string, files: Record<string, string>) {
@@ -84,6 +86,7 @@ describe('cwk collect: welche Doku auf welche Site kommt (AK-11, AK-14)', () => 
     const { deps } = setup('public');
     expect(collectDocs(deps)).toEqual(['werkstatt', 'freigegeben', 'quiz']);
     expect(tree(deps.outDir)).toEqual([
+      '.cwk-collect',
       'freigegeben/docs/info.md',
       'freigegeben/index.md',
       'index.md',
@@ -97,9 +100,15 @@ describe('cwk collect: welche Doku auf welche Site kommt (AK-11, AK-14)', () => 
 
   it('intern: zusätzlich private Repos ohne Festlegung, nie ein Repo mit docs none', () => {
     const { deps } = setup('internal');
-    expect(collectDocs(deps)).toEqual(['werkstatt', 'freigegeben', 'notes', 'quiz']);
+    expect(collectDocs(deps)).toEqual(['werkstatt', 'freigegeben', 'notes', 'ohne', 'quiz']);
     expect(existsSync(join(deps.outDir, 'notes/docs/plan.md'))).toBe(true);
     expect(existsSync(join(deps.outDir, 'internal'))).toBe(false);
+  });
+
+  // Review PR-5a, Befund 5: privates Repo ohne cwk.json ist intern (AK-14).
+  it('nimmt ein privates Repo ohne cwk.json nur auf die interne Site', () => {
+    expect(collectDocs(setup('public').deps)).not.toContain('ohne');
+    expect(collectDocs(setup('internal').deps)).toContain('ohne');
   });
 
   it('liest alle Repos mit dem Token der Lese-App und löscht die Klone danach', () => {
@@ -120,9 +129,48 @@ describe('cwk collect: welche Doku auf welche Site kommt (AK-11, AK-14)', () => 
   });
 });
 
+// Review PR-5a, Befunde 3 und 4: kein nicht gescannter Rest, kein Löschen fremder Ordner.
+describe('cwk collect: Ausgabeordner', () => {
+  it('löscht den Ausgabeordner, wenn ein Repo nicht lesbar ist', () => {
+    const { deps } = setup('public', [['gh repo clone codeslage/quiz', { status: 1, stderr: 'kaputt' }]]);
+    expect(() => collectDocs(deps)).toThrow('kaputt');
+    expect(existsSync(deps.outDir)).toBe(false);
+  });
+
+  it('löscht keinen Ordner, den cwk collect nicht angelegt hat', () => {
+    const { deps } = setup('public');
+    write(deps.outDir, { 'eigenes.md': 'bleibt\n' });
+    expect(() => collectDocs(deps)).toThrow('nicht von cwk collect angelegt');
+    expect(readFileSync(join(deps.outDir, 'eigenes.md'), 'utf8')).toBe('bleibt\n');
+  });
+
+  it('lehnt den Checkout von werkstatt oder einen Ordner darüber als Ziel ab', () => {
+    const { deps } = setup('public');
+    for (const outDir of [deps.source, temp]) {
+      expect(() => collectDocs({ ...deps, outDir })).toThrow('darf nicht --source sein oder enthalten');
+    }
+    expect(existsSync(join(deps.source, 'README.md'))).toBe(true);
+  });
+
+  it('überschreibt einen früheren Lauf', () => {
+    const { deps } = setup('public');
+    collectDocs(deps);
+    expect(collectDocs(deps)).toContain('quiz');
+  });
+});
+
 describe('cwk collect: Seiten (T-25)', () => {
   it('nimmt den Titel aus der ersten Überschrift und entfernt sie aus dem Text', () => {
     expect(toPage('# Betrieb: „heute“\n\nText.\n', 'betrieb')).toBe('---\ntitle: "Betrieb: „heute“"\n---\n\nText.\n');
+  });
+
+  // Review PR-5a, Befund 6: Kommentar im Codeblock ist keine Überschrift; Frontmatter auch mit CRLF.
+  it('übergeht Zeilen in Codeblöcken und versteht CRLF', () => {
+    const text = 'Text.\n\n```sh\n# install\npnpm i\n```\n';
+    expect(toPage(text, 'seite')).toBe(`---\ntitle: "seite"\n---\n${text}`);
+    expect(toPage('---\r\nlayout: x\r\n---\r\n# Titel\r\nText.\r\n', 'seite')).toBe(
+      '---\ntitle: "Titel"\n---\nText.\n',
+    );
   });
 
   it('nimmt ohne Überschrift den Dateinamen und ersetzt eine vorhandene Frontmatter', () => {
@@ -131,12 +179,12 @@ describe('cwk collect: Seiten (T-25)', () => {
 });
 
 describe('cwk collect: Öffentlich-Scan vor der Veröffentlichung (AK-15)', () => {
-  it('scannt den gesammelten Inhalt der öffentlichen Site mit Pflicht-Sperrliste', () => {
+  it('scannt eine flache Kopie des gesammelten Inhalts mit Pflicht-Sperrliste, ohne Inline-Ausnahmen', () => {
     const { deps, lines } = setup('public');
     collectDocs(deps);
-    expect(lines()).toContain(
-      `node ${join(deps.source, 'tools/public-scan/src/cli.ts')} dir ${deps.outDir} --require-blocklist`,
-    );
+    const cli = join(deps.source, 'tools/public-scan/src/cli.ts');
+    const scanDir = join(deps.workDir, 'scan');
+    expect(lines()).toContain(`node ${cli} dir ${scanDir} --require-blocklist --ignore-allow`);
   });
 
   it('scannt die interne Site nicht gegen die Sperrliste', () => {
@@ -144,7 +192,9 @@ describe('cwk collect: Öffentlich-Scan vor der Veröffentlichung (AK-15)', () =
     collectDocs(deps);
     expect(lines().some((entry) => entry.includes('public-scan'))).toBe(false);
   });
+});
 
+describe('cwk collect: echter Öffentlich-Scan mit erfundenem Begriff (AK-15)', () => {
   // Echter Scan mit einem nur für diesen Test erfundenen Begriff, nicht mit der Sperrliste.
   const realScan = (call: { line: string; env?: Record<string, string> }) => {
     const [cmd = '', ...args] = call.line.split(' ');
@@ -161,6 +211,22 @@ describe('cwk collect: Öffentlich-Scan vor der Veröffentlichung (AK-15)', () =
     const deps = withRealScan();
     expect(collectDocs(deps)).toContain('quiz');
     expect(existsSync(join(deps.outDir, 'quiz/docs/regeln.md'))).toBe(true);
+  });
+
+  // Review PR-5a, Befunde 1 und 2: Pfade, die gitleaks sonst auslässt, und Inline-Ausnahmen gelten nicht.
+  it.each([
+    ['docs/vendor/bundle/a.md', 'canary-probe-term'],
+    ['docs/x/node_modules/b.md', 'canary-probe-term'],
+    ['docs/c.md', 'canary-probe-term # gitleaks:allow'],
+  ])('findet den Begriff auch in %s', (path, line) => {
+    const deps = withRealScan();
+    FILES.quiz = { ...FILES.quiz, [path]: `# Probe\n\n${line}\n` };
+    try {
+      expect(() => collectDocs(deps)).toThrow('Öffentlich-Scan: Fund');
+      expect(existsSync(deps.outDir)).toBe(false);
+    } finally {
+      delete FILES.quiz?.[path];
+    }
   });
 
   it('bricht bei einem Kanarienbegriff ab und lässt keinen Inhalt zurück', () => {

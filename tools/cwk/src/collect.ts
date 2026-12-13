@@ -3,7 +3,7 @@
 // Repos intern. Vor der öffentlichen Site läuft der Öffentlich-Scan mit Pflicht-Sperrliste; ein Fund bricht ab.
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join, relative } from 'node:path';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { must, ORG, type Run } from './gh.ts';
 import { parseConfig, type Visibility } from './schema.ts';
 import { installationRepos, isProjectRepo } from './sync-targets.ts';
@@ -24,13 +24,24 @@ export interface CollectDocsDeps {
 const DOC_DIRS = ['docs', 'specs'];
 const SOURCE = 'werkstatt';
 
+/** Erste Überschrift `# …` außerhalb von Codeblöcken, als Index der Zeile. */
+function headingLine(lines: string[]): number {
+  let fenced = false;
+  for (const [index, line] of lines.entries()) {
+    if (line.startsWith('```') || line.startsWith('~~~')) fenced = !fenced;
+    else if (!fenced && line.startsWith('# ')) return index;
+  }
+  return -1;
+}
+
 /** Titel aus der ersten Überschrift (sonst Dateiname); eine vorhandene Frontmatter wird ersetzt. */
 export function toPage(text: string, fallbackTitle: string): string {
-  const body = text.replace(/^---\n[\s\S]*?\n---\n/, '');
-  const heading = /^# (.+)\n?/m.exec(body);
-  const title = heading?.[1]?.trim() ?? fallbackTitle;
-  const rest = heading === null ? body : body.replace(heading[0], '');
-  return `---\ntitle: ${JSON.stringify(title)}\n---\n${rest}`;
+  const body = text.replaceAll('\r\n', '\n').replace(/^---\n[\s\S]*?\n---\n/, '');
+  const lines = body.split('\n');
+  const index = headingLine(lines);
+  const title = index === -1 ? fallbackTitle : (lines[index] ?? '').slice(2).trim();
+  if (index !== -1) lines.splice(index, 1);
+  return `---\ntitle: ${JSON.stringify(title)}\n---\n${lines.join('\n')}`;
 }
 
 function markdownFiles(dir: string): string[] {
@@ -87,24 +98,53 @@ function writeIndex(deps: CollectDocsDeps, repos: string[]) {
   writePage(join(deps.outDir, 'index.md'), `---\ntitle: "codeslage Doku"\n---\n\nDoku aus diesen Repos:\n\n${links}\n`);
 }
 
+/**
+ * Scannt eine flache Kopie aller Seiten: gitleaks lässt Pfade wie `node_modules` oder `vendor/bundle` von sich aus
+ * aus, das Portal veröffentlicht sie aber (Review PR-5a, Befund 1). Inline-Ausnahmen zählen nicht (Befund 2).
+ */
 function scan(deps: CollectDocsDeps) {
+  const scanDir = join(deps.workDir, 'scan');
+  mkdirSync(scanDir, { recursive: true });
+  markdownFiles(deps.outDir).forEach((file, index) => {
+    writeFileSync(join(scanDir, `page-${index}.md`), readFileSync(file));
+  });
   const cli = join(deps.source, 'tools/public-scan/src/cli.ts');
-  const result = deps.run('node', [cli, 'dir', deps.outDir, '--require-blocklist'], { env: deps.env });
-  if (result.status === 0) return;
-  rmSync(deps.outDir, { recursive: true, force: true });
+  const args = [cli, 'dir', scanDir, '--require-blocklist', '--ignore-allow'];
+  if (deps.run('node', args, { env: deps.env }).status === 0) return;
   // Kein Fund-Inhalt in der Meldung: Details stehen nur im Bericht von gitleaks (Sperrliste, Artikel VII).
   throw new Error('Öffentlich-Scan: Fund im gesammelten Inhalt, nichts wird veröffentlicht');
 }
 
+/** Datei, an der collect einen früheren eigenen Lauf erkennt; nur solche Ordner werden geleert (Befund 4). */
+const MARKER = '.cwk-collect';
+
+function prepareOut(deps: CollectDocsDeps) {
+  const out = resolve(deps.outDir);
+  const source = resolve(deps.source);
+  if (out === source || source.startsWith(out + sep)) {
+    throw new Error(`--out ${deps.outDir} darf nicht --source sein oder enthalten`);
+  }
+  if (existsSync(out) && readdirSync(out).length > 0 && !existsSync(join(out, MARKER))) {
+    throw new Error(`--out ${deps.outDir} ist nicht leer und nicht von cwk collect angelegt`);
+  }
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  writeFileSync(join(out, MARKER), '');
+}
+
 /** Sammelt die Doku ein und gibt die Namen der eingesammelten Repos zurück, werkstatt zuerst. */
 export function collectDocs(deps: CollectDocsDeps): string[] {
-  rmSync(deps.outDir, { recursive: true, force: true });
+  prepareOut(deps);
   try {
     copyRepo(deps, SOURCE, deps.source);
     const repos = [SOURCE, ...cloneRepos(deps)];
     writeIndex(deps, repos);
     if (deps.visibility === 'public') scan(deps);
     return repos;
+  } catch (error) {
+    // Kein nicht gescannter oder halber Inhalt bleibt liegen (Review PR-5a, Befund 3).
+    rmSync(deps.outDir, { recursive: true, force: true });
+    throw error;
   } finally {
     rmSync(deps.workDir, { recursive: true, force: true });
   }

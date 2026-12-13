@@ -16,16 +16,18 @@
 | fehlt, Repo öffentlich | ja (Standard `public`)            | ja           |
 | fehlt, Repo privat     | nein (Standard `internal`, AK-14) | ja           |
 
-- Für die öffentliche Site läuft nach dem Einsammeln der Öffentlich-Scan (`tools/public-scan`, Modus `dir`, Sperrliste Pflicht). Ein Fund bricht ab und löscht den gesammelten Inhalt, damit nichts davon hochgeladen werden kann (AK-15). Die Meldung nennt keinen Inhalt; Details zeigt nur ein lokaler Lauf mit `--report`.
+- Für die öffentliche Site läuft nach dem Einsammeln der Öffentlich-Scan (`tools/public-scan`, Modus `dir`, Sperrliste Pflicht). Er prüft eine flache Kopie aller Seiten, weil gitleaks Pfade wie `node_modules` oder `vendor/bundle` von sich aus auslässt, das Portal sie aber veröffentlichen würde. Inline-Ausnahmen (`gitleaks:allow`) im eingesammelten Inhalt zählen nicht (`--ignore-allow`). Ein Fund bricht ab (AK-15). Die Meldung nennt keinen Inhalt; Details zeigt nur ein lokaler Lauf von `public-scan` mit `--report`.
+- Bricht `cwk collect` ab, egal warum (Fund, nicht lesbares Repo, ungültige `cwk.json`), löscht es den Ausgabeordner. So bleibt kein halber oder nicht gescannter Inhalt zum Hochladen liegen.
+- `--out` leert `cwk collect` nur, wenn der Ordner leer ist oder von einem früheren Lauf stammt (Datei `.cwk-collect`). Der Checkout von `werkstatt` oder ein Ordner darüber ist als Ziel nicht erlaubt.
 
 ## 2. Lokal bauen
 
 ```bash
-CWK_READ_TOKEN=<Token der Lese-App> pnpm cwk collect --visibility public --out apps/docs/content
+CWK_READ_TOKEN=<Token der Lese-App> pnpm cwk collect --visibility public --source . --out apps/docs/content
 pnpm --filter @codeslage/docs build
 ```
 
-`CWK_READ_TOKEN` ist ein Installations-Token der App `codeslage-cwk-read` (kein persönliches Token, siehe `docs/secrets.md`). Ohne dieses Token lässt sich nur der Build mit eigenem Inhalt prüfen: `DOCS_CONTENT_DIR=<Ordner> pnpm --filter @codeslage/docs build`. Den lokalen Scan liest `public-scan` aus `.sperrliste` im Checkout von `werkstatt` (`--source`, Standard: aktuelles Verzeichnis).
+`CWK_READ_TOKEN` ist ein Installations-Token der App `codeslage-cwk-read` (kein persönliches Token, siehe `docs/secrets.md`). Ohne dieses Token lässt sich nur der Build mit eigenem Inhalt prüfen: `DOCS_CONTENT_DIR=<Ordner> pnpm --filter @codeslage/docs build`. `--source` ist Pflicht und muss ein Checkout von `werkstatt` sein (von dort kommen die eigene Doku und `public-scan`). Lokal liest der Scan die Sperrliste aus `.sperrliste` in diesem Checkout, in der CI aus `PUBLIC_BLOCKLIST`.
 
 ## 3. Bekannte Grenzen
 

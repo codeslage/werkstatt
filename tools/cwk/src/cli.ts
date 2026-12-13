@@ -210,10 +210,14 @@ function collect(args: string[]): string[] {
   if (site !== 'public' && site !== 'internal') return ['--visibility public oder internal angeben'];
   const readToken = process.env.CWK_READ_TOKEN;
   if (!readToken) return ['CWK_READ_TOKEN fehlt: Token der Lese-App'];
+  const source = values.source;
+  if (source === undefined) return ['--source <Checkout von werkstatt> angeben'];
+  if (!existsSync(join(source, 'tools/public-scan/src/cli.ts')))
+    return [`--source ${source}: kein Checkout von werkstatt`];
   const repos = collectDocs({
     run: spawnRun,
     readToken,
-    source: values.source ?? process.cwd(),
+    source,
     workDir: mkdtempSync(join(tmpdir(), 'cwk-collect-')),
     outDir: values.out ?? 'content',
     visibility: site,
