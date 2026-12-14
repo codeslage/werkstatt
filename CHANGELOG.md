@@ -10,6 +10,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Hinzugefügt
 
+- 2026-12-14 – Phase 1.5, Schritt 5 (Nachtrag, T-26, T-28, T-29): `docs.codeslage.de` live, nächtlich aus `portal.yml` in `platform`; Infra-Test grün, Fehler-Mail bestätigt.
 - 2026-12-13 – Phase 1.5, Schritt 5 (PR-5b, T-26, T-27): Pages-Projekt und Domain `docs.codeslage.de` per Tofu, Upload-Token in `platform`, `wrangler` für `apps/docs`, Infra-Test `docs-portal.test.ts`.
 - 2026-12-13 – Phase 1.5, Schritt 5 (PR-5a, T-24, T-25): Docs-Portal `apps/docs` (Starlight) und `cwk collect` mit Öffentlich-Scan vor der Veröffentlichung; Runbook `docs-portal.md`.
 - 2026-12-07 – Phase 1.5, Schritt 4 (Nachtrag T-22, T-23): `history.yml` grün, Mails bestätigt, Nachweis für AK-22 ist der echte Fund in `quiz` (Plan v4.8).
