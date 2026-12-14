@@ -1,6 +1,6 @@
 # Runbook: Cloudflare-Tokens erneuern
 
-> Stand: 2026-12-13 (Upload-Token des Docs-Portals, Plan 05 T-26); 2026-11-26 (Deploy-Token und Erweiterung der Rechte vorgemerkt) · Bezug: `docs/secrets.md` (Register, AK-14), `docs/runbooks/tofu-state.md`, Constitution VI und VII
+> Stand: 2026-12-14 (`codeslage-pages-platform` ist ein User API Token); 2026-12-13 (Upload-Token des Docs-Portals, Plan 05 T-26); 2026-11-26 (Deploy-Token und Erweiterung der Rechte vorgemerkt) · Bezug: `docs/secrets.md` (Register, AK-14), `docs/runbooks/tofu-state.md`, Constitution VI und VII
 > Nächster Termin: **alle Cloudflare-Tokens laufen am 2027-05-12 ab.** Erneuern spätestens zwei Wochen vorher.
 
 ## 1. Welche Tokens, was hängt daran
@@ -12,13 +12,13 @@
 | `codeslage-tofu-ro`                        | Account API Token    | Token-Wert → GitHub Secret `CF_API_TOKEN_RO`                                                                     | Drift-Check                                                                                                                   |
 | `codeslage-tofu-state-ro`                  | Account API Token R2 | Access Key ID / Secret Access Key → GitHub Secrets `R2_STATE_RO_ACCESS_KEY_ID` / `R2_STATE_RO_SECRET_ACCESS_KEY` | Drift-Check                                                                                                                   |
 | `codeslage-pages-deploy` (ab Plan 06 T-24) | Account API Token    | Token-Wert → Secret `CF_PAGES_TOKEN` nur im GitHub-Environment `production`                                      | Deploy der Webseite (`deploy-web.yml`)                                                                                        |
-| `codeslage-pages-platform` (Plan 05 T-26)  | Account API Token    | Token-Wert → Repo-Secret `CF_PAGES_TOKEN` in `codeslage/platform`                                                | Upload des Docs-Portals (`portal.yml`); läuft er ab, bleibt das Portal auf dem letzten Stand und der nächtliche Lauf wird rot |
+| `codeslage-pages-platform` (Plan 05 T-26)  | User API Token       | Token-Wert → Repo-Secret `CF_PAGES_TOKEN` in `codeslage/platform`                                                | Upload des Docs-Portals (`portal.yml`); läuft er ab, bleibt das Portal auf dem letzten Stand und der nächtliche Lauf wird rot |
 
 GitHub Secrets gibt es jeweils zweimal: für Actions und für Dependabot. Alle Werte stehen zusätzlich im Passwortmanager des Inhabers.
 
 Ein R2-Token zeigt beim Anlegen oder Rollen **drei** Werte: Token value, Access Key ID, Secret Access Key. OpenTofu braucht nur die beiden letzten. Der Token value gehört in **keine** Zeile der `.env`.
 
-`codeslage-pages-platform` setzen mit `gh secret set CF_PAGES_TOKEN --repo codeslage/platform`; `portal.yml` zeigt bei jedem Lauf Status und Ablaufdatum (Schritt „Upload-Token prüfen“).
+`codeslage-pages-platform` ist ein User API Token (Cloudflare → Profil → API Tokens), kein Account API Token; erneuern dort mit **⋯ → Roll**. Setzen mit `gh secret set CF_PAGES_TOKEN --repo codeslage/platform`; `portal.yml` zeigt bei jedem Lauf Status und Ablaufdatum (Schritt „Upload-Token prüfen“).
 
 `CF_PAGES_TOKEN` in `werkstatt` liegt nur im Environment `production`, nicht in den Repo-Secrets und nicht bei Dependabot. Setzen mit `gh secret set CF_PAGES_TOKEN --env production --repo codeslage/werkstatt` (Wert wird abgefragt, nicht in die Shell-Historie).
 
