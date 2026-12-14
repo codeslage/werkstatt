@@ -15,13 +15,13 @@ Voraussetzung: die lokale `.env` (Namen in `.env.example`, Register in `docs/sec
 
 ```bash
 set -a; . ./.env; set +a
-export TF_VAR_account_id="$CLOUDFLARE_ACCOUNT_ID" TF_VAR_state_passphrase="$TF_ENCRYPTION_PASSPHRASE"
+export TF_VAR_account_id="$CLOUDFLARE_ACCOUNT_ID" TF_VAR_state_passphrase="$TF_ENCRYPTION_PASSPHRASE" TF_VAR_access_emails="$ACCESS_EMAILS"
 cd infra/tofu/bootstrap   # bzw. infra/tofu/live
 tofu init -backend-config="endpoints={s3=\"$R2_ENDPOINT\"}"
 tofu plan
 ```
 
-Die Konto-ID steht nie im Code. Sie kommt nur über `TF_VAR_account_id` und den Endpoint herein (`governance.md`, „Öffentlich vs. intern“).
+Die Konto-ID steht nie im Code. Sie kommt nur über `TF_VAR_account_id` und den Endpoint herein (`governance.md`, „Öffentlich vs. intern“). Dasselbe gilt für die Mail-Adressen mit Zugang zum internen Docs-Portal (`TF_VAR_access_emails`, Runbook `docs-portal.md`).
 
 ## Prüfen vor dem PR
 

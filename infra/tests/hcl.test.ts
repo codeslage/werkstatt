@@ -53,6 +53,28 @@ describe('tofu fmt (AK-30)', () => {
   });
 });
 
+// Plan 05, T-31 (AK-13): Access schützt Domain, `pages.dev`-Adresse und Vorschau-Adressen. Die `pages.dev`-Adresse
+// kommt aus dem Attribut `subdomain`, nie von Hand, und die Mail-Liste steht nicht im Code.
+describe('access.tf schützt alle Wege zum internen Portal (Plan 05, AK-13)', () => {
+  const accessTf = readFileSync(join(REPO_ROOT, 'infra', 'tofu', 'live', 'access.tf'), 'utf8');
+  const code = accessTf.replace(/^\s*#.*$/gm, '');
+  const destinations = [...code.matchAll(/\{ type = "public", uri = (.+?) \}/g)].map(([, uri = '']) => uri);
+
+  it('hat Ziele für Domain, pages.dev und Vorschau', () => {
+    expect(destinations).toEqual([
+      'cloudflare_pages_domain.docs_internal.name',
+      'cloudflare_pages_project.docs_internal.subdomain',
+      '"*.${cloudflare_pages_project.docs_internal.subdomain}"',
+    ]);
+  });
+
+  it('nennt keine pages.dev-Adresse und keine Mail-Adresse von Hand', () => {
+    expect(code).not.toContain('pages.dev');
+    expect(code).not.toMatch(/[\w.+-]+@[\w-]+\.[\w.]+/);
+    expect(code).toContain('var.access_emails');
+  });
+});
+
 // Plan 06, AK-13: web.tf ändert nur die Einträge für @ und www, nie MX oder TXT (die Mail hängt daran).
 describe('web.tf lässt die Mail-Einträge in Ruhe (Plan 06, AK-13)', () => {
   const webTf = readFileSync(join(REPO_ROOT, 'infra', 'tofu', 'live', 'web.tf'), 'utf8');

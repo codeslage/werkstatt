@@ -92,6 +92,7 @@ chdir
 christopher
 claude
 cloudflare
+cloudflareaccess
 codeslage
 committen
 committest

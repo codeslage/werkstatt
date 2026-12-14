@@ -8,3 +8,14 @@ variable "state_passphrase" {
   type        = string
   sensitive   = true
 }
+
+variable "access_emails" {
+  description = "Mail-Adressen mit Zugang zum internen Docs-Portal (personenbezogen: nie ins Repo; TF_VAR_access_emails aus der .env, als JSON-Liste)."
+  type        = list(string)
+  sensitive   = true
+
+  validation {
+    condition     = length(var.access_emails) > 0 && alltrue([for address in var.access_emails : can(regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", address))])
+    error_message = "access_emails muss mindestens eine gültige Mail-Adresse enthalten."
+  }
+}

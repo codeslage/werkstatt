@@ -21,3 +21,26 @@ resource "cloudflare_dns_record" "docs" {
   ttl     = 1
   proxied = true
 }
+
+# Internes Docs-Portal docs-internal.codeslage.de (Plan 05, Schritt 6, T-31): dieselbe App, Inhalt mit
+# `cwk collect --visibility internal`, nur nach Anmeldung über Cloudflare Access (access.tf). Präfix wie oben.
+resource "cloudflare_pages_project" "docs_internal" {
+  account_id        = var.account_id
+  name              = "codeslage-docs-internal"
+  production_branch = "main"
+}
+
+resource "cloudflare_pages_domain" "docs_internal" {
+  account_id   = var.account_id
+  project_name = cloudflare_pages_project.docs_internal.name
+  name         = "docs-internal.${local.zone_name}"
+}
+
+resource "cloudflare_dns_record" "docs_internal" {
+  zone_id = cloudflare_zone.main.id
+  name    = "docs-internal.${local.zone_name}"
+  type    = "CNAME"
+  content = cloudflare_pages_project.docs_internal.subdomain
+  ttl     = 1
+  proxied = true
+}
