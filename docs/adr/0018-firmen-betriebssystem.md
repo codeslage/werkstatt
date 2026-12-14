@@ -1,0 +1,36 @@
+# ADR 0018 – Firmen-Betriebssystem: Google Workspace als Arbeitsplatz, eigene Datenbank als Gedächtnis, MCP als Bedienung
+
+> Status: **Vorgeschlagen** · Stand: 2026-12-14
+> Bezug: `specs/01-vision.md` (Ergänzung „Firmen-Betriebssystem“), `specs/02-architektur.md` (A6, A8, A9), `specs/03-roadmap.md`, ADR 0009, Constitution VII, VIII, IX, XI, XIII
+
+## Kontext
+
+codeslage soll sich selbst mit KI betreiben: Angebote, Termine, Content, Akquise und später Rechnungen. Jede dieser Fähigkeiten wird eine eigene App aus der Projekt-Vorlage (Phase 1.5). Damit aus den Apps keine Insellösungen werden, brauchen sie einen gemeinsamen Ort für Kommunikation und Dokumente, einen gemeinsamen Ort für strukturierte Firmendaten und einen gemeinsamen Weg, wie Inhaber und KI sie bedienen.
+
+Google Workspace ist bereits vorhanden und bezahlt (Mail, Kalender, Chat, Drive, Docs, Login). Es eignet sich gut für Kommunikation und Dokumente, aber schlecht für strukturierte Daten: Tabellen ohne Beziehungen und ohne Schema-Prüfung (Artikel VII), API-Kontingente, und die Speicherregion der Daten lässt sich erst in höheren Editionen auf die EU festlegen (Artikel VIII).
+
+## Optionen
+
+| Frage                 | Gewählt                                                                                                           | Verworfen                                                                                                                         |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Arbeitsplatz          | Google Workspace: Login, Mail, Kalender, Chat, Dokumente und Ablage                                               | eigene Tools selbst hosten (Outline, Plane, Twenty): Wartung und RAM ohne Mehrwert, solange nichts fehlt                         |
+| Strukturierte Daten   | eine kleine eigene PostgreSQL-Datenbank in der EU (Kontakte, Leads, Angebote, Status, Freigaben), `packages/db` | Google Sheets als Datenbank (keine Beziehungen, kein Schema, Kontingente); je App eine eigene Datenbank (Daten doppelt, Abgleich) |
+| Verbindung der Apps   | gemeinsame Datenbank und Ereignisse aus Workspace (Benachrichtigungen per Webhook), die Apps reagieren darauf      | eigener Event-Bus oder Message-Queue (für eine Person und wenige Apps zu groß, Artikel XI)                                       |
+| Bedienung             | jede App bietet neben ihrer Oberfläche eine MCP-Schnittstelle; Claude bedient Workspace und Apps im Auftrag des Inhabers | nur eigene Oberflächen je App (der Inhaber müsste zwischen Apps wechseln); Automatisierung ohne Mensch (gegen Artikel IX)        |
+
+## Entscheidung
+
+Wie in der Spalte „Gewählt“:
+
+1. **Arbeitsplatz = Google Workspace.** Apps melden sich per Google an. Dokumente (z. B. Angebote) entstehen als Google Docs, Termine im Kalender, Mails über Gmail.
+2. **Gedächtnis = eigene PostgreSQL-Datenbank.** Sie ist die einzige Quelle für strukturierte Firmendaten. Einträge verweisen auf Workspace-Objekte (Mail, Termin, Dokument) über deren IDs, statt deren Inhalt zu kopieren. Eingaben werden an der Grenze gegen ein Schema geprüft.
+3. **Verbindung = Datenbank plus Ereignisse.** Apps lesen und schreiben die gemeinsame Datenbank über `packages/db`. Änderungen in Workspace (z. B. „Termin gebucht“) kommen per Webhook an.
+4. **Bedienung = Mensch über Claude.** Jede App bietet eine MCP-Schnittstelle. Claude erstellt Entwürfe und bereitet Aktionen vor; was nach außen geht (Mail, Angebot, Post, Rechnung), gibt der Inhaber frei (Artikel IX).
+
+## Folgen
+
+- **Die Datenbank braucht einen Server.** Damit wird Phase S Voraussetzung für die erste App mit gemeinsamer Datenbank und ist nicht mehr „bei Bedarf“ (ADR 0009 bleibt im Grundsatz gültig: gebaut wird, sobald es gebraucht wird, und das ist jetzt absehbar). Backups mit getestetem Restore gelten ab dem ersten echten Datensatz (Artikel X).
+- **Gemeinsame Pakete** entstehen vor den Apps: `packages/db` (Schema, Migrationen), `packages/auth` (Google-Login), ein Paket für KI-Aufrufe mit Kostenlimit und Protokoll (Artikel IX) und ein Grundgerüst für MCP-Schnittstellen. Sie sind ohne codeslage-spezifische Annahmen gebaut (Artikel XIII).
+- **Datenschutz:** Google Workspace und die Datenbank stehen in `docs/dsgvo.md`. Ob für Workspace eine Edition mit EU-Datenregion nötig ist, klärt die Spec der Phase „Betriebssystem“ (offene Frage in der Roadmap).
+- **Kosten:** Server und Backups erscheinen in `docs/kosten.md`; das Budget aus der Vision gilt weiter.
+- **Grenze:** Ein Ausfall der Datenbank legt alle Apps lahm, die sie nutzen. Das ist für eine Person ohne SLA akzeptabel (Vision, Nicht-Ziele).
