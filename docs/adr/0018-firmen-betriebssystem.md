@@ -11,12 +11,12 @@ Google Workspace ist bereits vorhanden und bezahlt (Mail, Kalender, Chat, Drive,
 
 ## Optionen
 
-| Frage                 | Gewählt                                                                                                           | Verworfen                                                                                                                         |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Arbeitsplatz          | Google Workspace: Login, Mail, Kalender, Chat, Dokumente und Ablage                                               | eigene Tools selbst hosten (Outline, Plane, Twenty): Wartung und RAM ohne Mehrwert, solange nichts fehlt                         |
-| Strukturierte Daten   | eine kleine eigene PostgreSQL-Datenbank in der EU (Kontakte, Leads, Angebote, Status, Freigaben), `packages/db` | Google Sheets als Datenbank (keine Beziehungen, kein Schema, Kontingente); je App eine eigene Datenbank (Daten doppelt, Abgleich) |
-| Verbindung der Apps   | gemeinsame Datenbank und Ereignisse aus Workspace (Benachrichtigungen per Webhook), die Apps reagieren darauf      | eigener Event-Bus oder Message-Queue (für eine Person und wenige Apps zu groß, Artikel XI)                                       |
-| Bedienung             | jede App bietet neben ihrer Oberfläche eine MCP-Schnittstelle; Claude bedient Workspace und Apps im Auftrag des Inhabers | nur eigene Oberflächen je App (der Inhaber müsste zwischen Apps wechseln); Automatisierung ohne Mensch (gegen Artikel IX)        |
+| Frage               | Gewählt                                                                                                                  | Verworfen                                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| Arbeitsplatz        | Google Workspace: Login, Mail, Kalender, Chat, Dokumente und Ablage                                                      | eigene Tools selbst hosten (Outline, Plane, Twenty): Wartung und RAM ohne Mehrwert, solange nichts fehlt                          |
+| Strukturierte Daten | eine kleine eigene PostgreSQL-Datenbank in der EU (Kontakte, Leads, Angebote, Status, Freigaben), `packages/db`          | Google Sheets als Datenbank (keine Beziehungen, kein Schema, Kontingente); je App eine eigene Datenbank (Daten doppelt, Abgleich) |
+| Verbindung der Apps | gemeinsame Datenbank und Ereignisse aus Workspace (Benachrichtigungen per Webhook), die Apps reagieren darauf            | eigener Event-Bus oder Message-Queue (für eine Person und wenige Apps zu groß, Artikel XI)                                        |
+| Bedienung           | jede App bietet neben ihrer Oberfläche eine MCP-Schnittstelle; Claude bedient Workspace und Apps im Auftrag des Inhabers | nur eigene Oberflächen je App (der Inhaber müsste zwischen Apps wechseln); Automatisierung ohne Mensch (gegen Artikel IX)         |
 
 ## Entscheidung
 

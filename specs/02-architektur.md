@@ -1,7 +1,7 @@
 # 02 – Architektur
 
 > Status: **Entwurf** – wartet auf Freigabe
-> Stand: 2026-11-19 (A1: Astro für `web`, ADR 0014; A3: Deploy der Webseite, ADR 0015); 2026-11-18 (A2: Entwicklung auf dem Mac; Server erst bei Bedarf, ADR 0009; Domains nach ADR 0004; pnpm ohne Turborepo nach ADR 0008)
+> Stand: 2026-12-14 (A6: Firmen-Betriebssystem, ADR 0018; offene Frage 1 beantwortet; Phase S als Voraussetzung); 2026-11-19 (A1: Astro für `web`, ADR 0014; A3: Deploy der Webseite, ADR 0015); 2026-11-18 (A2: Entwicklung auf dem Mac; Server erst bei Bedarf, ADR 0009; Domains nach ADR 0004; pnpm ohne Turborepo nach ADR 0008)
 > Bezug: `CONSTITUTION.md` (v1.1.0), `01-vision.md`
 
 ## Ziel
@@ -12,10 +12,10 @@ Eine schlanke, reproduzierbare Architektur, die ins Budget (≤ ~10–15 €/Mon
 
 **Ausbaustufen** (ADR 0009, Leitsatz „Wir bauen erst, wenn wir es brauchen“):
 
-| Stufe                                                          | Was läuft wo                                                                                                  | Laufende Kosten   |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------- |
-| Jetzt (Phase 1–2)                                              | Entwicklung lokal (Docker Compose), CI auf GitHub, DNS und Webseite (Klick-Dummy) auf Cloudflare Free / Pages | 0 €               |
-| Ab Phase S (bei Bedarf, spätestens vor der ersten Kunden-Demo) | Zielbild unten: eigener Server mit Coolify                                                                    | nach Anbieterwahl |
+| Stufe                                                             | Was läuft wo                                                                                                  | Laufende Kosten   |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------- |
+| Jetzt (Phase 1–2)                                                 | Entwicklung lokal (Docker Compose), CI auf GitHub, DNS und Webseite (Klick-Dummy) auf Cloudflare Free / Pages | 0 €               |
+| Ab Phase S (Voraussetzung für die gemeinsame Datenbank, ADR 0018) | Zielbild unten: eigener Server mit Coolify                                                                    | nach Anbieterwahl |
 
 Zielbild ab Phase S:
 
@@ -86,9 +86,10 @@ codeslage/
 ├─ packages/
 │  ├─ config/             # tsconfig, eslint, prettier  [Phase 1]
 │  ├─ ui/                 # gemeinsame Komponenten      [Phase 2]
-│  ├─ db/                 # Drizzle-Schema              [Phase 3]
-│  ├─ automations/        # KI-Workflows (Claude API)   [Phase 3]
-│  └─ auth/               # Better Auth                 [Phase 4]
+│  ├─ db/                 # Drizzle-Schema              [Betriebssystem]
+│  ├─ automations/        # KI-Aufruf mit Kostenlimit   [Betriebssystem]
+│  ├─ mcp/                # MCP-Grundgerüst             [Betriebssystem]
+│  └─ auth/               # Better Auth, Google-Login   [Betriebssystem]
 ├─ .github/workflows/     # CI: lint, typecheck, test, tofu plan
 ├─ CONSTITUTION.md        # verbindliche Grundsätze für alle Repos
 ├─ CLAUDE.md              # Arbeitsregeln für Claude Code (importiert die Constitution)
@@ -165,17 +166,21 @@ Für mich (Claude) macht es praktisch keinen Unterschied: gleiche Sprache (HCL),
 - **Restore-Runbook** in `docs/runbooks/restore.md`, Restore wird **mindestens einmal real getestet** (in eine frische DB)
 - Server selbst ist per Tofu + cloud-init + Runbook neu aufsetzbar (Server = Vieh, nicht Haustier)
 
-### A6 – Company OS (angepasst)
+### A6 – Firmen-Betriebssystem (ADR 0018)
 
-Der Startprompt sah Outline + Plane + Twenty vor. Angepasst an Budget, „erst mal nur ich“ und den Fokus KI-Automation:
+Der Startprompt sah Outline + Plane + Twenty vor. Stattdessen gilt seit 2026-12-14 ADR 0018: Google Workspace ist der Arbeitsplatz, eine eigene PostgreSQL-Datenbank ist das Gedächtnis, MCP ist die Bedienung. Jede Fähigkeit wird eine eigene App aus der Projekt-Vorlage (App-Landkarte in `01-vision.md`).
 
-| Zweck       | Jetzt                                                                                | Später (nach Bedarf)            |
-| ----------- | ------------------------------------------------------------------------------------ | ------------------------------- |
-| Doku/Wiki   | zentrales Docs-Portal aus allen Repos (siehe A10) + Google Docs                      | Outline                         |
-| Aufgaben    | GitHub Issues + GitHub Projects                                                      | Plane                           |
-| CRM / Leads | eigene schlanke Lead-Tabelle in `packages/db` **oder** Twenty (siehe offene Frage 1) | Twenty                          |
-| Automation  | eigener TypeScript-Code in `packages/automations` mit Claude API                     | ggf. n8n für visuelle Workflows |
-| Login       | Google Workspace OAuth                                                               | –                               |
+| Zweck               | Entscheidung                                                                                                                                   | Später (nach Bedarf)            |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| Arbeitsplatz        | **Google Workspace:** Login, Mail, Kalender, Chat, Dokumente und Ablage; Dokumente wie Angebote entstehen als Google Docs                      | –                               |
+| Strukturierte Daten | **eigene PostgreSQL-Datenbank** in der EU (`packages/db`): Kontakte, Leads, Angebote, Status, Freigaben; Verweise auf Workspace-Objekte per ID | –                               |
+| Verbindung der Apps | gemeinsame Datenbank plus Ereignisse aus Workspace per Webhook; kein eigener Event-Bus                                                         | –                               |
+| Bedienung           | **MCP-Schnittstelle je App** neben der eigenen Oberfläche; Claude erstellt Entwürfe, der Inhaber gibt frei (Artikel IX)                        | –                               |
+| Doku/Wiki           | zentrales Docs-Portal aus allen Repos (siehe A10) + Google Docs                                                                                | Outline                         |
+| Aufgaben            | GitHub Issues + GitHub Projects                                                                                                                | Plane                           |
+| KI-Aufrufe          | gemeinsames Paket mit Kostenlimit und Protokoll (A7); Workflows als eigener TypeScript-Code in den Apps                                        | ggf. n8n für visuelle Workflows |
+
+Folge: Die Datenbank braucht einen Server, deshalb ist Phase S Voraussetzung für die erste App mit gemeinsamer Datenbank (ADR 0018, ADR 0009 bleibt im Grundsatz gültig).
 
 ### A7 – KI-Automationen (Phase 3)
 
@@ -264,7 +269,7 @@ Ein Buchhaltungstool erledigt das und bietet eine API.
 - [ ] Inhaber bestätigt Monorepo-Struktur und GitHub-Organisation.
 - [ ] Inhaber bestätigt Server-Größe und Budgetrahmen.
 - [ ] Inhaber bestätigt Zugriffskonzept (Tailscale, nur Cloudflare auf 80/443).
-- [ ] Inhaber bestätigt das angepasste Company OS (A6).
+- [ ] Inhaber bestätigt das Firmen-Betriebssystem (A6, ADR 0018).
 - [ ] Offene Fragen sind beantwortet oder bewusst vertagt.
 
 _(Technische Akzeptanzkriterien mit Tests folgen in den Phasen-Specs, z. B. `04-fundament.md`.)_
@@ -283,7 +288,7 @@ _(Technische Akzeptanzkriterien mit Tests folgen in den Phasen-Specs, z. B. `04-
 | VIII Datenschutz & EU            | ⚠️        | US-Anbieter (Cloudflare, Google, GitHub, Anthropic, Tailscale) nötig; abgesichert über Data Privacy Framework und AVV, dokumentiert in `docs/dsgvo.md` (A8) |
 | IX Mensch im Loop                | ✅        | A7: Status `zur_prüfung`, Freigabe durch den Inhaber                                                                                                        |
 | X Reproduzierbar                 | ⚠️        | Coolify-Konfiguration nicht als IaC → Runbook, API-Automatisierung später prüfen                                                                            |
-| XI Einfach vor vollständig       | ✅        | A6: Company-OS-Tools nur nach Bedarf                                                                                                                        |
+| XI Einfach vor vollständig       | ✅        | A6: Workspace statt selbst betriebener Tools, kein Event-Bus                                                                                                |
 | XII Offen dokumentieren          | ✅        | öffentliches Monorepo, ADRs, Docs-Portal                                                                                                                    |
 | XIII Wiederverwendbar            | ✅        | Pakete, Projekt-Vorlage (A9)                                                                                                                                |
 | XIV Messen statt schätzen        | ✅        | Kosten- und Budget-Check, Analytics                                                                                                                         |
@@ -292,7 +297,7 @@ _(Technische Akzeptanzkriterien mit Tests folgen in den Phasen-Specs, z. B. `04-
 
 ## Offene Fragen
 
-1. **CRM für Phase 3:** Eigene schlanke Lead-/Angebots-Tabellen (leicht, voll testbar, zeigt Custom-Software-Kompetenz) **oder** Twenty (fertiges CRM, ~2 GB RAM, API/Webhooks)? → Vorschlag: eigene Tabellen; Twenty später, falls die Funktionen fehlen.
+1. ~~**CRM für Phase 3:** Eigene schlanke Lead-/Angebots-Tabellen **oder** Twenty?~~ Beantwortet am 2026-12-14: eigene Tabellen in der gemeinsamen Datenbank (`packages/db`), ADR 0018.
 2. **Automation:** eigener Code (`packages/automations`) vs. n8n? → Vorschlag: eigener Code, weil er spec-/testgetrieben und wiederverwendbar ist. n8n optional, wenn Kunden einen visuellen Editor wollen.
 3. **Subdomains:** `portal.codeslage.de`, `admin.…` / `coolify.…` (nur Tailscale)? Oder Portal unter `codeslage.de/portal`?
 4. **Notfallzugang:** Wenn Tailscale ausfällt – Zugriff über die Hetzner-Web-Konsole reicht als Fallback?

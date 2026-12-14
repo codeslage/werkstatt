@@ -1,8 +1,8 @@
 # 01 – Vision
 
 > Status: **Entwurf** – wartet auf Freigabe
-> Stand: 2026-11-18 (Rechner: Mac)
-> Bezug: `CONSTITUTION.md` (v1.1.0)
+> Stand: 2026-12-14 (Firmen-Betriebssystem, ADR 0018); 2026-11-18 (Rechner: Mac)
+> Bezug: `CONSTITUTION.md` (v1.1.0), `docs/adr/0018-firmen-betriebssystem.md`
 
 ## Ziel
 
@@ -16,7 +16,7 @@ Der Kern des Schaufensters ist **KI-getriebene Automatisierung von Geschäftspro
 
 | Thema        | Festlegung                                                                                                                        |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-| Rechtsform   | Hobby, kein Gewerbe angemeldet, keine Rechnungen                                                                                  |
+| Rechtsform   | Hobby, kein Gewerbe angemeldet, keine Rechnungen bis zur Anmeldung einer Tätigkeit                                                |
 | Zeit         | bis zu ~20 h/Woche                                                                                                                |
 | Budget       | ~30 €/Monat gesamt (inkl. Google Workspace, Domain, Claude-Abo); Infrastruktur also **≤ ~10–15 €/Monat** zusätzlich               |
 | Markt        | DACH, Webseite zunächst Deutsch                                                                                                   |
@@ -24,9 +24,32 @@ Der Kern des Schaufensters ist **KI-getriebene Automatisierung von Geschäftspro
 | Projekte     | eigene Projekte und PoCs als separate GitHub-Repos, gehostet auf der codeslage-Infrastruktur, Doku zentral                        |
 | Werbekanäle  | Webseite + Case Studies, Talk/Pitch („Wie schnell ist KI-getriebene Entwicklung wirklich?“), Podcast mit einem Kollegen (geplant) |
 | Domain       | `codeslage.de`                                                                                                                    |
-| Konten       | Google Workspace (Mail, Docs, Drive, Login), GitHub                                                                               |
+| Konten       | Google Workspace (Mail, Kalender, Chat, Docs, Drive, Login), GitHub                                                               |
 | Arbeitsweise | 100 % KI-getrieben, spec-driven (Spec → Plan → Umsetzung → Tests)                                                                 |
 | Rechner      | Mac (seit 2026-11-18, auch für iOS); vorher Windows                                                                               |
+
+## Firmen-Betriebssystem
+
+codeslage betreibt sich selbst KI-getrieben: Angebote, Termine, Content, Akquise und später Rechnungen. Die Reihenfolge ist **erst das Betriebssystem, dann der Inhalt**. So werden die Fähigkeiten keine Insellösungen, und jede neue App baut auf denselben Teilen auf (ADR 0018).
+
+**Das Betriebssystem** besteht aus:
+
+- der **Projekt-Plattform** aus Phase 1.5 (Vorlage, Constitution-Sync, Docs-Portal),
+- **gemeinsamen Paketen:** `db` (Schema, Migrationen), `auth` (Google-Login), KI-Aufruf mit Kostenlimit und Protokoll, Grundgerüst für MCP-Schnittstellen,
+- der **Workspace-Anbindung:** Google Workspace ist der Arbeitsplatz (Mail, Kalender, Chat, Dokumente, Login); Ereignisse wie „Termin gebucht“ kommen per Webhook an,
+- dem **Server mit Datenbank:** eine kleine eigene PostgreSQL-Datenbank in der EU ist das Gedächtnis für strukturierte Firmendaten (Phase S).
+
+Bedient wird alles vom Inhaber über Claude: Jede App bietet neben ihrer Oberfläche eine MCP-Schnittstelle. Claude erstellt Entwürfe und bereitet Aktionen vor, was nach außen geht, gibt der Inhaber frei.
+
+**Der Inhalt** sind die Use Cases, jeder als **eigene App** aus der Projekt-Vorlage. Die App-Landkarte zeigt die geplanten Apps. Repo-Namen und Sichtbarkeit sind Vorschläge, festgelegt werden sie in der Spec der jeweiligen App.
+
+| App                 | Zweck                                                                                               | Repo (Vorschlag)                      | Öffentlich/privat                                             | Voraussetzung                                              |
+| ------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------- |
+| Angebote            | Anfrage → Angebotsentwurf → Freigabe durch den Inhaber (Leit-User-Story)                            | `codeslage/angebote`                  | öffentlich; Preise und Prompts mit Geschäftslogik privat (A1) | Betriebssystem, Phase S                                    |
+| Kalender-Assistent  | Termin gebucht → Anfrage anlegen und Gespräch vorbereiten                                           | `codeslage/kalender`                  | öffentlich                                                    | Betriebssystem, Workspace-Anbindung                        |
+| Content (Instagram) | Instagram als zweiter Kanal neben LinkedIn, Entwürfe aus demselben Material                         | `werkstatt` (Erweiterung Vorhaben 09) | wie Vorhaben 09 (ADR 0016)                                    | Vorhaben 09 abgeschlossen, Instagram-Konto mit API-Zugang  |
+| Akquise-Entwürfe    | Recherche, Liste möglicher Kunden, Mail-Entwurf; der Inhaber prüft und versendet selbst             | `codeslage/akquise`                   | privat (Zielgruppen und Listen sind Strategie)                | Betriebssystem, rechtlicher Rahmen geklärt                 |
+| Rechnungen          | Rechnungen über ein Buchhaltungstool per API (Lexware Office oder sevDesk), Anzeige z. B. im Portal | `codeslage/rechnungen`                | offen, in der Spec                                            | Anmeldung einer Tätigkeit, Buchhaltungstool mit API-Zugang |
 
 ## Was Erfolg bedeutet (in 6–12 Monaten)
 
@@ -37,13 +60,15 @@ Der Kern des Schaufensters ist **KI-getriebene Automatisierung von Geschäftspro
 5. **Projekt-Plattform steht:** Ein neues Projekt startet aus einer Vorlage, ist per Git-Push als PoC unter `<projekt>.poc.codeslage.de` erreichbar, und seine Doku erscheint automatisch im zentralen Wiki.
 6. **Interesse wird messbar:** Klicks/Anfragen über die Demo zeigen, ob ein Nerv getroffen wird (datenschutzfreundliche Analytics).
 7. **Mehrere Friendly User** haben Feedback gegeben.
+8. **Betriebssystem steht:** Die gemeinsamen Pakete, die Workspace-Anbindung und das MCP-Grundgerüst laufen mit der eigenen Datenbank auf dem Server. Eine neue App aus der Vorlage nutzt sie ohne Umbau, und der Inhaber bedient sie über Claude.
 
 ## Nicht-Ziele (vorerst)
 
-- Keine echten Rechnungen, keine Buchhaltung
+- Keine echten Rechnungen, keine Buchhaltung, solange keine Tätigkeit angemeldet ist
 - Kein Kunden-SLA, keine Hochverfügbarkeit (ein Server reicht, Ausfälle sind akzeptabel, Datenverlust nicht)
 - Keine Mobile Apps vor Phase „Später“
-- Kein vollständiges Company OS mit allen Tools auf einmal
+- Kein Company OS auf Vorrat: Fähigkeiten entstehen nacheinander als eigene Apps, keine fertigen Tools, bevor sie gebraucht werden
+- Keine automatisch versendete Kaltakquise: Akquise entsteht nur als Entwurf, den der Inhaber prüft und selbst versendet (§ 7 UWG, Artikel IX)
 
 ## Prinzipien
 
@@ -56,27 +81,28 @@ Der Kern des Schaufensters ist **KI-getriebene Automatisierung von Geschäftspro
 ## Akzeptanzkriterien für diese Spec
 
 - [ ] Inhaber bestätigt Ziel, Rahmenbedingungen, Erfolgskriterien und Nicht-Ziele.
+- [ ] Inhaber bestätigt das Firmen-Betriebssystem und die App-Landkarte.
 
 ## Constitution-Check
 
-| Artikel                          | Bewertung | Anmerkung                                                   |
-| -------------------------------- | --------- | ----------------------------------------------------------- |
-| I Spec zuerst                    | ✅        | Vision vor allem anderen                                    |
-| II Tests beweisen die Spec       | –         | Erfolgskriterien werden in den Phasen-Specs testbar gemacht |
-| III Kleine Schritte              | ✅        | Phasen statt Big Bang                                       |
-| IV Fragen statt raten            | ✅        | aus dem Interview abgeleitet, Rest als offene Fragen        |
-| V Keine zerstörerischen Aktionen | –         |                                                             |
-| VI Secrets nie ins Repo          | –         |                                                             |
-| VII Sicher als Standard          | –         | → `02-architektur.md`                                       |
-| VIII Datenschutz & EU            | ✅        | „Günstig & EU“ als Prinzip                                  |
-| IX Mensch im Loop                | ✅        | Leit-User-Story mit Prüfung durch den Inhaber               |
-| X Reproduzierbar                 | –         | → `02-architektur.md`                                       |
-| XI Einfach vor vollständig       | ✅        | Nicht-Ziele, Tools nur nach Bedarf                          |
-| XII Offen dokumentieren          | ✅        | Schaufenster-Prinzip, Talk, Podcast                         |
-| XIII Wiederverwendbar            | ✅        | als Prinzip verankert                                       |
-| XIV Messen statt schätzen        | ✅        | Interesse messbar, Soll/Ist in der Roadmap                  |
-| XV Kein unnötiger Code           | –         | Grundlagen-Dokument, kein Code                              |
-| XVI Fehler sind sichtbar         | –         | Grundlagen-Dokument                                         |
+| Artikel                          | Bewertung | Anmerkung                                                                                                  |
+| -------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------- |
+| I Spec zuerst                    | ✅        | Vision vor allem anderen                                                                                   |
+| II Tests beweisen die Spec       | –         | Erfolgskriterien werden in den Phasen-Specs testbar gemacht                                                |
+| III Kleine Schritte              | ✅        | Phasen statt Big Bang                                                                                      |
+| IV Fragen statt raten            | ✅        | aus dem Interview abgeleitet, Rest als offene Fragen                                                       |
+| V Keine zerstörerischen Aktionen | –         |                                                                                                            |
+| VI Secrets nie ins Repo          | –         |                                                                                                            |
+| VII Sicher als Standard          | –         | → `02-architektur.md`                                                                                      |
+| VIII Datenschutz & EU            | ✅        | „Günstig & EU“ als Prinzip; eigene Datenbank in der EU; EU-Datenregion für Workspace offen (Roadmap)       |
+| IX Mensch im Loop                | ✅        | Leit-User-Story mit Prüfung durch den Inhaber; Bedienung über Claude mit Freigabe, Akquise nur als Entwurf |
+| X Reproduzierbar                 | –         | → `02-architektur.md`                                                                                      |
+| XI Einfach vor vollständig       | ✅        | Nicht-Ziele, Tools nur nach Bedarf; Apps nacheinander statt auf Vorrat                                     |
+| XII Offen dokumentieren          | ✅        | Schaufenster-Prinzip, Talk, Podcast                                                                        |
+| XIII Wiederverwendbar            | ✅        | als Prinzip verankert; gemeinsame Pakete des Betriebssystems                                               |
+| XIV Messen statt schätzen        | ✅        | Interesse messbar, Soll/Ist in der Roadmap                                                                 |
+| XV Kein unnötiger Code           | –         | Grundlagen-Dokument, kein Code                                                                             |
+| XVI Fehler sind sichtbar         | –         | Grundlagen-Dokument                                                                                        |
 
 ## Offene Fragen
 

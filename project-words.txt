@@ -240,3 +240,7 @@ userinfo
 nacharbeit
 pfad
 astrojs
+Gmail
+angebote
+kalender
+akquise
