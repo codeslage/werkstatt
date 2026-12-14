@@ -112,7 +112,7 @@ Methode:
 | Implement PR-5     | Arbeit    | 2026-12-13 22:20 | 2026-12-13 22:22 | 0:02  | Lauf, Diagnose Token                                                                                                                                                                                                                                                                                            |
 | Implement PR-5     | Wartezeit | 2026-12-13 22:22 | 2026-12-14 19:47 | 21:25 | neuer Token durch den Inhaber (über Nacht)                                                                                                                                                                                                                                                                      |
 | Implement PR-5     | Arbeit    | 2026-12-14 19:47 | 2026-12-14 19:53 | 0:06  | Diagnose, platform#18, Lauf, Live-Test, AK-23, Fehllauf                                                                                                                                                                                                                                                         |
-| Implement PR-5     | Wartezeit | 2026-12-14 19:53 | 2026-12-14 19:54 | 0:01  | Bestätigung der Fehler-Mail                                                                                                                                                                                                                                                                                     |
+| Implement PR-5     | Arbeit    | 2026-12-14 19:54 | 2026-12-14 20:00 | 0:06  | Nachtrag PR-5c: Tasks, Protokoll, Runbook, Zeiten, Review, Workflow-Probe, `secrets.md`, platform#19, Nachreview, PR                                                                                                                                                                                            |
 | Implement PR-5     | Arbeit    | 2026-12-14 19:54 | 2026-12-14 19:55 | 0:01  | Nachtrag PR-5c: Tasks, Protokoll, Runbook, Zeiten, Review, PR                                                                                                                                                                                                                                                   |
 
 ## Summen
@@ -128,7 +128,7 @@ Methode:
 | Implement PR-2     | 1:36   | 1:03      | 2:39   |
 | Implement PR-3     | 2:23   | 0:02      | 2:25   |
 | Implement PR-4     | 0:46   | 0:01      | 0:47   |
-| Implement PR-5     | 0:48   | 22:18     | 23:06  |
+| Implement PR-5     | 0:54   | 22:18     | 23:12  |
 | Dependabot #67–#71 | 0:17   | 0:33      | 0:50   |
 
 `M #50` ist die Klasse-M-Änderung an der Zeiterfassung, die aus Stufe 1 entstand.
