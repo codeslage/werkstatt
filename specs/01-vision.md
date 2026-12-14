@@ -41,7 +41,7 @@ codeslage betreibt sich selbst KI-getrieben: Angebote, Termine, Content, Akquise
 
 Bedient wird alles vom Inhaber über Claude: Jede App bietet neben ihrer Oberfläche eine MCP-Schnittstelle. Claude erstellt Entwürfe und bereitet Aktionen vor, was nach außen geht, gibt der Inhaber frei.
 
-**Der Inhalt** sind die Use Cases, jeder als **eigene App** aus der Projekt-Vorlage. Die App-Landkarte zeigt die geplanten Apps. Repo-Namen und Sichtbarkeit sind Vorschläge, festgelegt werden sie in der Spec der jeweiligen App.
+**Der Inhalt** sind die Use Cases, jeder als **eigene App** aus der Projekt-Vorlage. Ausnahme ist Instagram: Es erweitert die Content-Pipeline (Vorhaben 09) in `werkstatt`. Die App-Landkarte zeigt die geplanten Apps. Repo-Namen und Sichtbarkeit sind Vorschläge, festgelegt werden sie in der Spec der jeweiligen App.
 
 | App                 | Zweck                                                                                               | Repo (Vorschlag)                      | Öffentlich/privat                                             | Voraussetzung                                              |
 | ------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------- |
@@ -68,7 +68,7 @@ Bedient wird alles vom Inhaber über Claude: Jede App bietet neben ihrer Oberfl�
 - Kein Kunden-SLA, keine Hochverfügbarkeit (ein Server reicht, Ausfälle sind akzeptabel, Datenverlust nicht)
 - Keine Mobile Apps vor Phase „Später“
 - Kein Company OS auf Vorrat: Fähigkeiten entstehen nacheinander als eigene Apps, keine fertigen Tools, bevor sie gebraucht werden
-- Keine automatisch versendete Kaltakquise: Akquise entsteht nur als Entwurf, den der Inhaber prüft und selbst versendet (§ 7 UWG, Artikel IX)
+- Keine automatisch versendete Kaltakquise: Akquise entsteht nur als Entwurf, den der Inhaber prüft und selbst versendet (Artikel IX). Ob und wie Mails an Unbekannte überhaupt zulässig sind (§ 7 UWG), ist offen (`03-roadmap.md`, Frage 7)
 
 ## Prinzipien
 

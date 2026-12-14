@@ -15,7 +15,8 @@ Erst das Betriebssystem, dann der Inhalt (`01-vision.md`, Abschnitt „Firmen-Be
 1. **Phase 1.5 – Projekt-Plattform** abschließen.
 2. **Phase S – Server & Betrieb** als Nächstes. Sie ist Voraussetzung und nicht mehr „bei Bedarf“: Die gemeinsame Datenbank braucht den Server (ADR 0018).
 3. **Phase B – Betriebssystem:** gemeinsame Pakete, Workspace-Anbindung, MCP-Grundgerüst.
-4. **Die Apps**, jede aus der Projekt-Vorlage: Phase 3 Angebote (erste App), Kalender-Assistent, Instagram als Erweiterung von Phase 2.5, Akquise-Entwürfe, Rechnungen (bedingt), Phase 4 Demo-Kundenportal.
+4. **Die Apps**, jede aus der Projekt-Vorlage: Phase 3 Angebote (erste App), Kalender-Assistent, Akquise-Entwürfe, Rechnungen (bedingt). Dazwischen Instagram als Erweiterung von Phase 2.5 in `werkstatt`.
+5. **Phase 4 – Demo-Kundenportal** als `apps/portal` im Monorepo (unverändert).
 
 Phase 2.5 (Content-Pipeline) und das Vorhaben Quiz-Plattform laufen unverändert weiter.
 
@@ -133,7 +134,7 @@ Repo: nach der App-Landkarte in `01-vision.md` (Vorschlag `codeslage/angebote`),
 
 ### App Akquise-Entwürfe
 
-- Recherche, Liste möglicher Kunden und Mail-Entwurf; der Inhaber prüft und versendet selbst, nichts geht automatisch raus (§ 7 UWG, Artikel IX)
+- Recherche, Liste möglicher Kunden und Mail-Entwurf; der Inhaber prüft und versendet selbst, nichts geht automatisch raus (Artikel IX); Zulässigkeit nach § 7 UWG siehe Frage 7
 - **Fertig, wenn:** die Akzeptanzkriterien der eigenen Spec nachgewiesen sind.
 
 ### App Rechnungen (bedingt)
@@ -181,7 +182,7 @@ Repo: `codeslage/quiz`, Spec `specs/01-quiz/spec.md` dort; das erste echte Proje
 
 ## Akzeptanzkriterien für diese Spec
 
-- [ ] Inhaber bestätigt die Reihenfolge (Fundament → Projekt-Plattform → Webseite → Server & Betrieb → Betriebssystem → Apps: Angebote, Kalender-Assistent, Instagram, Akquise-Entwürfe, Rechnungen (bedingt), Portal; Content-Pipeline und Quiz parallel).
+- [ ] Inhaber bestätigt die Reihenfolge (Fundament → Projekt-Plattform → Webseite → Server & Betrieb → Betriebssystem → Apps: Angebote, Kalender-Assistent, Instagram, Akquise-Entwürfe, Rechnungen (bedingt) → Portal; Content-Pipeline und Quiz parallel).
 - [ ] Inhaber bestätigt die „Fertig, wenn“-Kriterien je Phase.
 
 ## Constitution-Check
@@ -213,4 +214,6 @@ Repo: `codeslage/quiz`, Spec `specs/01-quiz/spec.md` dort; das erste echte Proje
 4. **Google-Workspace-Edition:** Reicht die aktuelle Edition, oder braucht es eine Edition, in der sich die Datenregion auf die EU festlegen lässt (Artikel VIII)? Zu klären in der Spec der Phase B (ADR 0018).
 5. **Instagram-Konto:** Business- oder Creator-Konto, und welcher Zugang zur Meta-API ist dafür nötig?
 6. **Anmeldung einer Tätigkeit:** Wann wird eine Tätigkeit angemeldet? Davon hängt die App Rechnungen ab.
-7. **Rechtlicher Rahmen für Akquise-Entwürfe:** Was ist bei Recherche, Kontaktlisten und Erstansprache zu beachten (§ 7 UWG, DSGVO), auch wenn der Inhaber selbst versendet?
+7. **Rechtlicher Rahmen für Akquise-Entwürfe:** Was ist bei Recherche, Kontaktlisten und Erstansprache zu beachten (§ 7 UWG, DSGVO), auch wenn der Inhaber selbst versendet? Werbung per Mail ohne Einwilligung kann auch im B2B-Bereich unzulässig sein, unabhängig davon, wer sie verschickt.
+8. **Budget:** Die laufenden Kosten liegen ab 2027-02-18 schon ohne Server bei ≈ 26,52 €/Monat (`docs/kosten.md`); mit Server (ADR 0001/0009: ab ≈ 14 €), einer möglichen Workspace-Edition mit EU-Region und einem kommerziellen Anthropic-Tarif steigen sie deutlich über ~30 €. Budget anpassen oder Reihenfolge ändern?
+9. **Anthropic-Tarif:** Bevor Claude Daten Dritter verarbeitet (Mails, Termine, Kontakte von Interessenten), braucht es laut `docs/dsgvo.md` einen kommerziellen Tarif mit DPA (Team oder API) statt Pro. Ab welcher App, und welcher Tarif?

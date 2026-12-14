@@ -168,7 +168,7 @@ Für mich (Claude) macht es praktisch keinen Unterschied: gleiche Sprache (HCL),
 
 ### A6 – Firmen-Betriebssystem (ADR 0018)
 
-Der Startprompt sah Outline + Plane + Twenty vor. Stattdessen gilt seit 2026-12-14 ADR 0018: Google Workspace ist der Arbeitsplatz, eine eigene PostgreSQL-Datenbank ist das Gedächtnis, MCP ist die Bedienung. Jede Fähigkeit wird eine eigene App aus der Projekt-Vorlage (App-Landkarte in `01-vision.md`).
+Der Startprompt sah Outline + Plane + Twenty vor. Stattdessen gilt mit Freigabe von ADR 0018 (vorgeschlagen am 2026-12-14): Google Workspace ist der Arbeitsplatz, eine eigene PostgreSQL-Datenbank ist das Gedächtnis, MCP ist die Bedienung. Jede Fähigkeit wird eine eigene App aus der Projekt-Vorlage (App-Landkarte in `01-vision.md`).
 
 | Zweck               | Entscheidung                                                                                                                                   | Später (nach Bedarf)            |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
@@ -182,7 +182,9 @@ Der Startprompt sah Outline + Plane + Twenty vor. Stattdessen gilt seit 2026-12-
 
 Folge: Die Datenbank braucht einen Server, deshalb ist Phase S Voraussetzung für die erste App mit gemeinsamer Datenbank (ADR 0018, ADR 0009 bleibt im Grundsatz gültig).
 
-### A7 – KI-Automationen (Phase 3)
+### A7 – KI-Automationen (Phase 3, App Angebote)
+
+Der Workflow-Code liegt in der App; das gemeinsame Paket liefert nur den KI-Aufruf mit Kostenlimit und Protokoll (A6, ADR 0018).
 
 Erster Workflow „Anfrage → Angebotsentwurf“:
 
@@ -298,7 +300,7 @@ _(Technische Akzeptanzkriterien mit Tests folgen in den Phasen-Specs, z. B. `04-
 ## Offene Fragen
 
 1. ~~**CRM für Phase 3:** Eigene schlanke Lead-/Angebots-Tabellen **oder** Twenty?~~ Beantwortet am 2026-12-14: eigene Tabellen in der gemeinsamen Datenbank (`packages/db`), ADR 0018.
-2. **Automation:** eigener Code (`packages/automations`) vs. n8n? → Vorschlag: eigener Code, weil er spec-/testgetrieben und wiederverwendbar ist. n8n optional, wenn Kunden einen visuellen Editor wollen.
+2. **Automation:** eigener Code vs. n8n? → Vorschlag: eigener Code, weil er spec-/testgetrieben und wiederverwendbar ist. n8n optional, wenn Kunden einen visuellen Editor wollen. Seit ADR 0018 (Vorschlag) liegt der Workflow-Code in den Apps, `packages/automations` liefert nur den KI-Aufruf; der Paketname wird in der Spec der Phase B festgelegt.
 3. **Subdomains:** `portal.codeslage.de`, `admin.…` / `coolify.…` (nur Tailscale)? Oder Portal unter `codeslage.de/portal`?
 4. **Notfallzugang:** Wenn Tailscale ausfällt – Zugriff über die Hetzner-Web-Konsole reicht als Fallback?
 5. **Wiki:** Option A (Docs-as-Code + Docs-Portal) bestätigt?
