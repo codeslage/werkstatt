@@ -59,7 +59,8 @@ function diff(draftPath: string, finalPath: string): void {
   }
   const { changes, words } = editDistance(draft, final);
   // The rounded percentage hides small edits in long posts, so the raw values are shown too (review T-08).
-  const raw = `${String(changes)} ${changes === 1 ? 'Wortänderung' : 'Wortänderungen'} bei ${String(words)} Wörtern`;
+  const plural = (count: number, one: string, many: string): string => `${String(count)} ${count === 1 ? one : many}`;
+  const raw = `${plural(changes, 'Wortänderung', 'Wortänderungen')} bei ${plural(words, 'Wort', 'Wörtern')}`;
   console.log(wordDiff(draft, final));
   console.log(`Abweichung: ${String(deviation(draft, final))} % (${raw})`);
 }

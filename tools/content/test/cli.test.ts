@@ -94,3 +94,12 @@ describe('content diff', () => {
     expect(run('diff', file('nur.md', validPost)).status).toBe(2);
   });
 });
+
+describe('content diff bei einem einzigen Wort', () => {
+  it('schreibt Einzahl und Mehrzahl richtig', () => {
+    const draft = alone('a.md', validPost.replace('Text des Posts', 'Hallo'));
+    const final = alone('b.md', validPost.replace('Text des Posts', 'Welt'));
+    const result = spawnSync(process.execPath, [CLI, 'diff', draft, final], { encoding: 'utf8' });
+    expect(result.stdout).toContain('Abweichung: 100 % (1 Wortänderung bei 1 Wort)');
+  });
+});
