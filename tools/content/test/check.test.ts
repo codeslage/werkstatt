@@ -136,7 +136,10 @@ describe('content check --ablage für docs/content/posts (AK-7, AK-17)', () => {
   it('ist grün für eine vollständige Ablage und übergeht die README', () => {
     const base = archive(complete);
     writeFileSync(join(base, 'README.md'), '# Ablage\n');
-    expect(checkArchive(base, { env: ENV })).toEqual({ errors: [], notes: [] });
+    expect(checkArchive(base, { env: ENV })).toEqual({
+      errors: [],
+      notes: ['Interview-Leck nicht geprüft (Antworten sind intern; das prüft content archive vor dem Ablegen)'],
+    });
   });
 
   it('verlangt alle Dateien und lehnt fremde ab, etwa den Styleguide', () => {
@@ -175,5 +178,50 @@ describe('content check --ablage für docs/content/posts (AK-7, AK-17)', () => {
     expect(checkArchive(base, { env: ENV }).errors).toEqual([
       `${join(base, 'notiz.md')}: ablage: nur Ordner je Post erlaubt`,
     ]);
+  });
+});
+
+describe('content check übergeht nichts still (Review T-09)', () => {
+  it('prüft das Protokoll der Ablage auch bei kaputtem post.md', () => {
+    const base = archive({ ...complete, 'post.md': 'ohne Kopf', 'konferenz.md': '# leer' });
+    const dir = join(base, '2026-12-09-zahl-der-woche');
+    const { errors } = checkArchive(base, { env: ENV });
+    expect(errors).toContainEqual(
+      expect.stringMatching(new RegExp(`^${join(dir, 'post.md')}: datei: Frontmatter fehlt`)),
+    );
+    expect(errors).toContain(`${join(dir, 'konferenz.md')}: konferenz: Abschnitt fehlt: Runde 1`);
+  });
+
+  it('meldet einen Ordner statt einer Ablage-Datei als Befund', () => {
+    const base = archive({ 'entwurf.md': 'x', 'konferenz.md': CONFERENCE, 'unterschied.md': 'x' });
+    mkdirSync(join(base, '2026-12-09-zahl-der-woche', 'post.md'));
+    expect(checkArchive(base, { env: ENV }).errors).toContain(
+      `${join(base, '2026-12-09-zahl-der-woche')}: ablage: keine Datei: post.md`,
+    );
+  });
+
+  it('bricht ab, wenn --werkstatt kein Git-Checkout ist', () => {
+    const dir = folder({ 'post.md': goodPost });
+    expect(() =>
+      checkFiles([join(dir, 'post.md')], { env: ENV, now: NOW, werkstatt: join(root, 'gibt-es-nicht') }),
+    ).toThrow(/^--werkstatt: kein Git-Checkout: /);
+  });
+
+  it('behält die übrigen Befunde, wenn eine Quelle nicht lesbar ist', () => {
+    const repo = folder({ 'x.md': 'x' });
+    execFileSync('git', ['-C', repo, 'init', '-q']);
+    const post = goodPost.replace('Ich hätte mit drei Wochen gerechnet.', 'Anders.');
+    const dir = folder({ 'post.md': post });
+    const { errors } = checkFiles([join(dir, 'post.md')], { env: ENV, now: NOW, werkstatt: repo });
+    expect(errors).toContainEqual(expect.stringMatching(/: interview: /));
+    expect(errors).toContainEqual(
+      expect.stringMatching(/: zahlen: Quelle nicht lesbar: werkstatt@0123abc:specs\/06-webseite\/retro\.md \(.+\)$/),
+    );
+  });
+
+  it('nennt eine fehlende Sperrliste als Hinweis', () => {
+    const dir = folder({ 'post.md': goodPost });
+    const { notes } = checkFiles([join(dir, 'post.md')], { env: { ...ENV, PUBLIC_BLOCKLIST: '' }, now: NOW });
+    expect(notes).toContain('Öffentlich-Prüfung ohne Sperrliste (PUBLIC_BLOCKLIST bzw. .sperrliste fehlt)');
   });
 });

@@ -63,7 +63,8 @@ Methode:
 | T-08    | Arbeit    | 2026-12-15 10:12 | 2026-12-15 10:13 | 0:01  | Review: Fehler mit Datei, Rohwerte zum Abweichungsmaß                                                                                                                                       |
 | T-09    | Arbeit    | 2026-12-15 10:07 | 2026-12-15 10:09 | 0:02  | Tests und `check.ts` (Entwurf)                                                                                                                                                              |
 | T-09    | Arbeit    | 2026-12-15 10:13 | 2026-12-15 10:15 | 0:02  | CLI, Ablage-Prüfung, CI-Job, Ablage-README                                                                                                                                                  |
-| T-08    | Arbeit    | 2026-12-15 10:17 | 2026-12-15 10:17 | 0:01  | Review T-05 bis T-08: Einzahl „Wort“, CHANGELOG, Hinweis für T-22                                                                                                                           |
+| T-08    | Arbeit    | 2026-12-15 10:17 | 2026-12-15 10:18 | 0:01  | Review T-05 bis T-08: Einzahl „Wort“, CHANGELOG, Hinweis für T-22                                                                                                                           |
+| T-09    | Arbeit    | 2026-12-15 10:21 | 2026-12-15 10:24 | 0:03  | Review: nichts still übergehen (Protokoll bei kaputtem Post, Quellen, Sperrliste, Leck-Hinweis), Exit-Codes                                                                                 |
 
 ## Summen
 
@@ -82,4 +83,4 @@ Methode:
 | T-06    | 0:07   | 0:00      | 0:07   |
 | T-07    | 0:02   | 0:00      | 0:02   |
 | T-08    | 0:03   | 0:00      | 0:03   |
-| T-09    | 0:04   | 0:00      | 0:04   |
+| T-09    | 0:07   | 0:00      | 0:07   |

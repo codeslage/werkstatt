@@ -8,6 +8,7 @@ const USAGE = [
   'Aufruf: cli.ts check [--styleguide <styleguide.md>] [--werkstatt <ordner>] [--require-blocklist] <datei> […]',
   '       cli.ts check --ablage <docs/content/posts> [--require-blocklist]',
   '       cli.ts diff <entwurf.md> <fassung.md>',
+  'Exit: 0 ohne Befund, 1 mit Befunden (auch fehlende Datei), 2 bei falschem Aufruf oder Einstellung',
 ].join('\n');
 
 function report({ errors, notes }: CheckResult): never {

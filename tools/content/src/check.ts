@@ -1,5 +1,6 @@
 // `content check`: combines the checks of T-02 to T-07 for posts and protocols in the internal repo
 // and for the public archive (`--ablage`) in werkstatt. Every message names file, rule and reason.
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { validateConference } from './conference.ts';
@@ -70,16 +71,34 @@ function siblings(path: string): PlannedPost[] {
 
 interface Context extends CheckOptions {
   rules?: StyleRules;
+  /** Collected notes (a Set: the same note may come from every file). */
+  notes: Set<string>;
+}
+
+const NO_BLOCKLIST = 'Öffentlich-Prüfung ohne Sperrliste (PUBLIC_BLOCKLIST bzw. .sperrliste fehlt)';
+const NO_LEAK_CHECK = 'Interview-Leck nicht geprüft (Antworten sind intern; das prüft content archive vor dem Ablegen)';
+
+function firstLine(error: unknown): string {
+  const cause = error instanceof Error && error.cause instanceof Error ? error.cause.message : reason(error);
+  return cause.split('\n').find((line) => line.trim() !== '' && !line.startsWith('Command failed')) ?? cause;
+}
+
+function numberErrors(path: string, post: Post, werkstatt: string): string[] {
+  let sources: string[];
+  try {
+    sources = readSources(werkstatt, (post.fields['quellen'] as string[] | undefined) ?? []);
+  } catch (error) {
+    // The other findings of this post stay; only the number check cannot run.
+    return messages(path, 'zahlen', [`${reason(error)} (${firstLine(error).trim()})`]);
+  }
+  const calculations = (post.fields['rechnungen'] as string[] | undefined) ?? [];
+  return messages(path, 'zahlen', checkNumbers(post.body, sources, calculations));
 }
 
 function contentErrors(path: string, post: Post, options: Context): string[] {
   const errors = messages(path, 'interview', checkInterviewInText(post));
   if (options.rules !== undefined) errors.push(...messages(path, 'stil', checkStyle(post.body, options.rules)));
-  if (options.werkstatt !== undefined) {
-    const sources = readSources(options.werkstatt, (post.fields['quellen'] as string[] | undefined) ?? []);
-    const calculations = (post.fields['rechnungen'] as string[] | undefined) ?? [];
-    errors.push(...messages(path, 'zahlen', checkNumbers(post.body, sources, calculations)));
-  }
+  if (options.werkstatt !== undefined) errors.push(...numberErrors(path, post, options.werkstatt));
   return errors;
 }
 
@@ -94,9 +113,10 @@ function checkPost(path: string, content: string, options: Context): string[] {
   ];
 }
 
-function publicErrors(path: string, texts: NamedText[], options: CheckOptions): string[] {
+function publicErrors(path: string, texts: NamedText[], options: Context): string[] {
   const publicOptions = {
     requireBlocklist: options.requireBlocklist === true,
+    onWarning: () => options.notes.add(NO_BLOCKLIST),
     ...(options.env === undefined ? {} : { env: options.env }),
   };
   return messages(path, 'oeffentlich', checkPublic(texts, publicOptions));
@@ -131,13 +151,25 @@ function skippedNotes(options: CheckOptions): string[] {
 }
 
 /** Posts (`content/posts/*.md`) and conference protocols (`konferenz.md`) in the internal repo. */
+function assertCheckout(werkstatt: string): void {
+  try {
+    execFileSync('git', ['-C', werkstatt, 'rev-parse', '--git-dir'], { stdio: 'ignore' });
+  } catch {
+    throw new Error(`--werkstatt: kein Git-Checkout: ${werkstatt}`);
+  }
+}
+
+/**
+ * Posts (`content/posts/*.md`) and conference protocols (`konferenz.md`) in the internal repo.
+ * Exit codes of the CLI: a missing or broken file is a finding (1), wrong options are no finding (2).
+ */
 export function checkFiles(paths: string[], options: CheckOptions = {}): CheckResult {
-  // A broken styleguide is no finding in a post: it throws once, and the CLI aborts with exit code 2.
-  const context: Context =
-    options.styleguide === undefined
-      ? options
-      : { ...options, rules: parseStyleRules(readFileSync(options.styleguide, 'utf8')) };
-  return { errors: paths.flatMap((path) => checkFile(path, context)), notes: skippedNotes(options) };
+  // A broken styleguide or checkout is no finding in a post: it throws once, and the CLI aborts with exit code 2.
+  if (options.werkstatt !== undefined) assertCheckout(options.werkstatt);
+  const context: Context = { ...options, notes: new Set(skippedNotes(options)) };
+  if (options.styleguide !== undefined) context.rules = parseStyleRules(readFileSync(options.styleguide, 'utf8'));
+  const errors = paths.flatMap((path) => checkFile(path, context));
+  return { errors, notes: [...context.notes] };
 }
 
 function archiveStructure(folder: string, names: string[]): string[] {
@@ -156,48 +188,57 @@ function archivedPost(folder: string, content: string): string[] {
   return errors.map((error) => `${join(folder, 'post.md')}: ${error}`);
 }
 
-function readArchiveFolder(folder: string): { names: string[]; texts: NamedText[] } {
+function readArchiveFolder(folder: string): { names: string[]; texts: NamedText[]; errors: string[] } {
   const names = readdirSync(folder).sort();
-  const texts = names
-    .filter((name) => ARCHIVE_FILES.includes(name))
-    .map((name) => ({ name, content: readFileSync(join(folder, name), 'utf8') }));
-  return { names, texts };
+  const known = names.filter((name) => ARCHIVE_FILES.includes(name));
+  const files = known.filter((name) => statSync(join(folder, name)).isFile());
+  const errors = known.filter((name) => !files.includes(name)).map((name) => `keine Datei: ${name}`);
+  const texts = files.map((name) => ({ name, content: readFileSync(join(folder, name), 'utf8') }));
+  return { names, texts, errors: messages(folder, 'ablage', errors) };
+}
+
+function archivedPostErrors(folder: string, content: string): string[] {
+  try {
+    return archivedPost(folder, content);
+  } catch (error) {
+    return [`${join(folder, 'post.md')}: datei: ${reason(error)}`];
+  }
 }
 
 function archiveContentErrors(folder: string, texts: NamedText[]): string[] {
   const byName = new Map(texts.map((t) => [t.name, t.content]));
   const post = byName.get('post.md');
   const conference = byName.get('konferenz.md');
-  try {
-    return [
-      ...(post === undefined ? [] : archivedPost(folder, post)),
-      ...(conference === undefined
-        ? []
-        : messages(join(folder, 'konferenz.md'), 'konferenz', validateConference(conference))),
-    ];
-  } catch (error) {
-    return [`${join(folder, 'post.md')}: datei: ${reason(error)}`];
-  }
+  // Post and protocol are checked independently, so that a broken post hides nothing in the protocol.
+  return [
+    ...(post === undefined ? [] : archivedPostErrors(folder, post)),
+    ...(conference === undefined
+      ? []
+      : messages(join(folder, 'konferenz.md'), 'konferenz', validateConference(conference))),
+  ];
 }
 
-function checkArchiveFolder(folder: string, options: CheckOptions): string[] {
-  const { names, texts } = readArchiveFolder(folder);
+function checkArchiveFolder(folder: string, context: Context): string[] {
+  const { names, texts, errors } = readArchiveFolder(folder);
   return [
     ...archiveStructure(folder, names),
+    ...errors,
     ...archiveContentErrors(folder, texts),
     // One call per folder: every folder has the same file names (review T-05-2, finding 3).
-    ...publicErrors(folder, texts, options),
+    ...publicErrors(folder, texts, context),
   ];
 }
 
 /** Public archive `docs/content/posts/<datum-slug>/` in werkstatt (AK-7, AK-17). */
 export function checkArchive(root: string, options: CheckOptions = {}): CheckResult {
+  // A missing root is a wrong option (exit code 2), unlike a missing file inside a post folder.
   const entries = readdirSync(root).filter((name) => name !== ARCHIVE_README);
+  const context: Context = { ...options, notes: new Set([NO_LEAK_CHECK]) };
   const errors = entries.flatMap((name) => {
     const path = join(root, name);
     return statSync(path).isDirectory()
-      ? checkArchiveFolder(path, options)
+      ? checkArchiveFolder(path, context)
       : [`${path}: ablage: nur Ordner je Post erlaubt`];
   });
-  return { errors, notes: [] };
+  return { errors, notes: [...context.notes] };
 }

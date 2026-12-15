@@ -13,6 +13,8 @@ interface PublicOptions {
   env?: NodeJS.ProcessEnv;
   /** In the internal repo the blocklist is mandatory: without it the check aborts instead of warning (AK-7). */
   requireBlocklist?: boolean;
+  /** Receives warnings of the scan, e.g. that it ran without a blocklist, so that callers can show them. */
+  onWarning?: (warning: string) => void;
 }
 
 interface Finding {
@@ -72,6 +74,9 @@ export function checkPublic(texts: NamedText[], options: PublicOptions = {}): st
       env: options.env ?? process.env,
       encoding: 'utf8',
     });
+    for (const line of result.stderr.split('\n')) {
+      if (line.startsWith('public-scan: Warnung')) options.onWarning?.(line.replace('public-scan: Warnung – ', ''));
+    }
     if (result.status === 0) return [];
     // gitleaks also exits with 1 on fatal errors, then without a report.
     if (result.status === 1 && existsSync(report)) return readFindings(report);
