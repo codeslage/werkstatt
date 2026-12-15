@@ -71,6 +71,7 @@ Methode:
 | T-12    | Arbeit    | 2026-12-15 15:19 | 2026-12-15 15:20 | 0:01  | Zustands-Branch: lesen, schreiben ohne Force, Wettlauf, Übergänge, Schema                                                                                                                   |
 | T-13    | Arbeit    | 2026-12-15 15:20 | 2026-12-15 15:21 | 0:01  | LinkedIn-Client: Anfrage, Einteilung der Antworten, Maskieren, Autor-Kennung                                                                                                                |
 | T-14    | Arbeit    | 2026-12-15 15:21 | 2026-12-15 15:26 | 0:05  | `content publish`: Ablauf 1–8, CLI; Review T-10/T-11 abgelegt und Befunde behoben (flacher Clone, Pfade, Quellen im Runbook, P6)                                                            |
+| T-15    | Arbeit    | 2026-12-15 15:26 | 2026-12-15 15:28 | 0:02  | `content remind`: Tage in deutscher Zeit, abgelaufen, fehlende Variable; CLI-Verteilung vereinfacht                                                                                         |
 
 ## Summen
 
@@ -95,3 +96,4 @@ Methode:
 | T-12    | 0:01   | 0:00      | 0:01   |
 | T-13    | 0:01   | 0:00      | 0:01   |
 | T-14    | 0:05   | 0:00      | 0:05   |
+| T-15    | 0:02   | 0:00      | 0:02   |
