@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
 
 export interface NamedText {
   name: string;
@@ -28,15 +29,23 @@ function writeTexts(dir: string, texts: NamedText[]): void {
   const seen = new Set<string>();
   for (const { name, content } of texts) {
     if (!SAFE_NAME.test(name)) throw new Error(`Ungültiger Dateiname: ${name}`);
-    // A second text with the same name would overwrite the first, which then goes unchecked.
-    if (seen.has(name)) throw new Error(`Doppelter Dateiname: ${name}`);
-    seen.add(name);
-    writeFileSync(join(dir, name), content);
+    // A second text with the same name would overwrite the first, which then goes unchecked;
+    // macOS does not tell upper from lower case, so names are compared without case.
+    const key = name.toLowerCase();
+    if (seen.has(key)) throw new Error(`Doppelter Dateiname: ${key}`);
+    seen.add(key);
+    writeFileSync(join(dir, name), content, { flag: 'wx' });
   }
 }
 
-function abort(reason: string): never {
-  throw new Error(`Öffentlich-Prüfung abgebrochen: ${reason}`);
+// gitleaks may print its whole config on fatal errors, blocklist included; only a short first line is passed on.
+const MAX_REASON = 200;
+
+function abort(stderr: string, fallback: string): never {
+  const first = stripVTControlCharacters(stderr)
+    .split('\n')
+    .find((line) => line.trim() !== '');
+  throw new Error(`Öffentlich-Prüfung abgebrochen: ${(first?.trim() ?? fallback).slice(0, MAX_REASON)}`);
 }
 
 function readFindings(report: string): string[] {
@@ -63,10 +72,9 @@ export function checkPublic(texts: NamedText[], options: PublicOptions = {}): st
       encoding: 'utf8',
     });
     if (result.status === 0) return [];
-    const reason = result.stderr.trim() || String(result.error);
     // gitleaks also exits with 1 on fatal errors, then without a report.
     if (result.status === 1 && existsSync(report)) return readFindings(report);
-    return abort(reason);
+    return abort(result.stderr, String(result.error));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
