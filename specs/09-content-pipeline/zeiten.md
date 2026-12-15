@@ -66,6 +66,7 @@ Methode:
 | T-08    | Arbeit    | 2026-12-15 10:17 | 2026-12-15 10:18 | 0:01  | Review T-05 bis T-08: Einzahl „Wort“, CHANGELOG, Hinweis für T-22                                                                                                                           |
 | T-09    | Arbeit    | 2026-12-15 10:21 | 2026-12-15 10:24 | 0:03  | Review: nichts still übergehen (Protokoll bei kaputtem Post, Quellen, Sperrliste, Leck-Hinweis), Exit-Codes                                                                                 |
 | T-09    | Arbeit    | 2026-12-15 10:26 | 2026-12-15 10:27 | 0:01  | 2. Review: Kommentar, Symlink in der Ablage                                                                                                                                                 |
+| T-10    | Arbeit    | 2026-12-15 11:23 | 2026-12-15 11:27 | 0:04  | LinkedIn-Doku geprüft (Suche, offizieller Client), Runbook-Entwurf, Plan ergänzt                                                                                                            |
 
 ## Summen
 
@@ -85,3 +86,4 @@ Methode:
 | T-07    | 0:02   | 0:00      | 0:02   |
 | T-08    | 0:03   | 0:00      | 0:03   |
 | T-09    | 0:08   | 0:00      | 0:08   |
+| T-10    | 0:04   | 0:00      | 0:04   |

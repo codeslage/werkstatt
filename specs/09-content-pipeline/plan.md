@@ -136,7 +136,7 @@ Wörter sind Folgen von Buchstaben und Ziffern, Groß- und Kleinschreibung zähl
 | Öffentlich-Prüfung im internen Repo | Sperrliste für `public-scan --require-blocklist` (AK-7)                   | Secret `PUBLIC_BLOCKLIST` im internen Repo                   |
 | Variablen                           | `LINKEDIN_TOKEN_EXPIRES` (Datum), `LINKEDIN_AUTHOR`                       | keine Secrets                                                |
 
-Die API-Details (Version-Header, Feldnamen) werden vor der Umsetzung gegen die aktuelle LinkedIn-Doku geprüft (Risiken).
+Die API-Details sind gegen die LinkedIn-Doku geprüft (T-10, Stand im Runbook `linkedin-zugang.md`). Daraus folgen zwei Punkte für `linkedin.ts`: Der Text wird im „little Text Format“ maskiert (`| { } @ [ ] ( ) < > # \ * _ ~` mit `\`), sonst bricht LinkedIn ihn ab oder deutet ihn um. Die Version (`Linkedin-Version`) steht als eine Konstante im Client, weil LinkedIn jede Version nach etwa einem Jahr abschaltet.
 
 ## Redaktionskonferenz (G12, AK-4, AK-5)
 

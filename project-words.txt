@@ -82,7 +82,9 @@ Poopers
 prioritaet
 rechnungen
 Redaktionssystem
+reshare
 Resolvern
+restli
 rhythmus
 SERVFAIL
 sprache
