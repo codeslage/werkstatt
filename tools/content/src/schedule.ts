@@ -20,7 +20,7 @@ const BERLIN_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin',
 const BERLIN_OFFSET = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Berlin', timeZoneName: 'shortOffset' });
 
 /** Calendar day in German time, as `JJJJ-MM-TT`. */
-function berlinDay(date: Date): string {
+export function berlinDay(date: Date): string {
   return BERLIN_DAY.format(date);
 }
 

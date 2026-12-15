@@ -1,13 +1,20 @@
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
+import { approvedPosts } from './approved.ts';
 import { checkArchive, checkFiles, type CheckResult } from './check.ts';
 import { deviation, editDistance, wordDiff } from './diff.ts';
+import { createPost } from './linkedin.ts';
 import { parsePost } from './post.ts';
+import { checkPublic } from './public.ts';
+import { publish } from './publish.ts';
+import { loadState, saveState } from './state.ts';
 
 const USAGE = [
   'Aufruf: cli.ts check [--styleguide <styleguide.md>] [--werkstatt <ordner>] [--require-blocklist] <datei> […]',
   '       cli.ts check --ablage <docs/content/posts> [--require-blocklist]',
   '       cli.ts diff <entwurf.md> <fassung.md>',
+  '       cli.ts publish --repo <ordner> [--ref origin/main] [--posts content/posts]',
+  '         braucht LINKEDIN_TOKEN, LINKEDIN_AUTHOR und PUBLIC_BLOCKLIST',
   'Exit: 0 ohne Befund, 1 mit Befunden (auch fehlende Datei), 2 bei falschem Aufruf oder Einstellung',
 ].join('\n');
 
@@ -66,6 +73,44 @@ function diff(draftPath: string, finalPath: string): void {
   console.log(`Abweichung: ${String(deviation(draft, final))} % (${raw})`);
 }
 
+/** A missing setting is no failed run: exit 2 like a wrong call. */
+function requiredEnv(name: string): string {
+  const value = process.env[name];
+  if (value !== undefined && value !== '') return value;
+  console.error(`${name} fehlt`);
+  process.exit(2);
+}
+
+/** Posts every due post on `main` at most once (ADR 0017); errors make the run red. */
+async function publishCommand(args: string[]): Promise<void> {
+  const { values } = parseArgs({
+    args,
+    options: {
+      repo: { type: 'string' },
+      ref: { type: 'string', default: 'origin/main' },
+      posts: { type: 'string', default: 'content/posts' },
+    },
+  });
+  if (values.repo === undefined) usage();
+  const repo = values.repo;
+  const token = requiredEnv('LINKEDIN_TOKEN');
+  const author = requiredEnv('LINKEDIN_AUTHOR');
+  requiredEnv('PUBLIC_BLOCKLIST');
+  const report = await publish({
+    posts: approvedPosts(repo, values.posts, values.ref),
+    now: new Date(),
+    store: {
+      load: () => loadState(repo),
+      save: (loaded, entries, message) => saveState(repo, loaded, entries, message),
+    },
+    send: (text) => createPost(text, { token, author }),
+    publicCheck: (id, text) => checkPublic([{ name: `${id}.md`, content: text }], { requireBlocklist: true }),
+  });
+  for (const line of report.published) console.log(`veröffentlicht: ${line}`);
+  for (const error of report.errors) console.error(error);
+  process.exit(report.errors.length === 0 ? 0 : 1);
+}
+
 function usage(): never {
   console.error(USAGE);
   process.exit(2);
@@ -77,6 +122,14 @@ function main(): void {
     const [draft, final] = paths;
     if (paths.length !== 2 || draft === undefined || final === undefined) usage();
     diff(draft, final);
+    return;
+  }
+  if (command === 'publish') {
+    publishCommand(paths).catch((error: unknown) => {
+      // A race on the state branch or a failing git or scan stops the whole run.
+      console.error(`Lauf abgebrochen: ${error instanceof Error ? error.message : String(error)}`);
+      process.exit(1);
+    });
     return;
   }
   if (command !== 'check') usage();

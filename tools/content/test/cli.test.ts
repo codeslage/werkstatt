@@ -103,3 +103,16 @@ describe('content diff bei einem einzigen Wort', () => {
     expect(result.stdout).toContain('Abweichung: 100 % (1 Wortänderung bei 1 Wort)');
   });
 });
+
+describe('content publish', () => {
+  it('bricht ohne Zugang mit Exit 2 ab, ohne etwas zu tun', () => {
+    const env = { ...process.env, LINKEDIN_TOKEN: '', LINKEDIN_AUTHOR: 'a', PUBLIC_BLOCKLIST: 'x' };
+    const result = spawnSync(process.execPath, [CLI, 'publish', '--repo', dir], { encoding: 'utf8', env });
+    expect(result.status).toBe(2);
+    expect(result.stderr).toContain('LINKEDIN_TOKEN fehlt');
+  });
+
+  it('verlangt --repo', () => {
+    expect(spawnSync(process.execPath, [CLI, 'publish'], { encoding: 'utf8' }).status).toBe(2);
+  });
+});

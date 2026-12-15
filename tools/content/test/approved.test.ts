@@ -59,3 +59,23 @@ describe('Abgenommen ist, was auf main steht (AK-8)', () => {
     expect(approvedPosts(repo, 'content/fehlt', 'main')).toEqual([]);
   });
 });
+
+describe('Abnahme braucht die volle Historie (Review T-10/T-11)', () => {
+  it('liest Dateinamen mit Umlauten', () => {
+    git('2026-12-06T09:00:00+01:00', 'checkout', '-q', '-b', 'umlaut');
+    addPost('über', 'Post Ü\n');
+    git('2026-12-06T09:00:00+01:00', 'commit', '-q', '-m', 'Ü');
+    expect(approvedPosts(repo, 'content/posts', 'umlaut').map((post) => post.path)).toContain('content/posts/über.md');
+    git('2026-12-06T09:00:00+01:00', 'checkout', '-q', 'main');
+  });
+
+  it('bricht in einem flachen Clone ab, statt jedem Post die Zeit des letzten Commits zu geben', () => {
+    const shallow = `${repo}-flach`;
+    execFileSync('git', ['clone', '-q', '--depth', '1', `file://${repo}`, shallow], { stdio: 'ignore' });
+    try {
+      expect(() => approvedPosts(shallow, 'content/posts', 'HEAD')).toThrow('flacher Clone');
+    } finally {
+      rmSync(shallow, { recursive: true, force: true });
+    }
+  });
+});

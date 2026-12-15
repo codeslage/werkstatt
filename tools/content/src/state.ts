@@ -89,8 +89,9 @@ export function loadState(repo: string): LoadedState {
 /**
  * Commits the entries on top of the commit they were read from and pushes without force. The
  * working tree and `main` are not touched. A rejected push means a race: the caller must stop.
+ * Returns the new state, to be passed to the next save of the same run.
  */
-export function saveState(repo: string, loaded: LoadedState, entries: Entries, message: string): void {
+export function saveState(repo: string, loaded: LoadedState, entries: Entries, message: string): LoadedState {
   const blob = git(repo, ['hash-object', '-w', '--stdin'], `${JSON.stringify(entries, null, 2)}\n`);
   const tree = git(repo, ['mktree'], `100644 blob ${blob}\t${FILE}\n`);
   const parents = loaded.head === undefined ? [] : ['-p', loaded.head];
@@ -100,6 +101,7 @@ export function saveState(repo: string, loaded: LoadedState, entries: Entries, m
   } catch (error) {
     throw new Error(`Zustand: Wettlauf oder Push abgelehnt (${BRANCH}), Lauf bricht ab`, { cause: error });
   }
+  return { entries, head: commit };
 }
 
 /** Applies one step; only the transitions of the plan are allowed (AK-10, AK-11, AK-13). */
