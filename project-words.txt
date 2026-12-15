@@ -41,6 +41,7 @@ gamechanger
 GITHUB
 Generatortext
 Gratisversion
+grund
 HEALTHCHECK
 HMAC
 HSTS
@@ -59,6 +60,7 @@ Integrationen
 kanal
 Kanarien
 Kanarienbegriff
+kennung
 Knip
 Konnektoren
 Konsistenzbericht
@@ -71,6 +73,7 @@ lnkd
 Menlo
 Menslage
 MESZ
+mktree
 Nachreview
 Northflank
 notiz
