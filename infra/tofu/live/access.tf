@@ -2,8 +2,9 @@
 # Geschützt sind alle Wege zur internen Site: die Domain, die `pages.dev`-Adresse und jede Vorschau-Adresse
 # (`<hash>.<subdomain>`, `<branch>.<subdomain>`). Die `pages.dev`-Adresse kommt aus dem Attribut `subdomain`,
 # weil Cloudflare bei belegtem Namen eine Endung anhängt; infra/tests/docs-internal.test.ts liest dasselbe Attribut.
-# Anmeldung per Einmal-Code an die Mail-Adresse: Das ist die einzige Anmeldemethode des Zero-Trust-Teams
-# (docs/runbooks/platform-setup.md, Abschnitt Zero Trust). Zugang erteilen und entziehen: docs/runbooks/docs-portal.md.
+# Anmeldung per Einmal-Code an die Mail-Adresse; Cloudflare zeigt zusätzlich die Anmeldung mit Cloudflare-Konto. Auf
+# jedem Weg zählt nur die Mail-Liste der Policy (docs/runbooks/platform-setup.md, Abschnitt Zero Trust).
+# Zugang erteilen und entziehen: docs/runbooks/docs-portal.md.
 
 resource "cloudflare_zero_trust_access_policy" "docs_internal" {
   account_id       = var.account_id

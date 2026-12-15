@@ -36,3 +36,4 @@ Mit dieser Änderung baut der nächtliche Portal-Lauf nach der öffentlichen Dok
 
 - **Befund 1 (🟡):** umgesetzt in platform 8ff5747. `portal.yml` liest das Datum des letzten Commits an `status.md` auf `cwk-status` und schreibt es als „Zuletzt geändert: … (UTC)“ in den Kopf der Seite. Fehlt das Datum, ist der Schritt rot. Bricht `status.yml` ab, bleibt das alte Datum stehen und ist damit sichtbar. Gewählt wurde das Commit-Datum statt `now` in `renderOverview`, damit der CWK unverändert bleibt.
 - **Befund 2 (⚪):** umgesetzt. Kommentar und PR-Beschreibung nennen jetzt „AK-10, AK-11“ wie `tasks.md`.
+- **Nachreview:** Der neue Schritt aus platform 8ff5747 wurde im Review von PR-6b mitgeprüft (`reviews/PR-6b.md`, Befund 7): Bei leerer Antwort wird der Lauf rot, kein Befund.

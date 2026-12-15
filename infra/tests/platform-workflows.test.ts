@@ -74,7 +74,7 @@ describe.each(WORKFLOWS)('platform: %s (T-22, T-28)', (name) => {
   });
 });
 
-// Plan 05, T-32 (AK-10, AK-13): die interne Site kommt aus eigenen Ordnern und erst nach dem öffentlichen Upload,
+// Plan 05, T-32 (AK-10, AK-11): die interne Site kommt aus eigenen Ordnern und erst nach dem öffentlichen Upload,
 // damit nichts Internes in den öffentlichen Build gerät.
 describe('platform: portal.yml baut die interne Site (T-32)', () => {
   it('sammelt intern in eigene Ordner, legt die CWK-Übersicht an und lädt nach dem öffentlichen Upload hoch', async () => {
