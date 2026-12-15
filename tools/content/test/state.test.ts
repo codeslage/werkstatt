@@ -79,6 +79,14 @@ describe('Übergänge (AK-10, AK-11, AK-13)', () => {
     expect(transition(inWork, 'p1', failed)).toEqual({ p1: failed });
   });
 
+  it('erlaubt verschoben aus neu und fehlgeschlagen, danach einen neuen Versuch (P7)', () => {
+    const moved = { zustand: 'verschoben', am: NOW } as const;
+    expect(transition({}, 'p1', moved)).toEqual({ p1: moved });
+    expect(transition({ p1: failed }, 'p1', moved)).toEqual({ p1: moved });
+    expect(transition({ p1: moved }, 'p1', { zustand: 'in-arbeit', am: NOW }).p1?.zustand).toBe('in-arbeit');
+    expect(transition({ p1: moved }, 'p1', moved)).toEqual({ p1: moved });
+  });
+
   it('erlaubt nach fehlgeschlagen einen neuen Versuch', () => {
     expect(transition({ p1: failed }, 'p1', { zustand: 'in-arbeit', am: NOW }).p1?.zustand).toBe('in-arbeit');
   });

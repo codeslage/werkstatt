@@ -85,6 +85,14 @@ class Run {
     )?.[0];
   }
 
+  /** Daily limit (AK-19, P7): red only in the run that blocks the post, not every 15 minutes until midnight. */
+  private postpone(id: string, taken: string, entry: Entry | undefined): void {
+    const today = berlinDay(this.context.now);
+    if (entry?.zustand === 'verschoben' && berlinDay(new Date(entry.am)) === today) return;
+    this.save(id, { zustand: 'verschoben', am: this.stamp });
+    this.fail(id, `heute ist schon ein Post: ${taken}; verschoben`);
+  }
+
   /** Steps 3–6: whether the post may go out now; reports why not where that needs a human. */
   private mayPost(candidate: Candidate, entry: Entry | undefined): boolean {
     const { id } = candidate.planned;
@@ -100,7 +108,7 @@ class Run {
     }
     const taken = this.takenToday(id);
     if (taken !== undefined) {
-      this.fail(id, `heute ist schon ein Post: ${taken}`);
+      this.postpone(id, taken, entry);
       return false;
     }
     const hits = this.context.publicCheck(id, candidate.text);

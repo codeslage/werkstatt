@@ -11,7 +11,8 @@ export type Entry =
   | { zustand: 'in-arbeit'; am: string }
   | { zustand: 'veroeffentlicht'; am: string; kennung: string; link: string }
   | { zustand: 'fehlgeschlagen'; am: string; grund: string }
-  | { zustand: 'verworfen'; am: string };
+  | { zustand: 'verworfen'; am: string }
+  | { zustand: 'verschoben'; am: string };
 
 export type Entries = Record<string, Entry>;
 
@@ -32,13 +33,16 @@ const FIELDS: Record<Entry['zustand'], string[]> = {
   veroeffentlicht: ['am', 'kennung', 'link'],
   fehlgeschlagen: ['am', 'grund'],
   verworfen: ['am'],
+  verschoben: ['am'],
 };
 
 // `neu` stands for "no entry yet".
 const ALLOWED: Record<string, Entry['zustand'][]> = {
-  neu: ['in-arbeit', 'verworfen'],
+  neu: ['in-arbeit', 'verworfen', 'verschoben'],
   // A corrected post approved again too late is dropped like a new one (review T-12 to T-14).
-  fehlgeschlagen: ['in-arbeit', 'verworfen'],
+  fehlgeschlagen: ['in-arbeit', 'verworfen', 'verschoben'],
+  // Blocked by the daily limit (P7): tried again on a later day like a new post.
+  verschoben: ['in-arbeit', 'verworfen', 'verschoben'],
   'in-arbeit': ['veroeffentlicht', 'fehlgeschlagen'],
 };
 

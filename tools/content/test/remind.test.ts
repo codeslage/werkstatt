@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { checkTokenExpiry } from '../src/remind.ts';
+import { checkTokenExpiry, checkVersionAge } from '../src/remind.ts';
 
 const CLI = join(import.meta.dirname, '../src/cli.ts');
 const at = (iso: string): Date => new Date(iso);
@@ -38,6 +38,18 @@ describe('Erinnerung vor Ablauf des LinkedIn-Zugangs (AK-14)', () => {
       );
     },
   );
+});
+
+describe('Alter der LinkedIn-API-Version (P6)', () => {
+  it('ist bis elf Monate nach dem Monat der Version still', () => {
+    expect(checkVersionAge('202611', at('2027-09-30T23:30:00+02:00'))).toBeUndefined();
+  });
+
+  it('meldet sich ab elf Monaten mit Version und Ort', () => {
+    expect(checkVersionAge('202611', at('2027-10-01T00:30:00+02:00'))).toBe(
+      'LinkedIn-API-Version 202611 ist 11 Monate alt; in tools/content/src/linkedin.ts anheben (LinkedIn schaltet nach etwa einem Jahr ab)',
+    );
+  });
 });
 
 describe('content remind', () => {

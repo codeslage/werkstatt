@@ -7,7 +7,7 @@ import { createPost, isAuthorId } from './linkedin.ts';
 import { parsePost } from './post.ts';
 import { checkPublic } from './public.ts';
 import { publish } from './publish.ts';
-import { checkTokenExpiry } from './remind.ts';
+import { remindMessages } from './remind.ts';
 import { loadState, saveState } from './state.ts';
 
 const USAGE = [
@@ -16,7 +16,7 @@ const USAGE = [
   '       cli.ts diff <entwurf.md> <fassung.md>',
   '       cli.ts publish --repo <ordner> [--ref origin/main] [--posts content/posts]',
   '         braucht LINKEDIN_TOKEN, LINKEDIN_AUTHOR und PUBLIC_BLOCKLIST',
-  '       cli.ts remind   (liest LINKEDIN_TOKEN_EXPIRES, rot ab 7 Tagen vor Ablauf)',
+  '       cli.ts remind   (liest LINKEDIN_TOKEN_EXPIRES, rot ab 7 Tagen vor Ablauf und ab 11 Monaten Alter der API-Version)',
   'Exit: 0 ohne Befund, 1 mit Befunden (auch fehlende Datei), 2 bei falschem Aufruf oder Einstellung',
 ].join('\n');
 
@@ -129,12 +129,12 @@ function diffCommand(args: string[]): void {
   diff(draft, final);
 }
 
-/** Red from seven days before the LinkedIn access expires (AK-14). */
+/** Red from seven days before the LinkedIn access expires (AK-14) and once the API version is old (P6). */
 function remindCommand(args: string[]): never {
   if (args.length > 0) usage();
-  const message = checkTokenExpiry(process.env['LINKEDIN_TOKEN_EXPIRES'], new Date());
-  if (message !== undefined) console.error(message);
-  process.exit(message === undefined ? 0 : 1);
+  const messages = remindMessages(process.env['LINKEDIN_TOKEN_EXPIRES'], new Date());
+  for (const message of messages) console.error(message);
+  process.exit(messages.length === 0 ? 0 : 1);
 }
 
 function checkCommand(args: string[]): void {

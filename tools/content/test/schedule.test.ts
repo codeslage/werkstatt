@@ -158,3 +158,28 @@ describe('Zeitplan des Veröffentlichungs-Laufs deckt das Abendfenster ab (AK-9)
     }
   });
 });
+
+describe('Nachholen an einem späteren Tag (P7)', () => {
+  const post = planned('2026-12-09-a', '2026-12-09T21:30:00+01:00');
+  const approved = new Date('2026-12-08T10:00:00+01:00');
+
+  it('holt einen Post an einem späteren Tag frühestens zu seiner Uhrzeit nach', () => {
+    expect(isDue(post, approved, new Date('2026-12-10T15:00:00+01:00'))).toBe(false);
+    expect(isDue(post, approved, new Date('2026-12-10T21:29:00+01:00'))).toBe(false);
+    expect(isDue(post, approved, new Date('2026-12-10T21:30:00+01:00'))).toBe(true);
+  });
+
+  it('holt einen Post ohne Zeitpunkt an einem späteren Tag frühestens um 19:00 nach', () => {
+    const merged = new Date('2026-12-09T10:00:00+01:00');
+    expect(isDue(planned('2026-12-09-b'), merged, new Date('2026-12-09T10:05:00+01:00'))).toBe(true);
+    expect(isDue(planned('2026-12-09-b'), merged, new Date('2026-12-10T18:59:00+01:00'))).toBe(false);
+    expect(isDue(planned('2026-12-09-b'), merged, new Date('2026-12-10T19:00:00+01:00'))).toBe(true);
+  });
+
+  it('nimmt die Uhrzeit in deutscher Zeit, auch über die Zeitumstellung', () => {
+    const summer = planned('2026-10-24-a', '2026-10-24T19:00:00+02:00');
+    const before = new Date('2026-10-23T10:00:00+02:00');
+    expect(isDue(summer, before, new Date('2026-10-26T18:59:00+01:00'))).toBe(false);
+    expect(isDue(summer, before, new Date('2026-10-26T19:00:00+01:00'))).toBe(true);
+  });
+});

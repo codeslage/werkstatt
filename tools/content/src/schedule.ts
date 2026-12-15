@@ -81,12 +81,31 @@ export function suggestSlot(others: PlannedPost[], now: Date): string {
 
 const LATE_LIMIT_MS = DAY_MS;
 
-/** Planned posts are due at the later of their time and the Abnahme; without a time, at the Abnahme. */
+const BERLIN_CLOCK = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Berlin',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+});
+
+/** Clock time in German time, as `HH:MM`; comparable as text. */
+function berlinClock(date: Date): string {
+  return BERLIN_CLOCK.format(date);
+}
+
+/**
+ * Planned posts are due at the later of their time and the Abnahme; without a time, at the Abnahme.
+ * A post that did not go out on that day (daily limit, retry after a failure) is due on any later
+ * day only from its clock time, or from 19:00 without a time, so it never goes out before the evening (P7).
+ */
 export function isDue(post: PlannedPost, approvedAt: Date, now: Date): boolean {
   if (post.status !== 'geplant') return false;
   const planned = post.publishAt === undefined ? approvedAt : new Date(post.publishAt);
-  const dueAt = Math.max(planned.getTime(), approvedAt.getTime());
-  return now.getTime() >= dueAt;
+  const dueAt = new Date(Math.max(planned.getTime(), approvedAt.getTime()));
+  if (now < dueAt) return false;
+  if (berlinDay(now) === berlinDay(dueAt)) return true;
+  const clock = post.publishAt === undefined ? SLOT_TIME.slice(0, 5) : berlinClock(new Date(post.publishAt));
+  return berlinClock(now) >= clock;
 }
 
 /** Approved more than 24 h after its time: the post is dropped instead of going out late (AK-10). */

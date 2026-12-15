@@ -153,8 +153,23 @@ describe('content publish: zu spät, Tageslimit, Öffentlich-Prüfung (AK-7, AK-
     await publish(context([post(A, AT_7)]));
     const extra = post('2026-12-09-b', undefined, new Date('2026-12-09T20:00:00+01:00'));
     const report = await publish(context([post(A, AT_7), extra], new Date('2026-12-09T20:00:00+01:00')));
-    expect(report.errors).toEqual([`2026-12-09-b: heute ist schon ein Post: ${A}`]);
+    expect(report.errors).toEqual([`2026-12-09-b: heute ist schon ein Post: ${A}; verschoben`]);
     expect(sent).toHaveLength(1);
+  });
+
+  it('meldet die Sperre durch das Tageslimit nur einmal und holt den Post am nächsten Tag um 19:00 nach (P7)', async () => {
+    const { store, sent, context } = world();
+    await publish(context([post(A, AT_7)]));
+    const extra = post('2026-12-09-b', undefined, new Date('2026-12-09T20:00:00+01:00'));
+    const posts = [post(A, AT_7), extra];
+    expect((await publish(context(posts, new Date('2026-12-09T20:00:00+01:00')))).errors).toHaveLength(1);
+    expect(store.loaded.entries['2026-12-09-b']?.zustand).toBe('verschoben');
+    expect((await publish(context(posts, new Date('2026-12-09T20:15:00+01:00')))).errors).toEqual([]);
+    expect((await publish(context(posts, new Date('2026-12-10T15:00:00+01:00')))).published).toEqual([]);
+    expect((await publish(context(posts, new Date('2026-12-10T19:00:00+01:00')))).published).toEqual([
+      '2026-12-09-b: l',
+    ]);
+    expect(sent).toHaveLength(2);
   });
 
   it('postet nichts mit Treffer der Öffentlich-Prüfung', async () => {
