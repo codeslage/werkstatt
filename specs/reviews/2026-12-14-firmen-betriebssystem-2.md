@@ -49,3 +49,7 @@ Der Bericht oben ist die unveränderte Ausgabe des `code-reviewer`.
 | 5 | Roadmap, Phase B: Annahme zu Webhooks (öffentliche HTTPS-Adresse, lokal nur mit Tunnel oder erst mit Phase S). |
 | 6 | Architektur, A7 Schritt 3: „in der Prüfansicht der App“. |
 | 7 | Nicht in diesem PR: Eine Regel für den Ablageort braucht eine Prozess-Änderung nach `governance.md` mit Freigabe des Inhabers; als Folgeaufgabe gemeldet. Diese Datei folgt dem Muster `…-2.md` aus `code-review.md`. |
+
+### Nachtrag 2 (schreibende Sitzung, 2026-12-15)
+
+Ergänzung nach einer Entscheidung des Inhabers, ohne neuen Review-Durchlauf: LinkedIn ist zunächst der führende Kanal der Content-Pipeline. Vorhaben 09 wird erst für LinkedIn fertig gebaut; Instagram, YouTube und das Kurzvideo-Format folgen danach als eigene Erweiterung von 09 mit eigener Spec-Ergänzung. Vorher stand das in #116 nur indirekt („LinkedIn bleibt“, „Voraussetzung: Vorhaben 09 abgeschlossen“). Jetzt sagen es Vision (Werbekanäle, App-Landkarte, Satz zu den Ausnahmen) und Roadmap (Reihenfolge, Phase 2.5, Abschnitt der Erweiterung) ausdrücklich. Die Spec von Vorhaben 09 ist unverändert.

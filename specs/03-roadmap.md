@@ -1,7 +1,7 @@
 # 03 – Roadmap
 
 > Status: **Entwurf** – wartet auf Freigabe
-> Stand: 2026-12-15 (Phase B lokal vor Phase S, Phase S vor der ersten App, die live geht; Kontakt-Assistent statt Akquise-Entwürfe; Instagram und YouTube; offene Fragen 7–10; „Fertig, wenn“ für B und S getrennt); 2026-12-14 (Firmen-Betriebssystem, ADR 0018: Phase S als Nächstes nach Phase 1.5, neue Phase B – Betriebssystem, danach die Apps; Rechnungen aus „Später“ in die App-Liste); 2026-12-05 (Phase 2.5 Content-Pipeline, Spec `specs/09-content-pipeline/` geklärt, gleichrangig zur Quiz-Plattform); 2026-11-27 (Vorhaben Quiz-Plattform im eigenen Repo `codeslage/quiz`, Spec freigegeben am 2026-11-26, Bau nach Phase 2); 2026-11-19 (Start Phase 2, Spec `specs/06-webseite/`; Frage 3 beantwortet, Kit-Sync; Start Phase 1.5, Spec `specs/05-projekt-plattform/`; Ist und Ende für Phase 1: Abnahme 2026-11-18, Retro 2026-11-19); 2026-11-05 (Server erst bei Bedarf, ADR 0009; Webseite zuerst als Klick-Dummy auf Cloudflare Pages)
+> Stand: 2026-12-15 (Phase B lokal vor Phase S, Phase S vor der ersten App, die live geht; Kontakt-Assistent statt Akquise-Entwürfe; LinkedIn führend, Instagram und YouTube als spätere Erweiterung von 09; offene Fragen 7–10; „Fertig, wenn“ für B und S getrennt); 2026-12-14 (Firmen-Betriebssystem, ADR 0018: Phase S als Nächstes nach Phase 1.5, neue Phase B – Betriebssystem, danach die Apps; Rechnungen aus „Später“ in die App-Liste); 2026-12-05 (Phase 2.5 Content-Pipeline, Spec `specs/09-content-pipeline/` geklärt, gleichrangig zur Quiz-Plattform); 2026-11-27 (Vorhaben Quiz-Plattform im eigenen Repo `codeslage/quiz`, Spec freigegeben am 2026-11-26, Bau nach Phase 2); 2026-11-19 (Start Phase 2, Spec `specs/06-webseite/`; Frage 3 beantwortet, Kit-Sync; Start Phase 1.5, Spec `specs/05-projekt-plattform/`; Ist und Ende für Phase 1: Abnahme 2026-11-18, Retro 2026-11-19); 2026-11-05 (Server erst bei Bedarf, ADR 0009; Webseite zuerst als Klick-Dummy auf Cloudflare Pages)
 > Bezug: `CONSTITUTION.md` (v1.1.0), `01-vision.md`, `02-architektur.md`, `docs/adr/0018-firmen-betriebssystem.md`
 
 ## Ziel
@@ -15,7 +15,7 @@ Erst das Betriebssystem, dann der Inhalt (`01-vision.md`, Abschnitt „Firmen-Be
 1. **Phase 1.5 – Projekt-Plattform** abschließen.
 2. **Phase B – Betriebssystem:** gemeinsame Pakete, Workspace-Anbindung, MCP-Grundgerüst. Sie kann lokal beginnen (Docker Compose, A2).
 3. **Phase S – Server & Betrieb** spätestens vor der ersten App, die live geht, also vor Phase 3. Sie ist Voraussetzung und nicht mehr „bei Bedarf“: Die gemeinsame Datenbank braucht den Server, sobald etwas live geht (ADR 0018). Phase S kann parallel zu Phase B laufen.
-4. **Die Apps**, jede aus der Projekt-Vorlage: Phase 3 Angebote (erste App), Kalender-Assistent, Kontakt-Assistent, Rechnungen (bedingt). Dazwischen Instagram und YouTube als Erweiterung von Phase 2.5 in `werkstatt`.
+4. **Die Apps**, jede aus der Projekt-Vorlage: Phase 3 Angebote (erste App), Kalender-Assistent, Kontakt-Assistent, Rechnungen (bedingt). Dazwischen Instagram und YouTube als Erweiterung von Phase 2.5 in `werkstatt`, sobald Vorhaben 09 für LinkedIn fertig ist.
 5. **Phase 4 – Demo-Kundenportal** als `apps/portal` im Monorepo (unverändert).
 
 Phase 2.5 (Content-Pipeline) und das Vorhaben Quiz-Plattform laufen unverändert weiter.
@@ -90,6 +90,7 @@ Spec-Ordner: `specs/09-content-pipeline/`
 - KI-Entwürfe für LinkedIn-Posts in der Stimme des Inhabers aus dem öffentlichen Werkstatt-Material, mit Interview, Redaktionskonferenz aus KI-Rollen mit Veto und Lernschleife
 - Entwürfe intern bis zum Post, Abnahme per Merge nur durch den Inhaber, Veröffentlichung zeitgesteuert ohne Server; danach Ablage der Entstehung in `werkstatt`
 - Gleichrangig zur Quiz-Plattform (Entscheidung des Inhabers, Spec 09, Frage 2)
+- LinkedIn ist zunächst der führende Kanal: Vorhaben 09 wird erst für LinkedIn fertig gebaut (Entscheidung des Inhabers, 2026-12-15); weitere Kanäle folgen als eigene Erweiterung
 - **Fertig, wenn:** die Akzeptanzkriterien der Spec nachgewiesen sind und ein echter Post die ganze Kette durchlaufen hat (AK-22).
 
 ### Phase B – Betriebssystem
@@ -130,10 +131,10 @@ Repo: nach der App-Landkarte in `01-vision.md` (Vorschlag `codeslage/angebote`),
 
 ### Erweiterung Phase 2.5 – Instagram und YouTube
 
-- LinkedIn bleibt der Kanal zum Veröffentlichen, per API wie in Vorhaben 09 (Spec `specs/09-content-pipeline/`); dazu Instagram und YouTube, weil Entscheider von Startups und KMU dort unterwegs sind
+- Beginnt erst, wenn Vorhaben 09 für LinkedIn fertig ist; LinkedIn bleibt der führende Kanal, per API wie in Vorhaben 09 (Spec `specs/09-content-pipeline/`). Dazu kommen Instagram und YouTube, weil Entscheider von Startups und KMU dort unterwegs sind
 - Gemeinsames Format: ein kurzes Hochkant-Video, das als Reel, als Short und nativ auf LinkedIn läuft; die KI hilft bei Idee, Skript, Untertiteln und Texten, aufnehmen tut der Inhaber
 - Veröffentlichen und Rückkanal (Kommentare, Statistiken) über die offiziellen APIs von Instagram und YouTube; Abnahme durch den Inhaber wie in Vorhaben 09
-- Eigene Spec oder Spec-Änderung von Vorhaben 09, sobald 09 abgeschlossen ist (09 steht in Stufe 6)
+- Eigene Spec-Ergänzung zu Vorhaben 09, sobald 09 für LinkedIn abgeschlossen ist (09 steht in Stufe 6); das Kurzvideo-Format gehört zu dieser Erweiterung
 - **Fertig, wenn:** die Akzeptanzkriterien der eigenen Spec nachgewiesen sind.
 
 ### App Kontakt-Assistent (warm)
