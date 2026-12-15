@@ -1,9 +1,70 @@
 # Runbook: LinkedIn-Zugang für die Content-Pipeline
 
-> Stand: 2026-12-15 · Entwurf (T-10), vollständig mit T-16 · Bezug: `specs/09-content-pipeline/` (AK-9, AK-11, AK-13, AK-14), Plan 09 „Schnittstellen nach außen“, ADR 0017
+> Stand: 2026-12-15 (T-10, T-16; Schritte 1–3 werden in T-17 zum ersten Mal ausgeführt und danach bestätigt) · Bezug: `specs/09-content-pipeline/` (AK-9, AK-11, AK-13, AK-14), Plan 09 „Schnittstellen nach außen“, ADR 0017
 > Wer: der Inhaber
 
-## API-Stand (geprüft am 2026-12-15, T-10)
+## 1. Was der Zugang ist, was daran hängt
+
+| Wert                     | Art      | Wo (internes Repo `codeslage/internal`) | Wer bricht, wenn er fehlt oder abläuft                                            |
+| ------------------------ | -------- | --------------------------------------- | --------------------------------------------------------------------------------- |
+| `LINKEDIN_TOKEN`         | Secret   | Actions-Secret                          | `content publish`: jeder Post endet `fehlgeschlagen` mit `HTTP 401`, der Lauf rot |
+| `LINKEDIN_AUTHOR`        | Variable | Actions-Variable                        | `content publish` bricht mit Exit 2 ab                                            |
+| `LINKEDIN_TOKEN_EXPIRES` | Variable | Actions-Variable, Datum `JJJJ-MM-TT`    | `content remind` wird rot (fehlt, ungültig, ab 7 Tagen vor Ablauf)                |
+| `PUBLIC_BLOCKLIST`       | Secret   | Actions-Secret                          | `content publish` bricht ab, ohne zu posten (AK-7)                                |
+
+Der Zugang gilt 60 Tage und lässt sich nicht automatisch verlängern. Er gehört zur LinkedIn-App der Content-Pipeline und darf nur Posts im Namen des Inhabers anlegen (`w_member_social`) und die eigene Kennung lesen (`openid`, `profile`). Alle Werte stehen zusätzlich im Passwortmanager des Inhabers.
+
+## 2. Einmalig: App anlegen (T-17)
+
+1. LinkedIn Developer Portal → **Create app**. Name z. B. „codeslage Content“. LinkedIn verlangt dabei eine LinkedIn-Seite, mit der die App verbunden ist; die Seite von codeslage nehmen oder anlegen.
+2. In der App unter **Products** „Share on LinkedIn“ und „Sign In with LinkedIn using OpenID Connect“ hinzufügen. Beide sind ohne Prüfung durch LinkedIn freigeschaltet.
+3. Unter **Auth** prüfen, dass die Scopes `openid`, `profile` und `w_member_social` angeboten werden. Weitere Produkte nicht hinzufügen (Least Privilege).
+
+## 3. Zugang erzeugen und eintragen (alle 60 Tage)
+
+1. Developer Portal → **Tools** → OAuth Token Generator: App wählen, Scopes `openid profile w_member_social`, mit dem eigenen Konto bestätigen. Angezeigt werden der Zugang und seine Laufzeit.
+2. Ablaufdatum notieren: heutiges Datum plus angezeigte Laufzeit (60 Tage).
+3. Nur beim ersten Mal: Kennung lesen, ohne dass der Zugang in der Shell-Historie landet:
+
+   ```sh
+   read -rs LI_TOKEN   # Zugang einfügen, Enter
+   curl -s -H "Authorization: Bearer $LI_TOKEN" https://api.linkedin.com/v2/userinfo | jq -r .sub
+   unset LI_TOKEN
+   ```
+
+   Die Ausgabe ist die Kennung für `LINKEDIN_AUTHOR` (nur die Kennung, ohne `urn:li:person:`).
+
+4. Eintragen (der Wert eines Secrets wird abgefragt, nicht in die Shell-Historie):
+
+   ```sh
+   gh secret set LINKEDIN_TOKEN -R codeslage/internal
+   gh variable set LINKEDIN_TOKEN_EXPIRES -R codeslage/internal --body <JJJJ-MM-TT>
+   gh variable set LINKEDIN_AUTHOR -R codeslage/internal --body <Kennung>   # nur beim ersten Mal
+   ```
+
+5. Den Lauf „content-remind“ von Hand starten; er muss grün sein. Ist ein Post wegen `HTTP 401` `fehlgeschlagen`, versucht der nächste Lauf von `content publish` es von selbst neu.
+
+## 4. Eintrag `in-arbeit` klären
+
+Ein Eintrag `in-arbeit` heißt: Der Lauf hat LinkedIn aufgerufen, kennt den Ausgang aber nicht (Zeitüberschreitung, `5xx`, Netzfehler). Jeder weitere Lauf ist rot und postet diesen Post nicht, damit er nie doppelt erscheint.
+
+1. Auf LinkedIn unter „Beiträge und Aktivitäten“ des eigenen Profils nachsehen, ob der Post da ist.
+2. Den Eintrag auf dem Branch `content-state` von Hand ändern (Post-ID und Werte einsetzen):
+
+   ```sh
+   git fetch origin content-state && git switch content-state
+   # zustand.json bearbeiten:
+   #   Post ist da:    { "zustand": "veroeffentlicht", "am": "<Zeit>", "kennung": "<urn:li:share:…>", "link": "<Link>" }
+   #   Post fehlt:     { "zustand": "fehlgeschlagen", "am": "<Zeit>", "grund": "von Hand geklärt: nicht angelegt" }
+   git commit -am "<Post-ID>: von Hand geklärt" && git push origin content-state
+   git switch main
+   ```
+
+   Die Kennung steht im Link des Posts (`…/feed/update/urn:li:share:…/`). `fehlgeschlagen` führt beim nächsten Lauf zu einem neuen Versuch.
+
+3. Den nächsten Lauf von `content publish` abwarten oder von Hand starten; er muss grün sein.
+
+## 5. API-Stand (geprüft am 2026-12-15, T-10)
 
 Die Doku-Seiten auf learn.microsoft.com waren aus der Sitzung nicht abrufbar. Quellen sind deshalb die Suche in der LinkedIn-Doku (Seiten „Posts API“, „little Text Format“, „Recent Marketing API Changes“, „3-Legged OAuth Flow“, „Refresh Tokens“) und der offizielle Client `linkedin-developers/linkedin-api-python-client` (`examples/create_posts.py`, `linkedin_api/common/constants.py`). Die Spalte „Quelle“ nennt sie je Zeile. Was nur aus der Suche stammt oder gar nicht belegt ist, bestätigt der erste echte Post (T-17).
 
