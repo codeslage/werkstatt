@@ -45,7 +45,7 @@ Dieser PR schließt das interne Docs-Portal ab: Der wöchentliche Drift-Check pr
 - **Befund 1 (🔴):** umgesetzt. Die letzte Zeile in `zeiten.md` endet jetzt mit der von `date` abgelesenen Uhrzeit beim Commit der Umsetzung. Die Summe ist neu gerechnet.
 - **Befund 2 (🟡):** umgesetzt wie in PR-5: je Task 0,25. Die lange Wartezeit über Nacht steckt nicht im Ist je Task, sondern steht getrennt in `zeiten.md`. Ob das Ist je Task künftig die Wartezeit enthalten soll, ist eine Frage für die Retro.
 - **Befund 3 (🟡):** umgesetzt. Die Probe ist als eigene Task T-34b (⬜, AK-24) ausgelagert. T-34 umfasst nur noch die Anmeldung und das Runbook. Protokoll Punkt 8 nennt T-34b. Die Spec bleibt unverändert: AK-24 gilt bis zu T-34b als teilweise belegt und wird in Stufe 7 so geführt.
-- **Befund 4 (🟡):** T-32 steht auf ⬜, bis der Inhaber nach der Anmeldung `/cwk-status/` aufgerufen hat. Das Ergebnis kommt in Protokoll Punkt 8.
+- **Befund 4 (🟡):** umgesetzt. Der Inhaber hat nach der Anmeldung `/cwk-status/` aufgerufen, Datum und Tabelle sind zu sehen (Protokoll Punkt 8). T-32 ✅.
 - **Befund 5 (🟡):** umgesetzt. Runbook (Abschnitt 3) und Kommentar in `access.tf` beschreiben den echten Stand: Einmal-Code und zusätzlich die Anmeldung mit Cloudflare-Konto. Auf jedem Weg zählt nur die Mail-Liste.
 - **Befund 6 (⚪):** umgesetzt, „AK-10, AK-11“.
 - **Befund 7 (⚪):** Den Schritt aus platform 8ff5747 hat dieses Review mitgeprüft, ohne Befund. Das gilt als Nachreview zu `PR-6-platform.md`, Befund 1. Vermerkt dort im Nachtrag.
