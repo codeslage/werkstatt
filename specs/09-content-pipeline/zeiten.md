@@ -75,7 +75,7 @@ Methode:
 | T-16    | Arbeit    | 2026-12-15 15:28 | 2026-12-15 15:29 | 0:01  | Runbook: Werte, App anlegen, Zugang erzeugen und eintragen, `in-arbeit` klären; CHANGELOG                                                                                                   |
 | T-14    | Arbeit    | 2026-12-15 15:31 | 2026-12-15 15:36 | 0:05  | Review T-12 bis T-14: Fehler je Post, fehlgeschlagen → verworfen, `am` als Zeit, Autor-Kennung vorab, CLI mit echtem Repo, Kennung von LinkedIn; P7                                         |
 | T-15    | Arbeit    | 2026-12-15 15:37 | 2026-12-15 15:42 | 0:05  | Review T-15/T-16: Monat 13 und Tag 32, Test für leere Sperrliste, Runbook (`switch -C`, Zugang fehlt), Kommentar, PR-Nummern im CHANGELOG                                                   |
-| T-15    | Warten    | 2026-12-15 15:43 | 2026-12-15 15:51 | 0:08  | Antwort des Inhabers zu P6 und P7                                                                                                                                                           |
+| T-15    | Wartezeit | 2026-12-15 15:43 | 2026-12-15 15:51 | 0:08  | Antwort des Inhabers zu P6 und P7                                                                                                                                                           |
 | T-15    | Arbeit    | 2026-12-15 15:51 | 2026-12-15 15:56 | 0:05  | P6 (Alter der API-Version in `content remind`) und P7 (`verschoben`, Nachholen zur Uhrzeit) umgesetzt                                                                                       |
 
 ## Summen
