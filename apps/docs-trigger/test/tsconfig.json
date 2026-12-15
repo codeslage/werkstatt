@@ -1,0 +1,8 @@
+{
+  "extends": "@codeslage/config/tsconfig.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true
+  },
+  "include": ["."]
+}

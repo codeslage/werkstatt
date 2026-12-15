@@ -1,6 +1,6 @@
 # Runbook: Einrichtung der Projekt-Plattform
 
-> Stand: 2026-12-14 (Abschnitt Zero Trust, Plan 05 T-30); 2026-11-27 · Bezug: `specs/05-projekt-plattform/plan.md` (Voraussetzungen V1–V6), ADR 0011, 0012, 0013
+> Stand: 2026-12-15 (Abschnitt Webhook und Token „docs-trigger“, Plan 05 T-37); 2026-12-14 (Abschnitt Zero Trust, Plan 05 T-30); 2026-11-27 · Bezug: `specs/05-projekt-plattform/plan.md` (Voraussetzungen V1–V6), ADR 0011, 0012, 0013
 > Wer: der Inhaber. Claude legt keine Konten, Teams oder Apps an und gibt keine Tokens ein (Plan 05).
 > Die Abschnitte kommen mit den Schritten des Plans dazu: Team (Schritt 2), GitHub Apps (Schritt 3), Cloudflare (Schritte 5–7).
 
@@ -77,3 +77,27 @@ Cloudflare Access schützt das interne Docs-Portal `docs-internal.codeslage.de` 
 5. Prüfen: `https://codeslage.cloudflareaccess.com` zeigt die Anmeldeseite von Cloudflare Access.
 
 Rechte für Tofu: `codeslage-tofu-rw` hat Access: Apps Edit und Access: Policies Edit, `codeslage-tofu-ro` beides lesend (`docs/secrets.md`, Erweiterung V3). Die Anmeldemethoden verwaltet Tofu bewusst nicht. Dafür bräuchte der Token zusätzlich „Access: Organizations, Identity Providers, and Groups Edit“, und die eine Einstellung steht hier als Runbook (Artikel X).
+
+## 4. Webhook und Token „docs-trigger“ (V6)
+
+Ein Organisations-Webhook meldet jeden Push an den Worker `docs-trigger.codeslage.de` (`apps/docs-trigger`, `infra/tofu/live/worker.tf`). Der Worker startet `portal.yml` bzw. `sync.yml` in `platform` (Plan 05, Schritt 7). Er braucht zwei Secrets. Beide setzt der Inhaber direkt beim Worker, nicht über Tofu: So braucht der Drift-Check keinen Schreib-Token, und der State enthält keine Secrets (Plan v4.10).
+
+Voraussetzung: Der Worker existiert, also ist `tofu apply` mit `worker.tf` gelaufen (`tofu-state.md`). Bis die Secrets gesetzt sind, lehnt er jeden Webhook mit 401 ab.
+
+1. **Token:** GitHub → Profilbild → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**. Name `docs-trigger`, Resource owner `codeslage`, Ablauf 1 Jahr (Datum notieren), **Repository access: Only select repositories → `platform`**, **Permissions → Repository → Actions: Read and write** (Metadata: Read kommt von selbst dazu), sonst nichts. Absichtlich ein Token des Inhabers und keine App: Der Inhaber ist dann Auslöser der Läufe und bekommt deren Fehler-Mails (AK-16, Protokoll T-41).
+2. **Webhook-Secret** erzeugen und im Passwort-Manager ablegen: `openssl rand -hex 32`.
+3. **Secrets beim Worker setzen** (Rechte: `codeslage-tofu-rw` aus der `.env`, Workers Scripts Edit). `wrangler` fragt jeden Wert verdeckt ab:
+
+   ```bash
+   cd ~/Developer/codeslage/werkstatt && set -a && . ./.env && set +a && pnpm --filter @codeslage/docs exec wrangler secret put GITHUB_TOKEN --name docs-trigger
+   ```
+
+   ```bash
+   cd ~/Developer/codeslage/werkstatt && set -a && . ./.env && set +a && pnpm --filter @codeslage/docs exec wrangler secret put WEBHOOK_SECRET --name docs-trigger
+   ```
+
+4. **Webhook:** Organisation `codeslage` → **Settings → Webhooks → Add webhook**. Payload URL `https://docs-trigger.codeslage.de/`, Content type `application/json`, Secret aus Schritt 2, SSL verification an, **Just the push event**, Active.
+5. **Prüfen:** Webhook → **Recent Deliveries**. Der erste Eintrag ist `ping` mit Antwort `204`. Ein Push auf `main` mit Doku-Änderung bringt `202`, ein Push ohne Doku `204`. `401` heißt: Secret beim Worker und im Webhook verschieden.
+6. Ablaufdatum des Tokens in `docs/secrets.md` eintragen und im Kalender vormerken. Erneuern: neuen Token anlegen, Schritt 3 für `GITHUB_TOKEN` wiederholen, alten Token löschen (`token-erneuerung.md`).
+
+Rechte für Tofu: `codeslage-tofu-rw` hat Workers Scripts Edit, `codeslage-tofu-ro` Workers Scripts Read (`docs/secrets.md`, Erweiterung V3). Das reicht für Skript, Custom Domain und das Abschalten der `workers.dev`-Adresse. Eine Route bräuchte zusätzlich „Workers Routes Edit“ auf der Zone; deshalb eine Custom Domain.

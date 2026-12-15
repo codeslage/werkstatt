@@ -9,6 +9,8 @@ on:
   pull_request:
     paths:
       - 'infra/**'
+      # Plan 05, T-38: Der Code des Workers ist Teil des Tofu-Plans (worker.tf liest apps/docs-trigger/src).
+      - 'apps/docs-trigger/**'
       - '.github/workflows/drift.yml'
   workflow_dispatch:
     inputs:
@@ -75,3 +77,7 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: pnpm test:infra docs-internal.test.ts
+
+      # Plan 05, T-38: Der Webhook-Worker ist erreichbar und nimmt nichts ohne gültige Signatur an.
+      - name: Webhook-Worker erreichbar und geschützt (AK-12)
+        run: pnpm test:infra docs-trigger.test.ts

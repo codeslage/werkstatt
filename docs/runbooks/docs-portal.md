@@ -1,6 +1,6 @@
 # Runbook: Docs-Portal
 
-> Stand: 2026-12-15 (Menüpfad Users, nachzuholende Probe aus T-34b); 2026-12-14 (Plan 05 Schritt 6: internes Portal hinter Cloudflare Access, Zugang erteilen und entziehen); 2026-12-13 (Schritt 5: Gerüst und Einsammeln in PR-5a, Veröffentlichung mit PR-5b) · Bezug: ADR 0013, `specs/05-projekt-plattform/plan.md` (Schritte 5 und 6), AK-11, AK-13, AK-14, AK-15, AK-24
+> Stand: 2026-12-15 (Schritt 7: Aktualisierung per Webhook, Abschnitt 7); 2026-12-15 (Menüpfad Users, nachzuholende Probe aus T-34b); 2026-12-14 (Plan 05 Schritt 6: internes Portal hinter Cloudflare Access, Zugang erteilen und entziehen); 2026-12-13 (Schritt 5: Gerüst und Einsammeln in PR-5a, Veröffentlichung mit PR-5b) · Bezug: ADR 0013, `specs/05-projekt-plattform/plan.md` (Schritte 5 bis 7), AK-11, AK-12, AK-13, AK-14, AK-15, AK-24
 
 ## 1. Aufbau
 
@@ -31,7 +31,7 @@ pnpm --filter @codeslage/docs build
 
 ## 3. Veröffentlichung
 
-- `portal.yml` in `codeslage/platform` läuft jede Nacht um 04:07 UTC und auf Knopfdruck (Actions → Docs-Portal → Run workflow; mit Haken bei `simulate_failure` bricht er absichtlich ab, Test der Fehler-Mail). Schritte: Token der Lese-App, Checkout von `werkstatt/main`, `cwk collect --visibility public` mit `PUBLIC_BLOCKLIST`, Build von `apps/docs`, Upload mit `pnpm run deploy` (`wrangler pages deploy`).
+- `portal.yml` in `codeslage/platform` läuft nach jedem Push mit Doku-Änderung (Abschnitt 7), jede Nacht um 04:07 UTC und auf Knopfdruck (Actions → Docs-Portal → Run workflow; mit Haken bei `simulate_failure` bricht er absichtlich ab, Test der Fehler-Mail). Schritte: Token der Lese-App, Checkout von `werkstatt/main`, `cwk collect --visibility public` mit `PUBLIC_BLOCKLIST`, Build von `apps/docs`, Upload mit `pnpm run deploy` (`wrangler pages deploy`).
 - Ziel ist das Pages-Projekt `codeslage-docs` mit der Domain `docs.codeslage.de` und dem DNS-Eintrag `docs` (`infra/tofu/live/docs.tf`). Das Projekt heißt mit Präfix, weil die `pages.dev`-Adresse kontoübergreifend eindeutig sein muss.
 - Secrets in `platform`: `CF_PAGES_TOKEN` (`codeslage-pages-platform`, nur Cloudflare Pages Edit) und `CLOUDFLARE_ACCOUNT_ID`, dazu die Lese-App und `PUBLIC_BLOCKLIST` (`docs/secrets.md`).
 - Live-Prüfung auf Anforderung: `pnpm test:infra docs-portal.test.ts` (HTTPS, eine Startseite je veröffentlichtem Repo, `internal` und `cwk-sample-no-code` fehlen).
@@ -66,3 +66,13 @@ Die Liste der Mail-Adressen steht an zwei Stellen, nie im Repo: in der lokalen `
 5. Entziehen: Beim nächsten Aufruf fragt Access neu nach. Eine laufende Anmeldung gilt bis zu 24 Stunden weiter. Soll sie sofort enden: Zero Trust → **Team & Resources → Users** → Person → **Revoke session**.
 6. Prüfen: Mit der neuen Adresse im privaten Browserfenster anmelden. Nach dem Entziehen schickt Access an diese Adresse keinen Code mehr, die Anmeldung wird abgelehnt.
 7. Bei der **ersten** Freischaltung einer weiteren Person zusätzlich die Probe aus T-34b nachholen: eine Test-Adresse freischalten, damit lesen, wieder entfernen, Sitzung beenden, Anmeldung abgelehnt. Ergebnis im Protokoll `2026-12-15-05-t-30-t-35-docs-internal.md` (Punkt 8) ergänzen und T-34b in `specs/05-projekt-plattform/tasks.md` auf ✅ setzen; damit ist AK-24 vollständig belegt.
+
+## 7. Aktualisierung per Webhook
+
+- Ein Organisations-Webhook meldet jeden Push an den Worker `docs-trigger.codeslage.de` (`apps/docs-trigger`). Er prüft die Signatur (sonst `401`) und die Nutzdaten (sonst `400`) und tut nichts (`204`) bei Pushes auf andere Branches als `main` oder ohne relevante Pfade.
+- Relevant sind dieselben Pfade wie in `cwk collect`: `docs/`, `specs/`, `README.md` und `cwk.json` → `portal.yml`. Bei `werkstatt` zusätzlich die Quellen aus `cwk/manifest.json` im Stand des Pushes und das Manifest selbst → `sync.yml`. Schickt GitHub die volle Liste von 20 Commits, fehlen womöglich Pfade; dann startet der Worker beide Läufe (bei Projekt-Repos nur `portal.yml`).
+- Gestartet wird per `workflow_dispatch` auf `main` mit dem Token „docs-trigger“ des Inhabers (`202`). Lehnt GitHub ab oder ist das Manifest nicht lesbar, antwortet der Worker `502`.
+- **Fehler finden:** Organisation → Settings → Webhooks → Recent Deliveries zeigt jede Zustellung mit Antwort und lässt sie mit **Redeliver** neu senden. Das Log des Workers (Cloudflare → Workers → `docs-trigger` → Logs) enthält je Anfrage nur Ergebnis und Grund, bei `502` auch den Repo-Namen, nie Pfade oder Personendaten. Fällt der Webhook aus, holen die nächtlichen Läufe von `portal.yml` und `sync.yml` die Änderung nach; die 15 Minuten aus AK-12 gelten dann nicht.
+- **Code des Workers ändern:** Der Code liegt in `apps/docs-trigger/src` (JavaScript mit Typprüfung, kein Build-Schritt). `infra/tofu/live/worker.tf` lädt ihn hoch. Nach dem Merge zeigt der Drift-Check eine Abweichung, bis der Inhaber `tofu apply` ausgeführt hat (`tofu-state.md`). Die Secrets bleiben dabei erhalten (`keep_bindings`).
+- **Secrets und Webhook einrichten oder erneuern:** `platform-setup.md`, Abschnitt 4.
+- **Prüfen:** `pnpm test:infra docs-trigger.test.ts` (läuft auch wöchentlich im Drift-Check: Worker erreichbar, ohne gültige Signatur abgelehnt). Ende zu Ende, schreibend und deshalb nur auf Anforderung: `DOCS_FRESHNESS=1 GITHUB_TOKEN=$(gh auth token) pnpm test:infra docs-freshness.test.ts`. Der Test ändert `docs/webhook-probe.md` in `cwk-sample` per PR, merged nach grünem `ci-ok` und ist rot, wenn die neue Marke nicht nach 15 Minuten auf `docs.codeslage.de` steht.
