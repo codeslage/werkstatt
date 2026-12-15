@@ -61,6 +61,8 @@ Methode:
 | T-05    | Arbeit    | 2026-12-15 10:10 | 2026-12-15 10:11 | 0:01  | 3. Review: Steuerzeichen in der Sperrliste, NFC in der Leck-Prüfung, Meldung, Runbooks                                                                                                      |
 | T-06    | Arbeit    | 2026-12-15 10:11 | 2026-12-15 10:12 | 0:01  | 3. Review: nur bekannte Felder im Konferenz-Protokoll                                                                                                                                       |
 | T-08    | Arbeit    | 2026-12-15 10:12 | 2026-12-15 10:13 | 0:01  | Review: Fehler mit Datei, Rohwerte zum Abweichungsmaß                                                                                                                                       |
+| T-09    | Arbeit    | 2026-12-15 10:07 | 2026-12-15 10:09 | 0:02  | Tests und `check.ts` (Entwurf)                                                                                                                                                              |
+| T-09    | Arbeit    | 2026-12-15 10:13 | 2026-12-15 10:15 | 0:02  | CLI, Ablage-Prüfung, CI-Job, Ablage-README                                                                                                                                                  |
 
 ## Summen
 
@@ -79,3 +81,4 @@ Methode:
 | T-06    | 0:07   | 0:00      | 0:07   |
 | T-07    | 0:02   | 0:00      | 0:02   |
 | T-08    | 0:02   | 0:00      | 0:02   |
+| T-09    | 0:04   | 0:00      | 0:04   |

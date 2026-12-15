@@ -10,6 +10,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Hinzugefügt
 
+- 2026-12-15 – Vorhaben 09, T-09: `content check` setzt die Prüfungen zusammen (Schema, Interview-Aussagen, Styleguide mit `--styleguide`, Zahlen mit `--werkstatt`, ein Post pro Tag, Konferenz-Protokoll, Öffentlich-Prüfung) und meldet Datei, Regel und Grund; `content check --ablage` prüft die öffentliche Ablage in `docs/content/posts/`, die CI von werkstatt führt das mit Sperrliste aus (neuer Job „Content-Ablage“).
 - 2026-12-15 – Vorhaben 09, T-08: `content diff <entwurf.md> <fassung.md>` zeigt den Wort-Unterschied zwischen KI-Entwurf und abgenommener Fassung und das Abweichungsmaß in ganzen Prozent (Wort-Levenshtein geteilt durch die Wortzahl des längeren Textes).
 - 2026-12-15 – Vorhaben 09, T-07: `tools/content` plant Veröffentlichungstermine: höchstens ein Post pro Tag (bei Abnahme und Verschieben, nach deutscher Zeit), Slot-Vorschlag für den nächsten freien Abend um 19:00 in einer Woche mit weniger als zwei Posts, zurückgezogene Posts zählen nicht.
 - 2026-12-15 – Vorhaben 09, T-06: `tools/content` prüft das Gerüst des Konferenz-Protokolls (Runde 1 unabhängig, Veto nur für den Party-Pooper, höchstens zwei Überarbeitungsrunden, Ergebnis mit Begründung), verlangt im Post mindestens eine gekennzeichnete Interview-Aussage, die im Text steht, und lässt als Aufhänger nur öffentliche Adressen ohne LinkedIn zu.

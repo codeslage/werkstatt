@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -20,9 +20,23 @@ function file(name: string, text: string): string {
   return path;
 }
 
+// The interview statement must be in the text since T-09 runs all checks (AK-4).
+const goodPost = validPost.replace('Text des Posts', 'Ich hätte mit drei Wochen gerechnet.');
+
+/** Own folder per post: posts in one folder share the one-post-per-day rule. */
+function alone(name: string, text: string): string {
+  const sub = mkdtempSync(join(dir, 'einzeln-'));
+  const path = join(sub, name);
+  writeFileSync(path, text);
+  return path;
+}
+
 describe('content check', () => {
-  it('ist grün für einen gültigen Post', () => {
-    expect(run('check', file('ok.md', validPost))).toEqual({ status: 0, stderr: '' });
+  it('ist grün für einen gültigen Post und nennt nicht Geprüftes', () => {
+    const result = spawnSync(process.execPath, [CLI, 'check', alone('ok.md', goodPost)], { encoding: 'utf8' });
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe('');
+    expect(result.stdout).toContain('Hinweis: Zahlen nicht geprüft (--werkstatt fehlt)');
   });
 
   it('meldet Datei und Grund und endet mit 1', () => {
@@ -30,8 +44,24 @@ describe('content check', () => {
     const plain = file('plain.md', 'Nur Text\n');
     const result = run('check', bad, plain);
     expect(result.status).toBe(1);
-    expect(result.stderr).toContain(`${bad}: kanal: unbekannter Kanal „instagram“`);
-    expect(result.stderr).toContain(`${plain}: Frontmatter fehlt`);
+    expect(result.stderr).toContain(`${bad}: schema: kanal: unbekannter Kanal „instagram“`);
+    expect(result.stderr).toContain(`${plain}: datei: Frontmatter fehlt`);
+  });
+
+  it('bricht mit 2 ab, wenn der Styleguide nicht lesbar ist', () => {
+    const result = run('check', '--styleguide', join(dir, 'fehlt.md'), alone('ok.md', goodPost));
+    expect(result.status).toBe(2);
+    expect(result.stderr).toContain('fehlt.md');
+  });
+
+  it('prüft mit --ablage die öffentliche Ablage', () => {
+    const root = mkdtempSync(join(dir, 'ablage-'));
+    mkdirSync(join(root, '2026-12-09-zahl-der-woche'));
+    expect(run('check', '--ablage', root)).toEqual({
+      status: 1,
+      stderr: expect.stringContaining(`${join(root, '2026-12-09-zahl-der-woche')}: ablage: Datei fehlt: post.md`),
+    });
+    expect(run('check', '--ablage', root, 'extra.md').status).toBe(2);
   });
 
   it('erklärt den Aufruf und endet mit 2', () => {

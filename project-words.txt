@@ -1,4 +1,5 @@
 abend
+ablage
 Abmahnrisiko
 Anbieterkennzeichnung
 Anbieterwahl
@@ -72,6 +73,8 @@ Menslage
 MESZ
 Nachreview
 Northflank
+notiz
+ordner
 pfad
 Planfreigabe
 Platzhalterseite
@@ -80,6 +83,7 @@ prioritaet
 rechnungen
 Redaktionssystem
 Resolvern
+rhythmus
 SERVFAIL
 sprache
 STACKIT
@@ -87,6 +91,7 @@ Scaleway
 Segoe
 Signalgelb
 Startprompt
+stil
 Styleguide
 styleguide
 Styleguides

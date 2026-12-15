@@ -44,10 +44,11 @@ tools/content/                    # CLI `content`, keine npm-Pakete; zur Laufzei
   src/state.ts                    # Zustands-Branch: in Arbeit, veröffentlicht, fehlgeschlagen, verworfen (AK-10, AK-11, AK-13)
   src/linkedin.ts                 # Posts-API, nur fetch (AK-9, AK-13)
   src/diff.ts                     # Wort-Unterschied und Abweichungsmaß (AK-15, AK-16)
+  src/check.ts                    # `content check`: Prüfungen zusammensetzen, `--ablage` für docs/content/posts (AK-2, AK-6, AK-7)
   src/archive.ts                  # Ablage-Dateien für werkstatt erzeugen (AK-17)
   test/…                          # Unit-Tests mit Fixtures, LinkedIn und GitHub nachgestellt
   roles/                          # Rollen der Redaktionskonferenz als Markdown (öffentlich, ADR 0016)
-docs/content/posts/<datum-slug>/  # öffentliche Ablage nach dem Post (AK-17)
+docs/content/posts/<datum-slug>/  # öffentliche Ablage nach dem Post (AK-17): post.md, entwurf.md, konferenz.md, unterschied.md
 docs/runbooks/linkedin-zugang.md  # Zugang einrichten und erneuern (AK-14)
 docs/prozess/code-review.md       # Ausnahme vom Auto-Merge (Frage 20)
 ```

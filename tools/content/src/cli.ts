@@ -1,19 +1,45 @@
 import { readFileSync } from 'node:fs';
+import { parseArgs } from 'node:util';
+import { checkArchive, checkFiles, type CheckResult } from './check.ts';
 import { deviation, editDistance, wordDiff } from './diff.ts';
 import { parsePost } from './post.ts';
-import { validatePost } from './schema.ts';
 
-const USAGE = 'Aufruf: cli.ts check <post.md> […] | cli.ts diff <entwurf.md> <fassung.md>';
+const USAGE = [
+  'Aufruf: cli.ts check [--styleguide <styleguide.md>] [--werkstatt <ordner>] [--require-blocklist] <datei> […]',
+  '       cli.ts check --ablage <docs/content/posts> [--require-blocklist]',
+  '       cli.ts diff <entwurf.md> <fassung.md>',
+].join('\n');
 
-/** Prüft Post-Dateien; Ergebnis: Fehlermeldungen mit Dateiname. */
-function check(paths: string[]): string[] {
-  return paths.flatMap((path) => {
-    try {
-      return validatePost(parsePost(readFileSync(path, 'utf8')).fields).map((error) => `${path}: ${error}`);
-    } catch (error) {
-      return [`${path}: ${error instanceof Error ? error.message : String(error)}`];
-    }
+function report({ errors, notes }: CheckResult): never {
+  for (const note of notes) console.log(`Hinweis: ${note}`);
+  for (const error of errors) console.error(error);
+  process.exit(errors.length === 0 ? 0 : 1);
+}
+
+/** Posts and protocols, or the public archive with `--ablage` (T-09). */
+function check(args: string[]): never {
+  const { values, positionals } = parseArgs({
+    args,
+    allowPositionals: true,
+    options: {
+      ablage: { type: 'string' },
+      styleguide: { type: 'string' },
+      werkstatt: { type: 'string' },
+      'require-blocklist': { type: 'boolean', default: false },
+    },
   });
+  const { ablage, styleguide, werkstatt } = values;
+  const options = {
+    requireBlocklist: values['require-blocklist'],
+    ...(styleguide === undefined ? {} : { styleguide }),
+    ...(werkstatt === undefined ? {} : { werkstatt }),
+  };
+  if (ablage !== undefined) {
+    if (positionals.length > 0 || styleguide !== undefined || werkstatt !== undefined) usage();
+    return report(checkArchive(ablage, options));
+  }
+  if (positionals.length === 0) usage();
+  return report(checkFiles(positionals, options));
 }
 
 function readBody(path: string): string | Error {
@@ -51,10 +77,14 @@ function main(): void {
     diff(draft, final);
     return;
   }
-  if (command !== 'check' || paths.length === 0) usage();
-  const errors = check(paths);
-  for (const error of errors) console.error(error);
-  process.exit(errors.length === 0 ? 0 : 1);
+  if (command !== 'check') usage();
+  try {
+    check(paths);
+  } catch (error) {
+    // Configuration errors (unreadable styleguide, wrong options, scan not runnable) are no findings.
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exit(2);
+  }
 }
 
 main();
