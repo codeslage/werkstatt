@@ -1,6 +1,6 @@
 # Runbook: Docs-Portal
 
-> Stand: 2026-12-14 (Plan 05 Schritt 6: internes Portal hinter Cloudflare Access, Zugang erteilen und entziehen); 2026-12-13 (Schritt 5: Gerüst und Einsammeln in PR-5a, Veröffentlichung mit PR-5b) · Bezug: ADR 0013, `specs/05-projekt-plattform/plan.md` (Schritte 5 und 6), AK-11, AK-13, AK-14, AK-15, AK-24
+> Stand: 2026-12-15 (Menüpfad Users, nachzuholende Probe aus T-34b); 2026-12-14 (Plan 05 Schritt 6: internes Portal hinter Cloudflare Access, Zugang erteilen und entziehen); 2026-12-13 (Schritt 5: Gerüst und Einsammeln in PR-5a, Veröffentlichung mit PR-5b) · Bezug: ADR 0013, `specs/05-projekt-plattform/plan.md` (Schritte 5 und 6), AK-11, AK-13, AK-14, AK-15, AK-24
 
 ## 1. Aufbau
 
@@ -63,5 +63,6 @@ Die Liste der Mail-Adressen steht an zwei Stellen, nie im Repo: in der lokalen `
    ```
 
 4. Eintrag in `codeslage/internal` nachziehen.
-5. Entziehen: Beim nächsten Aufruf fragt Access neu nach. Eine laufende Anmeldung gilt bis zu 24 Stunden weiter. Soll sie sofort enden: Zero Trust → **My Team → Users** → Person → **Revoke session**.
+5. Entziehen: Beim nächsten Aufruf fragt Access neu nach. Eine laufende Anmeldung gilt bis zu 24 Stunden weiter. Soll sie sofort enden: Zero Trust → **Team & Resources → Users** → Person → **Revoke session**.
 6. Prüfen: Mit der neuen Adresse im privaten Browserfenster anmelden. Nach dem Entziehen schickt Access an diese Adresse keinen Code mehr, die Anmeldung wird abgelehnt.
+7. Bei der **ersten** Freischaltung einer weiteren Person zusätzlich die Probe aus T-34b nachholen: eine Test-Adresse freischalten, damit lesen, wieder entfernen, Sitzung beenden, Anmeldung abgelehnt. Ergebnis im Protokoll `2026-12-15-05-t-30-t-35-docs-internal.md` (Punkt 8) ergänzen und T-34b in `specs/05-projekt-plattform/tasks.md` auf ✅ setzen; damit ist AK-24 vollständig belegt.

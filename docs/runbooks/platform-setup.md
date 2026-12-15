@@ -72,7 +72,7 @@ Cloudflare Access schützt das interne Docs-Portal `docs-internal.codeslage.de` 
 
 1. Cloudflare-Dashboard → **Zero Trust** aufrufen und Plan **Free** wählen (bis 50 Personen, 0 €). Cloudflare verlangt dabei unter Umständen ein Zahlungsmittel, auch wenn nichts berechnet wird.
 2. Cloudflare vergibt dabei einen zufälligen **Team-Namen** (z. B. `cold-fire-a2b2`). Er wird Teil der Anmelde-Adresse `<team>.cloudflareaccess.com`. Ändern unter **Zero Trust → Settings → Team domain → Edit**, solange noch nichts daran hängt.
-3. **Zero Trust → Integrations → Identity providers:** Dort muss **One-time PIN** stehen, und zwar als einzige Methode. Fehlt sie: **Add new → One-time PIN**. Weitere Methoden (Google, GitHub usw.) kommen nicht dazu. Die Anwendung in `access.tf` lässt alle Methoden des Teams zu, die einzige ist dann der Einmal-Code an die Mail-Adresse.
+3. **Zero Trust → Integrations → Identity providers:** Dort muss **One-time PIN** stehen. Fehlt sie: **Add new → One-time PIN**. Weitere Methoden (Google, GitHub usw.) kommen nicht dazu. Die Anmeldeseite zeigt zusätzlich **„Cloudflare“** (Anmeldung mit einem Cloudflare-Konto); das bringt Cloudflare von Haus aus mit. Die Anwendung in `access.tf` lässt alle Methoden des Teams zu, die Policy lässt aber auf jedem Weg nur Adressen aus der Liste durch (Protokoll `2026-12-15-05-t-30-t-35-docs-internal.md`, Punkt 9).
 4. Team-Name: `codeslage` (darf öffentlich sein, Entscheidung des Inhabers vom 2026-12-15). Anmelde-Adresse also `https://codeslage.cloudflareaccess.com`.
 5. Prüfen: `https://codeslage.cloudflareaccess.com` zeigt die Anmeldeseite von Cloudflare Access.
 

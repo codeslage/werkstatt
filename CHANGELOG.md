@@ -10,6 +10,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Hinzugefügt
 
+- 2026-12-15 – Phase 1.5, Schritt 6 (PR-6a, PR-6b, T-30 bis T-35): internes Docs-Portal `docs-internal.codeslage.de` hinter Cloudflare Access (Einmal-Code, Mail-Liste aus Secret) per Tofu, gebaut von `portal.yml` in `platform` mit der CWK-Übersicht als Seite; Infra-Test `docs-internal.test.ts` wöchentlich im Drift-Check; Runbook für Zugang erteilen und entziehen (#123, #125).
 - 2026-12-15 – Vorhaben 09, T-09: `content check` setzt die Prüfungen zusammen (Schema, Interview-Aussagen, Styleguide mit `--styleguide`, Zahlen mit `--werkstatt`, ein Post pro Tag, Konferenz-Protokoll, Öffentlich-Prüfung) und meldet Datei, Regel und Grund; `content check --ablage` prüft die öffentliche Ablage in `docs/content/posts/`, die CI von werkstatt führt das mit Sperrliste aus (neuer Job „Content-Ablage“).
 - 2026-12-15 – Vorhaben 09, T-08: `content diff <entwurf.md> <fassung.md>` zeigt den Wort-Unterschied zwischen KI-Entwurf und abgenommener Fassung und das Abweichungsmaß in ganzen Prozent (Wort-Levenshtein geteilt durch die Wortzahl des längeren Textes). Daneben stehen Wortänderungen und Wortzahl als Rohwerte; fehlerhafte Dateien werden mit Pfad gemeldet.
 - 2026-12-15 – Vorhaben 09, T-07: `tools/content` plant Veröffentlichungstermine: höchstens ein Post pro Tag (bei Abnahme und Verschieben, nach deutscher Zeit), Slot-Vorschlag für den nächsten freien Abend um 19:00 in einer Woche mit weniger als zwei Posts, zurückgezogene Posts zählen nicht.
