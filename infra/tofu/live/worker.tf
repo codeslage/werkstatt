@@ -26,9 +26,23 @@ resource "cloudflare_workers_script" "docs_trigger" {
   # verwaltete secret_text-Bindings nicht als Abweichung (Plan 05 v4.10).
   keep_bindings = ["secret_text"]
 
-  # Workers Logs: Der Worker schreibt nur Ergebnis und Grund, nie Nutzdaten (docs/dsgvo.md).
+  # Workers Logs: Der Worker schreibt nur Ergebnis und Grund, nie Nutzdaten (docs/dsgvo.md). Alle Werte stehen
+  # ausdrücklich da: Cloudflare füllt fehlende mit Standardwerten auf, sonst zeigt jeder plan eine Abweichung
+  # (Protokoll T-36 bis T-39, Punkt 6). Traces bleiben aus.
   observability = {
-    enabled = true
+    enabled            = true
+    head_sampling_rate = 1
+    logs = {
+      enabled            = true
+      head_sampling_rate = 1
+      invocation_logs    = true
+      persist            = true
+    }
+    traces = {
+      enabled            = false
+      head_sampling_rate = 1
+      persist            = true
+    }
   }
 }
 
