@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deviation, wordDiff } from '../src/diff.ts';
+import { deviation, editDistance, wordDiff } from '../src/diff.ts';
 
 const words = (count: number, prefix = 'wort'): string[] =>
   Array.from({ length: count }, (_, i) => `${prefix}${String(i)}`);
@@ -32,6 +32,16 @@ describe('Abweichungsmaß (AK-16)', () => {
     // 1 inserted word, longer text has 3 words: 33 %.
     expect(deviation('eins zwei', 'eins zwei drei')).toBe(33);
     expect(deviation('eins zwei drei', 'eins drei')).toBe(33);
+  });
+});
+
+describe('Wortänderungen als Rohwert (AK-16)', () => {
+  it('zeigt auch Änderungen, die gerundet 0 % ergeben', () => {
+    const draft = words(250);
+    const final = [...draft];
+    final[7] = 'anders';
+    expect(deviation(draft.join(' '), final.join(' '))).toBe(0);
+    expect(editDistance(draft.join(' '), final.join(' '))).toEqual({ changes: 1, words: 250 });
   });
 });
 

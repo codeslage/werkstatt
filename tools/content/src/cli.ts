@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { deviation, wordDiff } from './diff.ts';
+import { deviation, editDistance, wordDiff } from './diff.ts';
 import { parsePost } from './post.ts';
 import { validatePost } from './schema.ts';
 
@@ -16,11 +16,26 @@ function check(paths: string[]): string[] {
   });
 }
 
+function readBody(path: string): string | Error {
+  try {
+    return parsePost(readFileSync(path, 'utf8')).body;
+  } catch (error) {
+    return new Error(`${path}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
 /** Shows how the approved version differs from the draft (AK-15) and the deviation (AK-16). */
 function diff(draftPath: string, finalPath: string): void {
-  const [draft, final] = [draftPath, finalPath].map((path) => parsePost(readFileSync(path, 'utf8')).body);
-  console.log(wordDiff(draft ?? '', final ?? ''));
-  console.log(`Abweichung: ${String(deviation(draft ?? '', final ?? ''))} %`);
+  const [draft, final] = [readBody(draftPath), readBody(finalPath)];
+  if (draft instanceof Error || final instanceof Error) {
+    for (const error of [draft, final]) if (error instanceof Error) console.error(error.message);
+    process.exit(1);
+  }
+  const { changes, words } = editDistance(draft, final);
+  // The rounded percentage hides small edits in long posts, so the raw values are shown too (review T-08).
+  const raw = `${String(changes)} ${changes === 1 ? 'Wortänderung' : 'Wortänderungen'} bei ${String(words)} Wörtern`;
+  console.log(wordDiff(draft, final));
+  console.log(`Abweichung: ${String(deviation(draft, final))} % (${raw})`);
 }
 
 function usage(): never {

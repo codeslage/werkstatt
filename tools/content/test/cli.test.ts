@@ -47,7 +47,17 @@ describe('content diff', () => {
     const final = file('fassung.md', validPost.replace('Text des Posts', 'Text des neuen Posts'));
     const result = spawnSync(process.execPath, [CLI, 'diff', draft, final], { encoding: 'utf8' });
     expect(result.status).toBe(0);
-    expect(result.stdout).toBe('Text des {+neuen+} Posts\nAbweichung: 25 %\n');
+    expect(result.stdout).toBe('Text des {+neuen+} Posts\nAbweichung: 25 % (1 Wortänderung bei 4 Wörtern)\n');
+  });
+
+  it('nennt die Datei, wenn sie fehlt oder nicht lesbar ist', () => {
+    const plain = file('ohne-kopf.md', 'Nur Text\n');
+    const missing = join(dir, 'fehlt.md');
+    const result = spawnSync(process.execPath, [CLI, 'diff', plain, missing], { encoding: 'utf8' });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain(`${plain}: Frontmatter fehlt`);
+    expect(result.stderr).toContain(`${missing}: ENOENT`);
+    expect(result.stderr).not.toContain('    at ');
   });
 
   it('erklärt den Aufruf, wenn eine Datei fehlt', () => {

@@ -60,6 +60,7 @@ Methode:
 | T-07    | Arbeit    | 2026-12-15 10:09 | 2026-12-15 10:10 | 0:01  | Review: zurückgezogener Post als Prüfling, Test für deutsche Zeit, Meldung                                                                                                                  |
 | T-05    | Arbeit    | 2026-12-15 10:10 | 2026-12-15 10:11 | 0:01  | 3. Review: Steuerzeichen in der Sperrliste, NFC in der Leck-Prüfung, Meldung, Runbooks                                                                                                      |
 | T-06    | Arbeit    | 2026-12-15 10:11 | 2026-12-15 10:12 | 0:01  | 3. Review: nur bekannte Felder im Konferenz-Protokoll                                                                                                                                       |
+| T-08    | Arbeit    | 2026-12-15 10:12 | 2026-12-15 10:13 | 0:01  | Review: Fehler mit Datei, Rohwerte zum Abweichungsmaß                                                                                                                                       |
 
 ## Summen
 
@@ -77,4 +78,4 @@ Methode:
 | T-05    | 0:10   | 0:00      | 0:10   |
 | T-06    | 0:07   | 0:00      | 0:07   |
 | T-07    | 0:02   | 0:00      | 0:02   |
-| T-08    | 0:01   | 0:00      | 0:01   |
+| T-08    | 0:02   | 0:00      | 0:02   |

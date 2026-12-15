@@ -119,7 +119,7 @@ Das Runbook `linkedin-zugang.md` beschreibt, wie ein Eintrag `in-arbeit` geklär
 
 ### Abweichungsmaß (AK-16)
 
-Wörter sind Folgen von Buchstaben und Ziffern, Groß- und Kleinschreibung zählt, Satzzeichen nicht. Das Maß ist der Wort-Levenshtein-Abstand (Einfügen, Löschen, Ersetzen je 1) zwischen KI-Entwurf und abgenommener Fassung, geteilt durch die Wortzahl des längeren Textes, in ganzen Prozent (0 % = unverändert, 100 % = neu geschrieben). Beispiel: ein ersetztes Wort in 100 Wörtern = 1 %.
+Wörter sind Folgen von Buchstaben und Ziffern, Groß- und Kleinschreibung zählt, Satzzeichen nicht. Das Maß ist der Wort-Levenshtein-Abstand (Einfügen, Löschen, Ersetzen je 1) zwischen KI-Entwurf und abgenommener Fassung, geteilt durch die Wortzahl des längeren Textes, in ganzen Prozent (0 % = unverändert, 100 % = neu geschrieben). Beispiel: ein ersetztes Wort in 100 Wörtern = 1 %. Weil kleine Änderungen in langen Posts gerundet 0 % ergeben, nennt `content diff` zusätzlich die Zahl der Wortänderungen und der Wörter.
 
 ### Styleguide-Regeln (JSON-Block in `styleguide.md`)
 

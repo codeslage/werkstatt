@@ -64,11 +64,16 @@ function operations(a: string[], b: string[]): Op[] {
   return ops;
 }
 
+/** Raw values behind the deviation: word changes and word count of the longer text. */
+export function editDistance(draft: string, final: string): { changes: number; words: number } {
+  const [a, b] = [words(draft), words(final)];
+  return { changes: costTable(a, b)[0]?.[0] ?? 0, words: Math.max(a.length, b.length) };
+}
+
 /** Deviation in whole percent: word edit distance divided by the word count of the longer text. */
 export function deviation(draft: string, final: string): number {
-  const [a, b] = [words(draft), words(final)];
-  const longer = Math.max(a.length, b.length);
-  return longer === 0 ? 0 : Math.round(((costTable(a, b)[0]?.[0] ?? 0) / longer) * 100);
+  const { changes, words: longer } = editDistance(draft, final);
+  return longer === 0 ? 0 : Math.round((changes / longer) * 100);
 }
 
 /** Word difference for the learning loop: `[-removed-]` and `{+added+}` as in `git diff --word-diff`. */
