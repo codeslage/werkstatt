@@ -10,6 +10,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Hinzugefügt
 
+- 2026-12-15 – Phase 0, Specify: Entscheidungen zum Firmen-Betriebssystem: Kontakt-Assistent (warm) statt Akquise-Entwürfe, Instagram und YouTube als Erweiterung von Vorhaben 09, keine bezahlte Werbung, Phase B lokal vor Phase S, Budget-Vorschlag ~45 € mit Preisen und Quellen (#116).
 - 2026-12-14 – Phase 0, Specify: Firmen-Betriebssystem in Vision (App-Landkarte, Erfolgskriterium 8, Nicht-Ziele), Architektur (A6, Frage 1) und Roadmap (Phase S als Nächstes, Phase B – Betriebssystem, Apps); ADR 0018 als Vorschlag (#115).
 - 2026-12-14 – Phase 1.5, Schritt 5 (Nachtrag, T-26, T-28, T-29): `docs.codeslage.de` live, nächtlich aus `portal.yml` in `platform`; Infra-Test grün, Fehler-Mail bestätigt.
 - 2026-12-13 – Phase 1.5, Schritt 5 (PR-5b, T-26, T-27): Pages-Projekt und Domain `docs.codeslage.de` per Tofu, Upload-Token in `platform`, `wrangler` für `apps/docs`, Infra-Test `docs-portal.test.ts`.
