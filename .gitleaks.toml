@@ -39,7 +39,7 @@ regex = '''\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b'''
 description = "Platzhalter (RFC 2606), GitHub-noreply, Git-SSH, KI-Co-Autor; freigegebene Rollenadressen hier ergänzen"
 regexTarget = "match"
 regexes = [
-  '''@example\.(?:com|org|net)$''',
+  '''(?i)@example\.(?:com|org|net)$''',
   '''@users\.noreply\.github\.com$''',
   '''^git@github\.com$''',
   '''^noreply@anthropic\.com$''',

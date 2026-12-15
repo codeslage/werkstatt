@@ -1,0 +1,30 @@
+## Review: feature/docs-portal-5c (dazu platform#18) · Vorhaben 05-projekt-plattform · Tasks T-26, T-28, T-29 (Nachtrag PR-5c)
+
+Ergebnis: ❌ nicht mergebar (offene 🔴)
+
+### Befunde
+| # | Grad | Datei:Zeile | Befund | Fehlerfall | Artikel |
+|---|---|---|---|---|---|
+| 1 | 🔴 | `specs/05-projekt-plattform/tasks.md:72`, `docs/protokolle/2026-12-13-05-t-24-t-29-docs-portal.md:46` (Punkt 15) | T-28 steht auf ✅. Der Nachweis in der Task lautet aber „erster Lauf veröffentlicht; **Probe mit Kanarienbegriff bricht vor dem Upload ab (Protokoll)**“. Auch plan.md:243 verlangt für AK-15 „Unit + **Workflow-Probe**“ mit Protokoll als Nachweis. Punkt 15 des Protokolls belegt nur einen grünen Lauf und einen Lauf mit `simulate_failure`. `simulate_failure` bricht vor dem Scan ab und prüft den Scan deshalb nicht. Unter den Läufen von `portal.yml` in `platform` (gh run list) gibt es nach dem Merge nur einen grünen Lauf (18:51 UTC) und einen roten (18:53 UTC, der Fehllauf). Eine Probe mit Kanarienbegriff gab es nicht. Die Unit-Tests aus T-25 (Protokoll Punkt 3) decken nur den Unit-Teil ab. | Wäre der Scan-Schritt in `portal.yml` falsch verdrahtet (z. B. Sperrliste leer, Scan auf den falschen Ordner, Schritt nach dem Upload), käme ein Sperrbegriff ins öffentliche Portal. Die Unit-Tests in `tools/cwk` blieben grün, und T-28 und AK-15 gälten trotzdem als belegt. Abhilfe: die Workflow-Probe ausführen und protokollieren, oder die Abweichung als Entscheidung des Inhabers in Tasks, Plan und Protokoll festhalten (wie bei T-23 und v4.8) und T-28 bis dahin auf ⬜ lassen. | II, I |
+| 2 | 🟡 | `docs/secrets.md:3`, `:20`, `:50` (nicht im Diff) | Das Runbook nennt `codeslage-pages-platform` jetzt einen User API Token. Das Register `docs/secrets.md` ist der Nachweis für AK-19 und für T-26, wurde aber nicht angepasst: Stand weiter 2026-12-13, kein Token-Typ. Der Abschnitt „Abgleich“ sagt „Cloudflare User API Tokens: keine“. Dass dieser Stand vom 2026-11-18 inzwischen überholt ist, steht nirgends. Ein User API Token hängt am Benutzerkonto des Inhabers, nicht am Cloudflare-Konto. Das ist eine Abweichung, die ins Register gehört. | Beim nächsten Abgleich oder bei der Erneuerung zum 2027-05-12 sucht der Inhaber laut Register unter den Account API Tokens. Dort findet er `codeslage-pages-platform` nicht, unter den User API Tokens aber einen nicht erwarteten Token. Er könnte ihn für überflüssig halten und widerrufen, dann wird das Portal-Update rot. | XII, VII |
+| 3 | ⚪ | platform#18, `.github/workflows/portal.yml` Schritt „Upload-Token prüfen“ | `2>/dev/null` verwirft die Fehlermeldung von curl bei beiden Prüfpunkten. Wenn beide scheitern, endet der Schritt nur mit Exit 4 von `jq -e`, ohne Grund im Log. Rot wird der Lauf trotzdem richtig, verschluckt wird also nichts. Es fehlt nur der Kontext. | Bei einem widerrufenen Token oder einer falschen Konto-ID zeigt das Log keinen Hinweis wie „HTTP 400/403“. Für die Diagnose braucht es wieder Wegwerf-Läufe wie in Punkt 13 des Protokolls. Abhilfe: Am Ende der Schleife eine Meldung wie `::error::tokens/verify an beiden Prüfpunkten fehlgeschlagen` ausgeben (ohne Wert). | XVI |
+| 4 | ⚪ | `specs/05-projekt-plattform/zeiten.md:116` | Die letzte Zeile (19:54–19:55) enthält „Review, PR“. Der Commit stammt von 19:55:42, dieses Review lief danach (ab etwa 19:56). | Die Ist-Zeit für PR-5c ist zu niedrig, sobald Review und Behebung von Befund 1 dazukommen. Endzeit und Summen nachtragen. | XIV |
+
+### Checkliste
+| # | Prüfpunkt | ✅/❌/– | Anmerkung |
+|---|---|---|---|
+| 1 | Auftrag | ❌ | Alle Änderungen gehören zu T-26, T-28 und T-29. T-28 ist aber ohne den geforderten Nachweis als erledigt markiert (Befund 1). |
+| 2 | Korrektheit | ✅ | Summen in `zeiten.md` nachgerechnet: Arbeit 0:32 + 0:16 = 0:48, Wartezeit 0:17 + 22:01 = 22:18, Gesamt 23:06. Die Schleife in platform#18 ist korrekt: Scheitern beide Prüfpunkte, ist `result` leer, `jq -e` endet mit 4 und der Schritt ist rot. Ein aktiver Account-Token bricht die Schleife früh ab. |
+| 3 | Tests | ❌ | `docs-portal.test.ts` habe ich selbst gegen das Live-Portal laufen lassen: 10/10 grün. Damit ist T-29 belegt. AK-23 ist manuell protokolliert. Es fehlt die Workflow-Probe für AK-15 (Befund 1). Abgeschwächt wurde kein Test. |
+| 4 | Eingaben | – | keine neuen Eingaben im Diff. platform#18 liest nur die Antwort von Cloudflare und prüft sie mit `jq -e` auf Status und Ablauf. |
+| 5 | Sicherheit | ✅ | Im Diff keine Secret-Werte. Das Protokoll nennt nur Längen und Fehlercodes. Der Wegwerf-Branch `diag/token` ist in `platform` gelöscht (Liste der Branches geprüft). Der Token bleibt auf Pages Edit beschränkt. |
+| 6 | Datenschutz | – | keine personenbezogenen Daten |
+| 7 | Mensch im Loop | ✅ | Fehler-Mail vom Inhaber bestätigt, Veröffentlichung nur nach Öffentlich-Scan (Lauf 18:51 UTC) |
+| 8 | Zerstörerisches | – | keines |
+| 9 | Code-Qualität | ✅ | platform#18 ist kurz und lesbar, ein Kommentar erklärt das Warum |
+| 10 | Abhängigkeiten | – | keine neuen |
+| 11 | Fehler | ✅ | Fehlschläge werden rot und lösen eine Mail aus. Der fehlende Kontext im Log ist nur ein Hinweis (Befund 3). |
+| 12 | Doku | ❌ | Runbook, Tasks, Protokoll, CHANGELOG und Zeiten sind angepasst. `docs/secrets.md` fehlt (Befund 2). cspell meldet 0 Funde, Prettier ist sauber. |
+
+### Zusammenfassung für den Inhaber
+Dieser Nachtrag hält fest, dass das öffentliche Docs-Portal unter docs.codeslage.de jetzt läuft und jede Nacht aktualisiert wird. Außerdem trägt er ein, dass der Cloudflare-Token für das Portal ein Benutzer-Token ist. Ich habe den Live-Test selbst laufen lassen: alle 10 Prüfungen sind grün, interne Inhalte und die Probe-Marke erscheinen nicht. Es fehlt ein versprochener Nachweis, der Blocker: Laut Plan sollte ein echter Lauf zeigen, dass ein verbotener Testbegriff die Veröffentlichung stoppt. Dieser Lauf hat nicht stattgefunden, die Aufgabe ist trotzdem als erledigt markiert. Bitte entscheiden Sie, ob der Lauf nachgeholt wird (empfohlen, er dauert wenige Minuten) oder ob Sie bewusst darauf verzichten. Zum Ausprobieren: docs.codeslage.de öffnen, eine Seite aus werkstatt suchen und prüfen, dass kein internes Repo auftaucht.

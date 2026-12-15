@@ -27,6 +27,8 @@ export const allowed = {
   localhost: 'ports: ["127.0.0.1:5432:5432"], listen 0.0.0.0',
   documentationIpv6: 'Beispiele: 2001:db8::1 und ::1',
   exampleEmail: 'Platzhalter: info@example.com, test@example.org',
+  // Historien-Scan T-22 (Fehlalarm in quiz): Domains kennen keine Groß- und Kleinschreibung.
+  exampleEmailUppercase: 'Test mit Großschreibung: Admin@Example.org',
   noreplyEmail: 'Commit-Adresse: 12345+name@users.noreply.github.com',
   versions: 'git 2.47.0, OpenTofu v1.13.1, Node 24.18.0',
 };

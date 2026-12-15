@@ -33,6 +33,15 @@ function scanText(content: string, options: string[] = []): ScanResult {
   return { exitCode: result.status, ruleIds: findings.map((f: { RuleID: string }) => f.RuleID) };
 }
 
+// Plan 05, Review PR-5a, Befund 2: Für das Docs-Portal zählen Inline-Ausnahmen im eingesammelten Inhalt nicht.
+describe('public-scan --ignore-allow', () => {
+  it('meldet den Begriff trotz gitleaks:allow', () => {
+    const line = `${violations.blockTerm} # gitleaks:allow`;
+    expect(scanText(line).exitCode).toBe(0);
+    expect(scanText(line, ['--ignore-allow']).ruleIds).toContain('codeslage-blocklist');
+  });
+});
+
 describe('public-scan meldet Verstöße (AK-2, AK-24)', () => {
   it.each(Object.entries(violations))('%s', (_name, content) => {
     const result = scanText(content);
@@ -69,6 +78,35 @@ describe('public-scan --secrets-only für private Repos', () => {
 
   it('lehnt --secrets-only zusammen mit --require-blocklist ab', () => {
     expect(scanText(allowed.versions, ['--secrets-only', '--require-blocklist']).exitCode).toBe(2);
+  });
+});
+
+// Plan 05, T-22: Der zentrale Historien-Scan in platform scannt fremde Repos aus einem anderen Ordner. Ein Fund, den
+// das Repo selbst per .gitleaksignore freigegeben hat (Review im PR), gilt dort genauso wie in dessen eigener CI.
+describe('public-scan git: .gitleaksignore des gescannten Repos', () => {
+  function repoWithToken(): { target: string; report: string } {
+    const dir = mkdtempSync(join(tmpdir(), 'public-scan-'));
+    tempDirs.push(dir);
+    const target = join(dir, 'ziel');
+    const git = (...args: string[]) => spawnSync('git', ['-C', target, ...args], { encoding: 'utf8' });
+    spawnSync('git', ['init', '-q', target]);
+    git('config', 'user.name', 'Test');
+    git('config', 'user.email', 'test@example.com');
+    writeFileSync(join(target, 'fixture.txt'), `${violations.token}\n`);
+    git('add', 'fixture.txt');
+    git('commit', '-q', '-m', 'Fund');
+    return { target, report: join(dir, 'report.json') };
+  }
+
+  const scanGit = (target: string, report: string) =>
+    spawnSync(process.execPath, [CLI, 'git', target, '--secrets-only', '--report', report], { encoding: 'utf8' });
+
+  it('beachtet die Freigabe im gescannten Repo, auch wenn der Scan aus einem anderen Ordner startet', () => {
+    const { target, report } = repoWithToken();
+    expect(scanGit(target, report).status).toBe(1);
+    const [finding] = JSON.parse(readFileSync(report, 'utf8')) as { Fingerprint: string }[];
+    writeFileSync(join(target, '.gitleaksignore'), `${finding?.Fingerprint ?? ''}\n`);
+    expect(scanGit(target, report).status).toBe(0);
   });
 });
 

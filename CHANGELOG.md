@@ -10,6 +10,14 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Hinzugefügt
 
+- 2026-12-15 – Phase 0, Specify: Entscheidungen zum Firmen-Betriebssystem: Kontakt-Assistent (warm) statt Akquise-Entwürfe, Instagram und YouTube als Erweiterung von Vorhaben 09, keine bezahlte Werbung, Phase B lokal vor Phase S, Budget-Vorschlag ~45 € mit Preisen und Quellen (#116).
+- 2026-12-14 – Phase 0, Specify: Firmen-Betriebssystem in Vision (App-Landkarte, Erfolgskriterium 8, Nicht-Ziele), Architektur (A6, Frage 1) und Roadmap (Phase S als Nächstes, Phase B – Betriebssystem, Apps); ADR 0018 als Vorschlag (#115).
+- 2026-12-14 – Phase 1.5, Schritt 5 (Nachtrag, T-26, T-28, T-29): `docs.codeslage.de` live, nächtlich aus `portal.yml` in `platform`; Infra-Test grün, Fehler-Mail bestätigt.
+- 2026-12-13 – Phase 1.5, Schritt 5 (PR-5b, T-26, T-27): Pages-Projekt und Domain `docs.codeslage.de` per Tofu, Upload-Token in `platform`, `wrangler` für `apps/docs`, Infra-Test `docs-portal.test.ts`.
+- 2026-12-13 – Phase 1.5, Schritt 5 (PR-5a, T-24, T-25): Docs-Portal `apps/docs` (Starlight) und `cwk collect` mit Öffentlich-Scan vor der Veröffentlichung; Runbook `docs-portal.md`.
+- 2026-12-07 – Phase 1.5, Schritt 4 (Nachtrag T-22, T-23): `history.yml` grün, Mails bestätigt, Nachweis für AK-22 ist der echte Fund in `quiz` (Plan v4.8).
+- 2026-12-06 – Phase 1.5, Schritt 4 (PR-4b, T-22, T-23): `status.yml` und `history.yml` in `platform` (platform#9), Infra-Test `platform-workflows.test.ts`, provozierte Fehler; Ausnahme für Platzhalter-Adressen im Scan ohne Groß-/Kleinschreibung (Fehlalarm in `quiz`).
+- 2026-12-06 – Phase 1.5, Schritt 4 (PR-4a, T-21): `cwk status` mit Übersicht je Repo, Erinnerung an Sync-PRs nach 14 Tagen und wöchentlich, Prüfung von außen, Abgleich der Schreib-App, Ersatzprüfung und Rückstand privater Repos; `cwk check` lehnt einen Projektblock ab, der die Rechtschreibprüfung für alle Dateien abschaltet.
 - 2026-12-05 – Vorhaben 09, Stufen 4 und 5 (Tasks, Analyze): 28 Tasks in 7 Schritten, Soll ≈ 42 h; Analyse ohne offene Lücke; Roadmap-Soll für Phase 2.5 (#100).
 - 2026-12-05 – Vorhaben 09, Stufe 3 (Plan): Plan Content-Pipeline (freigegeben, Abnahme per Merge ohne Prüfung des Merge-Kontos) mit Redaktionskonferenz, Prüfwerkzeug `tools/content` und Veröffentlichung per GitHub Actions; ADR 0016 (Aufteilung öffentlich/intern) und ADR 0017 (LinkedIn-Veröffentlichung) (#100).
 - 2026-12-05 – Vorhaben 09, Stufe 2 (Clarify): Spec Content-Pipeline geklärt (Deutsch, Abnahme nur durch den Inhaber, Formate, öffentliche Ablage, AK-23 Reichweite); Roadmap-Eintrag „2.5 – Content-Pipeline“ (#100).
@@ -54,6 +62,8 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Geändert
 
+- 2026-12-13 – Abhängigkeits-Updates per Dependabot (Sammeleintrag): `actions/setup-node` 7.1.0 → 7.2.0 in `.github/workflows`, `.github/actions/setup` und der CWK-Quelle `cwk/files/.github/workflows/ci.yml` (#106, ersetzt #108); erster Dependabot-PR für `github-actions`, Nachtrag AK-29 aus 04.
+- 2026-12-13 – Dependabot fasst in Projekt-Repos keine CWK-Dateien mehr an (`exclude-paths` für `ci.yml`, `.github/actions/setup`, `.github/actions/cwk-source` in der Vorlage und allen Projekt-Repos); Updates dafür kommen aus `werkstatt` per Sync; Test `action-pins.test.ts` hält die Pins in `cwk/files/.github/workflows/ci.yml` gleich denen in werkstatt (Change `2026-12-13-dependabot-cwk-dateien`).
 - 2026-12-05 – `code-review.md`, `release.md`, `sdd-ablauf.md`, `aenderungsklassen.md`, `/sdd-implement`, `/change`: PRs, die veröffentlichen oder künftige Veröffentlichungen prägen, mergt nur der Inhaber, kein Auto-Merge (Vorhaben 09, T-01) (#101).
 - 2026-11-26 – Phase 2, Nachtrag Stufe 6 (Text-PR): Texte nach der Abnahme korrigiert. Schwerpunkt jetzt KI-Softwareentwicklung, „nachvollziehbar“ statt „offen dokumentiert“, neuer Prototyp-Satz, „mit niedrigen laufenden Kosten“ statt „günstig“. Kennzeichnung „im Aufbau“ entfernt, eigener Link „Case Study lesen →“; Ist von T-10 korrigiert (#77).
 - 2026-11-26 – Abhängigkeits-Updates per Dependabot (Sammeleintrag, Dependabot schreibt keinen Changelog): vitest 5.1.0 → 5.1.1 (#69), cspell 10.5.1 → 10.5.2 (#70), dependency-cruiser 18.7.2 → 18.9.0 (#68), knip 6.45.1 → 6.48.0 (#71), typescript-eslint 8.72.2 → 8.73.0 (#67); geprüft (CI, Release Notes, Lockfile), freigegeben und gemergt vom Inhaber.

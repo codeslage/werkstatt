@@ -27,7 +27,7 @@ function parseJson(text: string): unknown {
   }
 }
 
-interface InstallationEntry {
+export interface InstallationEntry {
   name: string;
   visibility: string;
   archived: boolean;
@@ -36,19 +36,27 @@ interface InstallationEntry {
 const isInstallationEntry = (value: unknown): value is InstallationEntry =>
   isRecord(value) && isName(value.name) && typeof value.visibility === 'string' && typeof value.archived === 'boolean';
 
-/** Alle Repos der Lese-App, eine JSON-Zeile je Repo; nur die öffentlichen, nicht archivierten zählen. */
-function publicTargets(run: Run, readToken: string): SyncTarget[] {
+/** Alle Repos, die die App mit diesem Token sieht, eine JSON-Zeile je Repo (auch für `cwk status`). */
+export function installationRepos(run: Run, token: string): InstallationEntry[] {
   const jq = '.repositories[] | {name, visibility, archived}';
   const output = must(run, 'gh', ['api', '/installation/repositories', '--paginate', '--jq', jq], {
-    env: { GH_TOKEN: readToken },
+    env: { GH_TOKEN: token },
   });
   const entries = output
     .split('\n')
     .filter((line) => line.trim() !== '')
     .map(parseJson);
   if (!entries.every(isInstallationEntry)) throw new Error(SHAPE_ERROR);
-  return entries
-    .filter((entry) => entry.visibility === 'public' && !entry.archived && entry.name.toLowerCase() !== SOURCE_REPO)
+  return entries;
+}
+
+/** Projekt-Repo: nicht archiviert und nicht die CWK-Quelle. */
+export const isProjectRepo = (entry: InstallationEntry) => !entry.archived && entry.name.toLowerCase() !== SOURCE_REPO;
+
+/** Alle Repos der Lese-App; nur die öffentlichen Projekt-Repos zählen. */
+function publicTargets(run: Run, readToken: string): SyncTarget[] {
+  return installationRepos(run, readToken)
+    .filter((entry) => entry.visibility === 'public' && isProjectRepo(entry))
     .map((entry) => ({ name: entry.name, visibility: 'public' }));
 }
 
