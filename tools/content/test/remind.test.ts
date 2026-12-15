@@ -30,11 +30,14 @@ describe('Erinnerung vor Ablauf des LinkedIn-Zugangs (AK-14)', () => {
     );
   });
 
-  it.each([undefined, '', '13.02.2027', '2027-02-30'])('meldet eine fehlende oder ungültige Variable (%s)', (value) => {
-    expect(checkTokenExpiry(value, at('2027-02-01T10:00:00+01:00'))).toMatch(
-      /^LINKEDIN_TOKEN_EXPIRES fehlt oder ist kein Datum/,
-    );
-  });
+  it.each([undefined, '', '13.02.2027', '2027-02-30', '2027-13-01', '2027-02-32'])(
+    'meldet eine fehlende oder ungültige Variable (%s)',
+    (value) => {
+      expect(checkTokenExpiry(value, at('2027-02-01T10:00:00+01:00'))).toMatch(
+        /^LINKEDIN_TOKEN_EXPIRES fehlt oder ist kein Datum/,
+      );
+    },
+  );
 });
 
 describe('content remind', () => {

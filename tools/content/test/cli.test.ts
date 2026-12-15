@@ -154,6 +154,17 @@ describe('content publish mit echtem Repo, ohne LinkedIn (Review T-12 bis T-14)'
     expect(git(origin, 'branch', '--list', 'content-state')).toBe('');
   });
 
+  it('postet nichts, wenn die Sperrliste nur einen Kommentar enthält (AK-7)', () => {
+    const { origin, clone } = repoWithPost('leer', 'Text des Posts');
+    const result = spawnSync(process.execPath, [CLI, 'publish', '--repo', clone], {
+      encoding: 'utf8',
+      env: env({ PUBLIC_BLOCKLIST: '# leer' }),
+    });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(/^2026-12-09-zahl-der-woche: Öffentlich-Prüfung abgebrochen/m);
+    expect(git(origin, 'branch', '--list', 'content-state')).toBe('');
+  });
+
   it('lehnt eine Autor-Kennung als URN ab, bevor etwas geschrieben wird (Exit 2)', () => {
     const { origin, clone } = repoWithPost('kennung', 'Text des Posts');
     const result = spawnSync(process.execPath, [CLI, 'publish', '--repo', clone], {

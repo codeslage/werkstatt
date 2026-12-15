@@ -9,7 +9,10 @@ const RUNBOOK = 'docs/runbooks/linkedin-zugang.md';
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 function isDate(value: string): boolean {
-  return DATE.test(value) && new Date(`${value}T00:00:00Z`).toISOString().startsWith(value);
+  if (!DATE.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  // Month 13 is invalid, 30 February rolls over to March: both are no date.
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 }
 
 /** Message for a red run, or `undefined` while the token is valid for more than seven days. */

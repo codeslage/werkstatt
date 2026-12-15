@@ -5,12 +5,12 @@
 
 ## 1. Was der Zugang ist, was daran hängt
 
-| Wert                     | Art      | Wo (internes Repo `codeslage/internal`) | Wer bricht, wenn er fehlt oder abläuft                                            |
-| ------------------------ | -------- | --------------------------------------- | --------------------------------------------------------------------------------- |
-| `LINKEDIN_TOKEN`         | Secret   | Actions-Secret                          | `content publish`: jeder Post endet `fehlgeschlagen` mit `HTTP 401`, der Lauf rot |
-| `LINKEDIN_AUTHOR`        | Variable | Actions-Variable, nur die Kennung       | `content publish` bricht mit Exit 2 ab (fehlt oder als `urn:li:person:…` gesetzt) |
-| `LINKEDIN_TOKEN_EXPIRES` | Variable | Actions-Variable, Datum `JJJJ-MM-TT`    | `content remind` wird rot (fehlt, ungültig, ab 7 Tagen vor Ablauf)                |
-| `PUBLIC_BLOCKLIST`       | Secret   | Actions-Secret                          | `content publish` bricht ab, ohne zu posten (AK-7)                                |
+| Wert                     | Art      | Wo (internes Repo `codeslage/internal`) | Wer bricht, wenn er fehlt oder abläuft                                                                                             |
+| ------------------------ | -------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `LINKEDIN_TOKEN`         | Secret   | Actions-Secret                          | `content publish`: fehlt er, Abbruch mit Exit 2; ist er abgelaufen, endet jeder Post `fehlgeschlagen` mit `HTTP 401`, der Lauf rot |
+| `LINKEDIN_AUTHOR`        | Variable | Actions-Variable, nur die Kennung       | `content publish` bricht mit Exit 2 ab (fehlt oder als `urn:li:person:…` gesetzt)                                                  |
+| `LINKEDIN_TOKEN_EXPIRES` | Variable | Actions-Variable, Datum `JJJJ-MM-TT`    | `content remind` wird rot (fehlt, ungültig, ab 7 Tagen vor Ablauf)                                                                 |
+| `PUBLIC_BLOCKLIST`       | Secret   | Actions-Secret                          | `content publish` bricht ab, ohne zu posten (AK-7)                                                                                 |
 
 Der Zugang gilt 60 Tage und lässt sich nicht automatisch verlängern. Er gehört zur LinkedIn-App der Content-Pipeline und darf nur Posts im Namen des Inhabers anlegen (`w_member_social`) und die eigene Kennung lesen (`openid`, `profile`). Alle Werte stehen zusätzlich im Passwortmanager des Inhabers.
 
@@ -52,7 +52,8 @@ Ein Eintrag `in-arbeit` heißt: Der Lauf hat LinkedIn aufgerufen, kennt den Ausg
 2. Den Eintrag auf dem Branch `content-state` von Hand ändern (Post-ID und Werte einsetzen):
 
    ```sh
-   git fetch origin content-state && git switch content-state
+   # im Clone des internen Repos; -C holt den Stand des Remote, auch wenn der Branch lokal schon existiert
+   git fetch origin content-state && git switch -C content-state origin/content-state
    # zustand.json bearbeiten:
    #   Post ist da:    { "zustand": "veroeffentlicht", "am": "<Zeit>", "kennung": "<urn:li:share:…>", "link": "<Link>" }
    #   Post fehlt:     { "zustand": "fehlgeschlagen", "am": "<Zeit>", "grund": "von Hand geklärt: nicht angelegt" }
@@ -60,7 +61,7 @@ Ein Eintrag `in-arbeit` heißt: Der Lauf hat LinkedIn aufgerufen, kennt den Ausg
    git switch main
    ```
 
-   `am` ist eine Zeit nach ISO 8601, z. B. `2026-12-09T18:02:00Z`; mit einem anderen Wert bricht der nächste Lauf ab und nennt Post-ID und Feld. Die Kennung steht im Link des Posts (`…/feed/update/urn:li:share:…/`). `fehlgeschlagen` führt beim nächsten Lauf zu einem neuen Versuch.
+   `am` ist eine Zeit nach ISO 8601, z. B. `2026-12-09T18:02:00Z`; mit einem anderen Wert bricht der nächste Lauf ab und nennt Post-ID und Feld. Die Kennung steht im Link des Posts (`…/feed/update/urn:li:share:…/`). `fehlgeschlagen` führt beim nächsten Lauf zu einem neuen Versuch. Wird der Push abgelehnt, hat inzwischen ein Lauf geschrieben: die Befehle ab `git fetch` wiederholen, nie mit Force pushen.
 
 3. Den nächsten Lauf von `content publish` abwarten oder von Hand starten; er muss grün sein.
 

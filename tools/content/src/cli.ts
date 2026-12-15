@@ -149,7 +149,8 @@ function checkCommand(args: string[]): void {
 
 function runPublish(args: string[]): void {
   publishCommand(args).catch((error: unknown) => {
-    // A race on the state branch or a failing git or scan stops the whole run.
+    // A race on the state branch or a git error before the first post stops the whole run;
+    // errors of a single post are reported by publish() with its id.
     console.error(`Lauf abgebrochen: ${error instanceof Error ? error.message : String(error)}`);
     process.exit(1);
   });
