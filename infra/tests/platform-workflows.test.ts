@@ -73,3 +73,20 @@ describe.each(WORKFLOWS)('platform: %s (T-22, T-28)', (name) => {
     expect((await lastRealRun(name))?.conclusion).toBe('success');
   });
 });
+
+// Plan 05, T-32 (AK-10, AK-13): die interne Site kommt aus eigenen Ordnern und erst nach dem öffentlichen Upload,
+// damit nichts Internes in den öffentlichen Build gerät.
+describe('platform: portal.yml baut die interne Site (T-32)', () => {
+  it('sammelt intern in eigene Ordner, legt die CWK-Übersicht an und lädt nach dem öffentlichen Upload hoch', async () => {
+    const text = await workflow('portal.yml');
+    expect(text).toMatch(/collect --visibility internal --source \. --out apps\/docs\/content-internal\n/);
+    expect(text).toMatch(/contents\/status\.md\?ref=cwk-status/);
+    expect(text).toMatch(/DOCS_CONTENT_DIR: .*\/content-internal\n/);
+    expect(text).toMatch(/DOCS_OUT_DIR: \.\/dist-internal\n/);
+    const publicUpload = text.indexOf('run: pnpm run deploy\n');
+    const internalCollect = text.indexOf('--visibility internal');
+    expect(publicUpload).toBeGreaterThan(0);
+    expect(internalCollect).toBeGreaterThan(publicUpload);
+    expect(text.indexOf('run: pnpm run deploy:internal\n')).toBeGreaterThan(internalCollect);
+  });
+});

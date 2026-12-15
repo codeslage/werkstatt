@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 // leitet jeden Abruf zur Anmeldung um (<team>.cloudflareaccess.com) oder lehnt ihn ab. Geprüft werden die Domain, die
 // `pages.dev`-Adresse und eine Vorschau-Adresse. Die `pages.dev`-Adresse kommt aus demselben Attribut wie in Tofu
 // (`subdomain` des Pages-Projekts, infra/tofu/live/docs.tf), die Vorschau aus der neuesten Bereitstellung. Läuft auf
-// Anforderung (wöchentlich im Drift-Check ab PR-6b), mit CLOUDFLARE_API_TOKEN (Pages Read) und CLOUDFLARE_ACCOUNT_ID.
+// Anforderung (wöchentlich im Drift-Check), mit CLOUDFLARE_API_TOKEN (Pages Read) und CLOUDFLARE_ACCOUNT_ID.
 
 const DOMAIN = 'https://docs-internal.codeslage.de';
 const PROJECT = 'codeslage-docs-internal';
