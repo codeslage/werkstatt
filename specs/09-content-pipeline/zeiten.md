@@ -56,6 +56,7 @@ Methode:
 | T-05    | Arbeit    | 2026-12-15 10:00 | 2026-12-15 10:03 | 0:03  | 2. Review: Namen ohne Groß-/Kleinschreibung, Sperrliste mit ''' bricht ohne Inhalt ab                                                                                                       |
 | T-06    | Arbeit    | 2026-12-15 10:03 | 2026-12-15 10:04 | 0:01  | 2. Review: nichts außerhalb von Abschnitten, Varianten des internen Repos, NFC                                                                                                              |
 | T-07    | Arbeit    | 2026-12-15 10:04 | 2026-12-15 10:05 | 0:01  | Tests und `schedule.ts` (Teil Planung); Testentwurf lief zwischen den Review-Korrekturen                                                                                                    |
+| T-08    | Arbeit    | 2026-12-15 10:06 | 2026-12-15 10:07 | 0:01  | Tests, `diff.ts`, `content diff`                                                                                                                                                            |
 
 ## Summen
 
@@ -73,3 +74,4 @@ Methode:
 | T-05    | 0:09   | 0:00      | 0:09   |
 | T-06    | 0:06   | 0:00      | 0:06   |
 | T-07    | 0:01   | 0:00      | 0:01   |
+| T-08    | 0:01   | 0:00      | 0:01   |

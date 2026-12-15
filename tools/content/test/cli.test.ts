@@ -40,3 +40,17 @@ describe('content check', () => {
     expect(result.stderr).toContain('Aufruf:');
   });
 });
+
+describe('content diff', () => {
+  it('zeigt Unterschied und Abweichungsmaß der Post-Texte', () => {
+    const draft = file('entwurf.md', validPost);
+    const final = file('fassung.md', validPost.replace('Text des Posts', 'Text des neuen Posts'));
+    const result = spawnSync(process.execPath, [CLI, 'diff', draft, final], { encoding: 'utf8' });
+    expect(result.status).toBe(0);
+    expect(result.stdout).toBe('Text des {+neuen+} Posts\nAbweichung: 25 %\n');
+  });
+
+  it('erklärt den Aufruf, wenn eine Datei fehlt', () => {
+    expect(run('diff', file('nur.md', validPost)).status).toBe(2);
+  });
+});

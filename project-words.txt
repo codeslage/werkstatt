@@ -28,6 +28,7 @@ Echtdaten
 einhundertzwölf
 entwurf
 Evals
+fassung
 feld
 Formatfehler
 Formatprüfung
