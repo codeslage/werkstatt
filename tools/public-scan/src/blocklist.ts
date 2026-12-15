@@ -15,6 +15,21 @@ export function readBlocklist(env: NodeJS.ProcessEnv, localFile: string): string
     .filter((line) => line !== '' && !line.startsWith('#'));
 }
 
+// Control characters (except tab) and ''' break the TOML config; gitleaks then prints all of it, blocklist included.
+function hasControl(term: string): boolean {
+  return [...term].some((char) => {
+    const code = char.charCodeAt(0);
+    return (code < 0x20 && char !== '\t') || code === 0x7f;
+  });
+}
+
+/** Why a term cannot go into the config, without naming the term (it is confidential). */
+export function invalidTermReason(terms: string[]): string | undefined {
+  if (terms.some((term) => term.includes("'''"))) return "einen Begriff mit '''";
+  if (terms.some(hasControl)) return 'einen Begriff mit Steuerzeichen';
+  return undefined;
+}
+
 function escapeRegex(term: string): string {
   return term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }

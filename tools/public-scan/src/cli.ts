@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { blocklistRule, readBlocklist } from './blocklist.ts';
+import { blocklistRule, invalidTermReason, readBlocklist } from './blocklist.ts';
 
 const REPO_ROOT = join(import.meta.dirname, '..', '..', '..');
 const USAGE =
@@ -14,9 +14,9 @@ const SECRETS_ONLY = '[extend]\nuseDefault = true\n';
 function buildConfig(requireBlocklist: boolean): string {
   const base = readFileSync(join(REPO_ROOT, '.gitleaks.toml'), 'utf8');
   const terms = readBlocklist(process.env, join(REPO_ROOT, '.sperrliste'));
-  // ''' would end the TOML string; gitleaks then prints the whole config, blocklist included.
-  if (terms.some((term) => term.includes("'''"))) {
-    console.error("public-scan: Sperrliste enthält einen Begriff mit ''' (nicht erlaubt), Abbruch.");
+  const invalid = invalidTermReason(terms);
+  if (invalid !== undefined) {
+    console.error(`public-scan: Sperrliste enthält ${invalid} (nicht erlaubt), Abbruch.`);
     process.exit(2);
   }
   if (terms.length > 0) return `${base}\n${blocklistRule(terms)}\n`;

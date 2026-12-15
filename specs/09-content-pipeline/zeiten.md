@@ -58,6 +58,8 @@ Methode:
 | T-07    | Arbeit    | 2026-12-15 10:04 | 2026-12-15 10:05 | 0:01  | Tests und `schedule.ts` (Teil Planung); Testentwurf lief zwischen den Review-Korrekturen                                                                                                    |
 | T-08    | Arbeit    | 2026-12-15 10:06 | 2026-12-15 10:07 | 0:01  | Tests, `diff.ts`, `content diff`                                                                                                                                                            |
 | T-07    | Arbeit    | 2026-12-15 10:09 | 2026-12-15 10:10 | 0:01  | Review: zurückgezogener Post als Prüfling, Test für deutsche Zeit, Meldung                                                                                                                  |
+| T-05    | Arbeit    | 2026-12-15 10:10 | 2026-12-15 10:11 | 0:01  | 3. Review: Steuerzeichen in der Sperrliste, NFC in der Leck-Prüfung, Meldung, Runbooks                                                                                                      |
+| T-06    | Arbeit    | 2026-12-15 10:11 | 2026-12-15 10:12 | 0:01  | 3. Review: nur bekannte Felder im Konferenz-Protokoll                                                                                                                                       |
 
 ## Summen
 
@@ -72,7 +74,7 @@ Methode:
 | T-02    | 0:15   | 0:02      | 0:17   |
 | T-03    | 0:06   | 0:00      | 0:06   |
 | T-04    | 0:22   | 0:00      | 0:22   |
-| T-05    | 0:09   | 0:00      | 0:09   |
-| T-06    | 0:06   | 0:00      | 0:06   |
+| T-05    | 0:10   | 0:00      | 0:10   |
+| T-06    | 0:07   | 0:00      | 0:07   |
 | T-07    | 0:02   | 0:00      | 0:02   |
 | T-08    | 0:01   | 0:00      | 0:01   |

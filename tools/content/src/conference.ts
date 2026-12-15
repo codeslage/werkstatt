@@ -15,6 +15,20 @@ const RESULTS = new Set(['entwurf', 'kein-post', 'frage']);
 const ROUND = /^Runde (\d+)$/;
 const FIELD = /^([\p{L}-]+):[ \t]*(.*)$/u;
 const MAX_ROUND = 3;
+// Known fields per level; anything else is reported, so that e.g. a stray "Urteil: veto" is never ignored.
+const ROLE_FIELDS: Record<string, string[]> = {
+  Ghostwriter: ['Antwort'],
+  'Party-Pooper': ['Urteil', 'Begründung'],
+  Prüfer: ['Urteil', 'Begründung'],
+};
+const ROUND_FIELDS = ['Unabhängig'];
+const RESULT_FIELDS = ['Ergebnis', 'Begründung'];
+
+function unknownFields(label: string, fields: Record<string, string>, allowed: string[]): string[] {
+  return Object.keys(fields)
+    .filter((key) => !allowed.includes(key))
+    .map((key) => `${label}: unbekanntes Feld ${key}`);
+}
 
 function emptyFields(): Record<string, string> {
   return Object.create(null) as Record<string, string>;
@@ -100,8 +114,10 @@ function roundRoleErrors(section: Section, number: number): string[] {
   const label = section.title;
   const errors = Object.keys(CRITICS).flatMap((role) => criticErrors(label, role, section.roles.get(role)));
   const allowed = number > 1 ? ['Ghostwriter', ...Object.keys(CRITICS)] : Object.keys(CRITICS);
-  for (const role of section.roles.keys()) {
+  errors.push(...unknownFields(label, section.fields, ROUND_FIELDS));
+  for (const [role, fields] of section.roles) {
     if (!allowed.includes(role)) errors.push(`${label}: unbekannte Rolle ${role}`);
+    else errors.push(...unknownFields(`${label}, ${role}`, fields, ROLE_FIELDS[role] ?? []));
   }
   return errors;
 }
@@ -109,6 +125,7 @@ function roundRoleErrors(section: Section, number: number): string[] {
 function resultErrors(result: Section, lastRound: Section | undefined): string[] {
   const value = result.fields['Ergebnis'] ?? '';
   const errors = [...result.roles.keys()].map((role) => `Ergebnis: unbekannte Rolle ${role}`);
+  errors.push(...unknownFields('Ergebnis', result.fields, RESULT_FIELDS));
   if (!RESULTS.has(value)) errors.push(`Ergebnis: unbekannt „${value}“ (entwurf | kein-post | frage)`);
   if (!result.fields['Begründung']) errors.push('Ergebnis: Begründung fehlt');
   const veto = lastRound?.roles.get('Party-Pooper')?.['Urteil'] === 'veto';

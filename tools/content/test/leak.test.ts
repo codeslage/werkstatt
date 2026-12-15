@@ -40,3 +40,16 @@ describe('Interview-Leck in Ablage-Texten (AK-17, AK-7)', () => {
     ).toHaveLength(2);
   });
 });
+
+describe('Interview-Leck in anderer Zeichenform (AK-17)', () => {
+  it('findet eine Antwort auch in zerlegter Form (NFD, z. B. vom Mac kopiert)', () => {
+    const answer = 'Wir hätten fast drei Wochen für die Prüfung gebraucht';
+    const texts = [{ name: 'konferenz.md', content: `Zitat: ${answer}.` }];
+    expect(findLeaks([answer.normalize('NFD')], 'Kurzer Post.', texts)).toHaveLength(1);
+    expect(
+      findLeaks([answer], 'Kurzer Post.', [
+        { name: 'konferenz.md', content: texts[0]?.content.normalize('NFD') ?? '' },
+      ]),
+    ).toHaveLength(1);
+  });
+});

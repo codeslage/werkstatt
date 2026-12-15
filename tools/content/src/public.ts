@@ -26,14 +26,15 @@ const PUBLIC_SCAN = join(import.meta.dirname, '..', '..', 'public-scan', 'src', 
 const SAFE_NAME = /^(?!\.)[\w.-]+$/;
 
 function writeTexts(dir: string, texts: NamedText[]): void {
-  const seen = new Set<string>();
+  const seen = new Map<string, string>();
   for (const { name, content } of texts) {
     if (!SAFE_NAME.test(name)) throw new Error(`Ungültiger Dateiname: ${name}`);
     // A second text with the same name would overwrite the first, which then goes unchecked;
     // macOS does not tell upper from lower case, so names are compared without case.
     const key = name.toLowerCase();
-    if (seen.has(key)) throw new Error(`Doppelter Dateiname: ${key}`);
-    seen.add(key);
+    const first = seen.get(key);
+    if (first !== undefined) throw new Error(`Doppelter Dateiname: ${name}${first === name ? '' : ` (wie ${first})`}`);
+    seen.set(key, name);
     writeFileSync(join(dir, name), content, { flag: 'wx' });
   }
 }

@@ -180,3 +180,18 @@ describe('Nichts im Konferenz-Protokoll wird still übergangen (AK-5)', () => {
     expect(validateConference(protocol(ROUND_1, extra))).toContain('Ergebnis: unbekannte Rolle Party-Pooper');
   });
 });
+
+describe('Nur bekannte Felder im Konferenz-Protokoll (AK-5)', () => {
+  it('lehnt unbekannte Felder in Runde, Rolle und Ergebnis ab', () => {
+    const round = ROUND_1.replace('Unabhängig: ja', 'Unabhängig: ja\nUrteil: veto');
+    expect(validateConference(protocol(round, result('entwurf')))).toContain('Runde 1: unbekanntes Feld Urteil');
+    const role = ROUND_1.replace('Urteil: befunde', 'Urteil: befunde\nFazit: kein-post');
+    expect(validateConference(protocol(role, result('entwurf')))).toContain('Runde 1, Prüfer: unbekanntes Feld Fazit');
+    const end = `${result('entwurf')}\nParty-Pooper: veto`;
+    expect(validateConference(protocol(ROUND_1, end))).toContain('Ergebnis: unbekanntes Feld Party-Pooper');
+    const ghost = ROUND_2.replace('Antwort: Quelle im Text ergänzt.', 'Antwort: Quelle im Text ergänzt.\nUrteil: ok');
+    expect(validateConference(protocol(ROUND_1, ghost, result('entwurf')))).toContain(
+      'Runde 2, Ghostwriter: unbekanntes Feld Urteil',
+    );
+  });
+});

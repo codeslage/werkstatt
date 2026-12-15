@@ -7,6 +7,7 @@ const MIN_ANSWER_WORDS = 3;
 
 function words(text: string): string[] {
   return text
+    .normalize('NFC')
     .toLowerCase()
     .split(/[^\p{L}\p{N}]+/u)
     .filter((word) => word !== '');

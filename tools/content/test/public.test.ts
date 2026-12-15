@@ -53,9 +53,9 @@ describe('Öffentlich-Prüfung lässt sich nicht umgehen (AK-7)', () => {
   it('erkennt doppelte Namen auch bei anderer Groß- und Kleinschreibung (macOS)', () => {
     const texts = [
       { name: 'Post.md', content: `Kontakt: ${EMAIL}` },
-      { name: 'post.md', content: 'Text' },
+      { name: 'POST.md', content: 'Text' },
     ];
-    expect(() => checkPublic(texts, { env: ENV })).toThrow('Doppelter Dateiname: post.md');
+    expect(() => checkPublic(texts, { env: ENV })).toThrow('Doppelter Dateiname: POST.md (wie Post.md)');
   });
 
   it('prüft auch Zeilen mit dem Marker gitleaks:allow', () => {
