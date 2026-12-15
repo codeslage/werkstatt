@@ -45,6 +45,11 @@ Methode:
 | T-02    | Arbeit    | 2026-12-05 16:14 | 2026-12-05 16:17 | 0:03  | Review 2, Befunde umgesetzt, Review abgelegt                                                                                                                                                |
 | T-03    | Arbeit    | 2026-12-05 16:17 | 2026-12-05 16:23 | 0:06  | Tests, `style.ts`, Review 1, Befunde umgesetzt, Review abgelegt                                                                                                                             |
 | T-04    | Arbeit    | 2026-12-05 16:23 | 2026-12-05 16:45 | 0:22  | Tests, `numbers.ts`, `number-words.ts`, vier Reviews, Befunde umgesetzt, Reviews abgelegt, Annahme zu Frage 21                                                                              |
+| T-01    | Arbeit    | 2026-12-05 18:58 | 2026-12-05 18:59 | 0:01  | Konflikt mit `main` nach Merge von #100 aufgelöst                                                                                                                                           |
+| T-02    | Arbeit    | 2026-12-05 18:59 | 2026-12-05 19:00 | 0:01  | Konflikt mit `main` nach Merge von #100 aufgelöst                                                                                                                                           |
+| T-02    | Arbeit    | 2026-12-07 12:33 | 2026-12-07 12:36 | 0:03  | Konflikt mit `main` aufgelöst, Changelog-Reihenfolge                                                                                                                                        |
+| T-01    | Arbeit    | 2026-12-15 09:04 | 2026-12-15 09:06 | 0:02  | Konflikt mit `main` aufgelöst                                                                                                                                                               |
+| T-05    | Arbeit    | 2026-12-15 09:49 | 2026-12-15 09:52 | 0:03  | Tests, `public.ts`, `leak.ts`                                                                                                                                                               |
 
 ## Summen
 
@@ -55,7 +60,8 @@ Methode:
 | Plan    | 0:15   | 1:16      | 1:31   |
 | Tasks   | 0:01   | 0:17      | 0:18   |
 | Analyze | 0:04   | 0:00      | 0:04   |
-| T-01    | 0:07   | 0:04      | 0:11   |
-| T-02    | 0:11   | 0:02      | 0:13   |
+| T-01    | 0:10   | 0:04      | 0:14   |
+| T-02    | 0:15   | 0:02      | 0:17   |
 | T-03    | 0:06   | 0:00      | 0:06   |
 | T-04    | 0:22   | 0:00      | 0:22   |
+| T-05    | 0:03   | 0:00      | 0:03   |
