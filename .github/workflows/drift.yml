@@ -38,6 +38,8 @@ jobs:
       R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
       TF_VAR_account_id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       TF_VAR_state_passphrase: ${{ secrets.TF_ENCRYPTION_PASSPHRASE }}
+      # Plan 05, T-31: Mail-Adressen mit Zugang zum internen Docs-Portal (JSON-Liste, personenbezogen, deshalb Secret).
+      TF_VAR_access_emails: ${{ secrets.ACCESS_EMAILS }}
     steps:
       - name: Absichtlicher Fehlschlag (AK-27)
         if: inputs.simulate_failure

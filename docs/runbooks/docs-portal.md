@@ -1,6 +1,6 @@
 # Runbook: Docs-Portal
 
-> Stand: 2026-12-13 (Plan 05 Schritt 5: Gerüst und Einsammeln in PR-5a, Veröffentlichung mit PR-5b) · Bezug: ADR 0013, `specs/05-projekt-plattform/plan.md` (Schritt 5), AK-11, AK-14, AK-15
+> Stand: 2026-12-14 (Plan 05 Schritt 6: internes Portal hinter Cloudflare Access, Zugang erteilen und entziehen); 2026-12-13 (Schritt 5: Gerüst und Einsammeln in PR-5a, Veröffentlichung mit PR-5b) · Bezug: ADR 0013, `specs/05-projekt-plattform/plan.md` (Schritte 5 und 6), AK-11, AK-13, AK-14, AK-15, AK-24
 
 ## 1. Aufbau
 
@@ -41,3 +41,27 @@ pnpm --filter @codeslage/docs build
 
 - Relative Links auf andere Markdown-Dateien (`[x](../prozess/release.md)`) zeigen im Portal ins Leere, weil Starlight Seiten ohne `.md` ausliefert. Stand 2026-12-13 betrifft das 20 von 50 Links in der Doku von `werkstatt`.
 - Dateien außerhalb von `docs/` und `specs/` (z. B. `CONSTITUTION.md`) sind nicht im Portal; AK-11 nennt genau diese beiden Ordner.
+
+## 5. Internes Portal
+
+- `docs-internal.codeslage.de` zeigt die Doku aller Repos außer denen mit `docs: none` (Tabelle in Abschnitt 1) und dazu die Seite `/cwk-status/` mit der Übersicht aus `cwk status`. Dieselbe App baut sie, mit eigenem Inhalts- und Build-Ordner (`content-internal`, `dist-internal`), damit nichts Internes in den öffentlichen Upload gerät.
+- `portal.yml` baut die interne Site nach der öffentlichen: `cwk collect --visibility internal`, die Übersicht von `status.md` auf dem Branch `cwk-status` in `platform` (schreibt `status.yml` jede Nacht), Build mit `DOCS_SITE=https://docs-internal.codeslage.de`, Upload mit `pnpm run deploy:internal`. Nach einer Änderung an `status.yml` erst `status.yml` laufen lassen, dann `portal.yml`, sonst fehlt `status.md` und der Lauf ist rot.
+- Tofu: Pages-Projekt `codeslage-docs-internal`, Domain und DNS-Eintrag `docs-internal` in `infra/tofu/live/docs.tf`; Cloudflare Access in `infra/tofu/live/access.tf`. Die Anwendung schützt die Domain, die `pages.dev`-Adresse (Attribut `subdomain`) und alle Vorschau-Adressen (`*.<subdomain>`). Angemeldet wird mit einem Einmal-Code an die Mail-Adresse (Zero Trust: `platform-setup.md`, Abschnitt 3). Eine Anmeldung gilt 24 Stunden.
+- Live-Prüfung: `pnpm test:infra docs-internal.test.ts` mit `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID`. Ohne Anmeldung müssen Startseite, tiefe Seite, Suchindex und Sitemap über Domain, `pages.dev` und Vorschau umgeleitet oder abgelehnt werden.
+
+## 6. Zugang erteilen und entziehen
+
+Die Liste der Mail-Adressen steht an zwei Stellen, nie im Repo: in der lokalen `.env` (`ACCESS_EMAILS`) und als GitHub Secret `ACCESS_EMAILS` in `werkstatt` (für den Drift-Check). Wer Zugang hat und seit wann, hält der Inhaber in `codeslage/internal` fest.
+
+1. In der `.env` die Liste ändern. Format ist eine JSON-Liste in einfachen Anführungszeichen, z. B. `ACCESS_EMAILS='["<Adresse>", "<Adresse>"]'`.
+2. Plan und Anwendung wie in `tofu-state.md` (Abschnitt „Lokal arbeiten“): `tofu plan` zeigt nur eine Änderung an `cloudflare_zero_trust_access_policy.docs_internal`. Danach `tofu apply` nach Freigabe.
+3. Das Secret in `werkstatt` angleichen (Actions und Dependabot), sonst ist der Drift-Check rot:
+
+   ```bash
+   gh secret set ACCESS_EMAILS -R codeslage/werkstatt
+   gh secret set ACCESS_EMAILS -R codeslage/werkstatt --app dependabot
+   ```
+
+4. Eintrag in `codeslage/internal` nachziehen.
+5. Entziehen: Beim nächsten Aufruf fragt Access neu nach. Eine laufende Anmeldung gilt bis zu 24 Stunden weiter. Soll sie sofort enden: Zero Trust → **My Team → Users** → Person → **Revoke session**.
+6. Prüfen: Mit der neuen Adresse im privaten Browserfenster anmelden. Nach dem Entziehen schickt Access an diese Adresse keinen Code mehr, die Anmeldung wird abgelehnt.

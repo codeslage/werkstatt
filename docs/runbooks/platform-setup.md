@@ -1,6 +1,6 @@
 # Runbook: Einrichtung der Projekt-Plattform
 
-> Stand: 2026-11-27 · Bezug: `specs/05-projekt-plattform/plan.md` (Voraussetzungen V1–V6), ADR 0011, 0012, 0013
+> Stand: 2026-12-14 (Abschnitt Zero Trust, Plan 05 T-30); 2026-11-27 · Bezug: `specs/05-projekt-plattform/plan.md` (Voraussetzungen V1–V6), ADR 0011, 0012, 0013
 > Wer: der Inhaber. Claude legt keine Konten, Teams oder Apps an und gibt keine Tokens ein (Plan 05).
 > Die Abschnitte kommen mit den Schritten des Plans dazu: Team (Schritt 2), GitHub Apps (Schritt 3), Cloudflare (Schritte 5–7).
 
@@ -65,3 +65,15 @@ Erwartet: `codeslage-cwk-read all`, `codeslage-cwk selected` und die vier Secret
 2. **Repository access:** **Only select repositories**, alle Repos außer `platform` auswählen, **Save**.
 
 Prüfen: `gh api /orgs/codeslage/installations --jq '.installations[] | .app_slug + " " + .repository_selection'` zeigt `claude selected`. Neue Repos nimmt diese App danach nicht mehr von selbst auf (`neues-projekt.md`).
+
+## 3. Cloudflare Zero Trust (V5)
+
+Cloudflare Access schützt das interne Docs-Portal `docs-internal.codeslage.de` (Plan 05, Schritt 6). Access gehört zu Zero Trust. Zero Trust wird einmal im Dashboard aktiviert, alles Weitere steht in `infra/tofu/live/access.tf`.
+
+1. Cloudflare-Dashboard → **Zero Trust** aufrufen und Plan **Free** wählen (bis 50 Personen, 0 €). Cloudflare verlangt dabei unter Umständen ein Zahlungsmittel, auch wenn nichts berechnet wird.
+2. Cloudflare vergibt dabei einen zufälligen **Team-Namen** (z. B. `cold-fire-a2b2`). Er wird Teil der Anmelde-Adresse `<team>.cloudflareaccess.com`. Ändern unter **Zero Trust → Settings → Team domain → Edit**, solange noch nichts daran hängt.
+3. **Zero Trust → Integrations → Identity providers:** Dort muss **One-time PIN** stehen, und zwar als einzige Methode. Fehlt sie: **Add new → One-time PIN**. Weitere Methoden (Google, GitHub usw.) kommen nicht dazu. Die Anwendung in `access.tf` lässt alle Methoden des Teams zu, die einzige ist dann der Einmal-Code an die Mail-Adresse.
+4. Team-Name: `codeslage` (darf öffentlich sein, Entscheidung des Inhabers vom 2026-12-15). Anmelde-Adresse also `https://codeslage.cloudflareaccess.com`.
+5. Prüfen: `https://codeslage.cloudflareaccess.com` zeigt die Anmeldeseite von Cloudflare Access.
+
+Rechte für Tofu: `codeslage-tofu-rw` hat Access: Apps Edit und Access: Policies Edit, `codeslage-tofu-ro` beides lesend (`docs/secrets.md`, Erweiterung V3). Die Anmeldemethoden verwaltet Tofu bewusst nicht. Dafür bräuchte der Token zusätzlich „Access: Organizations, Identity Providers, and Groups Edit“, und die eine Einstellung steht hier als Runbook (Artikel X).
