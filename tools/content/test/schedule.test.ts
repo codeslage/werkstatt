@@ -10,7 +10,7 @@ describe('Höchstens ein Post pro Tag (AK-19, AK-12)', () => {
 
   it('lehnt einen zweiten Post am selben Tag ab, auch zu anderer Uhrzeit', () => {
     expect(checkOnePerDay(planned('2026-12-09-b', '2026-12-09T21:30:00+01:00'), others, MORNING)).toEqual([
-      'Am 2026-12-09 ist schon ein Post geplant: 2026-12-09-a',
+      'Am 2026-12-09 ist schon ein Post: 2026-12-09-a',
     ]);
   });
 
@@ -34,9 +34,23 @@ describe('Höchstens ein Post pro Tag (AK-19, AK-12)', () => {
   });
 
   it('vergleicht Tage nach deutscher Zeit, nicht nach UTC', () => {
-    // 22:30 Uhr deutscher Zeit am 9.12. ist in UTC schon 21:30 – beides der 9.12.; 00:30 am 10.12. wäre ein neuer Tag.
-    const late = [planned('spaet', '2026-12-09T22:30:00+01:00')];
-    expect(checkOnePerDay(planned('neu', '2026-12-09T16:00:00+01:00'), late, MORNING)).toHaveLength(1);
+    // 00:30 Uhr deutscher Zeit am 9.12. ist in UTC noch der 8.12.
+    const justAfterMidnight = new Date('2026-12-09T00:30:00+01:00');
+    const taken = [planned('abend', '2026-12-09T19:00:00+01:00')];
+    expect(checkOnePerDay(planned('ohne-zeit'), taken, justAfterMidnight)).toHaveLength(1);
+  });
+
+  it('lässt einen zurückgezogenen Post unabhängig vom Tag durch (AK-12)', () => {
+    const replacement = [planned('ersatz', '2026-12-09T20:00:00+01:00')];
+    const withdrawn = planned('2026-12-09-a', '2026-12-09T19:00:00+01:00', 'zurueckgezogen');
+    expect(checkOnePerDay(withdrawn, replacement, MORNING)).toEqual([]);
+  });
+
+  it('nennt einen veröffentlichten Post als belegend', () => {
+    const published: PlannedPost = { id: 'alt', status: 'veroeffentlicht', publishedAt: '2026-12-09T18:02:00+01:00' };
+    expect(checkOnePerDay(planned('neu', '2026-12-09T20:00:00+01:00'), [published], MORNING)).toEqual([
+      'Am 2026-12-09 ist schon ein Post: alt',
+    ]);
   });
 
   it('erlaubt einen dritten Post in der Woche, wenn der Inhaber den Zeitpunkt selbst setzt', () => {

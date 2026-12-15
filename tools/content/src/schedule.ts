@@ -56,9 +56,11 @@ function dayOf(post: PlannedPost, now: Date): string {
  * More than two per week is allowed here: it only happens when the owner sets the time himself.
  */
 export function checkOnePerDay(post: PlannedPost, others: PlannedPost[], now: Date): string[] {
+  // A withdrawn post occupies no day, so it never collides either (AK-12).
+  if (!counts(post)) return [];
   const day = dayOf(post, now);
   const taken = others.find((other) => other.id !== post.id && counts(other) && dayOf(other, now) === day);
-  return taken === undefined ? [] : [`Am ${day} ist schon ein Post geplant: ${taken.id}`];
+  return taken === undefined ? [] : [`Am ${day} ist schon ein Post: ${taken.id}`];
 }
 
 /** Next free evening (19:00 German time) in a week with fewer than two posts (AK-19). */
