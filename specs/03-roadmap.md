@@ -1,7 +1,7 @@
 # 03 – Roadmap
 
 > Status: **Entwurf** – wartet auf Freigabe
-> Stand: 2026-12-14 (Firmen-Betriebssystem, ADR 0018: Phase S als Nächstes nach Phase 1.5, neue Phase B – Betriebssystem, danach die Apps; Rechnungen aus „Später“ in die App-Liste); 2026-12-05 (Phase 2.5 Content-Pipeline, Spec `specs/09-content-pipeline/` geklärt, gleichrangig zur Quiz-Plattform); 2026-11-27 (Vorhaben Quiz-Plattform im eigenen Repo `codeslage/quiz`, Spec freigegeben am 2026-11-26, Bau nach Phase 2); 2026-11-19 (Start Phase 2, Spec `specs/06-webseite/`; Frage 3 beantwortet, Kit-Sync; Start Phase 1.5, Spec `specs/05-projekt-plattform/`; Ist und Ende für Phase 1: Abnahme 2026-11-18, Retro 2026-11-19); 2026-11-05 (Server erst bei Bedarf, ADR 0009; Webseite zuerst als Klick-Dummy auf Cloudflare Pages)
+> Stand: 2026-12-15 (Phase B lokal vor Phase S, Phase S vor der ersten App, die live geht; Kontakt-Assistent statt Akquise-Entwürfe; Instagram und YouTube; offene Fragen 7–10); 2026-12-14 (Firmen-Betriebssystem, ADR 0018: Phase S als Nächstes nach Phase 1.5, neue Phase B – Betriebssystem, danach die Apps; Rechnungen aus „Später“ in die App-Liste); 2026-12-05 (Phase 2.5 Content-Pipeline, Spec `specs/09-content-pipeline/` geklärt, gleichrangig zur Quiz-Plattform); 2026-11-27 (Vorhaben Quiz-Plattform im eigenen Repo `codeslage/quiz`, Spec freigegeben am 2026-11-26, Bau nach Phase 2); 2026-11-19 (Start Phase 2, Spec `specs/06-webseite/`; Frage 3 beantwortet, Kit-Sync; Start Phase 1.5, Spec `specs/05-projekt-plattform/`; Ist und Ende für Phase 1: Abnahme 2026-11-18, Retro 2026-11-19); 2026-11-05 (Server erst bei Bedarf, ADR 0009; Webseite zuerst als Klick-Dummy auf Cloudflare Pages)
 > Bezug: `CONSTITUTION.md` (v1.1.0), `01-vision.md`, `02-architektur.md`, `docs/adr/0018-firmen-betriebssystem.md`
 
 ## Ziel
@@ -13,9 +13,9 @@ Reihenfolge und Zuschnitt der Phasen so, dass möglichst früh etwas Sichtbares 
 Erst das Betriebssystem, dann der Inhalt (`01-vision.md`, Abschnitt „Firmen-Betriebssystem“):
 
 1. **Phase 1.5 – Projekt-Plattform** abschließen.
-2. **Phase S – Server & Betrieb** als Nächstes. Sie ist Voraussetzung und nicht mehr „bei Bedarf“: Die gemeinsame Datenbank braucht den Server (ADR 0018).
-3. **Phase B – Betriebssystem:** gemeinsame Pakete, Workspace-Anbindung, MCP-Grundgerüst.
-4. **Die Apps**, jede aus der Projekt-Vorlage: Phase 3 Angebote (erste App), Kalender-Assistent, Akquise-Entwürfe, Rechnungen (bedingt). Dazwischen Instagram als Erweiterung von Phase 2.5 in `werkstatt`.
+2. **Phase B – Betriebssystem:** gemeinsame Pakete, Workspace-Anbindung, MCP-Grundgerüst. Sie kann lokal beginnen (Docker Compose, A2).
+3. **Phase S – Server & Betrieb** spätestens vor der ersten App, die live geht, also vor Phase 3. Sie ist Voraussetzung und nicht mehr „bei Bedarf“: Die gemeinsame Datenbank braucht den Server, sobald etwas live geht (ADR 0018). Phase S kann parallel zu Phase B laufen.
+4. **Die Apps**, jede aus der Projekt-Vorlage: Phase 3 Angebote (erste App), Kalender-Assistent, Kontakt-Assistent, Rechnungen (bedingt). Dazwischen Instagram und YouTube als Erweiterung von Phase 2.5 in `werkstatt`.
 5. **Phase 4 – Demo-Kundenportal** als `apps/portal` im Monorepo (unverändert).
 
 Phase 2.5 (Content-Pipeline) und das Vorhaben Quiz-Plattform laufen unverändert weiter.
@@ -24,22 +24,22 @@ Phase 2.5 (Content-Pipeline) und das Vorhaben Quiz-Plattform laufen unverändert
 
 Claude hat konservativ geschätzt (bei ~20 h/Woche). Der Inhaber wettet, dass es schneller geht. Wir halten die echten Zeiten fest, und die Abweichung wird selbst Teil der Case Study („Wie schnell ist KI-getriebene Entwicklung wirklich?“). Daraus entstehen später ein **Talk/Pitch** und Podcast-Folgen.
 
-| Phase                             | Soll (Claude)                                                                               | Ist                                                                                                                           | Start      | Ende       |
-| --------------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- |
-| 0 – Discovery                     | –                                                                                           |                                                                                                                               | 2026-11-04 |            |
-| 1 – Fundament (lokal)             | **2–3 Wochen** (≈ 50 h laut `tasks.md`; zuvor ~1 Woche, ursprünglich 1–2 Wochen mit Server) | **≈ 14,4 h** in 2 Wochen nebenbei (7 Arbeitstage; Retro `specs/04-fundament/retro.md`)                                        | 2026-11-05 | 2026-11-19 |
-| 1.5 – Projekt-Plattform           | **~3 Wochen** (≈ 58 h laut `tasks.md`; zuvor ~1 Woche)                                      |                                                                                                                               | 2026-11-19 |            |
-| 2 – Webseite (Klick-Dummy)        | 1–2 Wochen (≈ 35,75 h laut `tasks.md`; vorher 2–3 Wochen mit Formular und Coolify)          | **≈ 12,0 h** in 9 Tagen nebenbei (6 Arbeitstage), davon 5,8 h Arbeit und 6,2 h Wartezeit (Retro `specs/06-webseite/retro.md`) | 2026-11-19 | 2026-11-27 |
-| 2.5 – Content-Pipeline            | ≈ 42 h laut `tasks.md`                                                                      |                                                                                                                               | 2026-11-25 |            |
-| S – Server & Betrieb              | ~1 Woche                                                                                    |                                                                                                                               |            |            |
-| B – Betriebssystem                | nach Spec                                                                                   |                                                                                                                               |            |            |
-| 3 – Angebote (erste App)          | 2–4 Wochen                                                                                  |                                                                                                                               |            |            |
-| App Kalender-Assistent            | nach Spec                                                                                   |                                                                                                                               |            |            |
-| Erweiterung 2.5 – Instagram       | nach Spec                                                                                   |                                                                                                                               |            |            |
-| App Akquise-Entwürfe              | nach Spec                                                                                   |                                                                                                                               |            |            |
-| App Rechnungen (bedingt)          | nach Spec                                                                                   |                                                                                                                               |            |            |
-| 4 – Demo-Kundenportal             | 3–4 Wochen                                                                                  |                                                                                                                               |            |            |
-| Quiz-Plattform (`codeslage/quiz`) | nach dem Plan                                                                               |                                                                                                                               | 2026-11-26 |            |
+| Phase                                | Soll (Claude)                                                                               | Ist                                                                                                                           | Start      | Ende       |
+| ------------------------------------ | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- |
+| 0 – Discovery                        | –                                                                                           |                                                                                                                               | 2026-11-04 |            |
+| 1 – Fundament (lokal)                | **2–3 Wochen** (≈ 50 h laut `tasks.md`; zuvor ~1 Woche, ursprünglich 1–2 Wochen mit Server) | **≈ 14,4 h** in 2 Wochen nebenbei (7 Arbeitstage; Retro `specs/04-fundament/retro.md`)                                        | 2026-11-05 | 2026-11-19 |
+| 1.5 – Projekt-Plattform              | **~3 Wochen** (≈ 58 h laut `tasks.md`; zuvor ~1 Woche)                                      |                                                                                                                               | 2026-11-19 |            |
+| 2 – Webseite (Klick-Dummy)           | 1–2 Wochen (≈ 35,75 h laut `tasks.md`; vorher 2–3 Wochen mit Formular und Coolify)          | **≈ 12,0 h** in 9 Tagen nebenbei (6 Arbeitstage), davon 5,8 h Arbeit und 6,2 h Wartezeit (Retro `specs/06-webseite/retro.md`) | 2026-11-19 | 2026-11-27 |
+| 2.5 – Content-Pipeline               | ≈ 42 h laut `tasks.md`                                                                      |                                                                                                                               | 2026-11-25 |            |
+| B – Betriebssystem                   | nach Spec                                                                                   |                                                                                                                               |            |            |
+| S – Server & Betrieb                 | ~1 Woche                                                                                    |                                                                                                                               |            |            |
+| 3 – Angebote (erste App)             | 2–4 Wochen                                                                                  |                                                                                                                               |            |            |
+| App Kalender-Assistent               | nach Spec                                                                                   |                                                                                                                               |            |            |
+| Erweiterung 2.5 – Instagram, YouTube | nach Spec                                                                                   |                                                                                                                               |            |            |
+| App Kontakt-Assistent                | nach Spec                                                                                   |                                                                                                                               |            |            |
+| App Rechnungen (bedingt)             | nach Spec                                                                                   |                                                                                                                               |            |            |
+| 4 – Demo-Kundenportal                | 3–4 Wochen                                                                                  |                                                                                                                               |            |            |
+| Quiz-Plattform (`codeslage/quiz`)    | nach dem Plan                                                                               |                                                                                                                               | 2026-11-26 |            |
 
 Die Soll-Werte für Phase 1 und 2 wurden am 2026-11-05 wegen des geänderten Umfangs angepasst; die ursprünglichen Werte stehen in Klammern. Phase 1 wurde vor dem Start ein zweites Mal korrigiert: Die Summe der Tasks (≈ 50 h) passte nicht zur Schätzung „~1 Woche“. Der Inhaber wettet ausdrücklich dagegen. Phase 1.5 wurde am 2026-11-20 nach der Analyse genauso korrigiert: Die Summe der 47 Tasks (58,25 h) passte nicht zu „~1 Woche“ (Entscheidung des Inhabers).
 
@@ -92,25 +92,26 @@ Spec-Ordner: `specs/09-content-pipeline/`
 - Gleichrangig zur Quiz-Plattform (Entscheidung des Inhabers, Spec 09, Frage 2)
 - **Fertig, wenn:** die Akzeptanzkriterien der Spec nachgewiesen sind und ein echter Post die ganze Kette durchlaufen hat (AK-22).
 
-### Phase S – Server & Betrieb
-
-Spec-Ordner: wird bei Anlage nummeriert
-
-- **Auslöser:** kommt direkt nach Phase 1.5. Die gemeinsame Datenbank des Betriebssystems braucht einen Server (ADR 0018); damit ist der Bedarf aus ADR 0009 jetzt absehbar. Zuvor galt: spätestens vor der ersten echten Kunden-Demo (siehe `04-fundament/spec.md`, offene Frage 7).
-- Übernimmt die verschobenen AKs aus `04-fundament` (AK-6 bis AK-13, AK-19 bis AK-23)
-- Anbieter nach den dann gültigen Preisen und der Verfügbarkeit wählen (ADR 0001 vertagt); Probe-Aufbau auf Stundenbasis vor dem ersten Einsatz
-- Server per OpenTofu, Härtung, privates Admin-Netz, Coolify, PostgreSQL, Umgebungen int/prod, Backups mit getestetem Restore, Alarme
-- PoC-Hosting aus Phase 1.5
-- **Fertig, wenn:** der Server per `tofu apply` reproduzierbar entsteht, von außen nur 80/443 über Cloudflare offen sind und ein Restore erfolgreich getestet ist.
-
 ### Phase B – Betriebssystem
 
 Spec-Ordner: wird bei Anlage nummeriert
 
 - Gemeinsame Pakete ohne codeslage-spezifische Annahmen (Artikel XIII): `packages/db` (Schema, Migrationen, gemeinsame Tabellen wie Kontakte, Leads, Angebote, Freigaben), `packages/auth` (Google-Login), ein Paket für KI-Aufrufe mit Kostenlimit und Protokoll, ein Grundgerüst für MCP-Schnittstellen
+- Beginnt lokal (Docker Compose mit Postgres, A2); auf den Server zieht es mit Phase S
 - Workspace-Anbindung: Google-Login für die Apps, Zugriff auf Mail, Kalender und Dokumente, Ereignisse per Webhook
 - Google Workspace und die Datenbank in `docs/dsgvo.md`, Server und Backups in `docs/kosten.md`
 - **Fertig, wenn:** die Akzeptanzkriterien der Spec nachgewiesen sind (Erfolgskriterium 8 in `01-vision.md`: eine neue App aus der Vorlage nutzt die Pakete ohne Umbau und lässt sich über Claude bedienen).
+
+### Phase S – Server & Betrieb
+
+Spec-Ordner: wird bei Anlage nummeriert
+
+- **Auslöser:** spätestens vor der ersten App, die live geht (Phase 3); kann parallel zu Phase B laufen. Die gemeinsame Datenbank des Betriebssystems braucht dann einen Server (ADR 0018); damit ist der Bedarf aus ADR 0009 jetzt absehbar. Zuvor galt: spätestens vor der ersten echten Kunden-Demo (siehe `04-fundament/spec.md`, offene Frage 7).
+- Übernimmt die verschobenen AKs aus `04-fundament` (AK-6 bis AK-13, AK-19 bis AK-23)
+- Anbieter nach den dann gültigen Preisen und der Verfügbarkeit wählen (ADR 0001 vertagt); Probe-Aufbau auf Stundenbasis vor dem ersten Einsatz
+- Server per OpenTofu, Härtung, privates Admin-Netz, Coolify, PostgreSQL, Umgebungen int/prod, Backups mit getestetem Restore, Alarme
+- PoC-Hosting aus Phase 1.5
+- **Fertig, wenn:** der Server per `tofu apply` reproduzierbar entsteht, von außen nur 80/443 über Cloudflare offen sind und ein Restore erfolgreich getestet ist.
 
 ### Phase 3 – Angebote (erste App)
 
@@ -127,14 +128,19 @@ Repo: nach der App-Landkarte in `01-vision.md` (Vorschlag `codeslage/angebote`),
 - Termin gebucht (Workspace-Ereignis) → Anfrage in der Datenbank anlegen und das Gespräch vorbereiten
 - **Fertig, wenn:** die Akzeptanzkriterien der eigenen Spec nachgewiesen sind.
 
-### Erweiterung Phase 2.5 – Instagram
+### Erweiterung Phase 2.5 – Instagram und YouTube
 
-- Instagram als zweiter Kanal neben LinkedIn, aufbauend auf Vorhaben 09 (Spec `specs/09-content-pipeline/`); Abnahme durch den Inhaber wie dort
+- LinkedIn bleibt der Kanal zum Veröffentlichen, per API wie in Vorhaben 09 (Spec `specs/09-content-pipeline/`); dazu Instagram und YouTube, weil Entscheider von Startups und KMU dort unterwegs sind
+- Gemeinsames Format: ein kurzes Hochkant-Video, das als Reel, als Short und nativ auf LinkedIn läuft; die KI hilft bei Idee, Skript, Untertiteln und Texten, aufnehmen tut der Inhaber
+- Veröffentlichen und Rückkanal (Kommentare, Statistiken) über die offiziellen APIs von Instagram und YouTube; Abnahme durch den Inhaber wie in Vorhaben 09
+- Eigene Spec oder Spec-Änderung von Vorhaben 09, sobald 09 abgeschlossen ist (09 steht in Stufe 6)
 - **Fertig, wenn:** die Akzeptanzkriterien der eigenen Spec nachgewiesen sind.
 
-### App Akquise-Entwürfe
+### App Kontakt-Assistent (warm)
 
-- Recherche, Liste möglicher Kunden und Mail-Entwurf; der Inhaber prüft und versendet selbst, nichts geht automatisch raus (Artikel IX); Zulässigkeit nach § 7 UWG siehe Frage 7
+- Merkt sich, wer auf Inhalte reagiert hat, wen der Inhaber bei Meetups oder Talks getroffen hat und wer Friendly User ist; erinnert ans Nachfassen und entwirft Nachrichten an Leute, die den Inhaber schon kennen; der Inhaber versendet selbst (Artikel IX)
+- Quellen: Mails mit LinkedIn-Benachrichtigungen im eigenen Gmail (Workspace), offizielle APIs von Instagram und YouTube für Kommentare und Statistiken. LinkedIn bietet für Privatprofile nur eine API zum Veröffentlichen; Reaktionen und Kommentare lesen geht nur über eine Partner-Schnittstelle, Scraping verstößt gegen die Nutzungsbedingungen
+- Keine Kaltakquise (Nicht-Ziel in `01-vision.md`)
 - **Fertig, wenn:** die Akzeptanzkriterien der eigenen Spec nachgewiesen sind.
 
 ### App Rechnungen (bedingt)
@@ -182,29 +188,29 @@ Repo: `codeslage/quiz`, Spec `specs/01-quiz/spec.md` dort; das erste echte Proje
 
 ## Akzeptanzkriterien für diese Spec
 
-- [ ] Inhaber bestätigt die Reihenfolge (Fundament → Projekt-Plattform → Webseite → Server & Betrieb → Betriebssystem → Apps: Angebote, Kalender-Assistent, Instagram, Akquise-Entwürfe, Rechnungen (bedingt) → Portal; Content-Pipeline und Quiz parallel).
+- [ ] Inhaber bestätigt die Reihenfolge (Fundament → Projekt-Plattform → Webseite → Betriebssystem (lokal) → Server & Betrieb → Apps: Angebote, Kalender-Assistent, Instagram und YouTube, Kontakt-Assistent, Rechnungen (bedingt) → Portal; Content-Pipeline und Quiz parallel).
 - [ ] Inhaber bestätigt die „Fertig, wenn“-Kriterien je Phase.
 
 ## Constitution-Check
 
-| Artikel                          | Bewertung | Anmerkung                                                                                                                                                   |
-| -------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| I Spec zuerst                    | ✅        | jede Phase mit eigener Spec                                                                                                                                 |
-| II Tests beweisen die Spec       | ✅        | „Fertig, wenn“ je Phase, Details in den Phasen-Specs                                                                                                        |
-| III Kleine Schritte              | ✅        | Phasen von 1–4 Wochen, darin einzelne PRs                                                                                                                   |
-| IV Fragen statt raten            | ✅        | offene Fragen unten                                                                                                                                         |
-| V Keine zerstörerischen Aktionen | –         |                                                                                                                                                             |
-| VI Secrets nie ins Repo          | –         |                                                                                                                                                             |
-| VII Sicher als Standard          | –         | → Phasen-Specs                                                                                                                                              |
-| VIII Datenschutz & EU            | ✅        | Impressum/Datenschutz vor dem Livegang der Webseite                                                                                                         |
-| IX Mensch im Loop                | ✅        | Phase 3: ohne Freigabe geht nichts raus; Akquise nur als Entwurf, der Inhaber versendet selbst                                                              |
-| X Reproduzierbar                 | ✅        | Fundament zuerst; Server-Phase mit IaC und getestetem Restore                                                                                               |
-| XI Einfach vor vollständig       | ✅        | Server, sobald die Datenbank ihn braucht (Phase S, ADR 0018); Webseite zuerst als Klick-Dummy; Apps nacheinander statt Tools auf Vorrat; Mobile in „Später“ |
-| XII Offen dokumentieren          | ✅        | Case Study je Phase, `docs/content/`                                                                                                                        |
-| XIII Wiederverwendbar            | ✅        | Projekt-Plattform mit Vorlage; gemeinsame Pakete in Phase B                                                                                                 |
-| XIV Messen statt schätzen        | ✅        | Soll/Ist-Tabelle, Budget-Check                                                                                                                              |
-| XV Kein unnötiger Code           | ✅        | Code-Qualitäts-Checks ab Phase 1 (AK-18)                                                                                                                    |
-| XVI Fehler sind sichtbar         | ✅        | ab Phase 1: Mail bei fehlgeschlagenen geplanten CI-Läufen; ab Phase S: Benachrichtigung bei Backup- und Uptime-Fehlern                                      |
+| Artikel                          | Bewertung | Anmerkung                                                                                                                                                                |
+| -------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| I Spec zuerst                    | ✅        | jede Phase mit eigener Spec                                                                                                                                              |
+| II Tests beweisen die Spec       | ✅        | „Fertig, wenn“ je Phase, Details in den Phasen-Specs                                                                                                                     |
+| III Kleine Schritte              | ✅        | Phasen von 1–4 Wochen, darin einzelne PRs                                                                                                                                |
+| IV Fragen statt raten            | ✅        | offene Fragen unten                                                                                                                                                      |
+| V Keine zerstörerischen Aktionen | –         |                                                                                                                                                                          |
+| VI Secrets nie ins Repo          | –         |                                                                                                                                                                          |
+| VII Sicher als Standard          | –         | → Phasen-Specs                                                                                                                                                           |
+| VIII Datenschutz & EU            | ✅        | Impressum/Datenschutz vor dem Livegang der Webseite                                                                                                                      |
+| IX Mensch im Loop                | ✅        | Phase 3: ohne Freigabe geht nichts raus; Kontakt-Assistent nur mit Entwürfen, der Inhaber versendet selbst, keine Kaltakquise                                            |
+| X Reproduzierbar                 | ✅        | Fundament zuerst; Server-Phase mit IaC und getestetem Restore                                                                                                            |
+| XI Einfach vor vollständig       | ✅        | Server, sobald etwas live geht (Phase S, ADR 0018); Phase B beginnt lokal; Webseite zuerst als Klick-Dummy; Apps nacheinander statt Tools auf Vorrat; Mobile in „Später“ |
+| XII Offen dokumentieren          | ✅        | Case Study je Phase, `docs/content/`                                                                                                                                     |
+| XIII Wiederverwendbar            | ✅        | Projekt-Plattform mit Vorlage; gemeinsame Pakete in Phase B                                                                                                              |
+| XIV Messen statt schätzen        | ✅        | Soll/Ist-Tabelle, Budget-Check                                                                                                                                           |
+| XV Kein unnötiger Code           | ✅        | Code-Qualitäts-Checks ab Phase 1 (AK-18)                                                                                                                                 |
+| XVI Fehler sind sichtbar         | ✅        | ab Phase 1: Mail bei fehlgeschlagenen geplanten CI-Läufen; ab Phase S: Benachrichtigung bei Backup- und Uptime-Fehlern                                                   |
 
 ## Offene Fragen
 
@@ -212,8 +218,20 @@ Repo: `codeslage/quiz`, Spec `specs/01-quiz/spec.md` dort; das erste echte Proje
 2. Gibt es schon Friendly User, die man ab Phase 2 einbinden kann?
 3. ~~Welche ersten Projekte kommen in Phase 1.5 dazu (Name, Stack, öffentlich oder privat)?~~ Beantwortet am 2026-11-19: Es gibt noch keine eigenen Projekte; das erste startet aus der Vorlage (`specs/05-projekt-plattform/spec.md`, Frage 1).
 4. **Google-Workspace-Edition:** Reicht die aktuelle Edition, oder braucht es eine Edition, in der sich die Datenregion auf die EU festlegen lässt (Artikel VIII)? Zu klären in der Spec der Phase B (ADR 0018).
-5. **Instagram-Konto:** Business- oder Creator-Konto, und welcher Zugang zur Meta-API ist dafür nötig?
+5. **Konten für Instagram und YouTube:** Business- oder Creator-Konto für Instagram (Meta-API), YouTube-Kanal (YouTube Data API): welche Konten und Zugänge sind fürs Veröffentlichen und den Rückkanal nötig?
 6. **Anmeldung einer Tätigkeit:** Wann wird eine Tätigkeit angemeldet? Davon hängt die App Rechnungen ab.
-7. **Rechtlicher Rahmen für Akquise-Entwürfe:** Was ist bei Recherche, Kontaktlisten und Erstansprache zu beachten (§ 7 UWG, DSGVO), auch wenn der Inhaber selbst versendet? Werbung per Mail ohne Einwilligung kann auch im B2B-Bereich unzulässig sein, unabhängig davon, wer sie verschickt.
-8. **Budget:** Die laufenden Kosten liegen ab 2027-02-18 schon ohne Server bei ≈ 26,52 €/Monat (`docs/kosten.md`); mit Server (ADR 0001/0009: ab ≈ 14 €), einer möglichen Workspace-Edition mit EU-Region und einem kommerziellen Anthropic-Tarif steigen sie deutlich über ~30 €. Budget anpassen oder Reihenfolge ändern?
-9. **Anthropic-Tarif:** Bevor Claude Daten Dritter verarbeitet (Mails, Termine, Kontakte von Interessenten), braucht es laut `docs/dsgvo.md` einen kommerziellen Tarif mit DPA (Team oder API) statt Pro. Ab welcher App, und welcher Tarif?
+7. ~~**Rechtlicher Rahmen für Akquise-Entwürfe:**~~ Beantwortet am 2026-12-15: Kaltakquise ist Nicht-Ziel (`01-vision.md`). Aus „Akquise-Entwürfe“ wird der Kontakt-Assistent, der nur Leute anschreibt, die den Inhaber schon kennen. Wie lange Kontakte gespeichert werden (Artikel VIII), klärt dessen Spec.
+8. **Budget:** Vorschlag ~45 €/Monat, sobald der Server kommt; mehr als 45 € nur mit Einnahmen. Preise Stand 2026-12-15 (netto, wo nicht anders genannt):
+
+   | Posten                                          | Kosten/Monat                                                                                                           | Quelle                                                                                                                                                                           |
+   | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | Bestand (Workspace Starter, Domain, Claude Pro) | ≈ 26,52 € ab 2027-02-18                                                                                                | `docs/kosten.md`                                                                                                                                                                 |
+   | Server Hetzner CX33 (4 vCPU, 8 GB)              | 8,99 € (≈ 10,70 € mit 19 % USt); derzeit „currently unavailable“                                                       | [hetzner.com/cloud/cost-optimized](https://www.hetzner.com/cloud/cost-optimized/)                                                                                                |
+   | Workspace mit EU-Datenregion                    | ab Business Standard: 13,60 € statt 6,80 € (Starter) je Nutzer im Jahresvertrag; Starter unterstützt keine Datenregion | [Preise](https://workspace.google.com/intl/de/pricing.html), [Datenregionen](https://knowledge.workspace.google.com/admin/compliance/choose-a-geographic-location-for-your-data) |
+   | Anthropic Team                                  | ab 2 Plätzen, je 20 $ (jährlich) bzw. 25 $ (monatlich)                                                                 | [claude.com/pricing](https://claude.com/pricing)                                                                                                                                 |
+   | Anthropic API                                   | nutzungsbasiert, z. B. Haiku 5.5 0,10 $ / 0,50 $ und Sonnet 5.5 2 $ / 10 $ je Mio. Tokens (Eingabe/Ausgabe)            | [Preise der API](https://platform.claude.com/docs/en/about-claude/pricing)                                                                                                       |
+
+   Bestand plus Server plus Business Standard ergibt etwa 44 €/Monat. Ein Ersatz für den CX33 kann teurer sein (z. B. CPX32 ab 30,49 €, derzeit ebenfalls nicht verfügbar). Team statt Pro passt nicht in 45 €.
+
+9. **Anthropic-Tarif:** Entschieden wird spätestens, wenn echte Daten Dritter durch Claude laufen, z. B. mit der ersten echten Anfrage. Bis dahin bleibt es bei Pro, und die Apps arbeiten mit Test- und eigenen Daten; die Freigabe dieser Specs hängt nicht davon ab. Zur Wahl stehen die API (Commercial Terms mit einbezogenem DPA, [Commercial Terms](https://www.anthropic.com/legal/commercial-terms)) und Team (mindestens 2 Plätze; ob der DPA gilt, ist zu prüfen).
+10. **Zeit für Aufnahmen:** Wie viel Zeit pro Woche für Videoaufnahmen ist realistisch?

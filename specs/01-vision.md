@@ -1,7 +1,7 @@
 # 01 – Vision
 
 > Status: **Entwurf** – wartet auf Freigabe
-> Stand: 2026-12-14 (Firmen-Betriebssystem, ADR 0018); 2026-11-18 (Rechner: Mac)
+> Stand: 2026-12-15 (Kontakt-Assistent statt Akquise-Entwürfe, Kanäle Instagram und YouTube, Budget-Vorschlag, keine bezahlte Werbung); 2026-12-14 (Firmen-Betriebssystem, ADR 0018); 2026-11-18 (Rechner: Mac)
 > Bezug: `CONSTITUTION.md` (v1.1.0), `docs/adr/0018-firmen-betriebssystem.md`
 
 ## Ziel
@@ -14,42 +14,44 @@ Der Kern des Schaufensters ist **KI-getriebene Automatisierung von Geschäftspro
 
 ## Rahmenbedingungen
 
-| Thema        | Festlegung                                                                                                                        |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-| Rechtsform   | Hobby, kein Gewerbe angemeldet, keine Rechnungen bis zur Anmeldung einer Tätigkeit                                                |
-| Zeit         | bis zu ~20 h/Woche                                                                                                                |
-| Budget       | ~30 €/Monat gesamt (inkl. Google Workspace, Domain, Claude-Abo); Infrastruktur also **≤ ~10–15 €/Monat** zusätzlich               |
-| Markt        | DACH, Webseite zunächst Deutsch                                                                                                   |
-| Nutzer       | zunächst nur der Inhaber; später Mitarbeitende/Freelancer; Friendly User geben Feedback (zahlen nicht)                            |
-| Projekte     | eigene Projekte und PoCs als separate GitHub-Repos, gehostet auf der codeslage-Infrastruktur, Doku zentral                        |
-| Werbekanäle  | Webseite + Case Studies, Talk/Pitch („Wie schnell ist KI-getriebene Entwicklung wirklich?“), Podcast mit einem Kollegen (geplant) |
-| Domain       | `codeslage.de`                                                                                                                    |
-| Konten       | Google Workspace (Mail, Kalender, Chat, Docs, Drive, Login), GitHub                                                               |
-| Arbeitsweise | 100 % KI-getrieben, spec-driven (Spec → Plan → Umsetzung → Tests)                                                                 |
-| Rechner      | Mac (seit 2026-11-18, auch für iOS); vorher Windows                                                                               |
+| Thema        | Festlegung                                                                                                                                                                                                                                  |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rechtsform   | Hobby, kein Gewerbe angemeldet, keine Rechnungen bis zur Anmeldung einer Tätigkeit                                                                                                                                                          |
+| Zeit         | bis zu ~20 h/Woche                                                                                                                                                                                                                          |
+| Budget       | ~30 €/Monat gesamt (inkl. Google Workspace, Domain, Claude-Abo), solange kein Server läuft. **Vorschlag, bis der Inhaber im PR freigibt:** ~45 €/Monat, sobald der Server kommt; mehr als 45 € nur mit Einnahmen (`03-roadmap.md`, Frage 8) |
+| Markt        | DACH, Webseite zunächst Deutsch                                                                                                                                                                                                             |
+| Nutzer       | zunächst nur der Inhaber; später Mitarbeitende/Freelancer; Friendly User geben Feedback (zahlen nicht)                                                                                                                                      |
+| Projekte     | eigene Projekte und PoCs als separate GitHub-Repos, gehostet auf der codeslage-Infrastruktur, Doku zentral                                                                                                                                  |
+| Werbekanäle  | Webseite + Case Studies, LinkedIn, Instagram und YouTube (kurze Hochkant-Videos, geplant), Talk/Pitch („Wie schnell ist KI-getriebene Entwicklung wirklich?“), Podcast mit einem Kollegen (geplant)                                         |
+| Domain       | `codeslage.de`                                                                                                                                                                                                                              |
+| Konten       | Google Workspace (Mail, Kalender, Chat, Docs, Drive, Login), GitHub                                                                                                                                                                         |
+| Arbeitsweise | 100 % KI-getrieben, spec-driven (Spec → Plan → Umsetzung → Tests)                                                                                                                                                                           |
+| Rechner      | Mac (seit 2026-11-18, auch für iOS); vorher Windows                                                                                                                                                                                         |
 
 ## Firmen-Betriebssystem
 
-codeslage betreibt sich selbst KI-getrieben: Angebote, Termine, Content, Akquise und später Rechnungen. Die Reihenfolge ist **erst das Betriebssystem, dann der Inhalt**. So werden die Fähigkeiten keine Insellösungen, und jede neue App baut auf denselben Teilen auf (ADR 0018).
+codeslage betreibt sich selbst KI-getrieben: Angebote, Termine, Content, Kontaktpflege und später Rechnungen. Die Reihenfolge ist **erst das Betriebssystem, dann der Inhalt**. So werden die Fähigkeiten keine Insellösungen, und jede neue App baut auf denselben Teilen auf (ADR 0018).
 
 **Das Betriebssystem** besteht aus:
 
 - der **Projekt-Plattform** aus Phase 1.5 (Vorlage, Constitution-Sync, Docs-Portal),
 - **gemeinsamen Paketen:** `db` (Schema, Migrationen), `auth` (Google-Login), KI-Aufruf mit Kostenlimit und Protokoll, Grundgerüst für MCP-Schnittstellen,
 - der **Workspace-Anbindung:** Google Workspace ist der Arbeitsplatz (Mail, Kalender, Chat, Dokumente, Login); Ereignisse wie „Termin gebucht“ kommen per Webhook an,
-- dem **Server mit Datenbank:** eine kleine eigene PostgreSQL-Datenbank in der EU ist das Gedächtnis für strukturierte Firmendaten (Phase S).
+- dem **Server mit Datenbank:** eine kleine eigene PostgreSQL-Datenbank in der EU ist das Gedächtnis für strukturierte Firmendaten (Phase S). Bis eine App live geht, läuft sie lokal (A2).
 
 Bedient wird alles vom Inhaber über Claude: Jede App bietet neben ihrer Oberfläche eine MCP-Schnittstelle. Claude erstellt Entwürfe und bereitet Aktionen vor, was nach außen geht, gibt der Inhaber frei.
 
-**Der Inhalt** sind die Use Cases, jeder als **eigene App** aus der Projekt-Vorlage. Ausnahme ist Instagram: Es erweitert die Content-Pipeline (Vorhaben 09) in `werkstatt`. Die App-Landkarte zeigt die geplanten Apps. Repo-Namen und Sichtbarkeit sind Vorschläge, festgelegt werden sie in der Spec der jeweiligen App.
+**Der Inhalt** sind die Use Cases, jeder als **eigene App** aus der Projekt-Vorlage. Ausnahme sind Instagram und YouTube: Sie erweitern die Content-Pipeline (Vorhaben 09) in `werkstatt`. Die App-Landkarte zeigt die geplanten Apps. Repo-Namen und Sichtbarkeit sind Vorschläge, festgelegt werden sie in der Spec der jeweiligen App.
 
-| App                 | Zweck                                                                                               | Repo (Vorschlag)                      | Öffentlich/privat                                             | Voraussetzung                                              |
-| ------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------- |
-| Angebote            | Anfrage → Angebotsentwurf → Freigabe durch den Inhaber (Leit-User-Story)                            | `codeslage/angebote`                  | öffentlich; Preise und Prompts mit Geschäftslogik privat (A1) | Betriebssystem, Phase S                                    |
-| Kalender-Assistent  | Termin gebucht → Anfrage anlegen und Gespräch vorbereiten                                           | `codeslage/kalender`                  | öffentlich                                                    | Betriebssystem, Workspace-Anbindung                        |
-| Content (Instagram) | Instagram als zweiter Kanal neben LinkedIn, Entwürfe aus demselben Material                         | `werkstatt` (Erweiterung Vorhaben 09) | wie Vorhaben 09 (ADR 0016)                                    | Vorhaben 09 abgeschlossen, Instagram-Konto mit API-Zugang  |
-| Akquise-Entwürfe    | Recherche, Liste möglicher Kunden, Mail-Entwurf; der Inhaber prüft und versendet selbst             | `codeslage/akquise`                   | privat (Zielgruppen und Listen sind Strategie)                | Betriebssystem, rechtlicher Rahmen geklärt                 |
-| Rechnungen          | Rechnungen über ein Buchhaltungstool per API (Lexware Office oder sevDesk), Anzeige z. B. im Portal | `codeslage/rechnungen`                | offen, in der Spec                                            | Anmeldung einer Tätigkeit, Buchhaltungstool mit API-Zugang |
+| App                          | Zweck                                                                                                                                                                                                                                                                                                                                 | Repo (Vorschlag)                                                             | Öffentlich/privat                                             | Voraussetzung                                                                                                              |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Angebote                     | Anfrage → Angebotsentwurf → Freigabe durch den Inhaber (Leit-User-Story)                                                                                                                                                                                                                                                              | `codeslage/angebote`                                                         | öffentlich; Preise und Prompts mit Geschäftslogik privat (A1) | Betriebssystem, Phase S                                                                                                    |
+| Kalender-Assistent           | Termin gebucht → Anfrage anlegen und Gespräch vorbereiten                                                                                                                                                                                                                                                                             | `codeslage/kalender`                                                         | öffentlich                                                    | Betriebssystem, Workspace-Anbindung                                                                                        |
+| Content (Instagram, YouTube) | LinkedIn bleibt der Kanal zum Veröffentlichen (API wie in Vorhaben 09); dazu Instagram und YouTube, weil Entscheider von Startups und KMU dort unterwegs sind. Gemeinsames Format: ein kurzes Hochkant-Video als Reel, Short und nativ auf LinkedIn. Die KI hilft bei Idee, Skript, Untertiteln und Texten, aufnehmen tut der Inhaber | `werkstatt` (Erweiterung Vorhaben 09, eigene Spec oder Spec-Änderung später) | wie Vorhaben 09 (ADR 0016)                                    | Vorhaben 09 abgeschlossen, Konten mit Zugang zu den offiziellen APIs von Instagram und YouTube                             |
+| Kontakt-Assistent (warm)     | merkt sich, wer auf Inhalte reagiert hat, wen der Inhaber bei Meetups oder Talks getroffen hat und wer Friendly User ist; erinnert ans Nachfassen und entwirft Nachrichten an Leute, die den Inhaber schon kennen. Der Inhaber versendet selbst                                                                                       | `codeslage/kontakte`                                                         | privat (Kontaktdaten und Beziehungen)                         | Betriebssystem; Quellen: Mails mit LinkedIn-Benachrichtigungen im eigenen Gmail, offizielle APIs von Instagram und YouTube |
+| Rechnungen                   | Rechnungen über ein Buchhaltungstool per API (Lexware Office oder sevDesk), Anzeige z. B. im Portal                                                                                                                                                                                                                                   | `codeslage/rechnungen`                                                       | offen, in der Spec                                            | Anmeldung einer Tätigkeit, Buchhaltungstool mit API-Zugang                                                                 |
+
+LinkedIn bietet für Privatprofile nur eine API zum Veröffentlichen. Reaktionen und Kommentare lassen sich nur über eine Partner-Schnittstelle lesen, und Scraping verstößt gegen die Nutzungsbedingungen. Deshalb liest der Kontakt-Assistent LinkedIn nur über die Benachrichtigungen per Mail im eigenen Postfach.
 
 ## Was Erfolg bedeutet (in 6–12 Monaten)
 
@@ -68,7 +70,8 @@ Bedient wird alles vom Inhaber über Claude: Jede App bietet neben ihrer Oberfl�
 - Kein Kunden-SLA, keine Hochverfügbarkeit (ein Server reicht, Ausfälle sind akzeptabel, Datenverlust nicht)
 - Keine Mobile Apps vor Phase „Später“
 - Kein Company OS auf Vorrat: Fähigkeiten entstehen nacheinander als eigene Apps, keine fertigen Tools, bevor sie gebraucht werden
-- Keine automatisch versendete Kaltakquise: Akquise entsteht nur als Entwurf, den der Inhaber prüft und selbst versendet (Artikel IX). Ob und wie Mails an Unbekannte überhaupt zulässig sind (§ 7 UWG), ist offen (`03-roadmap.md`, Frage 7)
+- Keine Kaltakquise, weder automatisch noch von Hand: Der Kontakt-Assistent entwirft nur Nachrichten an Leute, die den Inhaber schon kennen, und der Inhaber versendet selbst (Artikel IX)
+- Keine bezahlte Werbung, solange es dafür kein Budget gibt
 
 ## Prinzipien
 
@@ -85,24 +88,24 @@ Bedient wird alles vom Inhaber über Claude: Jede App bietet neben ihrer Oberfl�
 
 ## Constitution-Check
 
-| Artikel                          | Bewertung | Anmerkung                                                                                                  |
-| -------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------- |
-| I Spec zuerst                    | ✅        | Vision vor allem anderen                                                                                   |
-| II Tests beweisen die Spec       | –         | Erfolgskriterien werden in den Phasen-Specs testbar gemacht                                                |
-| III Kleine Schritte              | ✅        | Phasen statt Big Bang                                                                                      |
-| IV Fragen statt raten            | ✅        | aus dem Interview abgeleitet, Rest als offene Fragen                                                       |
-| V Keine zerstörerischen Aktionen | –         |                                                                                                            |
-| VI Secrets nie ins Repo          | –         |                                                                                                            |
-| VII Sicher als Standard          | –         | → `02-architektur.md`                                                                                      |
-| VIII Datenschutz & EU            | ✅        | „Günstig & EU“ als Prinzip; eigene Datenbank in der EU; EU-Datenregion für Workspace offen (Roadmap)       |
-| IX Mensch im Loop                | ✅        | Leit-User-Story mit Prüfung durch den Inhaber; Bedienung über Claude mit Freigabe, Akquise nur als Entwurf |
-| X Reproduzierbar                 | –         | → `02-architektur.md`                                                                                      |
-| XI Einfach vor vollständig       | ✅        | Nicht-Ziele, Tools nur nach Bedarf; Apps nacheinander statt auf Vorrat                                     |
-| XII Offen dokumentieren          | ✅        | Schaufenster-Prinzip, Talk, Podcast                                                                        |
-| XIII Wiederverwendbar            | ✅        | als Prinzip verankert; gemeinsame Pakete des Betriebssystems                                               |
-| XIV Messen statt schätzen        | ✅        | Interesse messbar, Soll/Ist in der Roadmap                                                                 |
-| XV Kein unnötiger Code           | –         | Grundlagen-Dokument, kein Code                                                                             |
-| XVI Fehler sind sichtbar         | –         | Grundlagen-Dokument                                                                                        |
+| Artikel                          | Bewertung | Anmerkung                                                                                                                         |
+| -------------------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| I Spec zuerst                    | ✅        | Vision vor allem anderen                                                                                                          |
+| II Tests beweisen die Spec       | –         | Erfolgskriterien werden in den Phasen-Specs testbar gemacht                                                                       |
+| III Kleine Schritte              | ✅        | Phasen statt Big Bang                                                                                                             |
+| IV Fragen statt raten            | ✅        | aus dem Interview abgeleitet, Rest als offene Fragen                                                                              |
+| V Keine zerstörerischen Aktionen | –         |                                                                                                                                   |
+| VI Secrets nie ins Repo          | –         |                                                                                                                                   |
+| VII Sicher als Standard          | –         | → `02-architektur.md`                                                                                                             |
+| VIII Datenschutz & EU            | ✅        | „Günstig & EU“ als Prinzip; eigene Datenbank in der EU; EU-Datenregion für Workspace offen (Roadmap)                              |
+| IX Mensch im Loop                | ✅        | Leit-User-Story mit Prüfung durch den Inhaber; Bedienung über Claude mit Freigabe; Nachrichten nur als Entwurf, keine Kaltakquise |
+| X Reproduzierbar                 | –         | → `02-architektur.md`                                                                                                             |
+| XI Einfach vor vollständig       | ✅        | Nicht-Ziele, Tools nur nach Bedarf; Apps nacheinander statt auf Vorrat                                                            |
+| XII Offen dokumentieren          | ✅        | Schaufenster-Prinzip, Talk, Podcast                                                                                               |
+| XIII Wiederverwendbar            | ✅        | als Prinzip verankert; gemeinsame Pakete des Betriebssystems                                                                      |
+| XIV Messen statt schätzen        | ✅        | Interesse messbar, Soll/Ist in der Roadmap                                                                                        |
+| XV Kein unnötiger Code           | –         | Grundlagen-Dokument, kein Code                                                                                                    |
+| XVI Fehler sind sichtbar         | –         | Grundlagen-Dokument                                                                                                               |
 
 ## Offene Fragen
 
