@@ -128,3 +128,39 @@ describe('Veto, Runden und Ergebnis im Konferenz-Protokoll (AK-5)', () => {
     );
   });
 });
+
+describe('Doppeltes und Reihenfolge im Konferenz-Protokoll (AK-5)', () => {
+  it('lehnt ein doppeltes Feld ab, statt das frühere still zu überschreiben', () => {
+    const twice = ROUND_1.replace('Urteil: ok', 'Urteil: veto').replace(
+      'Begründung: Die Zahl ist neu und überrascht.',
+      'Begründung: Die Zahl ist neu und überrascht.\nUrteil: ok',
+    );
+    expect(validateConference(protocol(twice, result('entwurf')))).toContain(
+      'Runde 1, Party-Pooper: Feld doppelt: Urteil',
+    );
+    const header = ROUND_1.replace('Unabhängig: ja', 'Unabhängig: ja\nUnabhängig: ja');
+    expect(validateConference(protocol(header, result('entwurf')))).toContain('Runde 1: Feld doppelt: Unabhängig');
+  });
+
+  it('lehnt eine doppelte Rolle ab', () => {
+    const second = '### Party-Pooper\n\nUrteil: ok\nBegründung: doch gut.';
+    expect(validateConference(protocol(`${ROUND_1}\n\n${second}`, result('entwurf')))).toContain(
+      'Runde 1: Rolle doppelt: Party-Pooper',
+    );
+  });
+
+  it('lehnt einen doppelten Abschnitt Ergebnis ab', () => {
+    expect(validateConference(protocol(ROUND_1, result('entwurf'), result('entwurf')))).toContain(
+      'Abschnitt doppelt: Ergebnis',
+    );
+  });
+
+  it('verlangt das Ergebnis als letzten Abschnitt', () => {
+    expect(validateConference(protocol(result('entwurf'), ROUND_1))).toContain(
+      'Ergebnis muss der letzte Abschnitt sein',
+    );
+    expect(validateConference(protocol(ROUND_1, result('entwurf'), ROUND_2))).toContain(
+      'Ergebnis muss der letzte Abschnitt sein',
+    );
+  });
+});

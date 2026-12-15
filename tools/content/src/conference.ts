@@ -1,5 +1,5 @@
 // Fixed skeleton of the editorial conference protocol (AK-5): round 1 rated independently,
-// at most two revision rounds, a veto only for the Party-Pooper, and one of three results.
+// at most two revision rounds (rounds 2 and 3), a veto only for the Party-Pooper, and one of three results.
 
 interface Section {
   title: string;
@@ -16,27 +16,53 @@ const ROUND = /^Runde (\d+)$/;
 const FIELD = /^([\p{L}-]+):[ \t]*(.*)$/u;
 const MAX_ROUND = 3;
 
-function newSection(title: string): Section {
-  return { title, fields: Object.create(null) as Record<string, string>, roles: new Map() };
+function emptyFields(): Record<string, string> {
+  return Object.create(null) as Record<string, string>;
 }
 
-function parseSections(markdown: string): Section[] {
-  const sections: Section[] = [];
-  let fields: Record<string, string> | undefined;
-  for (const line of markdown.split('\n')) {
-    const current = sections.at(-1);
-    if (line.startsWith('## ')) {
-      sections.push(newSection(line.slice(3).trim()));
-      fields = sections.at(-1)?.fields;
-    } else if (line.startsWith('### ') && current !== undefined) {
-      fields = Object.create(null) as Record<string, string>;
-      current.roles.set(line.slice(4).trim(), fields);
-    } else {
-      const match = FIELD.exec(line.trim());
-      if (match !== null && fields !== undefined) fields[match[1] ?? ''] = (match[2] ?? '').trim();
-    }
+/** Collects the protocol; a repeated section, role or field is reported instead of silently overwriting (AI output). */
+class Parser {
+  readonly sections: Section[] = [];
+  readonly errors: string[] = [];
+  private fields: Record<string, string> | undefined;
+  private label = '';
+
+  line(line: string): void {
+    if (line.startsWith('## ')) this.section(line.slice(3).trim());
+    else if (line.startsWith('### ')) this.role(line.slice(4).trim());
+    else this.field(line.trim());
   }
-  return sections;
+
+  private section(title: string): void {
+    if (this.sections.some((section) => section.title === title)) this.errors.push(`Abschnitt doppelt: ${title}`);
+    const section: Section = { title, fields: emptyFields(), roles: new Map() };
+    this.sections.push(section);
+    this.fields = section.fields;
+    this.label = title;
+  }
+
+  private role(name: string): void {
+    const current = this.sections.at(-1);
+    if (current === undefined) return;
+    if (current.roles.has(name)) this.errors.push(`${current.title}: Rolle doppelt: ${name}`);
+    this.fields = emptyFields();
+    current.roles.set(name, this.fields);
+    this.label = `${current.title}, ${name}`;
+  }
+
+  private field(line: string): void {
+    const match = FIELD.exec(line);
+    if (match === null || this.fields === undefined) return;
+    const key = match[1] ?? '';
+    if (Object.hasOwn(this.fields, key)) this.errors.push(`${this.label}: Feld doppelt: ${key}`);
+    this.fields[key] = (match[2] ?? '').trim();
+  }
+}
+
+function parse(markdown: string): Parser {
+  const parser = new Parser();
+  for (const line of markdown.split('\n')) parser.line(line);
+  return parser;
 }
 
 function criticErrors(label: string, role: string, fields: Record<string, string> | undefined): string[] {
@@ -85,12 +111,15 @@ function resultErrors(result: Section, lastRound: Section | undefined): string[]
 
 /** Checks the skeleton of a conference protocol (`entwuerfe/<id>/konferenz.md`); returns all violations. */
 export function validateConference(markdown: string): string[] {
-  const sections = parseSections(markdown);
+  const { sections, errors } = parse(markdown);
   const rounds = sections.filter((section) => ROUND.test(section.title));
   const result = sections.find((section) => section.title === 'Ergebnis');
-  const errors = sections
-    .filter((section) => section !== result && !rounds.includes(section))
-    .map((section) => `Unbekannter Abschnitt: ${section.title}`);
+  for (const section of sections) {
+    if (section !== result && !rounds.includes(section)) errors.push(`Unbekannter Abschnitt: ${section.title}`);
+  }
+  if (result !== undefined && sections.at(-1)?.title !== 'Ergebnis') {
+    errors.push('Ergebnis muss der letzte Abschnitt sein');
+  }
   if (rounds[0]?.title !== 'Runde 1') errors.push('Abschnitt fehlt: Runde 1');
   rounds.forEach((round, index) => {
     const number = Number(ROUND.exec(round.title)?.[1]);

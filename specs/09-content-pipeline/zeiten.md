@@ -52,6 +52,7 @@ Methode:
 | T-05    | Arbeit    | 2026-12-15 09:49 | 2026-12-15 09:52 | 0:03  | Tests, `public.ts`, `leak.ts`                                                                                                                                                               |
 | T-06    | Arbeit    | 2026-12-15 09:52 | 2026-12-15 09:55 | 0:03  | Tests, `conference.ts`, Interview-Pflicht und Aufhänger in `schema.ts`                                                                                                                      |
 | T-05    | Arbeit    | 2026-12-15 09:55 | 2026-12-15 09:58 | 0:03  | Review-Befunde: doppelte Namen, Marker `gitleaks:allow`, Abbruch ohne Bericht, Testumgebung                                                                                                 |
+| T-06    | Arbeit    | 2026-12-15 09:58 | 2026-12-15 10:00 | 0:02  | Review-Befunde: leere Interview-Liste, Doppeltes und Reihenfolge im Protokoll, Aufhänger, Rundenzahl in Tasks und Plan                                                                      |
 
 ## Summen
 
@@ -67,4 +68,4 @@ Methode:
 | T-03    | 0:06   | 0:00      | 0:06   |
 | T-04    | 0:22   | 0:00      | 0:22   |
 | T-05    | 0:06   | 0:00      | 0:06   |
-| T-06    | 0:03   | 0:00      | 0:03   |
+| T-06    | 0:05   | 0:00      | 0:05   |

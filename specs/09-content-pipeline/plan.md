@@ -33,7 +33,8 @@ Leitlinien:
 tools/content/                    # CLI `content`, keine npm-Pakete; zur Laufzeit Node 24 und gitleaks (über public-scan)
   src/cli.ts                      # Unterbefehle: check, lauf, nacharbeit, publish, remind, diff, archive
   src/post.ts                     # Post-Datei lesen/schreiben (Frontmatter-Teilmenge, eigener Parser)
-  src/schema.ts                   # Prüfung des Frontmatters und der Konferenz-/Lauf-Dateien (Artikel VII)
+  src/schema.ts                   # Prüfung des Frontmatters und der Lauf-Dateien (Artikel VII)
+  src/conference.ts               # Prüfung des Konferenz-Protokolls (AK-5)
   src/style.ts                    # prüfbare Styleguide-Regeln (AK-6)
   src/numbers.ts                  # Zahlen und Zahlwörter gegen Quellen und Rechnungen (AK-2)
   src/leak.ts                     # Interview-Antworten außerhalb des Posts (AK-17)
@@ -226,7 +227,7 @@ Erster echter Post über die ganze Kette, Urteil des Inhabers über die Stimme, 
 | AK-2  | Unit: Zahl ohne Beleg, Zahlwort, Rechnung mit belegten Eingaben                                                                                                                         | `numbers.test.ts`                                     |
 | AK-3  | Unit: `kein-post` nur mit Begründung; Material ohne Kriterium ergibt „kein Anlass“; manuell im Probelauf                                                                                | `run.test.ts`                                         |
 | AK-4  | Unit: Entwurf ohne gekennzeichnete Interview-Aussage oder ohne Antworten wird abgelehnt                                                                                                 | `schema.test.ts`                                      |
-| AK-5  | Unit: Gerüst des Konferenz-Protokolls (Runde 1 unabhängig, Veto, ≤ 2 Runden, Ergebnis) + manuell                                                                                        | `schema.test.ts`, Protokoll Schritt 5                 |
+| AK-5  | Unit: Gerüst des Konferenz-Protokolls (Runde 1 unabhängig, Veto, Runde 1 + ≤ 2 Überarbeitungsrunden, Ergebnis) + manuell                                                                | `schema.test.ts`, Protokoll Schritt 5                 |
 | AK-6  | Unit: Länge, Sprache, Floskeln, Hashtags, Emojis, unbekannte Felder                                                                                                                     | `style.test.ts`, `schema.test.ts`                     |
 | AK-7  | Unit mit Negativtest (Sperrbegriff, Mail-Adresse, IP) über `public-scan`                                                                                                                | `public.test.ts`                                      |
 | AK-8  | Unit: nur Posts auf `main` sind fällig, Post in offenem PR nicht; manuell: Review von `code-review.md`                                                                                  | `schedule.test.ts`, Protokoll Schritt 4               |

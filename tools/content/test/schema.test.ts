@@ -168,3 +168,38 @@ describe('Interview-Pflicht und Aufhänger (T-06: AK-4, AK-18)', () => {
     expect(errorsOf(trendOnly)).toContain('Pflichtfeld fehlt: quellen');
   });
 });
+
+describe('Interview und Aufhänger lassen sich nicht umgehen (T-06: AK-4, AK-18)', () => {
+  const hook = (url: string): string[] =>
+    errorsOf(withField(validPost, 'kanal', `kanal: linkedin\naufhaenger: ${url}`));
+
+  it('lehnt eine leere Interview-Liste ab', () => {
+    const empty = validPost.replace("interview:\n  - 'Ich hätte mit drei Wochen gerechnet.'\n", 'interview:\n');
+    expect(errorsOf(empty)).toContain('interview: mindestens eine Aussage nötig');
+  });
+
+  it('nimmt nur ganze Sätze ab drei Wörtern als Interview-Aussage', () => {
+    const post = { ...parsePost(validPost), body: 'Ich hätte mit drei Wochen gerechnet. Text des Posts.' };
+    const marked = (statements: string[]): typeof post => ({
+      ...post,
+      fields: { ...post.fields, interview: statements },
+    });
+    expect(checkInterviewInText(marked(['e']))).toEqual(['interview: „e“ ist keine Aussage (mindestens 3 Wörter)']);
+    expect(checkInterviewInText(marked(['hätte mit drei Woche']))).toEqual([
+      'interview: „hätte mit drei Woche“ steht nicht im Post',
+    ]);
+    expect(checkInterviewInText(marked(['hätte mit drei Wochen']))).toEqual([]);
+  });
+
+  it('lehnt weitere LinkedIn-Adressen ab', () => {
+    for (const url of ['https://www.linkedin.com./posts/x', 'https://media.licdn.com/x', 'https://linkedin.cn/x']) {
+      expect(hook(url)).toContain(`aufhaenger: LinkedIn wird nicht als Quelle gelesen (${url})`);
+    }
+  });
+
+  it('lehnt Adressen im internen Repo ab', () => {
+    const url = 'https://github.com/Codeslage/Internal/blob/main/x.md';
+    expect(hook(url)).toContain(`aufhaenger: „${url}“ zeigt auf das interne Repo`);
+    expect(hook('https://github.com/codeslage/internal-tools/x')).toEqual([]);
+  });
+});

@@ -62,6 +62,7 @@ Konnektoren
 Konsistenzbericht
 Lexoffice
 Lexware
+licdn
 linkedin
 Livegang
 lnkd
