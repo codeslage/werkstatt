@@ -1,11 +1,11 @@
 # ADR 0018 – Firmen-Betriebssystem: Google Workspace als Arbeitsplatz, eigene Datenbank als Gedächtnis, MCP als Bedienung
 
-> Status: **Vorgeschlagen** · Stand: 2026-12-14
+> Status: **Vorgeschlagen** · Stand: 2026-12-15 (Reihenfolge, Kosten mit Preisen, Anthropic-Tarif); 2026-12-14
 > Bezug: `specs/01-vision.md` (Ergänzung „Firmen-Betriebssystem“), `specs/02-architektur.md` (A6, A8, A9), `specs/03-roadmap.md`, ADR 0009, Constitution VII, VIII, IX, XI, XIII
 
 ## Kontext
 
-codeslage soll sich selbst mit KI betreiben: Angebote, Termine, Content, Akquise und später Rechnungen. Jede dieser Fähigkeiten wird eine eigene App aus der Projekt-Vorlage (Phase 1.5). Damit aus den Apps keine Insellösungen werden, brauchen sie einen gemeinsamen Ort für Kommunikation und Dokumente, einen gemeinsamen Ort für strukturierte Firmendaten und einen gemeinsamen Weg, wie Inhaber und KI sie bedienen.
+codeslage soll sich selbst mit KI betreiben: Angebote, Termine, Content, Kontaktpflege und später Rechnungen. Jede dieser Fähigkeiten wird eine eigene App aus der Projekt-Vorlage (Phase 1.5). Damit aus den Apps keine Insellösungen werden, brauchen sie einen gemeinsamen Ort für Kommunikation und Dokumente, einen gemeinsamen Ort für strukturierte Firmendaten und einen gemeinsamen Weg, wie Inhaber und KI sie bedienen.
 
 Google Workspace ist bereits vorhanden und bezahlt (Mail, Kalender, Chat, Drive, Docs, Login). Es eignet sich gut für Kommunikation und Dokumente, aber schlecht für strukturierte Daten: Tabellen ohne Beziehungen und ohne Schema-Prüfung (Artikel VII), API-Kontingente, und die Speicherregion der Daten lässt sich erst in höheren Editionen auf die EU festlegen (Artikel VIII).
 
@@ -29,8 +29,8 @@ Wie in der Spalte „Gewählt“:
 
 ## Folgen
 
-- **Die Datenbank braucht einen Server.** Damit wird Phase S Voraussetzung für die erste App mit gemeinsamer Datenbank und ist nicht mehr „bei Bedarf“ (ADR 0009 bleibt im Grundsatz gültig: gebaut wird, sobald es gebraucht wird, und das ist jetzt absehbar). Backups mit getestetem Restore gelten ab dem ersten echten Datensatz (Artikel X).
+- **Die Datenbank braucht einen Server, sobald etwas live geht.** Phase B (Pakete, Schema) kann lokal mit Docker Compose beginnen (A2). Phase S kommt spätestens vor der ersten App, die live geht, und ist nicht mehr „bei Bedarf“ (ADR 0009 bleibt im Grundsatz gültig: gebaut wird, sobald es gebraucht wird, und das ist jetzt absehbar). Backups mit getestetem Restore gelten ab dem ersten echten Datensatz (Artikel X).
 - **Gemeinsame Pakete** entstehen vor den Apps: `packages/db` (Schema, Migrationen), `packages/auth` (Google-Login), ein Paket für KI-Aufrufe mit Kostenlimit und Protokoll (Artikel IX) und ein Grundgerüst für MCP-Schnittstellen. Sie sind ohne codeslage-spezifische Annahmen gebaut (Artikel XIII).
-- **Datenschutz:** Google Workspace und die Datenbank stehen in `docs/dsgvo.md`. Ob für Workspace eine Edition mit EU-Datenregion nötig ist, klärt die Spec der Phase „Betriebssystem“ (offene Frage in der Roadmap). Bedient Claude Apps mit Daten Dritter (Mails, Termine, Kontakte von Interessenten), verlangt die Regel in `docs/dsgvo.md` vorher einen kommerziellen Anthropic-Tarif mit DPA statt Pro (offene Frage in der Roadmap).
-- **Kosten:** Server und Backups erscheinen in `docs/kosten.md`. Ob das Budget aus der Vision (~30 €/Monat) mit Server, möglicher Workspace-Edition und kommerziellem Anthropic-Tarif reicht oder bewusst angepasst wird, ist offen (offene Frage in der Roadmap); die laufenden Kosten liegen schon ohne Server bei ≈ 26,52 €/Monat ab 2027-02-18 (`docs/kosten.md`).
+- **Datenschutz:** Google Workspace und die Datenbank stehen in `docs/dsgvo.md`. Ob für Workspace eine Edition mit EU-Datenregion nötig ist, klärt die Spec der Phase „Betriebssystem“ (offene Frage in der Roadmap). Bis echte Daten Dritter durch Claude laufen, bleibt es bei Pro: Die Apps arbeiten mit Test- und eigenen Daten. Spätestens mit der ersten echten Anfrage verlangt die Regel in `docs/dsgvo.md` einen kommerziellen Anthropic-Tarif mit DPA. Die API fällt unter die Commercial Terms, in die der DPA einbezogen ist; ob Team darunterfällt, ist noch zu prüfen (offene Frage in der Roadmap).
+- **Kosten (Preise Stand 2026-12-15, Quellen in der Roadmap, Frage 8):** Die laufenden Kosten liegen ab 2027-02-18 ohne Server bei ≈ 26,52 €/Monat (`docs/kosten.md`). Dazu kommen der Server (Hetzner CX33 8,99 € netto/Monat, derzeit nicht bestellbar) und, falls eine EU-Datenregion nötig ist, Business Standard statt Starter (13,60 statt 6,80 € netto je Nutzer und Monat im Jahresvertrag). Das ergibt etwa 44 €/Monat. Vorschlag: Budget ~45 €/Monat ab dem Server, mehr nur mit Einnahmen. Anthropic Team (mindestens 2 Plätze) passt nicht hinein. Server und Backups erscheinen in `docs/kosten.md`, sobald sie bestellt sind.
 - **Grenze:** Ein Ausfall der Datenbank legt alle Apps lahm, die sie nutzen. Das ist für eine Person ohne SLA akzeptabel (Vision, Nicht-Ziele).
