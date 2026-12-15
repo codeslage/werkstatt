@@ -1,7 +1,7 @@
 # 02 – Architektur
 
 > Status: **Entwurf** – wartet auf Freigabe
-> Stand: 2026-12-14 (A6: Firmen-Betriebssystem, ADR 0018; offene Frage 1 beantwortet; Phase S als Voraussetzung); 2026-11-19 (A1: Astro für `web`, ADR 0014; A3: Deploy der Webseite, ADR 0015); 2026-11-18 (A2: Entwicklung auf dem Mac; Server erst bei Bedarf, ADR 0009; Domains nach ADR 0004; pnpm ohne Turborepo nach ADR 0008)
+> Stand: 2026-12-15 (Phase S vor der ersten App, die live geht; Hetzner-Stand in A3); 2026-12-14 (A6: Firmen-Betriebssystem, ADR 0018; offene Frage 1 beantwortet; Phase S als Voraussetzung); 2026-11-19 (A1: Astro für `web`, ADR 0014; A3: Deploy der Webseite, ADR 0015); 2026-11-18 (A2: Entwicklung auf dem Mac; Server erst bei Bedarf, ADR 0009; Domains nach ADR 0004; pnpm ohne Turborepo nach ADR 0008)
 > Bezug: `CONSTITUTION.md` (v1.1.0), `01-vision.md`
 
 ## Ziel
@@ -12,10 +12,10 @@ Eine schlanke, reproduzierbare Architektur, die ins Budget (≤ ~10–15 €/Mon
 
 **Ausbaustufen** (ADR 0009, Leitsatz „Wir bauen erst, wenn wir es brauchen“):
 
-| Stufe                                                             | Was läuft wo                                                                                                  | Laufende Kosten   |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------- |
-| Jetzt (Phase 1–2)                                                 | Entwicklung lokal (Docker Compose), CI auf GitHub, DNS und Webseite (Klick-Dummy) auf Cloudflare Free / Pages | 0 €               |
-| Ab Phase S (Voraussetzung für die gemeinsame Datenbank, ADR 0018) | Zielbild unten: eigener Server mit Coolify                                                                    | nach Anbieterwahl |
+| Stufe                                                               | Was läuft wo                                                                                                  | Laufende Kosten   |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------- |
+| Jetzt (Phase 1–2)                                                   | Entwicklung lokal (Docker Compose), CI auf GitHub, DNS und Webseite (Klick-Dummy) auf Cloudflare Free / Pages | 0 €               |
+| Ab Phase S (spätestens vor der ersten App, die live geht, ADR 0018) | Zielbild unten: eigener Server mit Coolify                                                                    | nach Anbieterwahl |
 
 Zielbild ab Phase S:
 
@@ -108,17 +108,17 @@ codeslage/
 
 Bis Phase S gibt es nur Cloudflare (DNS, Pages, R2 für den Tofu-State) und GitHub. Alles, was einen Server betrifft, gilt ab Phase S.
 
-| Baustein            | Entscheidung                                                                                                                                                                                                                                              |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Webseite (Phase 2)  | **Cloudflare Pages** als statische Seite (Klick-Dummy), Upload aus der CI nur von `main` (ADR 0015), Cloudflare Web Analytics                                                                                                                             |
-| Server (ab Phase S) | **1× Cloud-Server in der EU (bevorzugt DE), ~4 vCPU / 8 GB RAM.** Anbieter wird in Phase S nach den dann gültigen Preisen gewählt (Recherche R1, ADR 0001 vertagt). Stand 2026-11-05: Hetzner CX33 nicht bestellbar, UpCloud Starter 8 GB ca. 20 € netto. |
-| Deployment          | **Coolify** auf demselben Server; Merge nach `main` → Build → dev; Releases per Tag nach int/prod (A11)                                                                                                                                                   |
-| DNS/Proxy           | **Cloudflare Free**; SSL-Modus **Full (strict)**; Origin-Zertifikat oder DNS-Challenge statt HTTP-Challenge                                                                                                                                               |
-| IaC                 | **OpenTofu** (Empfehlung, s. ADR unten) mit dem Provider des gewählten Anbieters und `cloudflare`; Server, Firewall, SSH-Keys, DNS-Records, R2-Buckets                                                                                                    |
-| Tofu-State          | Remote in **Cloudflare R2** (S3-Backend) + **OpenTofu State Encryption**                                                                                                                                                                                  |
-| Server-Setup        | **cloud-init** (von Tofu übergeben): User anlegen, SSH-Härtung, unattended-upgrades, Tailscale, Docker/Coolify                                                                                                                                            |
-| Nicht in IaC        | Coolify-Konfiguration (Apps, Env-Vars) → wird in `docs/runbooks/` dokumentiert; später prüfen, ob die Coolify-API automatisierbar ist                                                                                                                     |
-| Kein Vercel         | wie im Startprompt                                                                                                                                                                                                                                        |
+| Baustein            | Entscheidung                                                                                                                                                                                                                                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Webseite (Phase 2)  | **Cloudflare Pages** als statische Seite (Klick-Dummy), Upload aus der CI nur von `main` (ADR 0015), Cloudflare Web Analytics                                                                                                                                                                                                        |
+| Server (ab Phase S) | **1× Cloud-Server in der EU (bevorzugt DE), ~4 vCPU / 8 GB RAM.** Anbieter wird in Phase S nach den dann gültigen Preisen gewählt (Recherche R1, ADR 0001 vertagt). Stand 2026-11-05: Hetzner CX33 nicht bestellbar, UpCloud Starter 8 GB ca. 20 € netto. Stand 2026-12-15: CX33 weiter „currently unavailable“, 8,99 € netto/Monat. |
+| Deployment          | **Coolify** auf demselben Server; Merge nach `main` → Build → dev; Releases per Tag nach int/prod (A11)                                                                                                                                                                                                                              |
+| DNS/Proxy           | **Cloudflare Free**; SSL-Modus **Full (strict)**; Origin-Zertifikat oder DNS-Challenge statt HTTP-Challenge                                                                                                                                                                                                                          |
+| IaC                 | **OpenTofu** (Empfehlung, s. ADR unten) mit dem Provider des gewählten Anbieters und `cloudflare`; Server, Firewall, SSH-Keys, DNS-Records, R2-Buckets                                                                                                                                                                               |
+| Tofu-State          | Remote in **Cloudflare R2** (S3-Backend) + **OpenTofu State Encryption**                                                                                                                                                                                                                                                             |
+| Server-Setup        | **cloud-init** (von Tofu übergeben): User anlegen, SSH-Härtung, unattended-upgrades, Tailscale, Docker/Coolify                                                                                                                                                                                                                       |
+| Nicht in IaC        | Coolify-Konfiguration (Apps, Env-Vars) → wird in `docs/runbooks/` dokumentiert; später prüfen, ob die Coolify-API automatisierbar ist                                                                                                                                                                                                |
+| Kein Vercel         | wie im Startprompt                                                                                                                                                                                                                                                                                                                   |
 
 #### Recherche R1 – Hosting-Anbieter (erster Schritt in Phase S)
 
@@ -180,7 +180,7 @@ Der Startprompt sah Outline + Plane + Twenty vor. Stattdessen gilt mit Freigabe 
 | Aufgaben            | GitHub Issues + GitHub Projects                                                                                                                | Plane                           |
 | KI-Aufrufe          | gemeinsames Paket mit Kostenlimit und Protokoll (A7); Workflows als eigener TypeScript-Code in den Apps                                        | ggf. n8n für visuelle Workflows |
 
-Folge: Die Datenbank braucht einen Server, deshalb ist Phase S Voraussetzung für die erste App mit gemeinsamer Datenbank (ADR 0018, ADR 0009 bleibt im Grundsatz gültig).
+Folge: Die Datenbank braucht einen Server, sobald etwas live geht. Phase B kann lokal beginnen; Phase S kommt spätestens vor der ersten App, die live geht (ADR 0018, ADR 0009 bleibt im Grundsatz gültig).
 
 ### A7 – KI-Automationen (Phase 3, App Angebote)
 
@@ -190,7 +190,7 @@ Erster Workflow „Anfrage → Angebotsentwurf“:
 
 1. Kontaktformular auf `codeslage.de` speichert die Anfrage (Zod-validiert) in Postgres.
 2. Ein Job ruft die **Claude API** mit Anfrage + Leistungskatalog + Preislogik auf und erzeugt einen strukturierten Angebotsentwurf (Zod-Schema für die Antwort).
-3. Entwurf landet mit Status `zur_prüfung` im Portal/Admin; Benachrichtigung per Mail an den Inhaber.
+3. Entwurf landet mit Status `zur_prüfung` in der Prüfansicht der App; Benachrichtigung per Mail an den Inhaber.
 4. Inhaber prüft, bearbeitet, gibt frei → erst dann geht etwas an den Interessenten.
 
 Anforderungen: Kostenbremse (Max-Tokens, Tageslimit), Logging jedes KI-Aufrufs, Prompts versioniert im Repo, Tests mit gemockter API plus wenige echte Evals.
