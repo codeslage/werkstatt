@@ -1,7 +1,7 @@
 // `content check`: combines the checks of T-02 to T-07 for posts and protocols in the internal repo
 // and for the public archive (`--ablage`) in werkstatt. Every message names file, rule and reason.
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { lstatSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { validateConference } from './conference.ts';
 import { checkNumbers, readSources } from './numbers.ts';
@@ -150,7 +150,7 @@ function skippedNotes(options: CheckOptions): string[] {
   return notes;
 }
 
-/** Posts (`content/posts/*.md`) and conference protocols (`konferenz.md`) in the internal repo. */
+/** `--werkstatt` must be a git checkout; otherwise every source would fail as if the post were wrong. */
 function assertCheckout(werkstatt: string): void {
   try {
     execFileSync('git', ['-C', werkstatt, 'rev-parse', '--git-dir'], { stdio: 'ignore' });
@@ -191,7 +191,8 @@ function archivedPost(folder: string, content: string): string[] {
 function readArchiveFolder(folder: string): { names: string[]; texts: NamedText[]; errors: string[] } {
   const names = readdirSync(folder).sort();
   const known = names.filter((name) => ARCHIVE_FILES.includes(name));
-  const files = known.filter((name) => statSync(join(folder, name)).isFile());
+  // lstat: a symlink (even a dangling one) is never a regular archive file and is reported, not followed.
+  const files = known.filter((name) => lstatSync(join(folder, name)).isFile());
   const errors = known.filter((name) => !files.includes(name)).map((name) => `keine Datei: ${name}`);
   const texts = files.map((name) => ({ name, content: readFileSync(join(folder, name), 'utf8') }));
   return { names, texts, errors: messages(folder, 'ablage', errors) };

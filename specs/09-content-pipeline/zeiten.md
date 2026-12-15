@@ -65,6 +65,7 @@ Methode:
 | T-09    | Arbeit    | 2026-12-15 10:13 | 2026-12-15 10:15 | 0:02  | CLI, Ablage-Prüfung, CI-Job, Ablage-README                                                                                                                                                  |
 | T-08    | Arbeit    | 2026-12-15 10:17 | 2026-12-15 10:18 | 0:01  | Review T-05 bis T-08: Einzahl „Wort“, CHANGELOG, Hinweis für T-22                                                                                                                           |
 | T-09    | Arbeit    | 2026-12-15 10:21 | 2026-12-15 10:24 | 0:03  | Review: nichts still übergehen (Protokoll bei kaputtem Post, Quellen, Sperrliste, Leck-Hinweis), Exit-Codes                                                                                 |
+| T-09    | Arbeit    | 2026-12-15 10:26 | 2026-12-15 10:27 | 0:01  | 2. Review: Kommentar, Symlink in der Ablage                                                                                                                                                 |
 
 ## Summen
 
@@ -83,4 +84,4 @@ Methode:
 | T-06    | 0:07   | 0:00      | 0:07   |
 | T-07    | 0:02   | 0:00      | 0:02   |
 | T-08    | 0:03   | 0:00      | 0:03   |
-| T-09    | 0:07   | 0:00      | 0:07   |
+| T-09    | 0:08   | 0:00      | 0:08   |

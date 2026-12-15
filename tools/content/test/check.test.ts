@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -195,6 +195,14 @@ describe('content check übergeht nichts still (Review T-09)', () => {
   it('meldet einen Ordner statt einer Ablage-Datei als Befund', () => {
     const base = archive({ 'entwurf.md': 'x', 'konferenz.md': CONFERENCE, 'unterschied.md': 'x' });
     mkdirSync(join(base, '2026-12-09-zahl-der-woche', 'post.md'));
+    expect(checkArchive(base, { env: ENV }).errors).toContain(
+      `${join(base, '2026-12-09-zahl-der-woche')}: ablage: keine Datei: post.md`,
+    );
+  });
+
+  it('meldet einen Symlink an Stelle einer Ablage-Datei als Befund', () => {
+    const base = archive({ 'entwurf.md': 'x', 'konferenz.md': CONFERENCE, 'unterschied.md': 'x' });
+    symlinkSync('/nirgends', join(base, '2026-12-09-zahl-der-woche', 'post.md'));
     expect(checkArchive(base, { env: ENV }).errors).toContain(
       `${join(base, '2026-12-09-zahl-der-woche')}: ablage: keine Datei: post.md`,
     );
