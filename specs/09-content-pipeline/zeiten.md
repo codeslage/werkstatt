@@ -77,6 +77,7 @@ Methode:
 | T-15    | Arbeit    | 2026-12-15 15:37 | 2026-12-15 15:42 | 0:05  | Review T-15/T-16: Monat 13 und Tag 32, Test für leere Sperrliste, Runbook (`switch -C`, Zugang fehlt), Kommentar, PR-Nummern im CHANGELOG                                                   |
 | T-15    | Wartezeit | 2026-12-15 15:43 | 2026-12-15 15:51 | 0:08  | Antwort des Inhabers zu P6 und P7                                                                                                                                                           |
 | T-15    | Arbeit    | 2026-12-15 15:51 | 2026-12-15 15:56 | 0:05  | P6 (Alter der API-Version in `content remind`) und P7 (`verschoben`, Nachholen zur Uhrzeit) umgesetzt                                                                                       |
+| T-14    | Arbeit    | 2026-12-15 15:58 | 2026-12-15 16:02 | 0:04  | Review P6/P7: `verschoben` bleibt am selben Tag liegen, Test der Version unabhängig vom Datum, Doku                                                                                         |
 
 ## Summen
 
@@ -100,6 +101,6 @@ Methode:
 | T-11    | 0:03   | 0:00      | 0:03   |
 | T-12    | 0:01   | 0:00      | 0:01   |
 | T-13    | 0:01   | 0:00      | 0:01   |
-| T-14    | 0:10   | 0:00      | 0:10   |
+| T-14    | 0:14   | 0:00      | 0:14   |
 | T-15    | 0:12   | 0:08      | 0:20   |
 | T-16    | 0:01   | 0:00      | 0:01   |

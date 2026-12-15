@@ -214,4 +214,22 @@ describe('content publish: Fehler bleiben beim einzelnen Post (Review T-12 bis T
     expect(report.errors).toEqual([`${A}: Scan kaputt`]);
     expect(sent).toHaveLength(1);
   });
+
+  it('postet einen heute verschobenen Post auch dann nicht mehr heute, wenn der Tag wieder frei wird (Review P6/P7)', async () => {
+    const { store, sent, context } = world([{ kind: 'unclear', reason: 'HTTP 503: ' }]);
+    await publish(context([post(A, AT_7)]));
+    const b = post('2026-12-09-b', undefined, new Date('2026-12-09T19:30:00+01:00'));
+    await publish(context([b, post(A, AT_7)], new Date('2026-12-09T19:30:00+01:00')));
+    expect(store.loaded.entries['2026-12-09-b']?.zustand).toBe('verschoben');
+    store.loaded = {
+      entries: {
+        ...store.loaded.entries,
+        [A]: { zustand: 'fehlgeschlagen', am: EVENING.toISOString(), grund: 'von Hand geklärt' },
+      },
+    };
+    const report = await publish(context([b, post(A, AT_7)], new Date('2026-12-09T20:00:00+01:00')));
+    expect(report.published).toEqual([`${A}: l`]);
+    expect(store.loaded.entries['2026-12-09-b']?.zustand).toBe('verschoben');
+    expect(sent).toHaveLength(2);
+  });
 });

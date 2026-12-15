@@ -1,7 +1,8 @@
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { checkTokenExpiry, checkVersionAge } from '../src/remind.ts';
+import { LINKEDIN_VERSION } from '../src/linkedin.ts';
+import { checkTokenExpiry, checkVersionAge, remindMessages } from '../src/remind.ts';
 
 const CLI = join(import.meta.dirname, '../src/cli.ts');
 const at = (iso: string): Date => new Date(iso);
@@ -52,6 +53,22 @@ describe('Alter der LinkedIn-API-Version (P6)', () => {
   });
 });
 
+describe('remindMessages nutzt die Version des Clients (Review P6/P7)', () => {
+  // First day of the month that lies `months` after the client's version, at noon German time.
+  const monthsAfter = (months: number): Date => {
+    const index = Number(LINKEDIN_VERSION.slice(0, 4)) * 12 + Number(LINKEDIN_VERSION.slice(4, 6)) - 1 + months;
+    const month = String((index % 12) + 1).padStart(2, '0');
+    return new Date(`${String(Math.floor(index / 12))}-${month}-15T12:00:00Z`);
+  };
+
+  it('ist zehn Monate nach der Version still und meldet sich nach elf', () => {
+    expect(remindMessages('2999-01-01', monthsAfter(10))).toEqual([]);
+    expect(remindMessages('2999-01-01', monthsAfter(11))).toEqual([
+      expect.stringContaining(`LinkedIn-API-Version ${LINKEDIN_VERSION} ist 11 Monate alt`),
+    ]);
+  });
+});
+
 describe('content remind', () => {
   const run = (expires: string | undefined) => {
     const env: NodeJS.ProcessEnv = { ...process.env };
@@ -66,7 +83,8 @@ describe('content remind', () => {
     expect(result.stderr).toContain('LINKEDIN_TOKEN_EXPIRES fehlt');
   });
 
-  it('endet grün bei einem Zugang, der noch lange gilt', () => {
-    expect(run('2999-01-01').status).toBe(0);
+  // Only the access part: the age of the API version depends on the real date and is tested above (review P6/P7).
+  it('meldet einen Zugang, der noch lange gilt, nicht', () => {
+    expect(run('2999-01-01').stderr).not.toContain('LinkedIn-Zugang');
   });
 });

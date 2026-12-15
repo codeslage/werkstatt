@@ -86,21 +86,25 @@ class Run {
   }
 
   /** Daily limit (AK-19, P7): red only in the run that blocks the post, not every 15 minutes until midnight. */
-  private postpone(id: string, taken: string, entry: Entry | undefined): void {
-    const today = berlinDay(this.context.now);
-    if (entry?.zustand === 'verschoben' && berlinDay(new Date(entry.am)) === today) return;
+  private postpone(id: string, taken: string): void {
     this.save(id, { zustand: 'verschoben', am: this.stamp });
     this.fail(id, `heute ist schon ein Post: ${taken}; verschoben`);
+  }
+
+  /** Step 3: the state alone rules the post out; only `in-arbeit` needs a human. */
+  private settled(id: string, entry: Entry | undefined): boolean {
+    if (entry === undefined || entry.zustand === 'fehlgeschlagen') return false;
+    if (entry.zustand === 'in-arbeit')
+      this.fail(id, `in Arbeit seit ${entry.am}, Ausgang unklar; klären nach ${RUNBOOK}`);
+    // Postponed today: stays postponed even if the day frees up, so the owner's planned post keeps its day (P7).
+    if (entry.zustand === 'verschoben') return berlinDay(new Date(entry.am)) === berlinDay(this.context.now);
+    return true;
   }
 
   /** Steps 3–6: whether the post may go out now; reports why not where that needs a human. */
   private mayPost(candidate: Candidate, entry: Entry | undefined): boolean {
     const { id } = candidate.planned;
-    if (entry?.zustand === 'veroeffentlicht' || entry?.zustand === 'verworfen') return false;
-    if (entry?.zustand === 'in-arbeit') {
-      this.fail(id, `in Arbeit seit ${entry.am}, Ausgang unklar; klären nach ${RUNBOOK}`);
-      return false;
-    }
+    if (this.settled(id, entry)) return false;
     if (isTooLate(candidate.planned, candidate.approvedAt)) {
       this.save(id, { zustand: 'verworfen', am: this.stamp });
       this.fail(id, 'verworfen, mehr als 24 h nach dem Zeitpunkt abgenommen');
@@ -108,7 +112,7 @@ class Run {
     }
     const taken = this.takenToday(id);
     if (taken !== undefined) {
-      this.postpone(id, taken, entry);
+      this.postpone(id, taken);
       return false;
     }
     const hits = this.context.publicCheck(id, candidate.text);
