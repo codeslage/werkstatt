@@ -27,8 +27,8 @@ describe('Öffentlich-Prüfung über public-scan (AK-7)', () => {
   });
 
   it('bricht ab, wenn die Sperrliste fehlt und sie verlangt ist', () => {
-    const withoutBlocklist: NodeJS.ProcessEnv = { ...ENV };
-    delete withoutBlocklist.PUBLIC_BLOCKLIST;
+    // Empty instead of unset: unset falls back to a local .sperrliste, which may exist on the owner's machine.
+    const withoutBlocklist = { ...ENV, PUBLIC_BLOCKLIST: '' };
     expect(() =>
       checkPublic([{ name: 'post.md', content: 'Text' }], { env: withoutBlocklist, requireBlocklist: true }),
     ).toThrow(/Sperrliste fehlt/);
@@ -37,6 +37,29 @@ describe('Öffentlich-Prüfung über public-scan (AK-7)', () => {
   it('lehnt Dateinamen mit Pfadanteilen ab', () => {
     expect(() => checkPublic([{ name: '../post.md', content: 'Text' }], { env: ENV })).toThrow(
       'Ungültiger Dateiname: ../post.md',
+    );
+  });
+});
+
+describe('Öffentlich-Prüfung lässt sich nicht umgehen (AK-7)', () => {
+  it('lehnt doppelte Dateinamen ab, statt einen Text still zu überschreiben', () => {
+    const texts = [
+      { name: 'post.md', content: `Kontakt: ${EMAIL}` },
+      { name: 'post.md', content: 'Text' },
+    ];
+    expect(() => checkPublic(texts, { env: ENV })).toThrow('Doppelter Dateiname: post.md');
+  });
+
+  it('prüft auch Zeilen mit dem Marker gitleaks:allow', () => {
+    const marker = ['gitleaks', 'allow'].join(':');
+    const findings = checkPublic([{ name: 'konferenz.md', content: `Kontakt: ${EMAIL} ${marker}` }], { env: ENV });
+    expect(findings).toEqual([expect.stringMatching(/^konferenz\.md:1: E-Mail-Adresse/)]);
+  });
+
+  it('bricht mit Grund ab, wenn der Scan ohne Bericht endet', () => {
+    const brokenBlocklist = { ...ENV, PUBLIC_BLOCKLIST: "a'''b" };
+    expect(() => checkPublic([{ name: 'post.md', content: 'Text' }], { env: brokenBlocklist })).toThrow(
+      /^Öffentlich-Prüfung abgebrochen: \S/,
     );
   });
 });

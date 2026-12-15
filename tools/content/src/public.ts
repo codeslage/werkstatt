@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 
@@ -25,10 +25,18 @@ const PUBLIC_SCAN = join(import.meta.dirname, '..', '..', 'public-scan', 'src', 
 const SAFE_NAME = /^(?!\.)[\w.-]+$/;
 
 function writeTexts(dir: string, texts: NamedText[]): void {
+  const seen = new Set<string>();
   for (const { name, content } of texts) {
     if (!SAFE_NAME.test(name)) throw new Error(`Ungültiger Dateiname: ${name}`);
+    // A second text with the same name would overwrite the first, which then goes unchecked.
+    if (seen.has(name)) throw new Error(`Doppelter Dateiname: ${name}`);
+    seen.add(name);
     writeFileSync(join(dir, name), content);
   }
+}
+
+function abort(reason: string): never {
+  throw new Error(`Öffentlich-Prüfung abgebrochen: ${reason}`);
 }
 
 function readFindings(report: string): string[] {
@@ -48,14 +56,17 @@ export function checkPublic(texts: NamedText[], options: PublicOptions = {}): st
     const report = join(dir, 'report.json');
     mkdirSync(target);
     writeTexts(target, texts);
-    const flags = options.requireBlocklist === true ? ['--require-blocklist'] : [];
+    // Drafts and protocols are not repo content: an allow marker in them must not switch the check off.
+    const flags = ['--ignore-allow', ...(options.requireBlocklist === true ? ['--require-blocklist'] : [])];
     const result = spawnSync(process.execPath, [PUBLIC_SCAN, 'dir', target, '--report', report, ...flags], {
       env: options.env ?? process.env,
       encoding: 'utf8',
     });
     if (result.status === 0) return [];
-    if (result.status === 1) return readFindings(report);
-    throw new Error(`Öffentlich-Prüfung abgebrochen: ${result.stderr.trim() || String(result.error)}`);
+    const reason = result.stderr.trim() || String(result.error);
+    // gitleaks also exits with 1 on fatal errors, then without a report.
+    if (result.status === 1 && existsSync(report)) return readFindings(report);
+    return abort(reason);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

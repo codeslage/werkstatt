@@ -1,6 +1,6 @@
 # 09 – Content-Pipeline (Building in Public): Tasks
 
-> Stand: 2026-12-05
+> Stand: 2026-12-15
 > Bezug: `spec.md` (Geklärt am 2026-12-05, freigegeben am 2026-11-26), `plan.md` (Freigegeben am 2026-12-05), ADR 0016, ADR 0017
 > SDD-Stufen: 4 Tasks · 5 Analyze · 6 Implement
 
