@@ -20,7 +20,7 @@ const BERLIN_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin',
 const BERLIN_OFFSET = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Berlin', timeZoneName: 'shortOffset' });
 
 /** Calendar day in German time, as `JJJJ-MM-TT`. */
-function berlinDay(date: Date): string {
+export function berlinDay(date: Date): string {
   return BERLIN_DAY.format(date);
 }
 
@@ -74,4 +74,42 @@ export function suggestSlot(others: PlannedPost[], now: Date): string {
     if (free && new Date(slot) > now) return slot;
   }
   throw new Error(`Kein freier Abend in den nächsten ${String(MAX_DAYS_AHEAD)} Tagen`);
+}
+
+// Due part of the schedule (AK-9, AK-10): the run reads only `main`, so `approvedAt` is the time the
+// post file last came to `main` (see approved.ts).
+
+const LATE_LIMIT_MS = DAY_MS;
+
+const BERLIN_CLOCK = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Berlin',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+});
+
+/** Clock time in German time, as `HH:MM`; comparable as text. */
+function berlinClock(date: Date): string {
+  return BERLIN_CLOCK.format(date);
+}
+
+/**
+ * Planned posts are due at the later of their time and the Abnahme; without a time, at the Abnahme.
+ * A post that did not go out on that day (daily limit, retry after a failure) is due on any later
+ * day only from its clock time, or from 19:00 without a time, so it never goes out before the evening (P7).
+ */
+export function isDue(post: PlannedPost, approvedAt: Date, now: Date): boolean {
+  if (post.status !== 'geplant') return false;
+  const planned = post.publishAt === undefined ? approvedAt : new Date(post.publishAt);
+  const dueAt = new Date(Math.max(planned.getTime(), approvedAt.getTime()));
+  if (now < dueAt) return false;
+  if (berlinDay(now) === berlinDay(dueAt)) return true;
+  const clock = post.publishAt === undefined ? SLOT_TIME.slice(0, 5) : berlinClock(new Date(post.publishAt));
+  return berlinClock(now) >= clock;
+}
+
+/** Approved more than 24 h after its time: the post is dropped instead of going out late (AK-10). */
+export function isTooLate(post: PlannedPost, approvedAt: Date): boolean {
+  if (post.publishAt === undefined) return false;
+  return approvedAt.getTime() - new Date(post.publishAt).getTime() > LATE_LIMIT_MS;
 }
