@@ -190,7 +190,7 @@ Erster Workflow „Anfrage → Angebotsentwurf“:
 
 1. Kontaktformular auf `codeslage.de` speichert die Anfrage (Zod-validiert) in Postgres.
 2. Ein Job ruft die **Claude API** mit Anfrage + Leistungskatalog + Preislogik auf und erzeugt einen strukturierten Angebotsentwurf (Zod-Schema für die Antwort).
-3. Entwurf landet mit Status `zur_prüfung` im Portal/Admin; Benachrichtigung per Mail an den Inhaber.
+3. Entwurf landet mit Status `zur_prüfung` in der Prüfansicht der App; Benachrichtigung per Mail an den Inhaber.
 4. Inhaber prüft, bearbeitet, gibt frei → erst dann geht etwas an den Interessenten.
 
 Anforderungen: Kostenbremse (Max-Tokens, Tageslimit), Logging jedes KI-Aufrufs, Prompts versioniert im Repo, Tests mit gemockter API plus wenige echte Evals.

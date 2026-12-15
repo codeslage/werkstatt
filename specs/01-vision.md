@@ -62,7 +62,7 @@ LinkedIn bietet für Privatprofile nur eine API zum Veröffentlichen. Reaktionen
 5. **Projekt-Plattform steht:** Ein neues Projekt startet aus einer Vorlage, ist per Git-Push als PoC unter `<projekt>.poc.codeslage.de` erreichbar, und seine Doku erscheint automatisch im zentralen Wiki.
 6. **Interesse wird messbar:** Klicks/Anfragen über die Demo zeigen, ob ein Nerv getroffen wird (datenschutzfreundliche Analytics).
 7. **Mehrere Friendly User** haben Feedback gegeben.
-8. **Betriebssystem steht:** Die gemeinsamen Pakete, die Workspace-Anbindung und das MCP-Grundgerüst laufen mit der eigenen Datenbank auf dem Server. Eine neue App aus der Vorlage nutzt sie ohne Umbau, und der Inhaber bedient sie über Claude.
+8. **Betriebssystem steht:** Die gemeinsamen Pakete, die Workspace-Anbindung und das MCP-Grundgerüst laufen mit der eigenen Datenbank auf dem Server (lokal in Phase B, auf dem Server mit Phase S). Eine neue App aus der Vorlage nutzt sie ohne Umbau, und der Inhaber bedient sie über Claude.
 
 ## Nicht-Ziele (vorerst)
 
@@ -70,7 +70,7 @@ LinkedIn bietet für Privatprofile nur eine API zum Veröffentlichen. Reaktionen
 - Kein Kunden-SLA, keine Hochverfügbarkeit (ein Server reicht, Ausfälle sind akzeptabel, Datenverlust nicht)
 - Keine Mobile Apps vor Phase „Später“
 - Kein Company OS auf Vorrat: Fähigkeiten entstehen nacheinander als eigene Apps, keine fertigen Tools, bevor sie gebraucht werden
-- Keine Kaltakquise, weder automatisch noch von Hand: Der Kontakt-Assistent entwirft nur Nachrichten an Leute, die den Inhaber schon kennen, und der Inhaber versendet selbst (Artikel IX)
+- Keine Kaltakquise, weder automatisch noch von Hand: Der Kontakt-Assistent entwirft nur Nachrichten an Leute, die den Inhaber schon kennen, und der Inhaber versendet selbst (Artikel IX). Über welchen Kanal und mit welcher Einwilligung, ist offen (`03-roadmap.md`, Frage 7)
 - Keine bezahlte Werbung, solange es dafür kein Budget gibt
 
 ## Prinzipien
