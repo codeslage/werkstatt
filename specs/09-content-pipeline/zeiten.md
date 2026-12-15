@@ -69,6 +69,7 @@ Methode:
 | T-10    | Arbeit    | 2026-12-15 11:23 | 2026-12-15 11:27 | 0:04  | LinkedIn-Doku geprüft (Suche, offizieller Client), Runbook-Entwurf, Plan ergänzt                                                                                                            |
 | T-11    | Arbeit    | 2026-12-15 15:16 | 2026-12-15 15:19 | 0:03  | Fälligkeit, 24-h-Grenze, Abnahme aus `main`, Abdeckung des Abendfensters                                                                                                                    |
 | T-12    | Arbeit    | 2026-12-15 15:19 | 2026-12-15 15:20 | 0:01  | Zustands-Branch: lesen, schreiben ohne Force, Wettlauf, Übergänge, Schema                                                                                                                   |
+| T-13    | Arbeit    | 2026-12-15 15:20 | 2026-12-15 15:22 | 0:02  | LinkedIn-Client: Anfrage, Einteilung der Antworten, Maskieren, Autor-Kennung                                                                                                                |
 
 ## Summen
 
@@ -91,3 +92,4 @@ Methode:
 | T-10    | 0:04   | 0:00      | 0:04   |
 | T-11    | 0:03   | 0:00      | 0:03   |
 | T-12    | 0:01   | 0:00      | 0:01   |
+| T-13    | 0:02   | 0:00      | 0:02   |
