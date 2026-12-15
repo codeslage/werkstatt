@@ -75,3 +75,22 @@ export function suggestSlot(others: PlannedPost[], now: Date): string {
   }
   throw new Error(`Kein freier Abend in den nächsten ${String(MAX_DAYS_AHEAD)} Tagen`);
 }
+
+// Due part of the schedule (AK-9, AK-10): the run reads only `main`, so `approvedAt` is the time the
+// post file last came to `main` (see approved.ts).
+
+const LATE_LIMIT_MS = DAY_MS;
+
+/** Planned posts are due at the later of their time and the Abnahme; without a time, at the Abnahme. */
+export function isDue(post: PlannedPost, approvedAt: Date, now: Date): boolean {
+  if (post.status !== 'geplant') return false;
+  const planned = post.publishAt === undefined ? approvedAt : new Date(post.publishAt);
+  const dueAt = Math.max(planned.getTime(), approvedAt.getTime());
+  return now.getTime() >= dueAt;
+}
+
+/** Approved more than 24 h after its time: the post is dropped instead of going out late (AK-10). */
+export function isTooLate(post: PlannedPost, approvedAt: Date): boolean {
+  if (post.publishAt === undefined) return false;
+  return approvedAt.getTime() - new Date(post.publishAt).getTime() > LATE_LIMIT_MS;
+}

@@ -41,6 +41,7 @@ tools/content/                    # CLI `content`, keine npm-Pakete; zur Laufzei
   src/public.ts                   # Aufruf der bestehenden Öffentlich-Prüfung (`tools/public-scan` als Prozess, AK-7)
   src/schedule.ts                 # Fälligkeit, Abendfenster, 1 pro Tag, 2 pro Woche, 24-h-Grenze ab Abnahme (AK-9, AK-10, AK-19)
   src/run.ts                      # Lauf: Laufprotokoll und Ergebnis prüfen, Styleguide-Stand, offene Nacharbeit (AK-1, AK-3, AK-15, AK-20, AK-23)
+  src/approved.ts                 # Posts auf `main` lesen, Abnahme = Commit, mit dem die Datei auf `main` kam (AK-8, AK-10)
   src/state.ts                    # Zustands-Branch: in Arbeit, veröffentlicht, fehlgeschlagen, verworfen (AK-10, AK-11, AK-13)
   src/linkedin.ts                 # Posts-API, nur fetch (AK-9, AK-13)
   src/diff.ts                     # Wort-Unterschied und Abweichungsmaß (AK-15, AK-16)

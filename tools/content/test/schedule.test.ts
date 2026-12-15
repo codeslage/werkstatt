@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkOnePerDay, suggestSlot, type PlannedPost } from '../src/schedule.ts';
+import { checkOnePerDay, isDue, isTooLate, suggestSlot, type PlannedPost } from '../src/schedule.ts';
 
 const MORNING = new Date('2026-12-08T10:00:00+01:00'); // Dienstag
 const planned = (id: string, publishAt?: string, status = 'geplant'): PlannedPost =>
@@ -89,5 +89,72 @@ describe('Slot-Vorschlag (AK-19)', () => {
   it('wählt am Tag der Zeitumstellung den richtigen Versatz', () => {
     expect(suggestSlot([], new Date('2026-10-25T09:00:00+02:00'))).toBe('2026-10-25T19:00:00+01:00');
     expect(suggestSlot([], new Date('2026-03-29T09:00:00+01:00'))).toBe('2026-03-29T19:00:00+02:00');
+  });
+});
+
+describe('Fälligkeit (AK-9)', () => {
+  const at = (iso: string): Date => new Date(iso);
+  const post = planned('2026-12-09-a', '2026-12-09T19:00:00+01:00');
+
+  it('ist fällig, sobald der Zeitpunkt erreicht ist, nicht vorher', () => {
+    const approved = at('2026-12-08T10:00:00+01:00');
+    expect(isDue(post, approved, at('2026-12-09T18:59:59+01:00'))).toBe(false);
+    expect(isDue(post, approved, at('2026-12-09T19:00:00+01:00'))).toBe(true);
+  });
+
+  it('nimmt den späteren von Zeitpunkt und Abnahme', () => {
+    const approved = at('2026-12-09T20:00:00+01:00');
+    expect(isDue(post, approved, at('2026-12-09T19:30:00+01:00'))).toBe(false);
+    expect(isDue(post, approved, at('2026-12-09T20:00:00+01:00'))).toBe(true);
+  });
+
+  it('macht einen Post ohne Zeitpunkt mit der Abnahme fällig', () => {
+    const approved = at('2026-12-09T11:00:00+01:00');
+    expect(isDue(planned('2026-12-09-b'), approved, approved)).toBe(true);
+  });
+
+  it('macht nur geplante Posts fällig', () => {
+    const approved = at('2026-12-08T10:00:00+01:00');
+    const now = at('2026-12-10T19:00:00+01:00');
+    expect(isDue({ ...post, status: 'zurueckgezogen' }, approved, now)).toBe(false);
+    expect(isDue({ ...post, status: 'veroeffentlicht' }, approved, now)).toBe(false);
+  });
+});
+
+describe('24-h-Grenze ab Abnahme (AK-10)', () => {
+  const post = planned('2026-12-09-a', '2026-12-09T19:00:00+01:00');
+
+  it('lässt 23:59 h nach dem Zeitpunkt zu und verwirft 24:01 h', () => {
+    expect(isTooLate(post, new Date('2026-12-10T18:59:00+01:00'))).toBe(false);
+    expect(isTooLate(post, new Date('2026-12-10T19:01:00+01:00'))).toBe(true);
+  });
+
+  it('misst bei der Abnahme, nicht beim Lauf; ohne Zeitpunkt ist nichts zu spät', () => {
+    expect(isTooLate(post, new Date('2026-12-08T10:00:00+01:00'))).toBe(false);
+    expect(isTooLate(planned('2026-12-09-b'), new Date('2027-01-01T10:00:00+01:00'))).toBe(false);
+  });
+});
+
+describe('Zeitplan des Veröffentlichungs-Laufs deckt das Abendfenster ab (AK-9)', () => {
+  // Cron aus dem Plan (content-publish.yml): alle 15 Minuten von 14:00 bis 21:45 UTC.
+  const runs = (day: string): Date[] =>
+    Array.from({ length: 8 * 4 }, (_, i) => new Date(`${day}T14:00:00Z`).getTime() + i * 15 * 60 * 1000).map(
+      (ms) => new Date(ms),
+    );
+  const firstRunFrom = (time: Date, day: string): number | undefined =>
+    runs(day)
+      .find((run) => run >= time)
+      ?.getTime();
+
+  it.each([
+    ['Sommer', '2026-07-01', '+02:00'],
+    ['Winter', '2026-12-01', '+01:00'],
+  ])('erfasst im %s 16:00 und 22:45 Uhr spätestens nach 15 Minuten', (_season, day, offset) => {
+    for (const clock of ['16:00', '22:45']) {
+      const time = new Date(`${day}T${clock}:00${offset}`);
+      const run = firstRunFrom(time, day);
+      expect(run, `${day} ${clock}`).toBeDefined();
+      expect((run ?? 0) - time.getTime()).toBeLessThan(15 * 60 * 1000);
+    }
   });
 });
