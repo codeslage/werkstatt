@@ -8,7 +8,7 @@
 | Wert                     | Art      | Wo (internes Repo `codeslage/internal`) | Wer bricht, wenn er fehlt oder abläuft                                            |
 | ------------------------ | -------- | --------------------------------------- | --------------------------------------------------------------------------------- |
 | `LINKEDIN_TOKEN`         | Secret   | Actions-Secret                          | `content publish`: jeder Post endet `fehlgeschlagen` mit `HTTP 401`, der Lauf rot |
-| `LINKEDIN_AUTHOR`        | Variable | Actions-Variable                        | `content publish` bricht mit Exit 2 ab                                            |
+| `LINKEDIN_AUTHOR`        | Variable | Actions-Variable, nur die Kennung       | `content publish` bricht mit Exit 2 ab (fehlt oder als `urn:li:person:…` gesetzt) |
 | `LINKEDIN_TOKEN_EXPIRES` | Variable | Actions-Variable, Datum `JJJJ-MM-TT`    | `content remind` wird rot (fehlt, ungültig, ab 7 Tagen vor Ablauf)                |
 | `PUBLIC_BLOCKLIST`       | Secret   | Actions-Secret                          | `content publish` bricht ab, ohne zu posten (AK-7)                                |
 
@@ -60,7 +60,7 @@ Ein Eintrag `in-arbeit` heißt: Der Lauf hat LinkedIn aufgerufen, kennt den Ausg
    git switch main
    ```
 
-   Die Kennung steht im Link des Posts (`…/feed/update/urn:li:share:…/`). `fehlgeschlagen` führt beim nächsten Lauf zu einem neuen Versuch.
+   `am` ist eine Zeit nach ISO 8601, z. B. `2026-12-09T18:02:00Z`; mit einem anderen Wert bricht der nächste Lauf ab und nennt Post-ID und Feld. Die Kennung steht im Link des Posts (`…/feed/update/urn:li:share:…/`). `fehlgeschlagen` führt beim nächsten Lauf zu einem neuen Versuch.
 
 3. Den nächsten Lauf von `content publish` abwarten oder von Hand starten; er muss grün sein.
 

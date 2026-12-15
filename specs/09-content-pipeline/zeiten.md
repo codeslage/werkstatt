@@ -73,6 +73,7 @@ Methode:
 | T-14    | Arbeit    | 2026-12-15 15:21 | 2026-12-15 15:26 | 0:05  | `content publish`: Ablauf 1–8, CLI; Review T-10/T-11 abgelegt und Befunde behoben (flacher Clone, Pfade, Quellen im Runbook, P6)                                                            |
 | T-15    | Arbeit    | 2026-12-15 15:26 | 2026-12-15 15:28 | 0:02  | `content remind`: Tage in deutscher Zeit, abgelaufen, fehlende Variable; CLI-Verteilung vereinfacht                                                                                         |
 | T-16    | Arbeit    | 2026-12-15 15:28 | 2026-12-15 15:29 | 0:01  | Runbook: Werte, App anlegen, Zugang erzeugen und eintragen, `in-arbeit` klären; CHANGELOG                                                                                                   |
+| T-14    | Arbeit    | 2026-12-15 15:31 | 2026-12-15 15:36 | 0:05  | Review T-12 bis T-14: Fehler je Post, fehlgeschlagen → verworfen, `am` als Zeit, Autor-Kennung vorab, CLI mit echtem Repo, Kennung von LinkedIn; P7                                         |
 
 ## Summen
 
@@ -96,6 +97,6 @@ Methode:
 | T-11    | 0:03   | 0:00      | 0:03   |
 | T-12    | 0:01   | 0:00      | 0:01   |
 | T-13    | 0:01   | 0:00      | 0:01   |
-| T-14    | 0:05   | 0:00      | 0:05   |
+| T-14    | 0:10   | 0:00      | 0:10   |
 | T-15    | 0:02   | 0:00      | 0:02   |
 | T-16    | 0:01   | 0:00      | 0:01   |

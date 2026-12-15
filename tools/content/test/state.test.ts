@@ -116,6 +116,11 @@ describe('zustand.json wird geprüft, nicht repariert (Artikel VII)', () => {
       'zustand.json: p1: unbekanntes Feld link',
     ],
     ['kaputtes JSON', '{', 'zustand.json: kein gültiges JSON'],
+    [
+      'Zeit kein Datum',
+      '{"p1":{"zustand":"verworfen","am":"heute"}}',
+      'zustand.json: p1: Feld am ist keine Zeit (ISO 8601)',
+    ],
   ])('lehnt %s ab', (_name, json, message) => {
     expect(() => parseState(json)).toThrow(message);
   });

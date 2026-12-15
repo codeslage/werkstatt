@@ -3,7 +3,7 @@ import type { PublishResult } from './linkedin.ts';
 import { parsePost } from './post.ts';
 import { berlinDay, isDue, isTooLate, type PlannedPost } from './schedule.ts';
 import { validatePost } from './schema.ts';
-import { transition, type Entries, type Entry, type LoadedState } from './state.ts';
+import { RaceError, transition, type Entries, type Entry, type LoadedState } from './state.ts';
 
 // `content publish` (ADR 0017, plan steps 1–8): every due post is handled on its own, so one failure
 // never stops the others; the run reports all errors at the end. Only a failed push of the state
@@ -130,7 +130,13 @@ class Run {
     if (!isDue(candidate.planned, candidate.approvedAt, this.context.now)) return;
     const { id } = candidate.planned;
     const entry = Object.hasOwn(this.loaded.entries, id) ? this.loaded.entries[id] : undefined;
-    if (this.mayPost(candidate, entry)) await this.post(candidate, entry);
+    try {
+      if (this.mayPost(candidate, entry)) await this.post(candidate, entry);
+    } catch (error) {
+      // Only a race stops the run; anything else is this post's problem (review T-12 to T-14).
+      if (error instanceof RaceError) throw error;
+      this.fail(id, error instanceof Error ? error.message : String(error));
+    }
   }
 }
 

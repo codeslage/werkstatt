@@ -3,7 +3,7 @@ import { parseArgs } from 'node:util';
 import { approvedPosts } from './approved.ts';
 import { checkArchive, checkFiles, type CheckResult } from './check.ts';
 import { deviation, editDistance, wordDiff } from './diff.ts';
-import { createPost } from './linkedin.ts';
+import { createPost, isAuthorId } from './linkedin.ts';
 import { parsePost } from './post.ts';
 import { checkPublic } from './public.ts';
 import { publish } from './publish.ts';
@@ -97,6 +97,11 @@ async function publishCommand(args: string[]): Promise<void> {
   const repo = values.repo;
   const token = requiredEnv('LINKEDIN_TOKEN');
   const author = requiredEnv('LINKEDIN_AUTHOR');
+  // Checked before anything is written: later, a note `in-arbeit` would hang for a post never sent.
+  if (!isAuthorId(author)) {
+    console.error('LINKEDIN_AUTHOR: ungültige Kennung (nur die Kennung aus userinfo, ohne urn:li:person:)');
+    process.exit(2);
+  }
   requiredEnv('PUBLIC_BLOCKLIST');
   const report = await publish({
     posts: approvedPosts(repo, values.posts, values.ref),

@@ -11,6 +11,8 @@ const DEFAULT_BASE_URL = 'https://api.linkedin.com';
 const DEFAULT_TIMEOUT_MS = 30_000;
 const MAX_REASON = 200;
 const AUTHOR_ID = /^[\w-]+$/;
+// One post id as documented; a doubled header would be joined with ", " by `Headers.get`.
+const POST_ID = /^urn:li:(?:share|ugcPost):\d+$/;
 // Reserved characters of the "little Text Format"; each needs a backslash, or LinkedIn cuts or reinterprets the text.
 const RESERVED = /[|{}@[\]()<>#\\*_~]/g;
 
@@ -31,6 +33,11 @@ const HINTS: Record<number, string> = {
   422: 'Inhalt abgelehnt',
   429: 'zu viele Anfragen',
 };
+
+/** `LINKEDIN_AUTHOR` is the bare member id from `userinfo`, not the URN. */
+export function isAuthorId(value: string): boolean {
+  return AUTHOR_ID.test(value);
+}
 
 export function escapeLittleText(text: string): string {
   return text.replace(RESERVED, (char) => `\\${char}`);
@@ -56,6 +63,12 @@ async function classify(response: Response): Promise<PublishResult> {
   if (response.status === 201) {
     const id = response.headers.get('x-restli-id');
     if (id === null || id === '') return { kind: 'unclear', reason: 'HTTP 201 ohne x-restli-id' };
+    if (!POST_ID.test(id)) {
+      return {
+        kind: 'unclear',
+        reason: `HTTP 201 mit unerwarteter Kennung: ${stripVTControlCharacters(id).slice(0, MAX_REASON)}`,
+      };
+    }
     return { kind: 'ok', id, link: `https://www.linkedin.com/feed/update/${id}/` };
   }
   const message = await messageOf(response);
@@ -66,7 +79,7 @@ async function classify(response: Response): Promise<PublishResult> {
 
 /** Creates a public text post in the owner's name. */
 export async function createPost(text: string, options: LinkedInOptions): Promise<PublishResult> {
-  if (!AUTHOR_ID.test(options.author)) throw new Error('LINKEDIN_AUTHOR: ungültige Kennung');
+  if (!isAuthorId(options.author)) throw new Error('LINKEDIN_AUTHOR: ungültige Kennung');
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const body = {
     author: `urn:li:person:${options.author}`,

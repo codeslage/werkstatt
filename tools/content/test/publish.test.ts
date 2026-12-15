@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { ApprovedPost } from '../src/approved.ts';
 import type { PublishResult } from '../src/linkedin.ts';
 import { publish, type PublishContext } from '../src/publish.ts';
-import type { Entries, LoadedState } from '../src/state.ts';
+import { RaceError, type Entries, type LoadedState } from '../src/state.ts';
 import { validPost, withField } from './fixtures.ts';
 
 const APPROVED = new Date('2026-12-09T10:00:00+01:00');
@@ -126,7 +126,7 @@ describe('content publish: Fehler mehrerer Posts und Wettlauf (AK-11, AK-13)', (
       store: {
         load: () => ({ entries: {} }),
         save: () => {
-          throw new Error('Zustand: Wettlauf oder Push abgelehnt (content-state), Lauf bricht ab');
+          throw new RaceError('Zustand: Wettlauf oder Push abgelehnt (content-state), Lauf bricht ab');
         },
       },
     });
@@ -165,5 +165,38 @@ describe('content publish: zu spät, Tageslimit, Öffentlich-Prüfung (AK-7, AK-
     expect(report.errors).toEqual([`${A}: oeffentlich: post.md:15: E-Mail-Adresse`]);
     expect(sent).toEqual([]);
     expect(store.saves).toBe(0);
+  });
+});
+
+describe('content publish: Fehler bleiben beim einzelnen Post (Review T-12 bis T-14)', () => {
+  it('verwirft einen abgelehnten Post, der nach Korrektur zu spät neu abgenommen wurde, und postet die anderen (Review T-12 bis T-14)', async () => {
+    const { store, sent, context } = world([{ kind: 'rejected', reason: 'HTTP 422: Inhalt abgelehnt' }]);
+    await publish(context([post(A, AT_7)]));
+    const corrected = post(A, AT_7, new Date('2026-12-10T20:00:00+01:00'));
+    const b = post('2026-12-11-b', '2026-12-11T19:00:00+01:00');
+    const report = await publish(context([corrected, b], new Date('2026-12-11T19:00:00+01:00')));
+    expect(report.errors).toEqual([`${A}: verworfen, mehr als 24 h nach dem Zeitpunkt abgenommen`]);
+    expect(report.published).toEqual(['2026-12-11-b: l']);
+    expect(store.loaded.entries[A]?.zustand).toBe('verworfen');
+    expect(sent).toHaveLength(2);
+  });
+
+  it('meldet einen unerwarteten Fehler bei einem Post mit seiner ID und macht mit den anderen weiter', async () => {
+    const { sent, context } = world();
+    let calls = 0;
+    const flaky = context(
+      [post(A, AT_7), post('2026-12-10-b', '2026-12-10T19:00:00+01:00')],
+      new Date('2026-12-10T19:00:00+01:00'),
+      {
+        publicCheck: () => {
+          calls += 1;
+          if (calls === 1) throw new Error('Scan kaputt');
+          return [];
+        },
+      },
+    );
+    const report = await publish(flaky);
+    expect(report.errors).toEqual([`${A}: Scan kaputt`]);
+    expect(sent).toHaveLength(1);
   });
 });

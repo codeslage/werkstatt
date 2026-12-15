@@ -1,9 +1,9 @@
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { validPost } from './fixtures.ts';
+import { validPost, withField } from './fixtures.ts';
 
 const CLI = join(import.meta.dirname, '..', 'src', 'cli.ts');
 const dir = mkdtempSync(join(tmpdir(), 'content-cli-'));
@@ -114,5 +114,63 @@ describe('content publish', () => {
 
   it('verlangt --repo', () => {
     expect(spawnSync(process.execPath, [CLI, 'publish'], { encoding: 'utf8' }).status).toBe(2);
+  });
+});
+
+const git = (cwd: string, ...args: string[]): string =>
+  execFileSync('git', ['-C', cwd, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+
+/** Bare origin with a post on `main` (no time, so due at the merge) and a full clone of it. */
+function repoWithPost(name: string, body: string): { origin: string; clone: string } {
+  const origin = join(dir, `${name}.git`);
+  const seed = mkdtempSync(join(dir, `${name}-seed-`));
+  git(dir, 'init', '-q', '--bare', '-b', 'main', origin);
+  git(seed, 'init', '-q', '-b', 'main');
+  mkdirSync(join(seed, 'content/posts'), { recursive: true });
+  const text = withField(validPost, 'publish_at', undefined).replace('Text des Posts', body);
+  writeFileSync(join(seed, 'content/posts/a.md'), text);
+  git(seed, 'add', '.');
+  git(seed, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'Abnahme');
+  git(seed, 'push', '-q', origin, 'main');
+  const clone = join(dir, `${name}-clone`);
+  git(dir, 'clone', '-q', `file://${origin}`, clone);
+  return { origin, clone };
+}
+
+const env = (extra: Record<string, string> = {}): NodeJS.ProcessEnv => ({
+  ...process.env,
+  LINKEDIN_TOKEN: 'nicht-echt',
+  LINKEDIN_AUTHOR: 'abc-123',
+  PUBLIC_BLOCKLIST: 'Geheimprojekt',
+  ...extra,
+});
+
+describe('content publish mit echtem Repo, ohne LinkedIn (Review T-12 bis T-14)', () => {
+  it('postet nichts mit Sperrbegriff: Exit 1, Post-ID und Regel, kein Vermerk auf dem Remote (AK-7, AK-8)', () => {
+    const { origin, clone } = repoWithPost('sperre', 'Heute zum Geheimprojekt.');
+    const result = spawnSync(process.execPath, [CLI, 'publish', '--repo', clone], { encoding: 'utf8', env: env() });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(/^2026-12-09-zahl-der-woche: oeffentlich: /m);
+    expect(git(origin, 'branch', '--list', 'content-state')).toBe('');
+  });
+
+  it('lehnt eine Autor-Kennung als URN ab, bevor etwas geschrieben wird (Exit 2)', () => {
+    const { origin, clone } = repoWithPost('kennung', 'Text des Posts');
+    const result = spawnSync(process.execPath, [CLI, 'publish', '--repo', clone], {
+      encoding: 'utf8',
+      env: env({ LINKEDIN_AUTHOR: 'urn:li:person:abc' }),
+    });
+    expect(result.status).toBe(2);
+    expect(result.stderr).toContain('LINKEDIN_AUTHOR: ungültige Kennung');
+    expect(git(origin, 'branch', '--list', 'content-state')).toBe('');
+  });
+
+  it('bricht in einem flachen Clone mit Exit 1 ab', () => {
+    const { origin } = repoWithPost('flach', 'Text des Posts');
+    const shallow = join(dir, 'flach-shallow');
+    git(dir, 'clone', '-q', '--depth', '1', `file://${origin}`, shallow);
+    const result = spawnSync(process.execPath, [CLI, 'publish', '--repo', shallow], { encoding: 'utf8', env: env() });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(/^Lauf abgebrochen: .*flacher Clone/m);
   });
 });

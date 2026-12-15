@@ -91,6 +91,14 @@ describe('Antworten einteilen (AK-11, AK-13)', () => {
     expect(await createPost('Text', options())).toEqual({ kind: 'unclear', reason: 'HTTP 201 ohne x-restli-id' });
   });
 
+  it('wertet eine Kennung in falscher Form als unklaren Ausgang', async () => {
+    handler = reply(201, { 'x-restli-id': 'urn:li:share:1, urn:li:share:2' });
+    expect(await createPost('Text', options())).toEqual({
+      kind: 'unclear',
+      reason: 'HTTP 201 mit unerwarteter Kennung: urn:li:share:1, urn:li:share:2',
+    });
+  });
+
   it('nimmt aus der Fehlermeldung von LinkedIn nur eine kurze Zeile ohne Steuerzeichen', async () => {
     handler = reply(400, {}, JSON.stringify({ message: `${'x'.repeat(300)}\n\u001b[31m Farbe` }));
     const result = await createPost('Text', options());

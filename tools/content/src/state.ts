@@ -21,6 +21,12 @@ export interface LoadedState {
   head?: string;
 }
 
+/** The push of the state was rejected: another run got there first, so this run must stop. */
+export class RaceError extends Error {}
+
+// Written by `content publish` as `toISOString()`, by hand when clearing `in-arbeit` (runbook).
+const ISO_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
+
 const FIELDS: Record<Entry['zustand'], string[]> = {
   'in-arbeit': ['am'],
   veroeffentlicht: ['am', 'kennung', 'link'],
@@ -31,7 +37,8 @@ const FIELDS: Record<Entry['zustand'], string[]> = {
 // `neu` stands for "no entry yet".
 const ALLOWED: Record<string, Entry['zustand'][]> = {
   neu: ['in-arbeit', 'verworfen'],
-  fehlgeschlagen: ['in-arbeit'],
+  // A corrected post approved again too late is dropped like a new one (review T-12 to T-14).
+  fehlgeschlagen: ['in-arbeit', 'verworfen'],
   'in-arbeit': ['veroeffentlicht', 'fehlgeschlagen'],
 };
 
@@ -47,6 +54,12 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+function checkTime(id: string, time: string): void {
+  if (!ISO_TIME.test(time) || Number.isNaN(Date.parse(time))) {
+    throw new Error(`${FILE}: ${id}: Feld am ist keine Zeit (ISO 8601)`);
+  }
+}
+
 function parseEntry(id: string, value: unknown): Entry {
   if (!isRecord(value)) throw new Error(`${FILE}: ${id}: kein Objekt`);
   const state = value['zustand'];
@@ -60,6 +73,7 @@ function parseEntry(id: string, value: unknown): Entry {
   for (const key of fields) {
     if (typeof value[key] !== 'string') throw new Error(`${FILE}: ${id}: Feld ${key} fehlt`);
   }
+  checkTime(id, value['am'] as string);
   return value as Entry;
 }
 
@@ -99,7 +113,7 @@ export function saveState(repo: string, loaded: LoadedState, entries: Entries, m
   try {
     git(repo, ['push', '-q', 'origin', `${commit}:refs/heads/${BRANCH}`]);
   } catch (error) {
-    throw new Error(`Zustand: Wettlauf oder Push abgelehnt (${BRANCH}), Lauf bricht ab`, { cause: error });
+    throw new RaceError(`Zustand: Wettlauf oder Push abgelehnt (${BRANCH}), Lauf bricht ab`, { cause: error });
   }
   return { entries, head: commit };
 }
