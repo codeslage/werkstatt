@@ -115,6 +115,13 @@ Methode:
 | Implement PR-5     | Wartezeit | 2026-12-14 19:53 | 2026-12-14 19:54 | 0:01  | Bestätigung der Fehler-Mail                                                                                                                                                                                                                                                                                     |
 | Implement PR-5     | Arbeit    | 2026-12-14 19:54 | 2026-12-14 19:55 | 0:01  | Nachtrag PR-5c: Tasks, Protokoll, Runbook, Zeiten                                                                                                                                                                                                                                                               |
 | Implement PR-5     | Arbeit    | 2026-12-14 19:55 | 2026-12-14 20:02 | 0:07  | Review PR-5c, Workflow-Probe, `secrets.md`, platform#19, Nachreview, PR                                                                                                                                                                                                                                         |
+| Implement PR-6     | Arbeit    | 2026-12-14 22:24 | 2026-12-14 22:40 | 0:16  | PR-6a: `access.tf`, `docs.tf`, Infra-Test, Runbooks, `dsgvo.md`, Review                                                                                                                                                                                                                                         |
+| Implement PR-6     | Wartezeit | 2026-12-14 22:40 | 2026-12-15 16:12 | 17:32 | Zero Trust und Team-Name durch den Inhaber (über Nacht)                                                                                                                                                                                                                                                         |
+| Implement PR-6     | Arbeit    | 2026-12-15 16:12 | 2026-12-15 16:17 | 0:05  | Team-Name, Runbook Zero Trust, Secret `ACCESS_EMAILS`                                                                                                                                                                                                                                                           |
+| Implement PR-6     | Wartezeit | 2026-12-15 16:17 | 2026-12-15 16:21 | 0:04  | `.env`, `tofu plan` und `apply` durch den Inhaber                                                                                                                                                                                                                                                               |
+| Implement PR-6     | Arbeit    | 2026-12-15 16:21 | 2026-12-15 16:44 | 0:23  | Schutz geprüft, #123, platform#22 mit Review, `status.yml`, `portal.yml`, PR-6b, Drift-Check                                                                                                                                                                                                                    |
+| Implement PR-6     | Wartezeit | 2026-12-15 16:44 | 2026-12-15 16:48 | 0:04  | manueller Test durch den Inhaber                                                                                                                                                                                                                                                                                |
+| Implement PR-6     | Arbeit    | 2026-12-15 16:48 | 2026-12-15 17:05 | 0:17  | Protokoll, Tasks, Zeiten, Review PR-6b                                                                                                                                                                                                                                                                          |
 
 ## Summen
 
@@ -130,6 +137,7 @@ Methode:
 | Implement PR-3     | 2:23   | 0:02      | 2:25   |
 | Implement PR-4     | 0:46   | 0:01      | 0:47   |
 | Implement PR-5     | 0:55   | 22:18     | 23:13  |
+| Implement PR-6     | 1:01   | 17:40     | 18:41  |
 | Dependabot #67–#71 | 0:17   | 0:33      | 0:50   |
 
 `M #50` ist die Klasse-M-Änderung an der Zeiterfassung, die aus Stufe 1 entstand.
