@@ -70,7 +70,7 @@ Den zuletzt geprüften Stand von `main` je privatem Repo hält `state.json` fest
 
 ## 7. Sperrliste geändert
 
-Nach jeder Änderung an `.sperrliste` setzt `cwk secrets` das Secret `PUBLIC_BLOCKLIST` in allen Repos neu und trägt das Datum in `platform/blocklist-status.json` ein:
+Ein Begriff darf weder `'''` noch Steuerzeichen (außer Tab) enthalten; sonst brechen alle Scans mit Exit 2 ab (`historien-scan.md`, Abschnitt 3). Nach jeder Änderung an `.sperrliste` setzt `cwk secrets` das Secret `PUBLIC_BLOCKLIST` in allen Repos neu und trägt das Datum in `platform/blocklist-status.json` ein:
 
 ```bash
 pnpm cwk secrets

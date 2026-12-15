@@ -24,4 +24,5 @@ GitHub schickt bei einem fehlgeschlagenen geplanten Lauf eine Mail (AK-27, nachg
 ## 3. Wenn er ohne Scan abbricht oder ausbleibt
 
 - Rot mit `Sperrliste fehlt … Abbruch` (Exit 2): Secret `PUBLIC_BLOCKLIST` fehlt oder ist leer, aus `.sperrliste` neu setzen.
+- Rot mit `Sperrliste enthält einen Begriff mit ''' …` oder `… mit Steuerzeichen …` (Exit 2): Ein Begriff in `.sperrliste` würde die gitleaks-Konfiguration zerstören. Den Begriff ohne `'''` bzw. ohne unsichtbare Zeichen neu schreiben (Datei z. B. mit `cat -A .sperrliste` ansehen), dann `pnpm cwk secrets` erneut ausführen (`cwk-sync.md`, Abschnitt 7). Die Meldung nennt den Begriff absichtlich nicht.
 - GitHub pausiert geplante Workflows in Repos ohne Aktivität seit 60 Tagen; dann im Actions-Tab wieder aktivieren.

@@ -45,6 +45,27 @@ Methode:
 | T-02    | Arbeit    | 2026-12-05 16:14 | 2026-12-05 16:17 | 0:03  | Review 2, Befunde umgesetzt, Review abgelegt                                                                                                                                                |
 | T-03    | Arbeit    | 2026-12-05 16:17 | 2026-12-05 16:23 | 0:06  | Tests, `style.ts`, Review 1, Befunde umgesetzt, Review abgelegt                                                                                                                             |
 | T-04    | Arbeit    | 2026-12-05 16:23 | 2026-12-05 16:45 | 0:22  | Tests, `numbers.ts`, `number-words.ts`, vier Reviews, Befunde umgesetzt, Reviews abgelegt, Annahme zu Frage 21                                                                              |
+| T-01    | Arbeit    | 2026-12-05 18:58 | 2026-12-05 18:59 | 0:01  | Konflikt mit `main` nach Merge von #100 aufgelöst                                                                                                                                           |
+| T-02    | Arbeit    | 2026-12-05 18:59 | 2026-12-05 19:00 | 0:01  | Konflikt mit `main` nach Merge von #100 aufgelöst                                                                                                                                           |
+| T-02    | Arbeit    | 2026-12-07 12:33 | 2026-12-07 12:36 | 0:03  | Konflikt mit `main` aufgelöst, Changelog-Reihenfolge                                                                                                                                        |
+| T-01    | Arbeit    | 2026-12-15 09:04 | 2026-12-15 09:06 | 0:02  | Konflikt mit `main` aufgelöst                                                                                                                                                               |
+| T-05    | Arbeit    | 2026-12-15 09:49 | 2026-12-15 09:52 | 0:03  | Tests, `public.ts`, `leak.ts`                                                                                                                                                               |
+| T-06    | Arbeit    | 2026-12-15 09:52 | 2026-12-15 09:55 | 0:03  | Tests, `conference.ts`, Interview-Pflicht und Aufhänger in `schema.ts`                                                                                                                      |
+| T-05    | Arbeit    | 2026-12-15 09:55 | 2026-12-15 09:58 | 0:03  | Review-Befunde: doppelte Namen, Marker `gitleaks:allow`, Abbruch ohne Bericht, Testumgebung                                                                                                 |
+| T-06    | Arbeit    | 2026-12-15 09:58 | 2026-12-15 10:00 | 0:02  | Review-Befunde: leere Interview-Liste, Doppeltes und Reihenfolge im Protokoll, Aufhänger, Rundenzahl in Tasks und Plan                                                                      |
+| T-05    | Arbeit    | 2026-12-15 10:00 | 2026-12-15 10:03 | 0:03  | 2. Review: Namen ohne Groß-/Kleinschreibung, Sperrliste mit ''' bricht ohne Inhalt ab                                                                                                       |
+| T-06    | Arbeit    | 2026-12-15 10:03 | 2026-12-15 10:04 | 0:01  | 2. Review: nichts außerhalb von Abschnitten, Varianten des internen Repos, NFC                                                                                                              |
+| T-07    | Arbeit    | 2026-12-15 10:04 | 2026-12-15 10:05 | 0:01  | Tests und `schedule.ts` (Teil Planung); Testentwurf lief zwischen den Review-Korrekturen                                                                                                    |
+| T-08    | Arbeit    | 2026-12-15 10:06 | 2026-12-15 10:07 | 0:01  | Tests, `diff.ts`, `content diff`                                                                                                                                                            |
+| T-07    | Arbeit    | 2026-12-15 10:09 | 2026-12-15 10:10 | 0:01  | Review: zurückgezogener Post als Prüfling, Test für deutsche Zeit, Meldung                                                                                                                  |
+| T-05    | Arbeit    | 2026-12-15 10:10 | 2026-12-15 10:11 | 0:01  | 3. Review: Steuerzeichen in der Sperrliste, NFC in der Leck-Prüfung, Meldung, Runbooks                                                                                                      |
+| T-06    | Arbeit    | 2026-12-15 10:11 | 2026-12-15 10:12 | 0:01  | 3. Review: nur bekannte Felder im Konferenz-Protokoll                                                                                                                                       |
+| T-08    | Arbeit    | 2026-12-15 10:12 | 2026-12-15 10:13 | 0:01  | Review: Fehler mit Datei, Rohwerte zum Abweichungsmaß                                                                                                                                       |
+| T-09    | Arbeit    | 2026-12-15 10:07 | 2026-12-15 10:09 | 0:02  | Tests und `check.ts` (Entwurf)                                                                                                                                                              |
+| T-09    | Arbeit    | 2026-12-15 10:13 | 2026-12-15 10:15 | 0:02  | CLI, Ablage-Prüfung, CI-Job, Ablage-README                                                                                                                                                  |
+| T-08    | Arbeit    | 2026-12-15 10:17 | 2026-12-15 10:18 | 0:01  | Review T-05 bis T-08: Einzahl „Wort“, CHANGELOG, Hinweis für T-22                                                                                                                           |
+| T-09    | Arbeit    | 2026-12-15 10:21 | 2026-12-15 10:24 | 0:03  | Review: nichts still übergehen (Protokoll bei kaputtem Post, Quellen, Sperrliste, Leck-Hinweis), Exit-Codes                                                                                 |
+| T-09    | Arbeit    | 2026-12-15 10:26 | 2026-12-15 10:27 | 0:01  | 2. Review: Kommentar, Symlink in der Ablage                                                                                                                                                 |
 
 ## Summen
 
@@ -55,7 +76,12 @@ Methode:
 | Plan    | 0:15   | 1:16      | 1:31   |
 | Tasks   | 0:01   | 0:17      | 0:18   |
 | Analyze | 0:04   | 0:00      | 0:04   |
-| T-01    | 0:07   | 0:04      | 0:11   |
-| T-02    | 0:11   | 0:02      | 0:13   |
+| T-01    | 0:10   | 0:04      | 0:14   |
+| T-02    | 0:15   | 0:02      | 0:17   |
 | T-03    | 0:06   | 0:00      | 0:06   |
 | T-04    | 0:22   | 0:00      | 0:22   |
+| T-05    | 0:10   | 0:00      | 0:10   |
+| T-06    | 0:07   | 0:00      | 0:07   |
+| T-07    | 0:02   | 0:00      | 0:02   |
+| T-08    | 0:03   | 0:00      | 0:03   |
+| T-09    | 0:08   | 0:00      | 0:08   |

@@ -1,7 +1,7 @@
 # 09 – Content-Pipeline (Building in Public): Spec
 
 > Status: **Geklärt** am 2026-12-05 (Stufe 2, keine offene Frage); Freigegeben am 2026-11-26 (Inhaber im Chat: „spec ist abgenommen“)
-> Stand: 2026-12-05 (Plan: AK-8 ohne technische Prüfung des Merge-Kontos, Entscheidung des Inhabers); 2026-12-05 (Clarify: alle Fragen beantwortet; Sprache Deutsch, Merge-Weg A, Formate, öffentliche Ablage, Interview bis 5 Fragen, Browser nur gemeinsam, AK-23 Reichweite; Quiz-Plattform gleichrangig); 2026-11-26 (Antworten des Inhabers eingearbeitet: Variante B „intern bis zum Post“, Anstoß durch den Inhaber, Redaktionskonferenz, Interview, Trend-Quellen, Rhythmus; AKs neu gefasst); 2026-11-25 (Stufe 1 Specify, Review 1 umgesetzt; Nummer 09 vorläufig, Frage 1)
+> Stand: 2026-12-15 (Rundenzahl der Konferenz bestätigt: Runde 1 plus höchstens 2 Überarbeitungsrunden, nur für den Agentenlauf); 2026-12-05 (Plan: AK-8 ohne technische Prüfung des Merge-Kontos, Entscheidung des Inhabers); 2026-12-05 (Clarify: alle Fragen beantwortet; Sprache Deutsch, Merge-Weg A, Formate, öffentliche Ablage, Interview bis 5 Fragen, Browser nur gemeinsam, AK-23 Reichweite; Quiz-Plattform gleichrangig); 2026-11-26 (Antworten des Inhabers eingearbeitet: Variante B „intern bis zum Post“, Anstoß durch den Inhaber, Redaktionskonferenz, Interview, Trend-Quellen, Rhythmus; AKs neu gefasst); 2026-11-25 (Stufe 1 Specify, Review 1 umgesetzt; Nummer 09 vorläufig, Frage 1)
 > Bezug: `CONSTITUTION.md` (v1.1.0), `01-vision.md` (Werbekanäle, Prinzipien „Schaufenster first“ und „Mensch im Loop“), `02-architektur.md` (A7 KI-Automationen, A8 DSGVO), `03-roadmap.md` (Querschnitt „Content sammeln“, Phase 3), ADR 0009 (Server erst bei Bedarf), `docs/prozess/governance.md` (Öffentlich vs. intern), `docs/prozess/code-review.md` (Auto-Merge)
 > SDD-Stufe: 1 Specify · 2 Clarify
 
@@ -136,7 +136,7 @@ Bewertung: ✅ erfüllt · ⚠️ Abweichung (mit Begründung) · – nicht rele
 ## Risiken
 
 - **Generische Posts:** Die größte Gefahr für das Ziel. Gegenmittel: Interview (AK-4), Konferenz mit Veto (AK-5), Belege (AK-2), kein Anlass → kein Post (AK-3), Lernschleife.
-- **Komitee-Text:** Viele Prüfrollen machen einen Text glatt und leblos. Gegenmittel: nur eine Rolle schreibt, höchstens 2 Runden (G12, AK-5).
+- **Komitee-Text:** Viele Prüfrollen machen einen Text glatt und leblos. Gegenmittel: nur eine Rolle schreibt, in der Konferenz der Agenten Runde 1 plus höchstens 2 Überarbeitungsrunden (G12, AK-5). Die Grenze gilt für den Agentenlauf, damit er sich nicht verrennt; Änderungen des Inhabers im Entwurfs-PR zählen nicht dazu (Inhaber, 2026-12-15).
 - **Einigkeit aus Bequemlichkeit:** Alle Rollen sind dasselbe Modell und neigen zur Zustimmung. Gegenmittel: unabhängige erste Runde, Kritik als ausdrücklicher Auftrag (AK-5).
 - **Falsche Fakten unter eigenem Namen:** Eine erfundene Zahl wäre peinlich und widerspräche der Soll/Ist-Wette. Gegenmittel: AK-2 und die Abnahme.
 - **Trend-Hopping:** Ein Aufhänger ohne eigenen Inhalt ist genau der „AI clutter“, den der Inhaber nicht will. Gegenmittel: AK-18.

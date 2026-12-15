@@ -105,10 +105,30 @@ jobs:
         if: always()
         run: pnpm dev:down
 
+  content:
+    name: Content-Ablage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: gitleaks installieren
+        run: sh .github/scripts/install-gitleaks.sh
+
+      # Vorhaben 09 (T-09): öffentliche Ablage der Posts – nur bekannte Dateien, erst nach dem Post,
+      # Konferenz-Protokoll und Öffentlich-Prüfung mit Sperrliste (AK-7, AK-17).
+      - name: Ablage prüfen
+        env:
+          PUBLIC_BLOCKLIST: ${{ secrets.PUBLIC_BLOCKLIST }}
+        run: node tools/content/src/cli.ts check --ablage docs/content/posts --require-blocklist
+
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [rules, code, infra, web, image]
+    needs: [rules, code, infra, web, image, content]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -42,6 +42,33 @@ describe('public-scan --ignore-allow', () => {
   });
 });
 
+// Plan 09, Review T-05 (2), Befund 2: ''' beendet die TOML-Zeichenkette, gitleaks gibt dann die ganze Konfiguration aus.
+describe('public-scan lehnt eine Sperrliste ab, die die Konfiguration zerstört', () => {
+  it('bricht ab, ohne die Sperrliste zu verraten', () => {
+    const secret = ['zz', 'geheim', 'zz'].join('');
+    const result = spawnSync(process.execPath, [CLI, 'dir', REPO_ROOT], {
+      env: { ...process.env, PUBLIC_BLOCKLIST: `${secret}\na'''b` },
+      encoding: 'utf8',
+    });
+    expect(result.status).toBe(2);
+    expect(result.stderr).toContain("Sperrliste enthält einen Begriff mit ''' (nicht erlaubt), Abbruch.");
+    expect(result.stderr + result.stdout).not.toContain(secret);
+  });
+
+  it('lehnt auch Steuerzeichen ab, ohne die Sperrliste zu verraten', () => {
+    const secret = ['zz', 'geheim', 'zz'].join('');
+    for (const control of ['\u0001', '\u007f']) {
+      const result = spawnSync(process.execPath, [CLI, 'dir', REPO_ROOT], {
+        env: { ...process.env, PUBLIC_BLOCKLIST: `${secret}\na${control}b` },
+        encoding: 'utf8',
+      });
+      expect(result.status).toBe(2);
+      expect(result.stderr).toContain('Sperrliste enthält einen Begriff mit Steuerzeichen (nicht erlaubt), Abbruch.');
+      expect(result.stderr + result.stdout).not.toContain(secret);
+    }
+  });
+});
+
 describe('public-scan meldet Verstöße (AK-2, AK-24)', () => {
   it.each(Object.entries(violations))('%s', (_name, content) => {
     const result = scanText(content);

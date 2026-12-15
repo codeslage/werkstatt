@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parsePost } from '../src/post.ts';
-import { isInEveningWindow, validatePost } from '../src/schema.ts';
+import { checkInterviewInText, isInEveningWindow, validatePost } from '../src/schema.ts';
 import { validPost, withField } from './fixtures.ts';
 
 const errorsOf = (text: string): string[] => validatePost(parsePost(text).fields);
@@ -118,5 +118,97 @@ describe('Prototyp-Felder (Review T-02, zweiter Durchlauf)', () => {
     const errors = errorsOf(text);
     expect(errors).toContain('Unbekanntes Feld: __proto__');
     expect(errors).toContain('Pflichtfeld fehlt: id');
+  });
+});
+
+describe('Interview-Pflicht und Aufhänger (T-06: AK-4, AK-18)', () => {
+  const withoutInterview = validPost.replace("interview:\n  - 'Ich hätte mit drei Wochen gerechnet.'\n", '');
+
+  it('verlangt mindestens eine gekennzeichnete Interview-Aussage', () => {
+    expect(errorsOf(withoutInterview)).toContain('Pflichtfeld fehlt: interview');
+  });
+
+  it('verlangt, dass jede gekennzeichnete Aussage im Post steht', () => {
+    const post = parsePost(validPost);
+    expect(checkInterviewInText(post)).toEqual([
+      'interview: „Ich hätte mit drei Wochen gerechnet.“ steht nicht im Post',
+    ]);
+    const withSentence = {
+      ...post,
+      body: 'Ehrlich gesagt: Ich hätte mit drei\nWochen gerechnet. Es wurden zwölf Tage.',
+    };
+    expect(checkInterviewInText(withSentence)).toEqual([]);
+  });
+
+  it('nimmt einen Aufhänger nur als öffentliche https-Adresse an', () => {
+    expect(errorsOf(withField(validPost, 'kanal', 'kanal: linkedin\naufhaenger: https://example.org/studie'))).toEqual(
+      [],
+    );
+    expect(errorsOf(withField(validPost, 'kanal', 'kanal: linkedin\naufhaenger: Gespräch mit Kunde'))).toContain(
+      'aufhaenger: „Gespräch mit Kunde“ ist keine öffentliche Adresse (https://…)',
+    );
+  });
+
+  it('lehnt LinkedIn-Adressen als Aufhänger ab', () => {
+    for (const url of [
+      'https://www.linkedin.com/posts/xyz',
+      'https://de.linkedin.com/pulse/abc',
+      'https://lnkd.in/abc',
+    ]) {
+      expect(errorsOf(withField(validPost, 'kanal', `kanal: linkedin\naufhaenger: ${url}`))).toContain(
+        `aufhaenger: LinkedIn wird nicht als Quelle gelesen (${url})`,
+      );
+    }
+  });
+
+  it('verlangt auch mit Aufhänger einen Werkstatt-Bezug', () => {
+    const trendOnly = validPost
+      .replace('quellen:\n  - werkstatt@0123abc:specs/06-webseite/retro.md\n', '')
+      .replace('kanal: linkedin', 'kanal: linkedin\naufhaenger: https://example.org/trend');
+    expect(errorsOf(trendOnly)).toContain('Pflichtfeld fehlt: quellen');
+  });
+});
+
+describe('Interview und Aufhänger lassen sich nicht umgehen (T-06: AK-4, AK-18)', () => {
+  const hook = (url: string): string[] =>
+    errorsOf(withField(validPost, 'kanal', `kanal: linkedin\naufhaenger: ${url}`));
+
+  it('lehnt eine leere Interview-Liste ab', () => {
+    const empty = validPost.replace("interview:\n  - 'Ich hätte mit drei Wochen gerechnet.'\n", 'interview:\n');
+    expect(errorsOf(empty)).toContain('interview: mindestens eine Aussage nötig');
+  });
+
+  it('nimmt nur ganze Sätze ab drei Wörtern als Interview-Aussage', () => {
+    const post = { ...parsePost(validPost), body: 'Ich hätte mit drei Wochen gerechnet. Text des Posts.' };
+    const marked = (statements: string[]): typeof post => ({
+      ...post,
+      fields: { ...post.fields, interview: statements },
+    });
+    expect(checkInterviewInText(marked(['e']))).toEqual(['interview: „e“ ist keine Aussage (mindestens 3 Wörter)']);
+    expect(checkInterviewInText(marked(['hätte mit drei Woche']))).toEqual([
+      'interview: „hätte mit drei Woche“ steht nicht im Post',
+    ]);
+    expect(checkInterviewInText(marked(['hätte mit drei Wochen']))).toEqual([]);
+    // Decomposed umlauts (NFD, e.g. copied from macOS) count like composed ones.
+    expect(checkInterviewInText(marked(['hätte mit drei Wochen'.normalize('NFD')]))).toEqual([]);
+  });
+
+  it('lehnt weitere LinkedIn-Adressen ab', () => {
+    for (const url of ['https://www.linkedin.com./posts/x', 'https://media.licdn.com/x', 'https://linkedin.cn/x']) {
+      expect(hook(url)).toContain(`aufhaenger: LinkedIn wird nicht als Quelle gelesen (${url})`);
+    }
+  });
+
+  it('lehnt Adressen im internen Repo ab', () => {
+    const url = 'https://github.com/Codeslage/Internal/blob/main/x.md';
+    expect(hook(url)).toContain(`aufhaenger: „${url}“ zeigt auf das interne Repo`);
+    for (const variant of [
+      'https://github.com/codeslage/internal.git',
+      'https://github.com//codeslage/internal/x',
+      'https://raw.githubusercontent.com/codeslage/internal/main/x',
+    ]) {
+      expect(hook(variant)).toContain(`aufhaenger: „${variant}“ zeigt auf das interne Repo`);
+    }
+    expect(hook('https://github.com/codeslage/internal-tools/x')).toEqual([]);
   });
 });

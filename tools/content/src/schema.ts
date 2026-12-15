@@ -1,4 +1,4 @@
-import type { FieldValue } from './post.ts';
+import type { FieldValue, Post } from './post.ts';
 
 type Rule =
   | { kind: 'text'; required: boolean; check?: (value: string) => string | undefined }
@@ -71,6 +71,28 @@ function checkSources(values: string[]): string | undefined {
   return values.length === 0 ? 'mindestens eine Quelle nötig' : undefined;
 }
 
+// LinkedIn is not read automatically (AK-18), so it cannot serve as a source for a hook either.
+const LINKEDIN_HOST = /(?:^|\.)(?:linkedin\.[a-z]+(?:\.[a-z]+)?|lnkd\.in|licdn\.com)$/i;
+// The private repo is never a public source (G13).
+const INTERNAL_REPO = /^\/+codeslage\/internal(?:\.git)?(?:\/|$)/i;
+const GITHUB_HOST = /^(?:www\.)?github\.com$|^raw\.githubusercontent\.com$/i;
+
+function checkHook(value: string): string | undefined {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return `„${value}“ ist keine öffentliche Adresse (https://…)`;
+  }
+  if (url.protocol !== 'https:') return `„${value}“ ist keine öffentliche Adresse (https://…)`;
+  const host = url.hostname.replace(/\.$/, '');
+  if (LINKEDIN_HOST.test(host)) return `LinkedIn wird nicht als Quelle gelesen (${value})`;
+  if (GITHUB_HOST.test(host) && INTERNAL_REPO.test(url.pathname)) {
+    return `„${value}“ zeigt auf das interne Repo`;
+  }
+  return undefined;
+}
+
 function checkPublished(map: Record<string, string>): string | undefined {
   const unknown = Object.keys(map).find((key) => key !== 'am' && key !== 'link');
   if (unknown !== undefined) return `unbekannter Schlüssel ${unknown}`;
@@ -88,8 +110,12 @@ const RULES: Record<string, Rule> = {
   status: { kind: 'text', required: true, check: (v) => (STATUS.has(v) ? undefined : `unbekannter Status „${v}“`) },
   quellen: { kind: 'list', required: true, check: checkSources },
   rechnungen: { kind: 'list', required: false },
-  interview: { kind: 'list', required: false },
-  aufhaenger: { kind: 'text', required: false },
+  interview: {
+    kind: 'list',
+    required: true,
+    check: (v) => (v.length === 0 ? 'mindestens eine Aussage nötig' : undefined),
+  },
+  aufhaenger: { kind: 'text', required: false, check: checkHook },
   veroeffentlicht: { kind: 'map', required: false, check: checkPublished },
 };
 
@@ -138,4 +164,31 @@ export function validatePost(fields: Record<string, FieldValue>): string[] {
     if (problem !== undefined) errors.push(`${key}: ${problem}`);
   }
   return errors;
+}
+
+const MIN_STATEMENT_WORDS = 3;
+
+function words(text: string): string[] {
+  return text
+    .normalize('NFC')
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+}
+
+function statementError(statement: string, body: string): string | undefined {
+  const marked = words(statement);
+  if (marked.length < MIN_STATEMENT_WORDS) {
+    return `interview: „${statement}“ ist keine Aussage (mindestens ${String(MIN_STATEMENT_WORDS)} Wörter)`;
+  }
+  // Whole words only: a fragment such as a single letter must not count as a statement.
+  return body.includes(` ${marked.join(' ')} `) ? undefined : `interview: „${statement}“ steht nicht im Post`;
+}
+
+/** Every statement marked as coming from the interview must appear in the post text (AK-4). */
+export function checkInterviewInText(post: Post): string[] {
+  const interview = post.fields['interview'];
+  if (!Array.isArray(interview)) return [];
+  const body = ` ${words(post.body).join(' ')} `;
+  return interview.flatMap((statement) => statementError(statement, body) ?? []);
 }

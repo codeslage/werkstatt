@@ -33,7 +33,8 @@ Leitlinien:
 tools/content/                    # CLI `content`, keine npm-Pakete; zur Laufzeit Node 24 und gitleaks (über public-scan)
   src/cli.ts                      # Unterbefehle: check, lauf, nacharbeit, publish, remind, diff, archive
   src/post.ts                     # Post-Datei lesen/schreiben (Frontmatter-Teilmenge, eigener Parser)
-  src/schema.ts                   # Prüfung des Frontmatters und der Konferenz-/Lauf-Dateien (Artikel VII)
+  src/schema.ts                   # Prüfung des Frontmatters und der Lauf-Dateien (Artikel VII)
+  src/conference.ts               # Prüfung des Konferenz-Protokolls (AK-5)
   src/style.ts                    # prüfbare Styleguide-Regeln (AK-6)
   src/numbers.ts                  # Zahlen und Zahlwörter gegen Quellen und Rechnungen (AK-2)
   src/leak.ts                     # Interview-Antworten außerhalb des Posts (AK-17)
@@ -43,10 +44,11 @@ tools/content/                    # CLI `content`, keine npm-Pakete; zur Laufzei
   src/state.ts                    # Zustands-Branch: in Arbeit, veröffentlicht, fehlgeschlagen, verworfen (AK-10, AK-11, AK-13)
   src/linkedin.ts                 # Posts-API, nur fetch (AK-9, AK-13)
   src/diff.ts                     # Wort-Unterschied und Abweichungsmaß (AK-15, AK-16)
+  src/check.ts                    # `content check`: Prüfungen zusammensetzen, `--ablage` für docs/content/posts (AK-2, AK-6, AK-7)
   src/archive.ts                  # Ablage-Dateien für werkstatt erzeugen (AK-17)
   test/…                          # Unit-Tests mit Fixtures, LinkedIn und GitHub nachgestellt
   roles/                          # Rollen der Redaktionskonferenz als Markdown (öffentlich, ADR 0016)
-docs/content/posts/<datum-slug>/  # öffentliche Ablage nach dem Post (AK-17)
+docs/content/posts/<datum-slug>/  # öffentliche Ablage nach dem Post (AK-17): post.md, entwurf.md, konferenz.md, unterschied.md
 docs/runbooks/linkedin-zugang.md  # Zugang einrichten und erneuern (AK-14)
 docs/prozess/code-review.md       # Ausnahme vom Auto-Merge (Frage 20)
 ```
@@ -118,7 +120,7 @@ Das Runbook `linkedin-zugang.md` beschreibt, wie ein Eintrag `in-arbeit` geklär
 
 ### Abweichungsmaß (AK-16)
 
-Wörter sind Folgen von Buchstaben und Ziffern, Groß- und Kleinschreibung zählt, Satzzeichen nicht. Das Maß ist der Wort-Levenshtein-Abstand (Einfügen, Löschen, Ersetzen je 1) zwischen KI-Entwurf und abgenommener Fassung, geteilt durch die Wortzahl des längeren Textes, in ganzen Prozent (0 % = unverändert, 100 % = neu geschrieben). Beispiel: ein ersetztes Wort in 100 Wörtern = 1 %.
+Wörter sind Folgen von Buchstaben und Ziffern, Groß- und Kleinschreibung zählt, Satzzeichen nicht. Das Maß ist der Wort-Levenshtein-Abstand (Einfügen, Löschen, Ersetzen je 1) zwischen KI-Entwurf und abgenommener Fassung, geteilt durch die Wortzahl des längeren Textes, in ganzen Prozent (0 % = unverändert, 100 % = neu geschrieben). Beispiel: ein ersetztes Wort in 100 Wörtern = 1 %. Weil kleine Änderungen in langen Posts gerundet 0 % ergeben, nennt `content diff` zusätzlich die Zahl der Wortänderungen und der Wörter.
 
 ### Styleguide-Regeln (JSON-Block in `styleguide.md`)
 
@@ -226,7 +228,7 @@ Erster echter Post über die ganze Kette, Urteil des Inhabers über die Stimme, 
 | AK-2  | Unit: Zahl ohne Beleg, Zahlwort, Rechnung mit belegten Eingaben                                                                                                                         | `numbers.test.ts`                                     |
 | AK-3  | Unit: `kein-post` nur mit Begründung; Material ohne Kriterium ergibt „kein Anlass“; manuell im Probelauf                                                                                | `run.test.ts`                                         |
 | AK-4  | Unit: Entwurf ohne gekennzeichnete Interview-Aussage oder ohne Antworten wird abgelehnt                                                                                                 | `schema.test.ts`                                      |
-| AK-5  | Unit: Gerüst des Konferenz-Protokolls (Runde 1 unabhängig, Veto, ≤ 2 Runden, Ergebnis) + manuell                                                                                        | `schema.test.ts`, Protokoll Schritt 5                 |
+| AK-5  | Unit: Gerüst des Konferenz-Protokolls (Runde 1 unabhängig, Veto, Runde 1 + ≤ 2 Überarbeitungsrunden, Ergebnis) + manuell                                                                | `conference.test.ts`, Protokoll Schritt 5             |
 | AK-6  | Unit: Länge, Sprache, Floskeln, Hashtags, Emojis, unbekannte Felder                                                                                                                     | `style.test.ts`, `schema.test.ts`                     |
 | AK-7  | Unit mit Negativtest (Sperrbegriff, Mail-Adresse, IP) über `public-scan`                                                                                                                | `public.test.ts`                                      |
 | AK-8  | Unit: nur Posts auf `main` sind fällig, Post in offenem PR nicht; manuell: Review von `code-review.md`                                                                                  | `schedule.test.ts`, Protokoll Schritt 4               |

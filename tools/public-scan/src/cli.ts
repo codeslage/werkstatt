@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { blocklistRule, readBlocklist } from './blocklist.ts';
+import { blocklistRule, invalidTermReason, readBlocklist } from './blocklist.ts';
 
 const REPO_ROOT = join(import.meta.dirname, '..', '..', '..');
 const USAGE =
@@ -14,6 +14,11 @@ const SECRETS_ONLY = '[extend]\nuseDefault = true\n';
 function buildConfig(requireBlocklist: boolean): string {
   const base = readFileSync(join(REPO_ROOT, '.gitleaks.toml'), 'utf8');
   const terms = readBlocklist(process.env, join(REPO_ROOT, '.sperrliste'));
+  const invalid = invalidTermReason(terms);
+  if (invalid !== undefined) {
+    console.error(`public-scan: Sperrliste enthält ${invalid} (nicht erlaubt), Abbruch.`);
+    process.exit(2);
+  }
   if (terms.length > 0) return `${base}\n${blocklistRule(terms)}\n`;
   if (requireBlocklist) {
     console.error('public-scan: Sperrliste fehlt (PUBLIC_BLOCKLIST bzw. .sperrliste), Abbruch.');
