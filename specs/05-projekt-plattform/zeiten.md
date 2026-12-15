@@ -124,6 +124,7 @@ Methode:
 | Implement PR-6     | Arbeit    | 2026-12-15 16:48 | 2026-12-15 16:55 | 0:07  | Protokoll, Tasks, Zeiten, Review PR-6b                                                                                                                                                                                                                                                                          |
 | Implement PR-6     | Wartezeit | 2026-12-15 16:55 | 2026-12-15 16:59 | 0:04  | Blick des Inhabers auf die CWK-Übersicht                                                                                                                                                                                                                                                                        |
 | Implement PR-6     | Arbeit    | 2026-12-15 16:59 | 2026-12-15 17:01 | 0:02  | T-32 nachgetragen, Nachreview angestoßen                                                                                                                                                                                                                                                                        |
+| Implement PR-6     | Arbeit    | 2026-12-15 17:01 | 2026-12-15 17:03 | 0:02  | Nachreview PR-6b, Runbook T-34b, Merge                                                                                                                                                                                                                                                                          |
 
 ## Summen
 
@@ -139,7 +140,7 @@ Methode:
 | Implement PR-3     | 2:23   | 0:02      | 2:25   |
 | Implement PR-4     | 0:46   | 0:01      | 0:47   |
 | Implement PR-5     | 0:55   | 22:18     | 23:13  |
-| Implement PR-6     | 0:53   | 17:44     | 18:37  |
+| Implement PR-6     | 0:55   | 17:44     | 18:39  |
 | Dependabot #67–#71 | 0:17   | 0:33      | 0:50   |
 
 `M #50` ist die Klasse-M-Änderung an der Zeiterfassung, die aus Stufe 1 entstand.
