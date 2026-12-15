@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parsePost } from '../src/post.ts';
-import { isInEveningWindow, validatePost } from '../src/schema.ts';
+import { checkInterviewInText, isInEveningWindow, validatePost } from '../src/schema.ts';
 import { validPost, withField } from './fixtures.ts';
 
 const errorsOf = (text: string): string[] => validatePost(parsePost(text).fields);
@@ -118,5 +118,53 @@ describe('Prototyp-Felder (Review T-02, zweiter Durchlauf)', () => {
     const errors = errorsOf(text);
     expect(errors).toContain('Unbekanntes Feld: __proto__');
     expect(errors).toContain('Pflichtfeld fehlt: id');
+  });
+});
+
+describe('Interview-Pflicht und Aufhänger (T-06: AK-4, AK-18)', () => {
+  const withoutInterview = validPost.replace("interview:\n  - 'Ich hätte mit drei Wochen gerechnet.'\n", '');
+
+  it('verlangt mindestens eine gekennzeichnete Interview-Aussage', () => {
+    expect(errorsOf(withoutInterview)).toContain('Pflichtfeld fehlt: interview');
+  });
+
+  it('verlangt, dass jede gekennzeichnete Aussage im Post steht', () => {
+    const post = parsePost(validPost);
+    expect(checkInterviewInText(post)).toEqual([
+      'interview: „Ich hätte mit drei Wochen gerechnet.“ steht nicht im Post',
+    ]);
+    const withSentence = {
+      ...post,
+      body: 'Ehrlich gesagt: Ich hätte mit drei\nWochen gerechnet. Es wurden zwölf Tage.',
+    };
+    expect(checkInterviewInText(withSentence)).toEqual([]);
+  });
+
+  it('nimmt einen Aufhänger nur als öffentliche https-Adresse an', () => {
+    expect(errorsOf(withField(validPost, 'kanal', 'kanal: linkedin\naufhaenger: https://example.org/studie'))).toEqual(
+      [],
+    );
+    expect(errorsOf(withField(validPost, 'kanal', 'kanal: linkedin\naufhaenger: Gespräch mit Kunde'))).toContain(
+      'aufhaenger: „Gespräch mit Kunde“ ist keine öffentliche Adresse (https://…)',
+    );
+  });
+
+  it('lehnt LinkedIn-Adressen als Aufhänger ab', () => {
+    for (const url of [
+      'https://www.linkedin.com/posts/xyz',
+      'https://de.linkedin.com/pulse/abc',
+      'https://lnkd.in/abc',
+    ]) {
+      expect(errorsOf(withField(validPost, 'kanal', `kanal: linkedin\naufhaenger: ${url}`))).toContain(
+        `aufhaenger: LinkedIn wird nicht als Quelle gelesen (${url})`,
+      );
+    }
+  });
+
+  it('verlangt auch mit Aufhänger einen Werkstatt-Bezug', () => {
+    const trendOnly = validPost
+      .replace('quellen:\n  - werkstatt@0123abc:specs/06-webseite/retro.md\n', '')
+      .replace('kanal: linkedin', 'kanal: linkedin\naufhaenger: https://example.org/trend');
+    expect(errorsOf(trendOnly)).toContain('Pflichtfeld fehlt: quellen');
   });
 });

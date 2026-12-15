@@ -7,6 +7,7 @@ Anschriftzeile
 aufhaenger
 Autodiscover
 Barrierefreiheitsprüfung
+befunde
 Brevo
 CWK
 Checklistenpunkt
@@ -63,6 +64,7 @@ Lexoffice
 Lexware
 linkedin
 Livegang
+lnkd
 Menlo
 Menslage
 MESZ
@@ -71,6 +73,7 @@ Northflank
 pfad
 Planfreigabe
 Platzhalterseite
+Poopers
 prioritaet
 rechnungen
 Redaktionssystem
@@ -238,6 +241,7 @@ Styleguide
 Styleguides
 Redaktionskonferenz
 bildlastig
+Überarbeitungsrunde
 Überarbeitungsrunden
 posten
 gepostet

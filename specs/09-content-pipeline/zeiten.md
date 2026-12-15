@@ -50,6 +50,7 @@ Methode:
 | T-02    | Arbeit    | 2026-12-07 12:33 | 2026-12-07 12:36 | 0:03  | Konflikt mit `main` aufgelöst, Changelog-Reihenfolge                                                                                                                                        |
 | T-01    | Arbeit    | 2026-12-15 09:04 | 2026-12-15 09:06 | 0:02  | Konflikt mit `main` aufgelöst                                                                                                                                                               |
 | T-05    | Arbeit    | 2026-12-15 09:49 | 2026-12-15 09:52 | 0:03  | Tests, `public.ts`, `leak.ts`                                                                                                                                                               |
+| T-06    | Arbeit    | 2026-12-15 09:52 | 2026-12-15 09:55 | 0:03  | Tests, `conference.ts`, Interview-Pflicht und Aufhänger in `schema.ts`                                                                                                                      |
 
 ## Summen
 
@@ -65,3 +66,4 @@ Methode:
 | T-03    | 0:06   | 0:00      | 0:06   |
 | T-04    | 0:22   | 0:00      | 0:22   |
 | T-05    | 0:03   | 0:00      | 0:03   |
+| T-06    | 0:03   | 0:00      | 0:03   |

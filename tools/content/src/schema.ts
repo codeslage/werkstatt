@@ -1,4 +1,4 @@
-import type { FieldValue } from './post.ts';
+import type { FieldValue, Post } from './post.ts';
 
 type Rule =
   | { kind: 'text'; required: boolean; check?: (value: string) => string | undefined }
@@ -71,6 +71,20 @@ function checkSources(values: string[]): string | undefined {
   return values.length === 0 ? 'mindestens eine Quelle nötig' : undefined;
 }
 
+// LinkedIn is not read automatically (AK-18), so it cannot serve as a source for a hook either.
+const LINKEDIN_HOST = /(?:^|\.)(?:linkedin\.com|lnkd\.in)$/i;
+
+function checkHook(value: string): string | undefined {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return `„${value}“ ist keine öffentliche Adresse (https://…)`;
+  }
+  if (url.protocol !== 'https:') return `„${value}“ ist keine öffentliche Adresse (https://…)`;
+  return LINKEDIN_HOST.test(url.hostname) ? `LinkedIn wird nicht als Quelle gelesen (${value})` : undefined;
+}
+
 function checkPublished(map: Record<string, string>): string | undefined {
   const unknown = Object.keys(map).find((key) => key !== 'am' && key !== 'link');
   if (unknown !== undefined) return `unbekannter Schlüssel ${unknown}`;
@@ -88,8 +102,8 @@ const RULES: Record<string, Rule> = {
   status: { kind: 'text', required: true, check: (v) => (STATUS.has(v) ? undefined : `unbekannter Status „${v}“`) },
   quellen: { kind: 'list', required: true, check: checkSources },
   rechnungen: { kind: 'list', required: false },
-  interview: { kind: 'list', required: false },
-  aufhaenger: { kind: 'text', required: false },
+  interview: { kind: 'list', required: true },
+  aufhaenger: { kind: 'text', required: false, check: checkHook },
   veroeffentlicht: { kind: 'map', required: false, check: checkPublished },
 };
 
@@ -138,4 +152,18 @@ export function validatePost(fields: Record<string, FieldValue>): string[] {
     if (problem !== undefined) errors.push(`${key}: ${problem}`);
   }
   return errors;
+}
+
+function normalize(text: string): string {
+  return text.replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
+/** Every statement marked as coming from the interview must appear in the post text (AK-4). */
+export function checkInterviewInText(post: Post): string[] {
+  const interview = post.fields['interview'];
+  if (!Array.isArray(interview)) return [];
+  const body = normalize(post.body);
+  return interview
+    .filter((statement) => !body.includes(normalize(statement)))
+    .map((statement) => `interview: „${statement}“ steht nicht im Post`);
 }
