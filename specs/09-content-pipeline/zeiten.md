@@ -68,6 +68,7 @@ Methode:
 | T-09    | Arbeit    | 2026-12-15 10:26 | 2026-12-15 10:27 | 0:01  | 2. Review: Kommentar, Symlink in der Ablage                                                                                                                                                 |
 | T-10    | Arbeit    | 2026-12-15 11:23 | 2026-12-15 11:27 | 0:04  | LinkedIn-Doku geprüft (Suche, offizieller Client), Runbook-Entwurf, Plan ergänzt                                                                                                            |
 | T-11    | Arbeit    | 2026-12-15 15:16 | 2026-12-15 15:19 | 0:03  | Fälligkeit, 24-h-Grenze, Abnahme aus `main`, Abdeckung des Abendfensters                                                                                                                    |
+| T-12    | Arbeit    | 2026-12-15 15:19 | 2026-12-15 15:19 | 0:00  | Zustands-Branch: lesen, schreiben ohne Force, Wettlauf, Übergänge, Schema                                                                                                                   |
 
 ## Summen
 
@@ -89,3 +90,4 @@ Methode:
 | T-09    | 0:08   | 0:00      | 0:08   |
 | T-10    | 0:04   | 0:00      | 0:04   |
 | T-11    | 0:03   | 0:00      | 0:03   |
+| T-12    | 0:00   | 0:00      | 0:00   |
