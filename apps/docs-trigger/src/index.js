@@ -38,34 +38,47 @@ function parseJson(text) {
 }
 
 /**
- * Workflows, die der Push auslöst; liest bei werkstatt das Manifest im Stand des Pushes.
+ * Startet portal.yml, wenn Doku betroffen ist; liefert den Namen oder null.
  * @param {import('./push.js').Push} push
- * @returns {Promise<string[]>}
+ * @param {Env} env
  */
-async function workflowsFor(push) {
-  const werkstatt = push.repo === 'werkstatt';
-  const docs = push.truncated || docsChanged(push.paths);
-  const cwk = werkstatt && (push.truncated || cwkChanged(push.paths, await manifestSources(push.after)));
-  return [...(docs ? ['portal.yml'] : []), ...(cwk ? ['sync.yml'] : [])];
+async function startPortal(push, env) {
+  if (!push.truncated && !docsChanged(push.paths)) return null;
+  await dispatch(env.GITHUB_TOKEN, 'portal.yml');
+  return 'portal.yml';
 }
 
 /**
+ * Startet sync.yml bei CWK-Pfaden in werkstatt; das Manifest kommt aus dem Stand des Pushes.
+ * @param {import('./push.js').Push} push
+ * @param {Env} env
+ */
+async function startSync(push, env) {
+  if (push.repo !== 'werkstatt') return null;
+  if (!push.truncated && !cwkChanged(push.paths, await manifestSources(push.after))) return null;
+  await dispatch(env.GITHUB_TOKEN, 'sync.yml');
+  return 'sync.yml';
+}
+
+/**
+ * Beide Starts laufen getrennt: Ist das Manifest nicht lesbar, startet portal.yml trotzdem (Review PR-7, Befund 1).
  * @param {import('./push.js').Push} push
  * @param {Env} env
  */
 async function start(push, env) {
   if (push.ref !== 'refs/heads/main') return reply(204, { result: 'ignored', reason: 'branch' });
-  try {
-    const workflows = await workflowsFor(push);
-    if (workflows.length === 0) return reply(204, { result: 'ignored', reason: 'paths' });
-    await Promise.all(workflows.map((workflow) => dispatch(env.GITHUB_TOKEN, workflow)));
-    return reply(202, { result: 'started', workflows });
-  } catch (error) {
+  const results = await Promise.allSettled([startPortal(push, env), startSync(push, env)]);
+  const workflows = results.flatMap((result) => (result.status === 'fulfilled' && result.value ? [result.value] : []));
+  const reasons = results.flatMap((result) =>
+    result.status === 'rejected' ? [result.reason instanceof Error ? result.reason.message : 'unknown'] : [],
+  );
+  if (reasons.length > 0) {
     // Sichtbar machen statt verschlucken: 502 erscheint im Webhook-Protokoll von GitHub, die Meldung im Worker-Log.
-    const reason = error instanceof Error ? error.message : 'unknown';
-    console.error(JSON.stringify({ result: 'error', repo: push.repo, reason }));
+    console.error(JSON.stringify({ result: 'error', repo: push.repo, workflows, reasons }));
     return new Response(null, { status: 502 });
   }
+  if (workflows.length === 0) return reply(204, { result: 'ignored', reason: 'paths' });
+  return reply(202, { result: 'started', workflows });
 }
 
 /**

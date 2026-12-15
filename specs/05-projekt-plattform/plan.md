@@ -159,7 +159,7 @@ Damit kann der Inhaber eigene PRs wie bisher nach grüner CI mergen. Ein Sync-PR
 
 1. prüft `X-Hub-Signature-256` mit HMAC-SHA256 und lehnt bei Fehler mit 401 ab;
 2. prüft die Nutzdaten gegen ein Schema und liest nur `ref`, `repository.full_name` und die Pfade in `commits[].added/modified/removed`;
-3. tut nichts, wenn der Push nicht `main` betrifft oder keine relevanten Pfade berührt: Doku (`docs/`, `specs/`, `cwk.json`, v4.10 auch `README.md` wie in `cwk collect`) bzw. bei `werkstatt` die Pfade aus dem Manifest; bei 20 Commits (der Grenze von GitHub) gelten alle Pfade als relevant;
+3. tut nichts, wenn der Push nicht `main` betrifft oder keine relevanten Pfade berührt: Doku (`docs/`, `specs/`, `cwk.json`, v4.10 auch `README.md` wie in `cwk collect`) bzw. bei `werkstatt` die Pfade aus dem Manifest; bei voller Commit-Liste (2048 Commits, die Grenze eines Push-Webhooks) gelten alle Pfade als relevant;
 4. startet sonst per `workflow_dispatch` `portal.yml` bzw. `sync.yml` in `platform`.
 
 Der Worker protokolliert keine Nutzdaten, nur Ergebnis und Repo-Name bei Ablehnung (Artikel XVI, keine personenbezogenen Daten). Ungültiges wird abgelehnt, nicht repariert (Artikel VII).

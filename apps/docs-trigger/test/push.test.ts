@@ -21,10 +21,12 @@ describe('parsePush', () => {
     });
   });
 
-  it('erkennt eine gekürzte Commit-Liste (GitHub schickt höchstens 20 Commits)', () => {
+  it('erkennt eine möglicherweise gekürzte Commit-Liste (Webhooks enthalten höchstens 2048 Commits)', () => {
     const payload = push('quiz', ['src/a.ts']);
-    payload.commits = Array.from({ length: 20 }, () => ({ added: [], modified: ['src/a.ts'], removed: [] }));
+    payload.commits = Array.from({ length: 2048 }, () => ({ added: [], modified: ['src/a.ts'], removed: [] }));
     expect(parsePush(payload)?.truncated).toBe(true);
+    payload.commits = (payload.commits as unknown[]).slice(1);
+    expect(parsePush(payload)?.truncated).toBe(false);
   });
 
   const invalid: [string, (payload: Record<string, unknown>) => unknown][] = [

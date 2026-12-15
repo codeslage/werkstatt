@@ -3,8 +3,8 @@
 
 const REPO = /^codeslage\/([A-Za-z0-9_.-]+)$/;
 const SHA = /^[0-9a-f]{40}$/;
-// GitHub schickt im Push-Ereignis höchstens 20 Commits; bei mehr fehlen Pfade.
-const MAX_COMMITS = 20;
+// Ein Push-Webhook enthält höchstens 2048 Commits; bei voller Liste können Pfade fehlen (Review PR-7, Befund 3).
+const MAX_COMMITS = 2048;
 
 /**
  * @typedef {object} Push

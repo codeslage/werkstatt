@@ -48,10 +48,14 @@ async function currentSha(): Promise<string | undefined> {
   }
 }
 
-/** Neuer Branch von main mit der Probe-Seite; liefert den SHA des Commits. */
-async function commitProbe(branch: string, marker: string): Promise<string> {
+/** Neuer Branch von main. */
+async function createBranch(branch: string): Promise<void> {
   const main = field(await github('GET', `/repos/${REPO}/git/ref/heads/main`), 'object', Boolean);
   await github('POST', `/repos/${REPO}/git/refs`, { ref: `refs/heads/${branch}`, sha: field(main, 'sha', isString) });
+}
+
+/** Probe-Seite auf dem Branch schreiben; liefert den SHA des Commits. */
+async function commitProbe(branch: string, marker: string): Promise<string> {
   const current = await currentSha();
   const content = `# Webhook-Probe\n\nProbe für die Aktualisierung des Docs-Portals per Webhook: ${marker}\n`;
   const result = await github('PUT', `/repos/${REPO}/contents/${PAGE.path}`, {
@@ -102,8 +106,10 @@ describe.skipIf(process.env.DOCS_FRESHNESS !== '1')(`${PAGE.url} (T-39, AK-12)`,
   it(
     'zeigt eine Doku-Änderung nach höchstens 15 Minuten',
     async () => {
-      const sha = await commitProbe(branch, marker);
+      await createBranch(branch);
+      // Sofort vormerken: Scheitert der Commit, löscht afterAll den Branch trotzdem (Review PR-7, Befund 4).
       branchCreated = true;
+      const sha = await commitProbe(branch, marker);
       const pull = await github('POST', `/repos/${REPO}/pulls`, {
         title: `Probe Docs-Aktualisierung ${marker}`,
         head: branch,

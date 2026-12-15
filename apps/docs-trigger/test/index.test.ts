@@ -124,9 +124,9 @@ describe('Start in platform', () => {
     expect(dispatched()).toEqual([]);
   });
 
-  it('startet bei gekürzter Commit-Liste beide Läufe für werkstatt, ohne das Manifest zu lesen', async () => {
+  it('startet bei möglicherweise gekürzter Commit-Liste beide Läufe für werkstatt, ohne das Manifest zu lesen', async () => {
     const payload = push('werkstatt', ['src/a.ts']);
-    payload.commits = Array.from({ length: 20 }, () => ({ added: [], modified: ['src/a.ts'], removed: [] }));
+    payload.commits = Array.from({ length: 2048 }, () => ({ added: [], modified: ['src/a.ts'], removed: [] }));
     await worker.fetch(webhook(payload), ENV);
     expect(dispatched().sort()).toEqual(['portal.yml', 'sync.yml']);
     expect(fetchMock.mock.calls.map(([url]) => String(url))).not.toContain(MANIFEST);
@@ -135,6 +135,13 @@ describe('Start in platform', () => {
   it('meldet einen Fehler der Dispatch-API mit 502', async () => {
     stubFetch(403);
     expect((await worker.fetch(webhook(push('quiz', ['docs/a.md'])), ENV)).status).toBe(502);
+  });
+
+  it('startet portal.yml auch, wenn das Manifest nicht lesbar ist, und meldet den Fehler mit 502', async () => {
+    stubFetch(204, '{kaputt');
+    const response = await worker.fetch(webhook(push('werkstatt', ['docs/runbooks/a.md'])), ENV);
+    expect(dispatched()).toEqual(['portal.yml']);
+    expect(response.status).toBe(502);
   });
 
   it('meldet ein ungültiges Manifest mit 502 und startet nichts', async () => {
