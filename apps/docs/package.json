@@ -5,7 +5,8 @@
   "scripts": {
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
     "typecheck": "ASTRO_TELEMETRY_DISABLED=1 astro check",
-    "deploy": "wrangler pages deploy dist --project-name=codeslage-docs --branch=main"
+    "deploy": "wrangler pages deploy dist --project-name=codeslage-docs --branch=main",
+    "deploy:internal": "wrangler pages deploy dist-internal --project-name=codeslage-docs-internal --branch=main"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

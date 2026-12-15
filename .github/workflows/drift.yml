@@ -38,6 +38,8 @@ jobs:
       R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
       TF_VAR_account_id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       TF_VAR_state_passphrase: ${{ secrets.TF_ENCRYPTION_PASSPHRASE }}
+      # Plan 05, T-31: Mail-Adressen mit Zugang zum internen Docs-Portal (JSON-Liste, personenbezogen, deshalb Secret).
+      TF_VAR_access_emails: ${{ secrets.ACCESS_EMAILS }}
     steps:
       - name: Absichtlicher Fehlschlag (AK-27)
         if: inputs.simulate_failure
@@ -67,3 +69,9 @@ jobs:
       # Plan 06, T-26: Ein Ausfall der Webseite fällt spätestens nach einer Woche per Mail auf (XVI).
       - name: Webseite live (AK-2, AK-4, AK-9)
         run: pnpm test:infra web.test.ts
+
+      # Plan 05, T-33: Das interne Docs-Portal bleibt ohne Anmeldung zu, auch über pages.dev und Vorschau-Adressen.
+      - name: Internes Docs-Portal geschützt (AK-13)
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm test:infra docs-internal.test.ts
