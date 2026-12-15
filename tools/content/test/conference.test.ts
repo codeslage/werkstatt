@@ -164,3 +164,19 @@ describe('Doppeltes und Reihenfolge im Konferenz-Protokoll (AK-5)', () => {
     );
   });
 });
+
+describe('Nichts im Konferenz-Protokoll wird still übergangen (AK-5)', () => {
+  it('lehnt Felder vor dem ersten Abschnitt ab', () => {
+    expect(validateConference(`Urteil: veto\n\n${protocol(ROUND_1, result('entwurf'))}`)).toContain(
+      'Feld außerhalb eines Abschnitts: Urteil',
+    );
+    expect(validateConference(`### Party-Pooper\n\n${protocol(ROUND_1, result('entwurf'))}`)).toContain(
+      'Rolle außerhalb eines Abschnitts: Party-Pooper',
+    );
+  });
+
+  it('lehnt Rollen im Ergebnis ab', () => {
+    const extra = `${result('kein-post')}\n\n### Party-Pooper\n\nErgebnis: entwurf`;
+    expect(validateConference(protocol(ROUND_1, extra))).toContain('Ergebnis: unbekannte Rolle Party-Pooper');
+  });
+});

@@ -74,7 +74,8 @@ function checkSources(values: string[]): string | undefined {
 // LinkedIn is not read automatically (AK-18), so it cannot serve as a source for a hook either.
 const LINKEDIN_HOST = /(?:^|\.)(?:linkedin\.[a-z]+(?:\.[a-z]+)?|lnkd\.in|licdn\.com)$/i;
 // The private repo is never a public source (G13).
-const INTERNAL_REPO = /^\/codeslage\/internal(?:\/|$)/i;
+const INTERNAL_REPO = /^\/+codeslage\/internal(?:\.git)?(?:\/|$)/i;
+const GITHUB_HOST = /^(?:www\.)?github\.com$|^raw\.githubusercontent\.com$/i;
 
 function checkHook(value: string): string | undefined {
   let url: URL;
@@ -86,7 +87,7 @@ function checkHook(value: string): string | undefined {
   if (url.protocol !== 'https:') return `„${value}“ ist keine öffentliche Adresse (https://…)`;
   const host = url.hostname.replace(/\.$/, '');
   if (LINKEDIN_HOST.test(host)) return `LinkedIn wird nicht als Quelle gelesen (${value})`;
-  if (/^(?:www\.)?github\.com$/i.test(host) && INTERNAL_REPO.test(url.pathname)) {
+  if (GITHUB_HOST.test(host) && INTERNAL_REPO.test(url.pathname)) {
     return `„${value}“ zeigt auf das interne Repo`;
   }
   return undefined;
@@ -169,6 +170,7 @@ const MIN_STATEMENT_WORDS = 3;
 
 function words(text: string): string[] {
   return text
+    .normalize('NFC')
     .toLowerCase()
     .split(/[^\p{L}\p{N}]+/u)
     .filter(Boolean);

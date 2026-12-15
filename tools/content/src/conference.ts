@@ -43,7 +43,10 @@ class Parser {
 
   private role(name: string): void {
     const current = this.sections.at(-1);
-    if (current === undefined) return;
+    if (current === undefined) {
+      this.errors.push(`Rolle außerhalb eines Abschnitts: ${name}`);
+      return;
+    }
     if (current.roles.has(name)) this.errors.push(`${current.title}: Rolle doppelt: ${name}`);
     this.fields = emptyFields();
     current.roles.set(name, this.fields);
@@ -52,8 +55,12 @@ class Parser {
 
   private field(line: string): void {
     const match = FIELD.exec(line);
-    if (match === null || this.fields === undefined) return;
+    if (match === null) return;
     const key = match[1] ?? '';
+    if (this.fields === undefined) {
+      this.errors.push(`Feld außerhalb eines Abschnitts: ${key}`);
+      return;
+    }
     if (Object.hasOwn(this.fields, key)) this.errors.push(`${this.label}: Feld doppelt: ${key}`);
     this.fields[key] = (match[2] ?? '').trim();
   }
@@ -101,7 +108,7 @@ function roundRoleErrors(section: Section, number: number): string[] {
 
 function resultErrors(result: Section, lastRound: Section | undefined): string[] {
   const value = result.fields['Ergebnis'] ?? '';
-  const errors: string[] = [];
+  const errors = [...result.roles.keys()].map((role) => `Ergebnis: unbekannte Rolle ${role}`);
   if (!RESULTS.has(value)) errors.push(`Ergebnis: unbekannt „${value}“ (entwurf | kein-post | frage)`);
   if (!result.fields['Begründung']) errors.push('Ergebnis: Begründung fehlt');
   const veto = lastRound?.roles.get('Party-Pooper')?.['Urteil'] === 'veto';

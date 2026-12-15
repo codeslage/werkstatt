@@ -189,6 +189,8 @@ describe('Interview und Aufhänger lassen sich nicht umgehen (T-06: AK-4, AK-18)
       'interview: „hätte mit drei Woche“ steht nicht im Post',
     ]);
     expect(checkInterviewInText(marked(['hätte mit drei Wochen']))).toEqual([]);
+    // Decomposed umlauts (NFD, e.g. copied from macOS) count like composed ones.
+    expect(checkInterviewInText(marked(['hätte mit drei Wochen'.normalize('NFD')]))).toEqual([]);
   });
 
   it('lehnt weitere LinkedIn-Adressen ab', () => {
@@ -200,6 +202,13 @@ describe('Interview und Aufhänger lassen sich nicht umgehen (T-06: AK-4, AK-18)
   it('lehnt Adressen im internen Repo ab', () => {
     const url = 'https://github.com/Codeslage/Internal/blob/main/x.md';
     expect(hook(url)).toContain(`aufhaenger: „${url}“ zeigt auf das interne Repo`);
+    for (const variant of [
+      'https://github.com/codeslage/internal.git',
+      'https://github.com//codeslage/internal/x',
+      'https://raw.githubusercontent.com/codeslage/internal/main/x',
+    ]) {
+      expect(hook(variant)).toContain(`aufhaenger: „${variant}“ zeigt auf das interne Repo`);
+    }
     expect(hook('https://github.com/codeslage/internal-tools/x')).toEqual([]);
   });
 });
