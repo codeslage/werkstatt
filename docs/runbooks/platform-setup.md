@@ -89,11 +89,11 @@ Voraussetzung: Der Worker existiert, also ist `tofu apply` mit `worker.tf` gelau
 3. **Secrets beim Worker setzen** (Rechte: `codeslage-tofu-rw` aus der `.env`, Workers Scripts Edit). `wrangler` fragt jeden Wert verdeckt ab:
 
    ```bash
-   cd ~/Developer/codeslage/werkstatt && set -a && . ./.env && set +a && pnpm --filter @codeslage/docs exec wrangler secret put GITHUB_TOKEN --name docs-trigger
+   cd ~/Developer/codeslage/werkstatt && set -a && . ./.env && set +a && pnpm -C apps/docs exec wrangler secret put GITHUB_TOKEN --name docs-trigger
    ```
 
    ```bash
-   cd ~/Developer/codeslage/werkstatt && set -a && . ./.env && set +a && pnpm --filter @codeslage/docs exec wrangler secret put WEBHOOK_SECRET --name docs-trigger
+   cd ~/Developer/codeslage/werkstatt && set -a && . ./.env && set +a && pnpm -C apps/docs exec wrangler secret put WEBHOOK_SECRET --name docs-trigger
    ```
 
 4. **Webhook:** Organisation `codeslage` → **Settings → Webhooks → Add webhook**. Payload URL `https://docs-trigger.codeslage.de/`, Content type `application/json`, Secret aus Schritt 2, SSL verification an, **Just the push event**, Active.
