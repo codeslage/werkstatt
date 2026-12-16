@@ -15,7 +15,7 @@
     "@axe-core/playwright": "4.14.1",
     "@codeslage/config": "workspace:*",
     "@lhci/cli": "0.16.1",
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.66.0",
     "typescript": "6.0.3",
     "wrangler": "4.168.0"
   },
