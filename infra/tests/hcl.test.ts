@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -93,5 +93,32 @@ describe('web.tf lässt die Mail-Einträge in Ruhe (Plan 06, AK-13)', () => {
     expect(records.map((record) => record.type)).not.toContain('MX');
     expect(records.map((record) => record.type)).not.toContain('TXT');
     expect(records.every((record) => record.type === 'CNAME')).toBe(true);
+  });
+});
+
+// Plan 05, T-38 (AK-12, AK-21; v4.10): Der Worker-Code kommt ohne Build aus apps/docs-trigger/src, jedes Modul wird
+// hochgeladen. Secrets stehen nicht in Tofu, sonst bräuchte der Drift-Check einen Schreib-Token (04 AK-14).
+describe('worker.tf lädt den Worker ohne Secrets hoch (Plan 05, AK-12)', () => {
+  const workerTf = readFileSync(join(REPO_ROOT, 'infra', 'tofu', 'live', 'worker.tf'), 'utf8');
+  const code = workerTf.replace(/^\s*#.*$/gm, '');
+
+  it('behält die Secrets beim Upload und setzt keine', () => {
+    expect(code).toMatch(/keep_bindings\s*=\s*\["secret_text"\]/);
+    expect(code).not.toMatch(/\bbindings\s*=/);
+    expect(code).not.toMatch(/\btext\s*=/);
+  });
+
+  it('lädt index.js als Hauptmodul und alle übrigen Module aus src', () => {
+    expect(code).toContain('main_module        = "index.js"');
+    expect(code).toContain('fileset(local.docs_trigger_src, "*.js")');
+    const src = join(REPO_ROOT, 'apps', 'docs-trigger', 'src');
+    expect(readdirSync(src).every((name) => name.endsWith('.js'))).toBe(true);
+  });
+
+  it('ist nur unter der eigenen Domain erreichbar', () => {
+    expect(code).toContain('hostname   = "docs-trigger.${local.zone_name}"');
+    expect(code).toMatch(
+      /resource "cloudflare_workers_script_subdomain"[\s\S]*enabled\s*=\s*false[\s\S]*previews_enabled\s*=\s*false/,
+    );
   });
 });

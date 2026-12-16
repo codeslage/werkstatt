@@ -1,0 +1,9 @@
+{
+  "extends": "@codeslage/config/tsconfig.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "types": ["@cloudflare/workers-types"]
+  },
+  "include": ["src"]
+}
