@@ -280,3 +280,16 @@ angebote
 kalender
 akquise
 kontakte
+modellagnostisch
+Astra
+nutzungsbasierte
+Nutzungsbasierte
+werkzeugneutral
+werkzeugneutrale
+werkzeugneutralen
+werkzeugneutraler
+werkzeugspezifische
+Werkzeugspezifische
+werkzeugübergreifender
+Ollama
+Prozessdoku
