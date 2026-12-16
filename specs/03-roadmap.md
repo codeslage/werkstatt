@@ -40,6 +40,7 @@ Claude hat konservativ geschätzt (bei ~20 h/Woche). Der Inhaber wettet, dass es
 | App Rechnungen (bedingt)             | nach Spec                                                                                   |                                                                                                                               |            |            |
 | 4 – Demo-Kundenportal                | 3–4 Wochen                                                                                  |                                                                                                                               |            |            |
 | Quiz-Plattform (`codeslage/quiz`)    | nach dem Plan                                                                               |                                                                                                                               | 2026-11-26 |            |
+| Kit modellagnostisch (Vorhaben 10)   | nach dem Plan                                                                               |                                                                                                                               |
 
 Die Soll-Werte für Phase 1 und 2 wurden am 2026-11-05 wegen des geänderten Umfangs angepasst; die ursprünglichen Werte stehen in Klammern. Phase 1 wurde vor dem Start ein zweites Mal korrigiert: Die Summe der Tasks (≈ 50 h) passte nicht zur Schätzung „~1 Woche“. Der Inhaber wettet ausdrücklich dagegen. Phase 1.5 wurde am 2026-11-20 nach der Analyse genauso korrigiert: Die Summe der 47 Tasks (58,25 h) passte nicht zu „~1 Woche“ (Entscheidung des Inhabers).
 
@@ -167,7 +168,7 @@ Spec-Ordner: `specs/10-kit-modellagnostisch/`
 
 - Regeln, Abläufe und Rollen des Kits auch mit anderen Modellen und Agenten-Werkzeugen nutzbar: lokales Modell, Claude, Astra 6.3; ein gemeinsamer Einstieg mit Entscheidungslogik, zuerst über die vorhandenen Abos; die Aufgabenliste eines Vorhabens als halbautomatischer Verteiler
 - Abgrenzung: Das KI-Paket für Apps gehört zu Phase B
-- Spec jetzt; Clarify, Plan und Umsetzung nachrangig zu Phase B (Spec, Frage 15)
+- Spec jetzt; Clarify, Plan und Umsetzung nachrangig zu Phase B. Annahme: erst nach Phase B (Spec, Frage 15)
 - **Fertig, wenn:** die Akzeptanzkriterien der Spec nachgewiesen sind.
 
 ### Vorhaben Quiz-Plattform
