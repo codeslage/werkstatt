@@ -1,7 +1,7 @@
 # 10 – Kit modellagnostisch: Spec
 
 > Status: **Entwurf**
-> Stand: 2026-12-16 (Stufe 1 Specify)
+> Stand: 2026-12-16 (Aufgabenliste als Verteiler R7, AK-22, AK-23; Vorrang von Phase B, G4); 2026-12-16 (Stufe 1 Specify)
 > Bezug: `CONSTITUTION.md` (v1.1.0), `01-vision.md` (Bedienung, Budget), `02-architektur.md` (A6 Bedienung, A7 KI-Automationen, A8 DSGVO), `03-roadmap.md` (Phase B), ADR 0011 (CWK-Verteilung), ADR 0018 (Firmen-Betriebssystem), `docs/prozess/code-review.md`, `docs/prozess/governance.md`
 > SDD-Stufe: 1 Specify · 2 Clarify
 
@@ -25,13 +25,14 @@ Warum:
 
 ## Vorgaben des Inhabers (gesetzt)
 
-Gesetzt vom Inhaber am 2026-12-16 im Chat. Wie sie technisch umgesetzt werden, regelt der Plan.
+Gesetzt vom Inhaber am 2026-12-16 im Chat (G4 in einer späteren Nachricht am selben Tag). Wie sie technisch umgesetzt werden, regelt der Plan.
 
 | #   | Vorgabe                                                                                                                                                                                                   |
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | G1  | **Ein Einstieg, unabhängig vom Modell:** Abläufe und Rollen werden über einen gemeinsamen Einstiegspunkt gestartet, nicht über das Werkzeug eines Anbieters („wenn es geht“; Machbarkeit klärt der Plan). |
 | G2  | **Entscheidungslogik unter dem Einstieg:** Sie wählt, ob ein lokales Modell, Claude oder Astra 6.3 die Arbeit übernimmt. Weitere Modelle sollen sich „einfach“ anbinden lassen.                           |
 | G3  | **Zuerst die Abonnements:** Genutzt werden zunächst die vorhandenen Abos der Anbieter, keine nutzungsbasierte Abrechnung. Gesteuert werden sie über die Kommandozeilen-Werkzeuge der Anbieter.            |
+| G4  | **Vorrang des Betriebssystems:** Phase B (Betriebssystem) ist wichtiger als dieses Vorhaben. Annahme bis zur Bestätigung: Clarify, Plan und Umsetzung beginnen erst nach Phase B (Frage 15).              |
 
 ## Ausgangslage: Wo das Kit heute an Claude Code hängt
 
@@ -77,6 +78,7 @@ Lösungsrichtungen, **nur als Optionen**; entschieden wird im Plan, festgehalten
 - **R4 – Vergleich je Modell (Evals):** Ein fester Aufgabensatz (z. B. ein Review mit bekannten Fehlern, eine kleine Änderung) zeigt je Modell Qualität, Zeit und Kosten.
 - **R5 – Keine eigene Agenten-Laufzeit:** Gebaut wird nur, was vorhandene Werkzeuge nicht können (Artikel XI). Kein eigener Agent mit eigener Werkzeug-Schleife; die eigentliche Arbeit erledigen die Werkzeuge der Anbieter.
 - **R6 – Einstieg mit Entscheidungslogik (G1, G2):** Ein dünner gemeinsamer Einstieg nimmt Ablauf oder Rolle entgegen, entscheidet nach festen, nachvollziehbaren Regeln über das Modell und startet das passende Kommandozeilen-Werkzeug des Anbieters mit dessen Abo (G3). Ein neues Modell kommt über eine Anbindung dazu, ohne Einstieg und Regeln umzubauen.
+- **R7 – Aufgabenliste als Verteiler (halbautomatisch):** Die Tasks eines Vorhabens (`tasks.md`) sind die gemeinsame Aufgabenliste. Jede Task bekommt ein Modell zugeordnet, vorgeschlagen von der Entscheidungslogik und vom Inhaber bestätigt. Der Einstieg startet Tasks mit diesem Modell. Gewechselt wird nur an Task-Grenzen; die Übergabe läuft über die Dateien des Vorhabens. In Stufen: erst Zuordnung von Hand, dann Vorschlag durch die Regeln, zuletzt Tasks ohne Aufsicht, wenn sie dafür geeignet sind (klares AK, automatischer Test, keine Schritte des Inhabers). Gates und Abnahme bleiben beim Inhaber. Vollautomatisch ist ausdrücklich kein Ziel.
 
 ## Nicht im Umfang
 
@@ -93,6 +95,7 @@ Lösungsrichtungen, **nur als Optionen**; entschieden wird im Plan, festgehalten
 
 - Als Inhaber möchte ich jeden Ablauf und jede Rolle über **einen** Einstieg starten, der selbst entscheidet, welches Modell die Arbeit macht, und mir sagt, warum, damit ich nicht zwischen Werkzeugen wechseln muss.
 - Als Inhaber möchte ich die Entscheidung jederzeit überstimmen können, damit ich die Kontrolle behalte.
+- Als Inhaber möchte ich die Tasks eines Vorhabens auf verschiedene Modelle verteilen und geeignete Tasks ohne Aufsicht laufen lassen, damit ich nur noch an den Gates eingreifen muss.
 - Als Inhaber möchte ich ein neues Modell anbinden, ohne Regeln, Abläufe oder Entscheidungslogik umzuschreiben.
 - Als Inhaber möchte ich ein Werkzeug der ersten Stufe (Frage 1) im Repo starten und es soll ohne weitere Erklärung die Constitution, die Prozesse und die Regeln „Vor jeder Änderung“ befolgen, damit ich nichts doppelt pflegen muss.
 - Als Inhaber möchte ich jeden der 11 Abläufe auch mit einem Werkzeug ohne Slash-Befehle starten können, indem ich den Ablauf nenne, damit Stufen und Gates überall gleich sind.
@@ -127,6 +130,8 @@ Lösungsrichtungen, **nur als Optionen**; entschieden wird im Plan, festgehalten
 | AK-19 | Ein weiteres Modell lässt sich anbinden, ohne Einstieg, Regeln, Abläufe oder Rollen zu ändern; nur die Anbindung und ein Eintrag in den Regeln kommen dazu.                                                                                                                                   | automatisiert (Test mit einem Beispielmodell, das nur so angebunden wird)                                   |
 | AK-20 | In der ersten Stufe braucht kein Modell eine nutzungsbasierte Abrechnung: Claude und Astra 6.3 laufen über die Abos, das lokale Modell auf eigener Hardware (G3).                                                                                                                             | manuell (Review von Runbooks und `docs/kosten.md`)                                                          |
 | AK-21 | Ist das Abo eines Modells ausgeschöpft oder das Modell nicht erreichbar, ist das sichtbar. Der Einstieg weicht dann nur nach einer Regel auf ein anderes Modell aus oder hält an; er wechselt nie still.                                                                                      | automatisiert (Test mit Attrappe, die ein Limit meldet)                                                     |
+| AK-22 | Jede Task eines Vorhabens hat vor ihrem Start ein zugeordnetes Modell. Die Zuordnung steht in der Aufgabenliste und ist vom Inhaber bestätigt; der Einstieg startet eine Task nur mit diesem Modell oder mit einer ausdrücklichen Überstimmung.                                               | automatisiert (Test des Einstiegs mit Beispiel-Aufgabenliste)                                               |
+| AK-23 | Eine Task, die ohne Aufsicht läuft, hält sichtbar an, wenn sie eine Rückfrage hätte, ihr ein automatischer Test fehlt oder das Abo ausgeschöpft ist. Sie rät nicht und überspringt keinen Test. Status und Grund stehen danach in der Aufgabenliste.                                          | automatisiert (Test mit Attrappe je Fall)                                                                   |
 
 AK-8 betrifft auch ein Review in der CI, falls Frage 3 mit „ja“ beantwortet wird; dann kommen im Clarify Kriterien für Kostenlimit und Protokoll der KI-Aufrufe dazu (Artikel IX).
 
@@ -183,3 +188,4 @@ Bewertung: ✅ erfüllt · ⚠️ Abweichung (mit Begründung) · – nicht rele
 | 12  | **Werkzeug für das lokale Modell:** Ein lokales Modell allein kann keine Dateien lesen oder Befehle ausführen; dafür braucht es ein Agenten-Werkzeug, das lokale Modelle ansteuert (z. B. OpenCode oder Aider). Welches, oder entscheidet das der Plan nach Messung (AK-9)? Annahme: Entscheidung im Plan.                                                                                  | nein       |                                                                                                                                             |
 | 13  | **Kriterien der Entscheidungslogik:** Wonach soll gewählt werden? Vorschlag: Rolle bzw. Ablauf, Vertraulichkeit (intern → lokal), Unabhängigkeit (Reviewer ≠ Autor), Verfügbarkeit des Abos, Messergebnis je Rolle (AK-9). Wechsel nur zwischen Stufen oder Tasks, nie mitten in einer Sitzung.                                                                                             | ja         |                                                                                                                                             |
 | 14  | **Befehle von Claude Code und Einstieg:** Läuft ein Aufruf wie `/change` in Claude Code künftig ebenfalls durch die Entscheidungslogik (dann gilt AK-17 für jeden Aufruf), oder bleibt er ein direkter Weg ohne Wahl und Protokoll? Annahme: direkter Weg bleibt, wird aber protokolliert.                                                                                                  | nein       |                                                                                                                                             |
+| 15  | **Reihenfolge zu Phase B:** Beginnen Clarify, Plan und Umsetzung erst nach Phase B, oder laufen sie nachrangig daneben, wenn Zeit frei ist? Annahme: erst nach Phase B.                                                                                                                                                                                                                     | nein       | teilweise: Phase B ist wichtiger (G4, Inhaber am 2026-12-16).                                                                               |

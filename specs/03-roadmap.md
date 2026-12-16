@@ -1,7 +1,7 @@
 # 03 – Roadmap
 
 > Status: **Entwurf** – wartet auf Freigabe
-> Stand: 2026-12-15 (Phase B lokal vor Phase S, Phase S vor der ersten App, die live geht; Kontakt-Assistent statt Akquise-Entwürfe; LinkedIn führend, Instagram und YouTube als spätere Erweiterung von 09; offene Fragen 7–10; „Fertig, wenn“ für B und S getrennt); 2026-12-14 (Firmen-Betriebssystem, ADR 0018: Phase S als Nächstes nach Phase 1.5, neue Phase B – Betriebssystem, danach die Apps; Rechnungen aus „Später“ in die App-Liste); 2026-12-05 (Phase 2.5 Content-Pipeline, Spec `specs/09-content-pipeline/` geklärt, gleichrangig zur Quiz-Plattform); 2026-11-27 (Vorhaben Quiz-Plattform im eigenen Repo `codeslage/quiz`, Spec freigegeben am 2026-11-26, Bau nach Phase 2); 2026-11-19 (Start Phase 2, Spec `specs/06-webseite/`; Frage 3 beantwortet, Kit-Sync; Start Phase 1.5, Spec `specs/05-projekt-plattform/`; Ist und Ende für Phase 1: Abnahme 2026-11-18, Retro 2026-11-19); 2026-11-05 (Server erst bei Bedarf, ADR 0009; Webseite zuerst als Klick-Dummy auf Cloudflare Pages)
+> Stand: 2026-12-16 (Vorhaben Kit modellagnostisch, Spec `specs/10-kit-modellagnostisch/`, nachrangig zu Phase B); 2026-12-15 (Phase B lokal vor Phase S, Phase S vor der ersten App, die live geht; Kontakt-Assistent statt Akquise-Entwürfe; LinkedIn führend, Instagram und YouTube als spätere Erweiterung von 09; offene Fragen 7–10; „Fertig, wenn“ für B und S getrennt); 2026-12-14 (Firmen-Betriebssystem, ADR 0018: Phase S als Nächstes nach Phase 1.5, neue Phase B – Betriebssystem, danach die Apps; Rechnungen aus „Später“ in die App-Liste); 2026-12-05 (Phase 2.5 Content-Pipeline, Spec `specs/09-content-pipeline/` geklärt, gleichrangig zur Quiz-Plattform); 2026-11-27 (Vorhaben Quiz-Plattform im eigenen Repo `codeslage/quiz`, Spec freigegeben am 2026-11-26, Bau nach Phase 2); 2026-11-19 (Start Phase 2, Spec `specs/06-webseite/`; Frage 3 beantwortet, Kit-Sync; Start Phase 1.5, Spec `specs/05-projekt-plattform/`; Ist und Ende für Phase 1: Abnahme 2026-11-18, Retro 2026-11-19); 2026-11-05 (Server erst bei Bedarf, ADR 0009; Webseite zuerst als Klick-Dummy auf Cloudflare Pages)
 > Bezug: `CONSTITUTION.md` (v1.1.0), `01-vision.md`, `02-architektur.md`, `docs/adr/0018-firmen-betriebssystem.md`
 
 ## Ziel
@@ -18,7 +18,7 @@ Erst das Betriebssystem, dann der Inhalt (`01-vision.md`, Abschnitt „Firmen-Be
 4. **Die Apps**, jede aus der Projekt-Vorlage: Phase 3 Angebote (erste App), Kalender-Assistent, Kontakt-Assistent, Rechnungen (bedingt). Dazwischen Instagram und YouTube als Erweiterung von Phase 2.5 in `werkstatt`, sobald Vorhaben 09 für LinkedIn fertig ist.
 5. **Phase 4 – Demo-Kundenportal** als `apps/portal` im Monorepo (unverändert).
 
-Phase 2.5 (Content-Pipeline) und das Vorhaben Quiz-Plattform laufen unverändert weiter.
+Phase 2.5 (Content-Pipeline) und das Vorhaben Quiz-Plattform laufen unverändert weiter. Das Vorhaben Kit modellagnostisch ist nachrangig zu Phase B (Entscheidung des Inhabers vom 2026-12-16).
 
 ## Soll/Ist – die Wette 🏁
 
@@ -160,6 +160,15 @@ Spec-Ordner: `specs/08-portal/`
 - Klick-/Interessenmessung: Nutzen Besucher die Demo? Fragen sie danach an?
 - Öffentliche Demo für Kunden → setzt Phase S voraus
 - **Fertig, wenn:** Friendly User die Demo nutzen und Feedback geben können.
+
+### Vorhaben Kit modellagnostisch
+
+Spec-Ordner: `specs/10-kit-modellagnostisch/`
+
+- Regeln, Abläufe und Rollen des Kits auch mit anderen Modellen und Agenten-Werkzeugen nutzbar: lokales Modell, Claude, Astra 6.3; ein gemeinsamer Einstieg mit Entscheidungslogik, zuerst über die vorhandenen Abos; die Aufgabenliste eines Vorhabens als halbautomatischer Verteiler
+- Abgrenzung: Das KI-Paket für Apps gehört zu Phase B
+- Spec jetzt; Clarify, Plan und Umsetzung nachrangig zu Phase B (Spec, Frage 15)
+- **Fertig, wenn:** die Akzeptanzkriterien der Spec nachgewiesen sind.
 
 ### Vorhaben Quiz-Plattform
 
