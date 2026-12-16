@@ -4,9 +4,9 @@
 
 Methode wie in der Vorlage `specs/_vorlagen/zeiten.md`.
 
-| Was  | Art    | Start            | Ende | Dauer | Bemerkung                                                                                          |
-| ---- | ------ | ---------------- | ---- | ----- | -------------------------------------------------------------------------------------------------- |
-| Spec | Arbeit | 2026-12-16 08:26 | ENDE | DAUER | Stufe 1: Bestandsaufnahme, Entwurf, Vorgaben G1–G3 des Inhabers eingearbeitet, Review mit Nachtrag |
+| Was  | Art    | Start            | Ende             | Dauer | Bemerkung                                                                                          |
+| ---- | ------ | ---------------- | ---------------- | ----- | -------------------------------------------------------------------------------------------------- |
+| Spec | Arbeit | 2026-12-16 08:26 | 2026-12-16 08:33 | 0:07  | Stufe 1: Bestandsaufnahme, Entwurf, Vorgaben G1–G3 des Inhabers eingearbeitet, Review mit Nachtrag |
 
 ## Summen
 
