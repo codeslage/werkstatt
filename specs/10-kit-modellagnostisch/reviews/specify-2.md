@@ -39,7 +39,7 @@ Ausgelassen ist nur ein letzter Hinweis des Agenten an die aufrufende Sitzung (A
 
 | # | Umgang |
 |---|---|
-| 1 | Behoben: zweite Zeile „Spec“ 12:44–12:50 in `zeiten.md`, Summen angepasst. Die Wartezeit auf die Antwort des Inhabers wurde nicht gemessen und ist vermerkt. |
+| 1 | Behoben: zweite Zeile „Spec“ 12:44–12:48 in `zeiten.md`, Summen angepasst. Die Wartezeit auf die Antwort des Inhabers wurde nicht gemessen und ist vermerkt. |
 | 2 | Behoben: „Nicht im Umfang“ und Constitution-Check XI erlauben dem Einstieg Wählen, Starten, Überwachen und das Schreiben von Status und Protokoll, aber keine eigene Schleife mit Werkzeugaufrufen. |
 | 3 | Behoben: neues AK-24 (ohne Aufsicht nur nach Bestätigung je Task und bei erfüllten Bedingungen aus R7, sonst verweigert der Einstieg den Start), Constitution-Check IX ergänzt. |
 | 4 | Behoben: G4 enthält nur das Gesetzte, die Annahme steht in Frage 15. Die Roadmap nennt die Annahme mit Verweis auf Frage 15. |
