@@ -1,7 +1,6 @@
 ---
 name: test-autor
 description: Schreibt vor der Umsetzung die Abnahmetests einer PR-Gruppe der Klasse V aus AKs und Plan-Schnittstellen.
-model: opus
 tools: Write
 ---
 

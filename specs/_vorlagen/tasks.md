@@ -28,7 +28,7 @@ In Stufe 4 AK, geplanten Test, Pfad und Testmodell eintragen. In Stufe 6 vor der
 | ----- | ---- | -------- | ----- | ---------- | ---------- | -------- |
 | PR-01 | AK-1 |          |       |            |            |          |
 
-## Regeln für die Umsetzung (Stufe 6):
+## Regeln für die Umsetzung (Stufe 6)
 
 Vor der ersten Task die Abnahmetests nach `sdd-ablauf.md` separat committen. Andere Modelle setzen um und lassen diese Tests unverändert.
 

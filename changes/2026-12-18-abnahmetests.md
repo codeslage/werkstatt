@@ -28,7 +28,14 @@ GPT-6.3 Astra (Ausweichmodell Opus), Entwurf und Prüfung 14:00–14:02 Uhr, 2 M
 - II ✅ Abnahmetests vor dem Code, Änderungen nur mit AK-Bezug durch den Testautor.
 - XII ✅ Prozess, Befehle und Vorlagen im selben PR.
 
-## Review
+## Review fe13d6c · ✅ mergebar
+
+- 🟡 Opus 5.5 · `.claude/agents/test-autor.md:4` · `model: opus` legt das Testmodell fest. Ist Opus für Umsetzung oder als Ausweichmodell vorgesehen, verletzt das die Modelltrennung. → Modell beim Aufruf nach `tasks.md` wählen.
+  Umsetzung: Feste Vorgabe entfernt. Vor dem Aufruf alle Tasks der Gruppe auf Überschneidungen prüfen und das Testmodell explizit auswählen.
+- 🔵 Opus 5.5 · `specs/_vorlagen/tasks.md:31` · Die Überschrift für Stufe 6 endet als einzige mit einem Doppelpunkt. → Doppelpunkt entfernen.
+  Umsetzung: Entfernt.
+
+Checkliste 1–12: Qwen 4 ✅ ohne Befunde · Opus 5.5 ✅ außer 3 (🟡 behoben), 4 und 6 (–).
 
 ## Freigabe
 
