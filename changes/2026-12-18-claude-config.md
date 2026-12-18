@@ -1,6 +1,6 @@
 # Change: Persönliche Claude-Code-Konfiguration in `claude-config/`
 
-> Klasse: **K** · Status: **Freigegeben** · Stand: 2026-12-18
+> Klasse: **K** · Status: **Umgesetzt** · Stand: 2026-12-18
 > Bezug: `CONSTITUTION.md` (v1.1.0), `docs/prozess/aenderungsklassen.md`
 > Notfall: nein
 
@@ -30,15 +30,15 @@ Nicht Teil dieser Änderung: eigene Skills oder Agents (Ordner bleibt leer), `.e
 
 ## Nachweis
 
-| Prüfung                                                                               | Testart       | Ergebnis                                |
-| ------------------------------------------------------------------------------------- | ------------- | --------------------------------------- |
-| Ohne privates Repo nur ein Import, mit `claude/local.md` zwei                         | automatisiert | ✅ grün                                 |
-| Bestehende `CLAUDE.md` gesichert, `settings.json` gemischt (fremde Schlüssel bleiben) | automatisiert | ✅ grün                                 |
-| Skills werden verlinkt                                                                | automatisiert | ✅ grün                                 |
-| Zweiter Lauf ändert und sichert nichts                                                | automatisiert | ✅ grün                                 |
-| Installation auf dem Mac, `~/.claude/CLAUDE.md` importiert richtig                    | manuell       | offen (nach dem Commit)                 |
-| `install.ps1` auf beiden Windows-Rechnern                                             | manuell       | offen (Inhaber)                         |
-| CI im PR grün                                                                         | automatisiert | offen (kein PR auf Wunsch des Inhabers) |
+| Prüfung                                                                               | Testart       | Ergebnis                                                        |
+| ------------------------------------------------------------------------------------- | ------------- | --------------------------------------------------------------- |
+| Ohne privates Repo nur ein Import, mit `claude/local.md` zwei                         | automatisiert | ✅ grün                                                         |
+| Bestehende `CLAUDE.md` gesichert, `settings.json` gemischt (fremde Schlüssel bleiben) | automatisiert | ✅ grün                                                         |
+| Skills werden verlinkt                                                                | automatisiert | ✅ grün                                                         |
+| Zweiter Lauf ändert und sichert nichts                                                | automatisiert | ✅ grün                                                         |
+| Installation auf dem Mac, `~/.claude/CLAUDE.md` importiert richtig                    | manuell       | offen (nach dem Commit)                                         |
+| `install.ps1` auf beiden Windows-Rechnern                                             | manuell       | offen (Inhaber)                                                 |
+| CI im PR grün                                                                         | automatisiert | ✅ grün auf 26136a2 (PR #128, 19 Checks einschließlich `ci-ok`) |
 
 ## Constitution-Kurzcheck
 
