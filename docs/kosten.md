@@ -1,6 +1,6 @@
 # Laufende Kosten
 
-> Stand: 2026-11-26 · Bezug: Constitution XI und XIV, `specs/04-fundament/spec.md` (AK-15), ADR 0009
+> Stand: 2026-12-18 (ChatGPT Plus für Codex); 2026-11-26 · Bezug: Constitution XI und XIV, `specs/04-fundament/spec.md` (AK-15), ADR 0009
 > Ziel in Phase 1: **0 €/Monat** zusätzlich. Bestehende Kosten (Domain, Google Workspace, Claude-Abo) sind nicht Teil dieses Projekts; sie gehören zum Gesamtbudget von ca. 30 €/Monat aus `specs/01-vision.md` und stehen unten unter „Bestehende Kosten“.
 
 | Dienst                            | Tarif                     | Kosten/Monat | Hinweis                                                                                                                                    | Nachweis                                                                                                                                                       |

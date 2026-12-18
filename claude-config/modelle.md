@@ -17,6 +17,7 @@ Welches Modell welche Art von Arbeit übernimmt. Die Regeln dazu (Leiter, Auswei
 | Secrets, sensible Daten                | nur lokal Qwen 4                                                            | Inhaber fragen                               |
 | Kleinkram (Suchen, Sortieren, Formate) | Claude Haiku 5.5 oder GPT-6 Luna                                            | –                                            |
 
+- **Daten Dritter** (Kunden, Besucher): Cloud-Modelle aus Consumer-Tarifen (Claude Pro, ChatGPT Plus) nur mit Auftragsverarbeitungsvertrag; sonst nur lokal.
 - **Nicht im Routing:** Claude Fable 5.2. Im Tarif Pro kostet es von Anfang an Zusatzguthaben; nur mit ausdrücklichem Auftrag.
 - **Lokal:** OpenCode mit `ollama/qwen4-iq2m-32k` (32k Kontext, das Kontextpaket muss hineinpassen). Vorher prüfen: `curl -s localhost:11434/api/version`, sonst `brew services run ollama`. Auf einem Rechner ohne Ollama oder wenn er aus ist: Ausweichmodell oder fragen.
 - **Kontingent ablesen** (ungefähr reicht): Codex schreibt den Stand in seine Sitzungsprotokolle (`~/.codex/sessions/…`, Feld `rate_limits`, `used_percent` für 5 Stunden und Woche). Claude: `/usage` in Claude Code, sonst den Inhaber fragen. Weniger als etwa ein Viertel der Woche übrig: auf das andere Abo ausweichen.

@@ -29,11 +29,11 @@ Aus `specs/*/zeiten.md` und den Retros 04 und 06: Die Schätzungen lagen rund dr
 
 ## Nachweis
 
-| Prüfung                                                                                  | Testart          | Ergebnis |
-| ---------------------------------------------------------------------------------------- | ---------------- | -------- |
-| Keine Verweise mehr auf Wartezeit-Zeilen und Soll je Task in Prozess, Vorlagen, Befehlen | manuell (`grep`) |          |
-| Format, Rechtschreibung, Lint, Tests, Spec-Check, Öffentlich-Scan                        | automatisiert    |          |
-| Review durch `code-reviewer`                                                             | Agent            |          |
+| Prüfung                                                                                  | Testart          | Ergebnis                                    |
+| ---------------------------------------------------------------------------------------- | ---------------- | ------------------------------------------- |
+| Keine Verweise mehr auf Wartezeit-Zeilen und Soll je Task in Prozess, Vorlagen, Befehlen | manuell (`grep`) | ✅ keine Treffer (vom Review nachvollzogen) |
+| Format, Rechtschreibung, Lint, Tests, Spec-Check, Öffentlich-Scan                        | automatisiert    |                                             |
+| Review durch `code-reviewer`                                                             | Agent            |                                             |
 
 ## Constitution-Kurzcheck
 
@@ -43,11 +43,36 @@ Aus `specs/*/zeiten.md` und den Retros 04 und 06: Die Schätzungen lagen rund dr
 - ✅ XI – kein neues Werkzeug (`sdd-dirigent` entfällt).
 - ✅ XIV – Ist weiter gemessen, Soll grob je Vorhaben.
 
-## Arbeitszeit
+## Modell und Arbeitszeit
 
-Modell: Claude Opus 5.5
+Modell: Claude Opus 5.5 (Ausweichen: Claude Sonnet 5.5). Review: `code-reviewer` (Claude, frischer Kontext).
+
+| Was                                  | Modell          | Start            | Ende             | Dauer |
+| ------------------------------------ | --------------- | ---------------- | ---------------- | ----- |
+| Umsetzung, Prüfung, Review, Behebung | Claude Opus 5.5 | 2026-12-18 12:15 | 2026-12-18 12:50 | 0:35  |
+
+Start geschätzt (vor Einführung der Regel nicht per `date` abgelesen); Vorarbeit (Analyse, Modellvergleich) nicht mitgezählt.
 
 ## Review
+
+Ergebnis des Agents `code-reviewer` (unverändert, Durchlauf 1 auf `57eab84`):
+
+> Ergebnis: ✅ mergebar. Es gibt keine offenen 🔴. Weil `docs/prozess/` geändert wird, braucht der Merge die Freigabe des Inhabers (`governance.md`, `release.md`).
+
+| #   | Grad | Datei:Zeile                                                                                                | Befund                                                                                                                                                                                                                                                                   | Fehlerfall                                                                                                                                                                                                                                            | Artikel      |
+| --- | ---- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| 1   | 🟡   | `specs/06-webseite/retro.md:93–98`                                                                         | Der Change setzt die Vorschläge 1, 2, 3 und 5 der Retro 06 um. In `retro.md` stehen sie aber weiter auf „offen“. Die neue Regel in `sdd-ablauf.md:36` verlangt dagegen, dass jedes „ja“ mit Verweis in `retro.md` nachverfolgt wird und dass es „offen“ nicht mehr gibt. | Beim nächsten `/sdd-specify` listet Schritt 7 alle nicht umgesetzten Retro-Vorschläge. Die vier umgesetzten Vorschläge erscheinen dort als offen und werden dem Inhaber als „überfällig“ vorgelegt. Vorschlag 4 (E2E-Ports) bleibt ohne Entscheidung. | XII          |
+| 2   | 🟡   | `specs/_vorlagen/change.md`, `.claude/commands/change.md`; `changes/2026-12-18-prozess-schlank-1.md:46–48` | `aenderungsklassen.md:40` verlangt die Modellwahl jetzt in jeder Klasse. Vorlage und Befehl für Klasse K haben aber kein Feld für Modell oder Arbeitszeit. Die Change-Seite selbst fügt einen Abschnitt „Arbeitszeit“ mit „Modell:“ hinzu, den die Vorlage nicht kennt.  | Ein neuer `/change` entsteht aus der Vorlage ohne Modellangabe. K-Änderungen fehlen dann in der Auswertung „Modelle“ der Retro, und Change-Seiten haben uneinheitliche Abschnitte. Die Vorlage geht per CWK-Sync in alle Projekt-Repos.               | XII, XIV     |
+| 3   | ⚪   | `docs/prozess/sdd-ablauf.md:32` vs. `docs/prozess/code-review.md:24`                                       | Die beiden Dokumente nennen unterschiedliche Risiko-PRs für eine zweite Meinung: `sdd-ablauf.md` „Auth, Datenverlust, Migrationen“, `code-review.md` zusätzlich „Nebenläufigkeit“.                                                                                       | Bei einem PR mit Nebenläufigkeit sieht `code-review.md` eine zweite Meinung vor, `sdd-ablauf.md` nicht. Beide sind Prozessdokumente gleichen Rangs, und der Widerspruch ist nicht auflösbar.                                                          | –            |
+| 4   | ⚪   | `docs/prozess/code-review.md:23`                                                                           | Hier steht weiter „Behoben werden die Befunde von der schreibenden Sitzung“. Nach `sdd-ablauf.md:34` bearbeitet eine Sitzung aber genau eine Task oder einen PR-Abschluss. Die schreibende Sitzung einer Task gibt es beim Review je PR-Gruppe nicht mehr.               | Wer nach einem Review mit 🔴 der Regel folgt, sucht eine Sitzung, die schon beendet ist. Es fehlt der Hinweis, dass die Sitzung für den PR-Abschluss behebt.                                                                                          | –            |
+| 5   | ⚪   | `.claude/commands/sdd-implement.md:10`                                                                     | „Wenn doch: abbrechen“ wurde zu „Wenn nicht: abbrechen“. Die Change-Seite führt diese Änderung nicht auf. Nach dem verneinten Satz („keine offenen Lücken“) ist „Wenn nicht“ doppeldeutig.                                                                               | Ein Modell kann „Wenn nicht“ auf „keine Lücken“ beziehen und genau dann abbrechen, wenn die Analyse sauber ist.                                                                                                                                       | XV (Auftrag) |
+| 6   | ⚪   | `claude-config/modelle.md` (eingebunden über `claude-config/CLAUDE.md:26`)                                 | Die Zuordnung wird in jedem Projekt geladen. Die Einschränkung, dass Cloud-Modelle ohne DPA nur Daten des Inhabers verarbeiten dürfen (`docs/dsgvo.md`), steht aber nur im Projektprozess.                                                                               | In einem Repo ohne diesen Prozess, in dem Daten Dritter liegen, empfiehlt die Tabelle für UI-Arbeit trotzdem ein OpenAI-Modell aus einem Consumer-Tarif. Ein Satz in `modelle.md` würde das abdecken.                                                 | VIII         |
+| 7   | ⚪   | `docs/kosten.md:3`                                                                                         | Der Inhalt ist geändert (neue Zeile ChatGPT Plus), die Kopfzeile steht aber noch auf „Stand: 2026-11-26“. `dsgvo.md` wurde dagegen nachgezogen.                                                                                                                          | Die Seite zeigt einen veralteten Stand.                                                                                                                                                                                                               | XII          |
+| 8   | ⚪   | `changes/2026-12-18-prozess-schlank-1.md:32–36`                                                            | Die Spalte „Ergebnis“ im Nachweis ist noch leer.                                                                                                                                                                                                                         | Bei einer Freigabe im jetzigen Zustand gibt es keinen festgehaltenen Nachweis (siehe unten).                                                                                                                                                          | II           |
+
+Checkliste des Agents: Auftrag ✅ · Korrektheit ✅ · Tests ✅ · Eingaben – · Sicherheit ✅ · Datenschutz ✅ · Mensch im Loop ✅ · Zerstörerisches ✅ · Code-Qualität ✅ · Abhängigkeiten – · Fehler – · Doku ❌ (Befunde 1 und 2). Eigene Prüfungen des Agents: `grep` nachvollzogen; Format, Rechtschreibung, Lint, Typecheck, Knip, Spec-Check, Tests 629/629 grün; Öffentlich-Scan ohne Fund (ohne Sperrliste; mit Sperrliste lokal nachgeholt, ohne Fund).
+
+**Nachtrag:** Alle 8 Befunde im zweiten Commit behoben: Retro 06 mit Entscheidungen und Verweisen (1), Abschnitt „Modell und Arbeitszeit“ in Vorlage und `/change` (2), Nebenläufigkeit in `sdd-ablauf.md` (3), Behebung durch die Sitzung für den PR-Abschluss (4), „Wenn doch“ wiederhergestellt (5), Daten Dritter in `modelle.md` (6), Stand in `kosten.md` (7), Nachweis ausgefüllt (8).
 
 ## Freigabe
 

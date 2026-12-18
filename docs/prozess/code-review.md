@@ -20,7 +20,7 @@ Die Trennung bei Ebene 2 ist wichtig: Wer den Code geschrieben hat, übersieht d
 - Er startet ohne den Gesprächsverlauf der schreibenden Sitzung.
 - Er bekommt **nur** Branch/PR und Vorhaben genannt und liest Spec, Plan, Tasks und Diff selbst. Wertungen des Aufrufers („ist eigentlich fertig“) ignoriert er.
 - Er arbeitet nur lesend und ändert nichts.
-- Behoben werden die Befunde von der schreibenden Sitzung. Danach läuft das Review erneut.
+- Behoben werden die Befunde von der Sitzung, die den PR abschließt (bei Klasse K und M: von der schreibenden Sitzung). Danach läuft das Review erneut.
 - Hat ein anderes Modell den Code geschrieben, ist das erwünscht: Ein anderes Modell übersieht andere Dinge. Bei Risiko-PRs (Auth, Datenverlust, Migrationen, Nebenläufigkeit) ist zusätzlich eine zweite Meinung durch ein anderes Modell möglich (`sdd-ablauf.md`, „Modellwahl“).
 
 ### Wo das Review landet
