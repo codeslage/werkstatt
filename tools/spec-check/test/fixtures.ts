@@ -51,5 +51,17 @@ export const validPlan = validSpec.replace(
   '## Schritte\n\n### Schritt 1\n\n',
 );
 
+/** Eine Spec mit nur zwei Artikelzeilen; die übrigen Artikel dürfen fehlen. */
+export const specWithTwoArticles = validSpec.replace(
+  checkRows,
+  '| I Spec zuerst | ✅ | begründet |\n| II Tests beweisen die Spec | ✅ | begründet |',
+);
+
+/** Eine Spec, deren Constitution-Check-Abschnitt keine Artikelzeile enthält. */
+export const specWithoutCheckRows = validSpec.replace(checkRows, '');
+
+/** Ein Plan ohne Constitution-Check-Abschnitt; der bleibt erlaubt. */
+export const planWithoutCheck = validPlan.replace(/## Constitution-Check[\s\S]*?(?=## )/, '');
+
 export const withRow = (text: string, article: string, row: string): string =>
   text.replace(new RegExp(`^\\| ${article} \\|.*$`, 'm'), row);
