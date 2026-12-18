@@ -18,6 +18,7 @@ Ein Review stellt sicher, dass ein PR **genau das** tut, was Spec und Task verla
 ### Review nach Klasse
 
 - **In jeder Klasse** prüft das Review-Modell aus der persönlichen `modelle.md` (derzeit GPT-6.2 Sol über Codex) in einer frischen Sitzung nach der Prüfanweisung `.claude/agents/code-reviewer.md`. Ist es nicht verfügbar oder sein Kontingent erschöpft, prüft der Agent `code-reviewer` mit Claude. Bei M genügt die PR-Beschreibung mit Diff als fachliche Grundlage.
+- **Daten vor Modell:** Muss das Review Secrets oder sensible Daten sehen, gilt die Datenregel aus `sdd-ablauf.md` („Modellwahl“): Es prüft nur ein lokales Modell, sonst wird der Inhaber gefragt.
 - Sol erkannte im Blindtest vom 2026-12-18 von 24 bekannten Blocker-Befunden 9 als rot, Sonnet 3, Astra 2 (Change `2026-12-18-review-sol`).
 - Qwen 4 lokal prüft nicht mehr mit. Im Blindtest vom 2026-12-18 erkannte es auch mit Werkzeugen nur 1 von 24 bekannten Blocker-Befunden als rot (Change `2026-12-18-qwen-review-raus`).
 
