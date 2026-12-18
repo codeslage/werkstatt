@@ -3,6 +3,7 @@
 
 export type DocumentKind = 'spec' | 'plan';
 
+// „–“ ist seit Constitution 1.2.0 nicht mehr nötig, bleibt aber für ältere Specs mit vollständigem Check gültig.
 const RATINGS = new Set(['✅', '⚠️', '–']);
 
 interface CheckRow {
