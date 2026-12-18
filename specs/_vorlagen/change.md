@@ -22,6 +22,13 @@ Was kann schiefgehen? Wie wird es rückgängig gemacht?
 | ------- | ----------------------- | -------- |
 |         | automatisiert / manuell |          |
 
+## Modell und Arbeitszeit
+
+Ausführendes Modell und Ausweichmodell (`sdd-ablauf.md`, „Modellwahl“); Arbeitszeit nach der Systemuhr, ohne Warten auf den Inhaber.
+
+| Was | Modell | Start | Ende | Dauer |
+| --- | ------ | ----- | ---- | ----- |
+
 ## Constitution-Kurzcheck
 
 Nur Artikel mit Bezug nennen (✅/⚠️), z. B. V, VI, VII, X.

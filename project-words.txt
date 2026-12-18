@@ -286,3 +286,8 @@ Rechnerspezifisches
 mktemp
 Astra
 unmatch
+modelle
+Ollama
+ollama
+Qwen
+qwen

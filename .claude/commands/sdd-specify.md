@@ -13,4 +13,5 @@ Vorhaben: $ARGUMENTS
 4. Formuliere Akzeptanzkriterien so, dass jedes testbar ist.
 5. Fülle den Constitution-Check für alle Artikel aus.
 6. Sammle alles Unklare als offene Fragen und markiere, welche blockieren.
-7. Schreib keinen Code. Ende mit der Bitte um Freigabe (Gate ⛔).
+7. Liste die noch nicht umgesetzten Vorschläge aus früheren Retros (`specs/*/retro.md`, Abschnitt „Was ändern wir?“). Lege überfällige dem Inhaber vor (`sdd-ablauf.md`, „Retro-Vorschläge werden umgesetzt“).
+8. Schreib keinen Code. Ende mit der Bitte um Freigabe (Gate ⛔).

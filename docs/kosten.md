@@ -1,6 +1,6 @@
 # Laufende Kosten
 
-> Stand: 2026-11-26 · Bezug: Constitution XI und XIV, `specs/04-fundament/spec.md` (AK-15), ADR 0009
+> Stand: 2026-12-18 (ChatGPT Plus für Codex); 2026-11-26 · Bezug: Constitution XI und XIV, `specs/04-fundament/spec.md` (AK-15), ADR 0009
 > Ziel in Phase 1: **0 €/Monat** zusätzlich. Bestehende Kosten (Domain, Google Workspace, Claude-Abo) sind nicht Teil dieses Projekts; sie gehören zum Gesamtbudget von ca. 30 €/Monat aus `specs/01-vision.md` und stehen unten unter „Bestehende Kosten“.
 
 | Dienst                            | Tarif                     | Kosten/Monat | Hinweis                                                                                                                                    | Nachweis                                                                                                                                                       |
@@ -22,4 +22,5 @@ Diese Kosten bestanden schon vor Phase 1 bzw. gehören zum Betrieb von codeslage
 | Google Workspace      | Business Starter, Flexible Plan, 1 Lizenz | 4,05 €/Monat bis 2027-02-17 (50 % Rabatt), danach 8,10 €/Monat | aktiv seit 2026-11-03; Mail und Kalender für `codeslage.de`                                                     | ✅ Admin-Konsole, Abrechnung (2026-11-18) |
 | Domain `codeslage.de` | Registrar (intern: `betrieb/konten.md`)   | ca. 5 €/Jahr (≈ 0,42 €/Monat)                                  | DNS liegt seit T-38 bei Cloudflare                                                                              | Angabe des Inhabers                       |
 | Claude                | Pro, monatlich                            | ca. 18 €/Monat zzgl. USt                                       | Werkzeug für die Entwicklung; Betrag laut Anthropic (EU-Start 2024), genauen Betrag aus der Rechnung übernehmen | ⬜ Rechnung                               |
-| **Summe**             |                                           | **≈ 22,47 €/Monat**, ab 2027-02-18 ≈ 26,52 €/Monat             | Beträge teils netto, teils brutto; für die Steuer zählen die Rechnungen                                         |                                           |
+| ChatGPT               | Plus, monatlich                           | 23 €/Monat inkl. USt                                           | Werkzeug für die Entwicklung (Codex), seit 2026-12                                                              | Angabe des Inhabers                       |
+| **Summe**             |                                           | **≈ 45,47 €/Monat**, ab 2027-02-18 ≈ 49,52 €/Monat             | Beträge teils netto, teils brutto; für die Steuer zählen die Rechnungen                                         |                                           |
