@@ -21,11 +21,15 @@ let home: string;
 let repo: string;
 let internal: string;
 
-function install(...args: string[]): string {
-  const result = spawnSync('bash', [SCRIPT, '--repo', repo, '--internal', internal, ...args], {
+function run(): ReturnType<typeof spawnSync<string>> {
+  return spawnSync('bash', [SCRIPT, '--repo', repo, '--internal', internal], {
     env: { ...process.env, HOME: home },
     encoding: 'utf8',
   });
+}
+
+function install(): string {
+  const result = run();
   expect(result.stderr).toBe('');
   expect(result.status).toBe(0);
   return result.stdout;
@@ -58,7 +62,7 @@ beforeEach(() => {
 
 afterEach(() => rmSync(root, { recursive: true, force: true }));
 
-describe('install.sh', () => {
+describe('install.sh: CLAUDE.md and settings', () => {
   it('imports only the public CLAUDE.md when the private repo is missing', () => {
     install();
     const lines = claudeFile('CLAUDE.md').trim().split('\n');
@@ -75,20 +79,51 @@ describe('install.sh', () => {
   it('backs up an existing CLAUDE.md and merges settings, keeping keys of this machine', () => {
     mkdirSync(join(home, '.claude'));
     writeFileSync(join(home, '.claude', 'CLAUDE.md'), 'old content\n');
-    writeFileSync(join(home, '.claude', 'settings.json'), '{ "model": "local", "permissions": { "allow": [] } }\n');
+    writeFileSync(
+      join(home, '.claude', 'settings.json'),
+      '{ "model": "local", "permissions": { "allow": ["Bash(ls)"] } }\n',
+    );
     install();
     expect(backups().filter((path) => path.endsWith('CLAUDE.md'))).toHaveLength(1);
     expect(JSON.parse(claudeFile('settings.json'))).toEqual({
       model: 'local',
-      permissions: { deny: ['Read(**/.env)'] },
+      permissions: { allow: ['Bash(ls)'], deny: ['Read(**/.env)'] },
     });
   });
+});
 
+describe('install.sh: skills, backups and reruns', () => {
   it('links skills into ~/.claude/skills', () => {
     install();
     const link = join(home, '.claude', 'skills', 'demo');
     expect(lstatSync(link).isSymbolicLink()).toBe(true);
     expect(readlinkSync(link)).toBe(join(repo, 'claude-config', 'skills', 'demo'));
+  });
+
+  it('leaves an invalid settings.json untouched and fails', () => {
+    mkdirSync(join(home, '.claude'));
+    writeFileSync(join(home, '.claude', 'settings.json'), '{ "model": "x",');
+    expect(run().status).not.toBe(0);
+    expect(claudeFile('settings.json')).toBe('{ "model": "x",');
+    expect(backups().filter((path) => path.endsWith('settings.json'))).toEqual([]);
+  });
+
+  it('backs up a different skill of the same name before linking', () => {
+    mkdirSync(join(home, '.claude', 'skills', 'demo'), { recursive: true });
+    writeFileSync(join(home, '.claude', 'skills', 'demo', 'SKILL.md'), '# Other\n');
+    install();
+    expect(lstatSync(join(home, '.claude', 'skills', 'demo')).isSymbolicLink()).toBe(true);
+    expect(backups().filter((path) => path.endsWith(join('demo', 'SKILL.md')))).toHaveLength(1);
+  });
+
+  it('never reuses a backup folder, even within the same second', () => {
+    mkdirSync(join(home, '.claude'));
+    writeFileSync(join(home, '.claude', 'CLAUDE.md'), 'first\n');
+    install();
+    writeFileSync(join(home, '.claude', 'CLAUDE.md'), 'second\n');
+    install();
+    const saved = backups().filter((path) => path.endsWith('CLAUDE.md'));
+    expect(saved).toHaveLength(2);
   });
 
   it('changes and backs up nothing on a second run', () => {

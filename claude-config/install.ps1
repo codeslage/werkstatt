@@ -29,13 +29,13 @@ if (-not $Internal) { $Internal = Join-Path (Split-Path -Parent $Repo) 'internal
 if (-not (Test-Path (Join-Path $config 'CLAUDE.md'))) { throw "Not found: $config\CLAUDE.md" }
 
 $target = Join-Path $HOME '.claude'
-$backup = Join-Path $target ('config-backups\' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+$backup = Join-Path $target ('config-backups\' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
 $skillsDir = Join-Path $target 'skills'
 # Without BOM: Claude Code reads CLAUDE.md and settings.json as plain UTF-8.
 $utf8 = New-Object System.Text.UTF8Encoding $false
 New-Item -ItemType Directory -Force $skillsDir | Out-Null
 
-# Moves the existing item into the backup folder (never deletes it).
+# Moves the existing item into the backup folder (never deletes it; Move-Item stops instead of overwriting).
 function Backup-Item([string]$Path) {
   New-Item -ItemType Directory -Force $backup | Out-Null
   Move-Item -LiteralPath $Path -Destination $backup
@@ -67,7 +67,19 @@ if (Test-Path $localMd) {
 }
 Write-IfChanged (Join-Path $target 'CLAUDE.md') (($lines -join "`n") + "`n")
 
-# settings.json: keys from the repo win, all other keys of this machine are kept.
+# Deep merge like jq's "*": nested objects are merged, everything else from $Source wins.
+function Merge-Settings($Target, $Source) {
+  foreach ($property in $Source.PSObject.Properties) {
+    $existing = $Target.PSObject.Properties[$property.Name]
+    if ($existing -and $existing.Value -is [PSCustomObject] -and $property.Value -is [PSCustomObject]) {
+      Merge-Settings $existing.Value $property.Value
+    } else {
+      $Target | Add-Member -NotePropertyName $property.Name -NotePropertyValue $property.Value -Force
+    }
+  }
+}
+
+# settings.json: deep merge, values from the repo win, all other keys of this machine are kept.
 $settingsPath = Join-Path $target 'settings.json'
 $settings = New-Object PSObject
 if (Test-Path $settingsPath) {
@@ -75,9 +87,7 @@ if (Test-Path $settingsPath) {
   if ($raw) { $settings = $raw | ConvertFrom-Json }
 }
 $repoSettings = Get-Content -Raw -Encoding UTF8 (Join-Path $config 'settings.json') | ConvertFrom-Json
-foreach ($property in $repoSettings.PSObject.Properties) {
-  $settings | Add-Member -NotePropertyName $property.Name -NotePropertyValue $property.Value -Force
-}
+Merge-Settings $settings $repoSettings
 Write-IfChanged $settingsPath (($settings | ConvertTo-Json -Depth 20) + "`n")
 
 # Skills are linked as junctions, so a git pull updates them without reinstalling.

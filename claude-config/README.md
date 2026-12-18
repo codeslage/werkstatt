@@ -31,10 +31,10 @@ powershell -ExecutionPolicy Bypass -File .\claude-config\install.ps1 -Repo <pfad
 Was die Skripte tun:
 
 1. `~/.claude/CLAUDE.md` enthält danach nur Importzeilen: `@<repo>/claude-config/CLAUDE.md` und, falls vorhanden, die private Ergänzung `@<internal>/claude/local.md`. Ohne das private Repo fehlt nur diese zweite Zeile.
-2. `settings.json` wird in `~/.claude/settings.json` eingemischt: Schlüssel aus dem Repo gewinnen, alle anderen Schlüssel des Rechners bleiben.
+2. `settings.json` wird tief in `~/.claude/settings.json` eingemischt: Verschachtelte Objekte wie `permissions` werden zusammengeführt, bei gleichen Schlüsseln gewinnt das Repo (Listen wie `permissions.deny` werden ersetzt, nicht ergänzt). Alle anderen Schlüssel des Rechners bleiben. Ist die vorhandene Datei kein gültiges JSON, bricht das Skript ab, ohne etwas zu schreiben.
 3. Jeder Ordner unter `skills/` wird nach `~/.claude/skills/` verlinkt (macOS: symbolischer Link, Windows: Junction). Ein `git pull` aktualisiert die Skills ohne neue Installation.
 
-Die Skripte sind idempotent. Was sie ersetzen würden, verschieben sie vorher nach `~/.claude/config-backups/<Zeitstempel>/`; gelöscht wird nichts. Nach einem `git pull` mit geänderter `settings.json` oder neuen Skills das Skript erneut ausführen.
+Die Skripte sind idempotent. Was sie ersetzen würden, verschieben sie vorher in einen eigenen Ordner je Lauf unter `~/.claude/config-backups/`; gelöscht oder überschrieben wird nichts. Nach einem `git pull` mit geänderter `settings.json` oder neuen Skills das Skript erneut ausführen.
 
 ## Was nie hierher gehört
 

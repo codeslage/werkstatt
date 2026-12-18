@@ -30,12 +30,15 @@ config="$repo/claude-config"
 command -v jq >/dev/null || { echo "jq is required to merge settings.json" >&2; exit 1; }
 
 target="$HOME/.claude"
-backup="$target/config-backups/$(date +%Y%m%d-%H%M%S)"
+backup=""
 mkdir -p "$target/skills"
 
-# Moves the existing item into the backup folder (never deletes it).
+# Moves the existing item into this run's own backup folder (never deletes or overwrites anything).
 backup_item() {
-  mkdir -p "$backup"
+  if [ -z "$backup" ]; then
+    mkdir -p "$target/config-backups"
+    backup="$(mktemp -d "$target/config-backups/$(date +%Y%m%d-%H%M%S)-XXXX")"
+  fi
   mv "$1" "$backup/"
   echo "backed up: $1 -> $backup/"
 }
@@ -64,13 +67,15 @@ local_md="$internal/claude/local.md"
 } | write_if_changed "$target/CLAUDE.md"
 [ -f "$local_md" ] || echo "no local supplement: $local_md"
 
-# settings.json: keys from the repo win, all other keys of this machine are kept.
+# settings.json: deep merge, values from the repo win, all other keys of this machine are kept.
+# jq runs first, so an invalid file stops the script before anything is written.
 settings="$target/settings.json"
 if [ -s "$settings" ]; then
-  jq -s '.[0] + .[1]' "$settings" "$config/settings.json" | write_if_changed "$settings"
+  merged="$(jq -s '.[0] * .[1]' "$settings" "$config/settings.json")"
 else
-  jq . "$config/settings.json" | write_if_changed "$settings"
+  merged="$(jq . "$config/settings.json")"
 fi
+printf '%s\n' "$merged" | write_if_changed "$settings"
 
 # Skills are linked, so a git pull updates them without reinstalling.
 for skill in "$config"/skills/*/; do
