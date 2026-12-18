@@ -49,6 +49,12 @@ Beide bisherigen Befunde sind behoben.
 
 Checkliste 1–12: 1 ✅ · 2 🔴 · 3 ✅ · 4–8 — · 9 ✅ · 10–11 — · 12 🔴
 
+### Nachreview PR #139 · `42d99ea` · ✅ mergebar
+
+GPT-6.2 Sol bestätigt die Übergangsregel. Alle drei Blocker sind behoben. Keine weiteren Befunde. Lokal bestanden 632 Unit-Tests, Lint und Typecheck. Der Test für das Manifest läuft im CI-Job „Code / Tests“ über `pnpm test` im Projekt `unit`.
+
+Checkliste 1–12: 1–3 ✅ · 4–8 — · 9 ✅ · 10–11 — · 12 ✅
+
 ## Freigabe
 
 Fünf Stufen und Zusammenlegung laut Entscheidung vom 18.12.2026. Der Inhaber hat am 18.12.2026 im Chat den Merge nach Sol-Review und grüner CI beauftragt.
