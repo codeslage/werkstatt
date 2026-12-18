@@ -292,3 +292,6 @@ Ollama
 ollama
 Qwen
 qwen
+Abgleich
+abgleich
+Testcommit

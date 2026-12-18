@@ -27,4 +27,8 @@ Welche Apps, Pakete und Module werden angelegt oder geändert? Erlaubte Abhängi
 | ---- | ------------------------------------------ | --- |
 | AK-1 | Unit / Integration / E2E / Infra / manuell |     |
 
+## Abnahmetests
+
+Je PR-Gruppe die von außen prüfbaren Schnittstellen mit Eingaben und erwarteten Ergebnissen, reservierte neue Testpfade, Werkzeug und Aufruf festlegen. Für Oberflächen-AKs Browser-Tests einplanen.
+
 ## Risiken

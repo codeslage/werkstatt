@@ -11,7 +11,7 @@ Vorhaben: $ARGUMENTS
 2. Lege `specs/<NN-name>/plan.md` aus `specs/_vorlagen/plan.md` an.
 3. Beschreibe das **Wie**: Ansatz, Bausteine, Abhängigkeitsrichtungen, Datenmodell, Schnittstellen, Schritte (je ein PR), Teststrategie je AK.
 4. Wähle die einfachste Lösung, die alle AKs erfüllt (Artikel XI, XV). Begründe jede neue Abhängigkeit.
-5. Lege für jede Architekturentscheidung ein ADR in `docs/adr/` an.
+5. Fülle „Abnahmetests“ im Plan je PR-Gruppe aus. Lege für jede Architekturentscheidung ein ADR in `docs/adr/` an.
 6. Berührt der Plan Artikel, die im Constitution-Check der Spec fehlen, ergänze sie dort (der Plan hat keinen eigenen Check). Ende mit der Bitte um Freigabe (Gate ⛔).
 
 Zeit: Trage die Arbeitszeit dieser Stufe mit Modell in `specs/<NN-name>/zeiten.md` ein (Systemuhr; Warten auf den Inhaber zählt nicht).
