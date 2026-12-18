@@ -1,0 +1,6 @@
+# Laufzeitdaten von Claude Code gehören nie ins Repo, auch nicht versehentlich hierher kopiert.
+.credentials.json
+.claude.json
+projects/
+sessions/
+cache/

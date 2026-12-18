@@ -8,7 +8,7 @@ export default defineConfig({
       {
         test: {
           name: 'unit',
-          include: ['{apps,packages,tools}/**/*.test.ts'],
+          include: ['{apps,packages,tools,claude-config}/**/*.test.ts'],
           exclude: ['**/node_modules/**', 'apps/*/smoke/**'],
         },
       },
