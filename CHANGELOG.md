@@ -72,6 +72,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Geändert
 
+- 2026-12-18 – Constitution 1.2.0: Constitution-Check nur in der Spec und nur für berührte Artikel, Plan ohne eigenen Check; Artikel XIV Soll/Ist je Vorhaben; `spec-check` angepasst (Change `2026-12-18-constitution-1-2`).
 - 2026-12-18 – `docs/kosten.md`: bestehende Kosten einheitlich brutto, KI-Abos (Claude, ChatGPT) als Teilsumme ausgewiesen; offene Nachweise markiert.
 - 2026-12-18 – Prozess schlanker, Runde 1: Modell und Ausweichmodell je Task mit Regeln für Leiter, Kontingent und Secrets (nur lokal), persönliche Modellzuordnung in `claude-config/modelle.md`; Zeiterfassung nur Arbeitszeit mit Modell, ohne Soll je Task; je Task eine frische Sitzung, Review je PR-Gruppe (aus #65); Retro-Vorschläge müssen entschieden und umgesetzt werden; Merge nur auf geprüftem Head, Merge statt Rebase; Codex in `dsgvo.md` und `kosten.md` (Change `2026-12-18-prozess-schlank-1`).
 - 2026-12-13 – Abhängigkeits-Updates per Dependabot (Sammeleintrag): `actions/setup-node` 7.1.0 → 7.2.0 in `.github/workflows`, `.github/actions/setup` und der CWK-Quelle `cwk/files/.github/workflows/ci.yml` (#106, ersetzt #108); erster Dependabot-PR für `github-actions`, Nachtrag AK-29 aus 04.

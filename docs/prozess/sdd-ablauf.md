@@ -1,6 +1,6 @@
 # SDD-Ablauf (Spec-Driven Development)
 
-> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-18 (Modellwahl je Task, Zeiterfassung nur Arbeitszeit, schlanke Steuerung in Stufe 6, Verify meldet, Retro-Vorschläge werden umgesetzt); 2026-12-05 (Verweis auf die Ausnahmen vom Auto-Merge); 2026-11-19 (Verify ohne int bis Phase S, Zeiterfassung Pflicht ab Stufe 1 mit Vorlage, parallele Tasks; Retro 04; Wartezeit in eigenen Zeilen)
+> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-18 (Constitution-Check nur in der Spec; Modellwahl je Task, Zeiterfassung nur Arbeitszeit, schlanke Steuerung in Stufe 6, Verify meldet, Retro-Vorschläge werden umgesetzt); 2026-12-05 (Verweis auf die Ausnahmen vom Auto-Merge); 2026-11-19 (Verify ohne int bis Phase S, Zeiterfassung Pflicht ab Stufe 1 mit Vorlage, parallele Tasks; Retro 04; Wartezeit in eigenen Zeilen)
 > Verbindlich über `CONSTITUTION.md`, Artikel I. Änderungen nach `docs/prozess/governance.md`.
 
 Jedes Vorhaben (Phase oder Feature) bekommt einen Ordner `specs/NN-name/`. Die Stufen bauen aufeinander auf; ein ⛔ markiert ein **Gate**, das die Freigabe des Inhabers braucht.
@@ -9,7 +9,7 @@ Jedes Vorhaben (Phase oder Feature) bekommt einen Ordner `specs/NN-name/`. Die S
 | --- | ------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | 1   | **Specify**   | _Was_ und _warum_? (ohne Technik) | `spec.md`: Ziel, Umfang, Anforderungen, Akzeptanzkriterien, Constitution-Check, offene Fragen                                      | ⛔ Spec freigegeben                                              |
 | 2   | **Clarify**   | Was ist unklar?                   | offene Fragen beantwortet oder bewusst vertagt, `spec.md` aktualisiert                                                             | keine blockierenden Fragen                                       |
-| 3   | **Plan**      | _Wie_ setzen wir es um?           | `plan.md`: Technik, Schritte, Datenmodell und Schnittstellen, ADRs, Teststrategie, Constitution-Check                              | ⛔ Plan freigegeben                                              |
+| 3   | **Plan**      | _Wie_ setzen wir es um?           | `plan.md`: Technik, Schritte, Datenmodell und Schnittstellen, ADRs, Teststrategie                                                  | ⛔ Plan freigegeben                                              |
 | 4   | **Tasks**     | Welche kleinen Aufgaben?          | `tasks.md`: nummerierte Tasks, je mit AK-Bezug, Test, Abhängigkeiten, PR-Gruppe, Modell und Ausweichmodell                         | –                                                                |
 | 5   | **Analyze**   | Passt alles zusammen?             | Konsistenzbericht in `tasks.md`: jedes AK hat Task und Test, jede Task hat ein AK, kein Widerspruch zu Constitution, Spec und Plan | keine offenen Lücken                                             |
 | 6   | **Implement** | Umsetzen                          | je Task eine frische Sitzung: Test zuerst, dann Code; je PR-Gruppe Review-Datei und PR                                             | CI grün, kein 🔴 → Auto-Merge nach dev (Ausnahmen: `release.md`) |

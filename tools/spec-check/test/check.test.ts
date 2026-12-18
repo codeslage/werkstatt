@@ -4,7 +4,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { checkDocument } from '../src/check.ts';
-import { NUMERALS, validPlan, validSpec, withRow } from './fixtures.ts';
+import {
+  NUMERALS,
+  planWithoutCheck,
+  specWithTwoArticles,
+  specWithoutCheckRows,
+  validPlan,
+  validSpec,
+  withRow,
+} from './fixtures.ts';
 
 const REPO_ROOT = join(import.meta.dirname, '..', '..', '..');
 const CLI = join(import.meta.dirname, '..', 'src', 'cli.ts');
@@ -16,6 +24,14 @@ describe('Spec-Check: gültige Dokumente (AK-16)', () => {
 
   it('akzeptiert einen vollständigen Plan ohne AK-Tabelle', () => {
     expect(checkDocument('plan', validPlan, NUMERALS)).toEqual([]);
+  });
+
+  it('akzeptiert eine Spec mit nur zwei Artikelzeilen', () => {
+    expect(checkDocument('spec', specWithTwoArticles, NUMERALS)).toEqual([]);
+  });
+
+  it('akzeptiert einen Plan ohne Constitution-Check-Abschnitt', () => {
+    expect(checkDocument('plan', planWithoutCheck, NUMERALS)).toEqual([]);
   });
 
   it('akzeptiert ⚠️ mit Anmerkung und – ohne Anmerkung', () => {
@@ -35,7 +51,8 @@ describe('Spec-Check: fehlende Pflichtteile werden gemeldet (AK-16)', () => {
     ['constitution-bezug-fehlt', validSpec.replace('`CONSTITUTION.md` (v1.1.0)', '`CONSTITUTION.md`')],
     ['ak-tabelle-fehlt', validPlan],
     ['constitution-check-fehlt', validSpec.replace('## Constitution-Check', '## Etwas anderes')],
-    ['artikel-fehlt: XII', withRow(validSpec, 'XII Offen dokumentieren', '')],
+    ['artikel-unbekannt: XX', withRow(validSpec, 'XII Offen dokumentieren', '| XX Unbekannt | ✅ | |')],
+    ['constitution-check-leer', specWithoutCheckRows],
     ['bewertung-ungueltig: III', withRow(validSpec, 'III Kleine Schritte', '| III Kleine Schritte | ok | passt |')],
     ['anmerkung-fehlt: VII', withRow(validSpec, 'VII Sicher als Standard', '| VII Sicher als Standard | ⚠️ | |')],
   ])('%s', (error, text) => {
@@ -54,10 +71,13 @@ describe('Spec-Check über das Repo', () => {
     const dir = mkdtempSync(join(tmpdir(), 'spec-check-'));
     try {
       mkdirSync(join(dir, '99-beispiel'));
-      writeFileSync(join(dir, '99-beispiel', 'spec.md'), withRow(validSpec, 'XII Offen dokumentieren', ''));
+      writeFileSync(
+        join(dir, '99-beispiel', 'spec.md'),
+        withRow(validSpec, 'III Kleine Schritte', '| III Kleine Schritte | ok | passt |'),
+      );
       const result = spawnSync(process.execPath, [CLI, dir], { encoding: 'utf8' });
       expect(result.status).toBe(1);
-      expect(result.stderr).toContain('artikel-fehlt: XII');
+      expect(result.stderr).toContain('bewertung-ungueltig: III');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

@@ -1,4 +1,5 @@
 // Prüft die Pflichtteile einer spec.md oder plan.md (Constitution Artikel I, governance.md „Prüfung“).
+// Der Abschnitt „## Constitution-Check“ ist nur in der spec.md Pflicht, im Plan nicht.
 
 export type DocumentKind = 'spec' | 'plan';
 
@@ -43,11 +44,12 @@ function headerErrors(kind: DocumentKind, text: string): string[] {
 }
 
 function rowErrors(rows: CheckRow[], numerals: string[]): string[] {
-  const missing = numerals.filter((numeral) => !rows.some((row) => row.numeral === numeral));
+  const known = new Set(numerals);
+  const unknown = rows.filter((row) => !known.has(row.numeral));
   const invalid = rows.filter((row) => !RATINGS.has(row.rating));
   const withoutNote = rows.filter((row) => row.rating === '⚠️' && row.note === '');
   return [
-    ...missing.map((numeral) => `artikel-fehlt: ${numeral}`),
+    ...unknown.map((row) => `artikel-unbekannt: ${row.numeral}`),
     ...invalid.map((row) => `bewertung-ungueltig: ${row.numeral}`),
     ...withoutNote.map((row) => `anmerkung-fehlt: ${row.numeral}`),
   ];
@@ -56,6 +58,12 @@ function rowErrors(rows: CheckRow[], numerals: string[]): string[] {
 /** Liefert die Fehler eines Dokuments; eine leere Liste heißt: vollständig. */
 export function checkDocument(kind: DocumentKind, text: string, numerals: string[]): string[] {
   const body = section(text, 'Constitution-Check');
-  const checkErrors = body === undefined ? ['constitution-check-fehlt'] : rowErrors(constitutionRows(body), numerals);
+  const checkErrors: string[] = [];
+  if (body === undefined) {
+    if (kind === 'spec') checkErrors.push('constitution-check-fehlt');
+  } else {
+    const rows = constitutionRows(body);
+    checkErrors.push(...(rows.length === 0 ? ['constitution-check-leer'] : rowErrors(rows, numerals)));
+  }
   return [...headerErrors(kind, text), ...checkErrors];
 }

@@ -11,7 +11,7 @@ Vorhaben: $ARGUMENTS
 2. Lege `specs/<NN-name>/spec.md` aus `specs/_vorlagen/spec.md` und `specs/<NN-name>/zeiten.md` aus `specs/_vorlagen/zeiten.md` an. Trage die Zeit dieser Stufe als erste Zeile ein (Systemuhr).
 3. Beschreibe nur **Was** und **Warum** – keine Technik, keine Tools, keine Code-Struktur.
 4. Formuliere Akzeptanzkriterien so, dass jedes testbar ist.
-5. Fülle den Constitution-Check für alle Artikel aus.
+5. Fülle den Constitution-Check nur für die Artikel aus, die das Vorhaben berührt (✅ oder ⚠️ mit Begründung).
 6. Sammle alles Unklare als offene Fragen und markiere, welche blockieren.
 7. Liste die noch nicht umgesetzten Vorschläge aus früheren Retros (`specs/*/retro.md`, Abschnitt „Was ändern wir?“). Lege überfällige dem Inhaber vor (`sdd-ablauf.md`, „Retro-Vorschläge werden umgesetzt“).
 8. Schreib keinen Code. Ende mit der Bitte um Freigabe (Gate ⛔).
