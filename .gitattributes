@@ -5,3 +5,7 @@
 *.jpg binary
 *.ico binary
 *.pdf binary
+
+# Install-Skripte der persönlichen Claude-Code-Konfiguration (claude-config/): Windows PowerShell mit CRLF, Shell mit LF
+*.ps1 eol=crlf
+*.sh eol=lf

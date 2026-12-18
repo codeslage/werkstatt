@@ -280,3 +280,7 @@ angebote
 kalender
 akquise
 kontakte
+Adminrechte
+Notif
+Rechnerspezifisches
+mktemp
