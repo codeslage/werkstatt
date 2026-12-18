@@ -1,7 +1,7 @@
 # Code-Review
 
 > Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-18 (Review mit Sol, Qwen nicht mehr im Review, Teststand bei V, Review nach Klasse und Merge im Auftrag, Review je PR-Gruppe, Merge nur auf geprüftem Head, zweite Meinung bei Risiko-PRs); 2026-12-05 (kein Auto-Merge für PRs, die veröffentlichen); 2026-11-19 (Hinweis Abnahme auf `main` bis Phase S)
-> Verbindlich über `CONSTITUTION.md`, Abschnitt „Verbindliche Prozesse“. Gilt für jeden PR und für SDD-Stufe 7 (Verify).
+> Verbindlich über `CONSTITUTION.md`, Abschnitt „Verbindliche Prozesse“. Gilt für jeden PR und für SDD-Stufe 4 (Verify).
 
 ## Ziel
 

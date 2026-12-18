@@ -1,8 +1,8 @@
 # NN – Titel: Tasks
 
 > Stand: JJJJ-MM-TT
-> Bezug: `spec.md`, `plan.md` (Status: Freigegeben)
-> SDD-Stufen: 4 Tasks · 5 Analyze · 6 Implement
+> Bezug: `spec.md`, `plan.md` (gemeinsame Freigabe mit den Tasks)
+> SDD-Stufen: 2 Plan · 3 Implement
 
 ## Tasks
 
@@ -22,13 +22,13 @@ Arbeitszeit steht in `zeiten.md`, nicht hier.
 
 ## Abnahmetests je PR-Gruppe
 
-In Stufe 4 AK, geplanten Test, Pfad und Testmodell eintragen. In Stufe 6 vor der Umsetzung Testnamen, Ergebnis und Commit ergänzen. Korrekturen mit AK-Bezug zusätzlich festhalten.
+In Stufe 2 AK, geplanten Test, Pfad und Testmodell eintragen. In Stufe 3 vor der Umsetzung Testnamen, Ergebnis und Commit ergänzen. Korrekturen mit AK-Bezug zusätzlich festhalten.
 
 | PR    | AK   | Testname | Datei | Testmodell | Testcommit | Erstlauf |
 | ----- | ---- | -------- | ----- | ---------- | ---------- | -------- |
 | PR-01 | AK-1 |          |       |            |            |          |
 
-## Regeln für die Umsetzung (Stufe 6)
+## Regeln für die Umsetzung (Stufe 3)
 
 Vor der ersten Task die Abnahmetests nach `sdd-ablauf.md` separat committen. Andere Modelle setzen um und lassen diese Tests unverändert.
 
@@ -37,7 +37,7 @@ Vor der ersten Task die Abnahmetests nach `sdd-ablauf.md` separat committen. And
 3. Aufräumen, Lint, Typecheck, alle fälligen Tests grün, zum Gruppenabschluss alle, Commit auf dem Branch der PR-Gruppe
 4. Nach der letzten Task der PR-Gruppe: Review, Status aktualisieren, PR mit Constitution-Checkliste
 
-## Analyse (Stufe 5)
+## Analyse (Stufe 2)
 
 | Prüfung                                                | Ergebnis |
 | ------------------------------------------------------ | -------- |

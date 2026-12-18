@@ -19,7 +19,7 @@ Bei Widersprüchen gilt das höhere Dokument. Der Widerspruch wird behoben, nich
 
 Die zustimmende Antwort im Chat gilt als Freigabe für die beschriebene Änderung. Der Agent dokumentiert sie, fasst den PR kurz zusammen und mergt nach `code-review.md` selbst. Veröffentlichungen und ihre Vorgaben bleiben dem Inhaber vorbehalten.
 
-Änderungsvorschläge entstehen meist in der Retro (SDD-Stufe 8) und werden dort festgehalten.
+Änderungsvorschläge entstehen meist in der Retro (SDD-Stufe 5) und werden dort festgehalten.
 
 ## Versionierung der Constitution
 

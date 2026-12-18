@@ -3,7 +3,7 @@
 > Status: **Entwurf** | Freigegeben
 > Stand: JJJJ-MM-TT
 > Bezug: `spec.md` (Status: Freigegeben), `CONSTITUTION.md` (vX.Y.Z)
-> SDD-Stufe: 3 Plan
+> SDD-Stufe: 2 Plan
 
 <!-- WIE wird die freigegebene Spec umgesetzt? -->
 
