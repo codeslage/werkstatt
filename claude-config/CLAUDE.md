@@ -19,6 +19,12 @@ Diese Datei gilt in jedem Projekt und auf jedem Rechner. Regeln eines Projekts (
 - **Einfach vor vollständig:** nur bauen, was jetzt gebraucht wird. Neue Abhängigkeiten begründen. Kein toter Code; was überflüssig wird, im selben Schritt entfernen.
 - **Fehler sind sichtbar:** keine Fehler verschlucken. Ehrlich berichten, was geprüft wurde und was offen ist.
 
+## Modellwahl
+
+Welches Modell welche Arbeit übernimmt, steht in `modelle.md` neben dieser Datei:
+
+@modelle.md
+
 ## Rechnerspezifisches
 
 Steht nicht hier. Gibt es auf einem Rechner eine private Ergänzung, bindet `~/.claude/CLAUDE.md` sie zusätzlich ein; ohne sie gilt diese Datei allein.
