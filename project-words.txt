@@ -286,6 +286,7 @@ Rechnerspezifisches
 mktemp
 Astra
 unmatch
+Portkonflikte
 modelle
 Ollama
 ollama
