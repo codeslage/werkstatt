@@ -2,13 +2,14 @@
 
 Meine Arbeitsweise mit Claude Code, für alle Projekte und alle Rechner gleich. Sie ist bewusst öffentlich: Wer sehen will, wie ich mit KI arbeite, findet hier die Anweisungen, die Claude in jeder Sitzung bekommt.
 
-| Datei           | Wofür                                                                                |
-| --------------- | ------------------------------------------------------------------------------------ |
-| `CLAUDE.md`     | persönliche Anweisungen: Sprache und Grundsätze, die in jedem Projekt gelten         |
-| `settings.json` | allgemeingültige Einstellungen, ohne Secrets und ohne Rechnerspezifisches            |
-| `skills/`       | eigene Skills, je Skill ein Ordner                                                   |
-| `install.sh`    | Installation auf macOS (und Linux), braucht `jq`                                     |
-| `install.ps1`   | Installation auf Windows (PowerShell 5.1, ohne Adminrechte und ohne Entwicklermodus) |
+| Datei           | Wofür                                                                                   |
+| --------------- | --------------------------------------------------------------------------------------- |
+| `CLAUDE.md`     | persönliche Anweisungen: Sprache und Grundsätze, die in jedem Projekt gelten            |
+| `modelle.md`    | welches Modell welche Arbeit übernimmt, mit Ausweichmodell; von `CLAUDE.md` eingebunden |
+| `settings.json` | allgemeingültige Einstellungen, ohne Secrets und ohne Rechnerspezifisches               |
+| `skills/`       | eigene Skills, je Skill ein Ordner                                                      |
+| `install.sh`    | Installation auf macOS (und Linux), braucht `jq`                                        |
+| `install.ps1`   | Installation auf Windows (PowerShell 5.1, ohne Adminrechte und ohne Entwicklermodus)    |
 
 Regeln eines Projekts (`CLAUDE.md` und `CONSTITUTION.md` im jeweiligen Repo) gehen dieser Datei vor.
 

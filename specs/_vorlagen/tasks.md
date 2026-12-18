@@ -6,20 +6,26 @@
 
 ## Tasks
 
-| ID   | Task | AK   | Test | Abhängig von | PR  | Soll | Ist | Status |
-| ---- | ---- | ---- | ---- | ------------ | --- | ---- | --- | ------ |
-| T-01 |      | AK-1 |      | –            |     |      |     | ⬜     |
+| ID   | Task | AK   | Test | Abhängig von | PR    | Plan-Abschnitt | Dateien | Modell | Ausweichen | Warum | Status |
+| ---- | ---- | ---- | ---- | ------------ | ----- | -------------- | ------- | ------ | ---------- | ----- | ------ |
+| T-01 |      | AK-1 |      | –            | PR-01 |                |         |        |            |       | ⬜     |
 
-Status: ⬜ offen · 🔄 in Arbeit · ✅ erledigt
+Status: ⬜ offen · 🔄 in Arbeit · ✅ erledigt (gesetzt beim Abschluss der PR-Gruppe)
 
-Soll und Ist in Stunden. Soll schätzt Claude beim Anlegen (konservativ, inkl. Abstimmung); Ist ist die Summe aus `zeiten.md`, auf Viertelstunden gerundet (mindestens 0,25 h).
+Spalten (`sdd-ablauf.md`, „Modellwahl“ und „Schlanke Steuerung“):
+
+- **PR:** Tasks mit derselben Kennung bilden zusammen einen überprüfbaren PR (1–5 Tasks, Artikel III). Abhängigkeiten zeigen nur auf Tasks im selben oder in einem früheren PR.
+- **Plan-Abschnitt** und **Dateien:** Überschrift aus `plan.md` und die Dateien, die die Task anlegt oder ändert. Daraus entsteht das Kontextpaket der Sitzung.
+- **Modell**, **Ausweichen**, **Warum:** ausführendes Modell, Ausweichmodell und ein Satz Begründung, nach der Modellzuordnung des Inhabers. Bei gleichwertigen Modellen steht beides mit „nach Kontingent“. Der Inhaber bestätigt die Zuordnung mit der Aufgabenliste.
+
+Arbeitszeit steht in `zeiten.md`, nicht hier.
 
 Regeln für die Umsetzung (Stufe 6):
 
 1. Test zur Task schreiben, der zunächst fehlschlägt
 2. Minimalen Code schreiben, bis der Test grün ist (Artikel XV)
-3. Aufräumen, Lint, Typecheck, alle Tests grün
-4. PR mit Constitution-Checkliste, Task-Status aktualisieren
+3. Aufräumen, Lint, Typecheck, alle Tests grün, Commit auf dem Branch der PR-Gruppe
+4. Nach der letzten Task der PR-Gruppe: Review, Status aktualisieren, PR mit Constitution-Checkliste
 
 ## Analyse (Stufe 5)
 
@@ -30,6 +36,7 @@ Regeln für die Umsetzung (Stufe 6):
 | Jede Task verweist auf ein AK (kein Code ohne Auftrag) |          |
 | Kein Widerspruch zu Spec, Plan oder Constitution       |          |
 | Reihenfolge und Abhängigkeiten schlüssig               |          |
+| PR-Gruppe, Plan-Abschnitt, Dateien und Modell je Task  |          |
 
 Gefundene Lücken und ihre Behebung:
 

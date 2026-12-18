@@ -1,6 +1,6 @@
 # Code-Review
 
-> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-05 (kein Auto-Merge für PRs, die veröffentlichen); 2026-11-19 (Hinweis Abnahme auf `main` bis Phase S)
+> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-18 (Review je PR-Gruppe, Merge nur auf geprüftem Head, zweite Meinung bei Risiko-PRs); 2026-12-05 (kein Auto-Merge für PRs, die veröffentlichen); 2026-11-19 (Hinweis Abnahme auf `main` bis Phase S)
 > Verbindlich über `CONSTITUTION.md`, Abschnitt „Verbindliche Prozesse“. Gilt für jeden PR und für SDD-Stufe 7 (Verify).
 
 ## Ziel
@@ -21,16 +21,17 @@ Die Trennung bei Ebene 2 ist wichtig: Wer den Code geschrieben hat, übersieht d
 - Er bekommt **nur** Branch/PR und Vorhaben genannt und liest Spec, Plan, Tasks und Diff selbst. Wertungen des Aufrufers („ist eigentlich fertig“) ignoriert er.
 - Er arbeitet nur lesend und ändert nichts.
 - Behoben werden die Befunde von der schreibenden Sitzung. Danach läuft das Review erneut.
+- Hat ein anderes Modell den Code geschrieben, ist das erwünscht: Ein anderes Modell übersieht andere Dinge. Bei Risiko-PRs (Auth, Datenverlust, Migrationen, Nebenläufigkeit) ist zusätzlich eine zweite Meinung durch ein anderes Modell möglich (`sdd-ablauf.md`, „Modellwahl“).
 
 ### Wo das Review landet
 
 Der Agent schreibt nicht selbst. Die aufrufende Sitzung übernimmt seine Ausgabe **unverändert**:
 
-| Klasse (`aenderungsklassen.md`) | Ablage                                                                    |
-| ------------------------------- | ------------------------------------------------------------------------- |
-| V – Vorhaben                    | `specs/NN-name/reviews/T-xx.md` (bei mehreren Durchläufen: `T-xx-2.md` …) |
-| K – Kleine Änderung             | Abschnitt „Review“ der Change-Seite in `changes/`                         |
-| M – Mini                        | Zusammenfassung in der PR-Beschreibung                                    |
+| Klasse (`aenderungsklassen.md`) | Ablage                                                                                                               |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| V – Vorhaben                    | `specs/NN-name/reviews/PR-xx.md` je PR-Gruppe (bei mehreren Durchläufen: `PR-xx-2.md` …; ältere Vorhaben: `T-xx.md`) |
+| K – Kleine Änderung             | Abschnitt „Review“ der Change-Seite in `changes/`                                                                    |
+| M – Mini                        | Zusammenfassung in der PR-Beschreibung                                                                               |
 
 So kann die Retro die Reviews auswerten (z. B. „welche Befunde kamen wiederholt?“).
 
@@ -73,7 +74,7 @@ Jeder Befund nennt **Datei/Zeile** und einen **konkreten Fehlerfall** („bei Ei
 
 Gilt nach `docs/prozess/release.md`. Kurz:
 
-- **Nach `main` (= dev):** automatisch, wenn die CI grün ist, das Review keine offenen 🔴-Befunde hat und bei Klasse K die Change-Seite freigegeben ist. Änderungen an `CONSTITUTION.md` und `docs/prozess/` brauchen immer die Freigabe des Inhabers.
+- **Nach `main` (= dev):** automatisch, wenn die CI auf genau dem geprüften Head grün ist (`gh pr merge --match-head-commit <sha>`), das Review keine offenen 🔴-Befunde hat und bei Klasse K die Change-Seite freigegeben ist. Änderungen an `CONSTITUTION.md` und `docs/prozess/` brauchen immer die Freigabe des Inhabers.
 - **Was veröffentlicht oder künftige Veröffentlichungen prägt** (z. B. ein Post, die öffentliche Ablage eines Posts, ein Styleguide für KI-Texte): mergt nur der Inhaber, auch bei grüner CI. Claude schaltet dafür kein Auto-Merge ein und mergt solche PRs nicht selbst; der Merge auf `main` gilt als Abnahme (Constitution IX).
 - **Nach prod:** nur über `/release` mit Abnahme auf int und Freigabe des Inhabers.
 

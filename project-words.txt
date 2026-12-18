@@ -284,3 +284,9 @@ Adminrechte
 Notif
 Rechnerspezifisches
 mktemp
+Astra
+modelle
+Ollama
+ollama
+Qwen
+qwen
