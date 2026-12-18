@@ -44,7 +44,18 @@ Modell: GPT-6.3 Astra (Codex)
 
 ## Review
 
-ausstehend (code-reviewer)
+Ergebnis des Agents `code-reviewer` (unverändert, Durchlauf 1 auf `e7d4787`):
+
+Ergebnis: ✅ mergebar (keine offenen 🔴)
+
+| #   | Grad | Datei:Zeile                                             | Befund                                                                                                                                                                                                                                                | Fehlerfall                                                                                                                                                                                 | Artikel |
+| --- | ---- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
+| 1   | 🟡   | `specs/06-webseite/retro.md:97`                         | Diese Änderung setzt die Retro-Maßnahme „Lokale E2E-Läufe auf eigenen Ports oder ohne `reuseExistingServer` …“ um. In der Spalte für den Stand steht aber weiter „offen“. Andere Zeilen tragen dort Entscheidung und PR, z. B. Zeile 99 mit „in #86“. | Nach dem Merge gilt die Maßnahme in der Retro weiter als offen. Wer die offenen Retro-Punkte auswertet, plant sie dann ein zweites Mal ein oder meldet sie fälschlich als liegengeblieben. | XII     |
+| 2   | ⚪   | `docs/protokolle/2026-11-26-t-23-voraussetzungen.md:18` | Das Protokoll beschreibt das alte Verhalten: Der lokale Build entfällt, wenn Port 4321 schon belegt ist. Als Protokoll zeichnet es einen damaligen Stand auf und muss deshalb nicht umgeschrieben werden.                                             | Wer das Protokoll als Anleitung liest, baut vorab selbst mit `pnpm build`. Das ist unnötig, schadet aber nicht. Wer will, ergänzt einen Hinweis auf diese Change.                          | XII     |
+
+Checkliste des Agents: Auftrag ✅ · Korrektheit ✅ · Tests ✅ (manueller Nachweis je Port, CI „Webseite (E2E + Lighthouse)“ und `ci-ok` grün auf `e7d4787`) · Eingaben – · Sicherheit ✅ · Datenschutz ✅ · Mensch im Loop ✅ · Zerstörerisches – · Code-Qualität ✅ · Abhängigkeiten – · Fehler ✅ · Doku ❌ (Befund 1).
+
+**Nachtrag:** Befund 1 wird mit PR #131 erledigt: Dort steht die Zeile in der Retro 06 auf „ja (2026-12-18), Change `2026-12-18-e2e-eigener-server`“. Befund 2 bleibt bewusst so (Protokoll eines damaligen Stands).
 
 ## Freigabe
 
