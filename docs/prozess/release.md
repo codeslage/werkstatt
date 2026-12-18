@@ -1,6 +1,6 @@
 # Branches, Umgebungen & Releases
 
-> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-18 (Merge nur auf geprüftem Head, Merge statt Rebase bei offenem PR, Reihenfolge bei Pflicht-Checks; Retro 06); 2026-12-05 (kein Auto-Merge für PRs, die veröffentlichen); 2026-11-19 (Hinweis „Verify ohne int“); 2026-11-18 (Dependabot-Sammeleintrag vor Freigabe 1)
+> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-18 (Review nach Klasse und Merge im Auftrag, Merge nur auf geprüftem Head, Merge statt Rebase bei offenem PR, Reihenfolge bei Pflicht-Checks; Retro 06); 2026-12-05 (kein Auto-Merge für PRs, die veröffentlichen); 2026-11-19 (Hinweis „Verify ohne int“); 2026-11-18 (Dependabot-Sammeleintrag vor Freigabe 1)
 > Verbindlich über `CONSTITUTION.md`, Artikel III, V und X. Änderungen nach `docs/prozess/governance.md`.
 
 ## Auf einen Blick
@@ -47,16 +47,16 @@ Es gibt **keine** Branches `dev`, `int` oder `prod`. Umgebungen werden über **T
 Ein PR wird **automatisch** gemergt und nach dev deployt, wenn:
 
 1. die CI grün ist,
-2. das Review des Agents `code-reviewer` keine offenen 🔴-Befunde hat,
+2. das Review nach Klasse (`code-review.md`) keine offenen 🔴-Befunde hat,
 3. bei Klasse K die Change-Seite freigegeben ist.
 
-Gemergt wird nur der geprüfte Stand: Der Pflicht-Check ist auf **genau diesem Head** grün (`gh pr checks`), der Merge nennt ihn (`gh pr merge --match-head-commit <sha>`). „CI grün“ für einen älteren Head zählt nicht.
+Der Agent fasst den PR kurz für den Inhaber zusammen und mergt selbst. Gemergt wird nur der geprüfte Stand: Der Pflicht-Check ist auf **genau diesem Head** grün (`gh pr checks`), der Merge nennt ihn (`gh pr merge --match-head-commit <sha>`). „CI grün“ für einen älteren Head zählt nicht.
 
 Ändert sich ein Pflicht-Check, kommt zuerst der Job per PR nach `main`, danach wird die Regel für den Branch-Schutz umgestellt. Umgekehrt kann kein PR mehr mergen.
 
 Ausnahmen:
 
-- Änderungen an `CONSTITUTION.md` und `docs/prozess/` brauchen immer die Freigabe des Inhabers.
+- Änderungen an `CONSTITUTION.md` und `docs/prozess/` brauchen die Freigabe des Inhabers im Chat (siehe `governance.md`). Danach mergt der Agent.
 - PRs, die etwas veröffentlichen oder künftige Veröffentlichungen prägen, werden nie automatisch gemergt; sie mergt nur der Inhaber, Claude auch nicht selbst (`code-review.md`, Merge-Regel).
 
 ## Release (`/release`)
