@@ -1,21 +1,21 @@
 # Modellzuordnung
 
-Welches Modell welche Art von Arbeit übernimmt. Die Regeln dazu (Leiter, Ausweichen, Kontingent, Secrets nur lokal, zweite Meinung) stehen im Prozess eines Projekts, z. B. `docs/prozess/sdd-ablauf.md` („Modellwahl“). Abgestimmt am 2026-12-18 zwischen Claude Opus 5.5 und GPT-6.3 Astra, vom Inhaber bestätigt; Routine-Zeile am selben Tag vom Inhaber nach eigenem Vergleich geändert (Change `2026-12-18-routine-sonnet`), Review ohne Qwen (Change `2026-12-18-qwen-review-raus`); die Retro passt sie an.
+Welches Modell welche Art von Arbeit übernimmt. Die Regeln dazu (Leiter, Ausweichen, Kontingent, Secrets nur lokal, zweite Meinung) stehen im Prozess eines Projekts, z. B. `docs/prozess/sdd-ablauf.md` („Modellwahl“). Abgestimmt am 2026-12-18 zwischen Claude Opus 5.5 und GPT-6.3 Astra, vom Inhaber bestätigt; Routine-Zeile am selben Tag vom Inhaber nach eigenem Vergleich geändert (Change `2026-12-18-routine-sonnet`), Review ohne Qwen (Change `2026-12-18-qwen-review-raus`), Review mit Sol (Change `2026-12-18-review-sol`); die Retro passt sie an.
 
-| Arbeit                                 | Modell                                                                      | Ausweichen                                |
-| -------------------------------------- | --------------------------------------------------------------------------- | ----------------------------------------- |
-| Spec, Anforderungen                    | Claude Opus 5.5                                                             | Claude Sonnet 5.5                         |
-| Architektur, Plan                      | Claude Opus 5.5                                                             | GPT-6.3 Astra                             |
-| Code-Review                            | Claude Opus 5.5 (`code-reviewer`)                                           | zweite Meinung GPT-6.3 Astra (Risiko-PRs) |
-| Komplexe Logik                         | Opus 5.5 oder GPT-6.3 Astra, nach Kontingent                                | das jeweils andere; sehr schwer: beide    |
-| Routine nach Plan, mit Test            | Claude Sonnet 5.5                                                           | GPT-6.2 Sol, dann Astra/Opus              |
-| UI, Frontend                           | GPT-6.3 Astra                                                               | GPT-6.1 Terra                             |
-| Bilder                                 | Bildmodell in Codex (verbraucht viel Kontingent)                            | –                                         |
-| Infrastruktur                          | im Einzelfall: Routine GPT-6.2 Sol, Fehlersuche und Migration GPT-6.3 Astra | Opus 5.5                                  |
-| Deutsche Texte                         | Claude Opus 5.5                                                             | Claude Sonnet 5.5                         |
-| Recherche                              | Claude Sonnet 5.5                                                           | Opus 5.5 bei widersprüchlichen Quellen    |
-| Secrets, sensible Daten                | nur lokal Qwen 4                                                            | Inhaber fragen                            |
-| Kleinkram (Suchen, Sortieren, Formate) | Claude Haiku 5.5 oder GPT-6 Luna                                            | –                                         |
+| Arbeit                                 | Modell                                                                      | Ausweichen                                                                                                         |
+| -------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Spec, Anforderungen                    | Claude Opus 5.5                                                             | Claude Sonnet 5.5                                                                                                  |
+| Architektur, Plan                      | Claude Opus 5.5                                                             | GPT-6.3 Astra                                                                                                      |
+| Code-Review                            | GPT-6.2 Sol über Codex (Prüfanweisung `code-reviewer`)                      | Claude Opus 5.5 (`code-reviewer`); zweite Meinung bei Risiko-PRs Opus, hat Opus das Erstreview gemacht, Sonnet 5.5 |
+| Komplexe Logik                         | Opus 5.5 oder GPT-6.3 Astra, nach Kontingent                                | das jeweils andere; sehr schwer: beide                                                                             |
+| Routine nach Plan, mit Test            | Claude Sonnet 5.5                                                           | GPT-6.2 Sol, dann Astra/Opus                                                                                       |
+| UI, Frontend                           | GPT-6.3 Astra                                                               | GPT-6.1 Terra                                                                                                      |
+| Bilder                                 | Bildmodell in Codex (verbraucht viel Kontingent)                            | –                                                                                                                  |
+| Infrastruktur                          | im Einzelfall: Routine GPT-6.2 Sol, Fehlersuche und Migration GPT-6.3 Astra | Opus 5.5                                                                                                           |
+| Deutsche Texte                         | Claude Opus 5.5                                                             | Claude Sonnet 5.5                                                                                                  |
+| Recherche                              | Claude Sonnet 5.5                                                           | Opus 5.5 bei widersprüchlichen Quellen                                                                             |
+| Secrets, sensible Daten                | nur lokal Qwen 4                                                            | Inhaber fragen                                                                                                     |
+| Kleinkram (Suchen, Sortieren, Formate) | Claude Haiku 5.5 oder GPT-6 Luna                                            | –                                                                                                                  |
 
 - **Daten Dritter** (Kunden, Besucher): Cloud-Modelle aus Consumer-Tarifen (Claude Pro, ChatGPT Plus) nur mit Auftragsverarbeitungsvertrag; sonst nur lokal.
 - **Nicht im Routing:** Claude Fable 5.2. Im Tarif Pro kostet es von Anfang an Zusatzguthaben; nur mit ausdrücklichem Auftrag.
