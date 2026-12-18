@@ -41,7 +41,18 @@ Die 41 Tests für HCL und die Workflows im Infra-Job sind grün. Die Fehler im G
 
 ## Review
 
-ausstehend (code-reviewer)
+Ergebnis des Agents `code-reviewer` (unverändert, Durchlauf 1 auf `84bb2cf`):
+
+Ergebnis: ✅ mergebar
+
+| #   | Grad | Datei:Zeile                       | Befund                                                                                                                                                                                                                                                                                   | Fehlerfall                                                                                                                                                                                                                       | Artikel |
+| --- | ---- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| 1   | 🟡   | `specs/06-webseite/retro.md:99`   | Die Retro-Zeile zu den OpenTofu-Lock-Dateien steht noch auf „Prüfung bei Dependabot offen“. Genau diesen offenen Punkt erledigt der PR. #86 hat dieselbe Zeile im eigenen PR nachgetragen (Commit dd2bf62).                                                                              | Nach dem Merge zeigt die Retro einen offenen Punkt, der schon erledigt ist. Wer die offenen Retro-Punkte auswertet, plant die Prüfung ein zweites Mal ein.                                                                       | XII     |
+| 2   | ⚪   | `infra/tests/hcl.test.ts:126-131` | Der neue Test prüft nur, ob bestimmte Zeilen in `ci.yml` vorkommen. Ob eine falsche Lock-Datei wirklich abgelehnt wird, prüft er nicht. Das echte Verhalten belegen die manuellen Proben auf der Change-Seite. Zusätzlich steht der Test als einziger außerhalb eines `describe`-Blocks. | Jemand schreibt den Schritt um, etwa mit `\|\| true` in einer neuen Zeile oder mit `continue-on-error: true` am Schritt. Die drei geprüften Zeilen bleiben dabei stehen, der Test bleibt grün, und die Prüfung wirkt nicht mehr. | II      |
+
+Checkliste des Agents: Auftrag ✅ · Korrektheit ✅ (Negativprobe selbst wiederholt: Einschränkung auf 5.28.0 gesetzt, `providers lock` setzt 5.29.0, Diff zu HEAD, Schritt schlägt fehl) · Tests ✅ · Eingaben – · Sicherheit ✅ · Datenschutz – · Mensch im Loop – · Zerstörerisches ✅ · Code-Qualität ✅ · Abhängigkeiten ✅ · Fehler ✅ (Job „Infra-Tests“ in `needs` von `ci-ok`) · Doku ❌ (Befund 1). Alle CI-Checks auf `84bb2cf` grün.
+
+**Nachtrag:** Befund 1 wird mit PR #131 erledigt: Dort steht die Zeile in der Retro 06 auf „ja: Lock-Datei korrigiert in #86; Prüfung: Change `2026-12-18-tofu-lock-pruefung`“. Befund 2 (Hinweis) bleibt vorerst; die Wirkung belegen die Negativproben.
 
 ## Freigabe
 
