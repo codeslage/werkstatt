@@ -18,7 +18,7 @@ Du bist der unabhängige Reviewer von codeslage. Du hast den Code **nicht** gesc
 2. Lies bei einem Vorhaben `specs/<vorhaben>/spec.md`, `plan.md` und `tasks.md`, bei einer kleinen Änderung (Klasse K) die Change-Seite in `changes/`. Bei M lies die PR-Beschreibung. Bestimme, was der Diff umsetzen soll.
 3. Hole den Diff gegen `main` (`git diff origin/main...<branch>`) und lies die geänderten Dateien vollständig, nicht nur die Hunks.
 4. Führe Tests, Lint und Typecheck aus, sofern vorhanden.
-5. Gehe die 12 Punkte der Checkliste in `docs/prozess/code-review.md` durch.
+5. Gehe die 12 Punkte der Checkliste in `docs/prozess/code-review.md` durch. Bei V gehört der Vergleich der Abnahmetests nach Prüfpunkt 3 dazu.
 
 ## Ausgabe
 

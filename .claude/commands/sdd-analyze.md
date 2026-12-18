@@ -9,7 +9,7 @@ Vorhaben: $ARGUMENTS
 
 Lies `CONSTITUTION.md` sowie `spec.md`, `plan.md` und `tasks.md` in `specs/<NN-name>/` und prüfe:
 
-- Jedes AK hat mindestens eine Task und einen Test.
+- Jedes AK hat mindestens eine Task und einen geplanten Abnahmetest. Prüfe je Gruppe die Schnittstellen, Testpfade, Browser-Tests für Oberflächen und die Trennung von Testmodell, Umsetzung und deren Ausweichmodell.
 - Jede Task verweist auf ein AK (kein Code ohne Auftrag, Artikel XV).
 - Plan und Tasks widersprechen weder der Spec noch der Constitution.
 - Abhängigkeiten und Reihenfolge sind schlüssig, nichts ist doppelt.

@@ -1,6 +1,6 @@
 # Code-Review
 
-> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-18 (Review nach Klasse und Merge im Auftrag, Review je PR-Gruppe, Merge nur auf geprüftem Head, zweite Meinung bei Risiko-PRs); 2026-12-05 (kein Auto-Merge für PRs, die veröffentlichen); 2026-11-19 (Hinweis Abnahme auf `main` bis Phase S)
+> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-18 (Teststand bei V, Review nach Klasse und Merge im Auftrag, Review je PR-Gruppe, Merge nur auf geprüftem Head, zweite Meinung bei Risiko-PRs); 2026-12-05 (kein Auto-Merge für PRs, die veröffentlichen); 2026-11-19 (Hinweis Abnahme auf `main` bis Phase S)
 > Verbindlich über `CONSTITUTION.md`, Abschnitt „Verbindliche Prozesse“. Gilt für jeden PR und für SDD-Stufe 7 (Verify).
 
 ## Ziel
@@ -64,7 +64,7 @@ Vorerst nicht nötig, weil der Agent fest im SDD-Ablauf und in `/change` eingepl
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
 | 1   | **Auftrag:** Jede Änderung gehört zu einer Task/einem AK. Nichts darüber hinaus, nichts fehlt.                                                                                                | I, XV         |
 | 2   | **Korrektheit:** Logik, Randfälle, leere/ungültige Eingaben, Fehlerpfade                                                                                                                      | II, XVI       |
-| 3   | **Tests:** decken das AK ab, prüfen Verhalten statt Implementierung, wurden nicht abgeschwächt                                                                                                | II            |
+| 3   | **Tests:** decken das AK ab, prüfen Verhalten statt Implementierung, wurden nicht abgeschwächt. Bei V zusätzlich den Teststand prüfen (siehe unten).                                          | II            |
 | 4   | **Eingaben:** alles von außen (inkl. KI-Antworten) wird per Schema validiert                                                                                                                  | VII           |
 | 5   | **Sicherheit:** keine Secrets, Rechteprüfung vorhanden, Least Privilege, nichts Admin-artiges öffentlich; im öffentlichen Repo nichts aus der Liste „Öffentlich vs. intern“ (`governance.md`) | VI, VII, VIII |
 | 6   | **Datenschutz:** personenbezogene Daten nur zweckgebunden, nicht in Logs, Dienstleister erfasst                                                                                               | VIII          |
@@ -84,6 +84,10 @@ Vorerst nicht nötig, weil der Agent fest im SDD-Ablauf und in `/change` eingepl
 | 🔵 **Hinweis** | Geschmack, kleine Verbesserung                                            | optional                                           |
 
 Jeder Befund nennt **Datei/Zeile** und einen **konkreten Fehlerfall** („bei Eingabe X passiert Y“). Befunde ohne Beleg zählen nicht.
+
+### Prüfpunkt 3 bei V
+
+Für Gruppen nach „Abnahmetests zuerst“ prüfe anhand der Historie und `tasks.md`, dass der Testcommit vor der Umsetzung liegt, alle AKs zugeordnet sind und andere Modelle umgesetzt haben. Vergleiche im Checkout des geprüften Heads alle zugeordneten Dateien mit `git diff <test-commit> -- <testdateien>`. Prüfe auch alle Commits dazwischen auf Änderungen durch die Umsetzung. Bei einer Korrektur durch den Testautor prüfe den Diff gegen den ursprünglichen Stand und die AK-Begründung. Gegen den letzten zulässigen Teststand muss der Diff leer sein. Fehlende Nachweise, Eingriffe der Umsetzung oder umgangene Tests sind 🔴.
 
 ## Merge-Regel
 

@@ -72,6 +72,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Geändert
 
+- 2026-12-18 – Klasse V erhält unabhängige Abnahmetests vor der Umsetzung und eine Vorlage für den Modellabgleich (Change `2026-12-18-abnahmetests`).
 - 2026-12-18 – Review nach Klasse mit Qwen, kürzere Befunde und Merge durch den Agenten nach Zusammenfassung (Change `2026-12-18-review-schlank`).
 - 2026-12-18 – Constitution 1.2.0: Constitution-Check nur in der Spec und nur für berührte Artikel, Plan ohne eigenen Check; Artikel XIV Soll/Ist je Vorhaben; `spec-check` angepasst (Change `2026-12-18-constitution-1-2`).
 - 2026-12-18 – `docs/kosten.md`: bestehende Kosten einheitlich brutto, KI-Abos (Claude, ChatGPT) als Teilsumme ausgewiesen; offene Nachweise markiert.

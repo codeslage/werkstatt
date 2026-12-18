@@ -20,11 +20,21 @@ Spalten (`sdd-ablauf.md`, „Modellwahl“ und „Schlanke Steuerung“):
 
 Arbeitszeit steht in `zeiten.md`, nicht hier.
 
-Regeln für die Umsetzung (Stufe 6):
+## Abnahmetests je PR-Gruppe
 
-1. Test zur Task schreiben, der zunächst fehlschlägt
+In Stufe 4 AK, geplanten Test, Pfad und Testmodell eintragen. In Stufe 6 vor der Umsetzung Testnamen, Ergebnis und Commit ergänzen. Korrekturen mit AK-Bezug zusätzlich festhalten.
+
+| PR    | AK   | Testname | Datei | Testmodell | Testcommit | Erstlauf |
+| ----- | ---- | -------- | ----- | ---------- | ---------- | -------- |
+| PR-01 | AK-1 |          |       |            |            |          |
+
+## Regeln für die Umsetzung (Stufe 6):
+
+Vor der ersten Task die Abnahmetests nach `sdd-ablauf.md` separat committen. Andere Modelle setzen um und lassen diese Tests unverändert.
+
+1. Ergänzenden Test zur Task schreiben, der zunächst fehlschlägt
 2. Minimalen Code schreiben, bis der Test grün ist (Artikel XV)
-3. Aufräumen, Lint, Typecheck, alle Tests grün, Commit auf dem Branch der PR-Gruppe
+3. Aufräumen, Lint, Typecheck, alle fälligen Tests grün, zum Gruppenabschluss alle, Commit auf dem Branch der PR-Gruppe
 4. Nach der letzten Task der PR-Gruppe: Review, Status aktualisieren, PR mit Constitution-Checkliste
 
 ## Analyse (Stufe 5)
