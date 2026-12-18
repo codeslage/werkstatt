@@ -122,3 +122,10 @@ describe('worker.tf lädt den Worker ohne Secrets hoch (Plan 05, AK-12)', () => 
     );
   });
 });
+
+it('die CI lehnt nachgezogene Provider-Locks in beiden Tofu-Wurzeln ab', () => {
+  const ci = readFileSync(join(REPO_ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
+  expect(ci).toContain('for root in infra/tofu/*/; do');
+  expect(ci).toContain('tofu -chdir="$root" providers lock -platform=linux_amd64');
+  expect(ci).toContain('git diff --exit-code HEAD -- "${root}.terraform.lock.hcl"');
+});
