@@ -72,6 +72,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Geändert
 
+- 2026-12-18 – `docs/kosten.md`: bestehende Kosten einheitlich brutto, KI-Abos (Claude, ChatGPT) als Teilsumme ausgewiesen; offene Nachweise markiert.
 - 2026-12-18 – Prozess schlanker, Runde 1: Modell und Ausweichmodell je Task mit Regeln für Leiter, Kontingent und Secrets (nur lokal), persönliche Modellzuordnung in `claude-config/modelle.md`; Zeiterfassung nur Arbeitszeit mit Modell, ohne Soll je Task; je Task eine frische Sitzung, Review je PR-Gruppe (aus #65); Retro-Vorschläge müssen entschieden und umgesetzt werden; Merge nur auf geprüftem Head, Merge statt Rebase; Codex in `dsgvo.md` und `kosten.md` (Change `2026-12-18-prozess-schlank-1`).
 - 2026-12-13 – Abhängigkeits-Updates per Dependabot (Sammeleintrag): `actions/setup-node` 7.1.0 → 7.2.0 in `.github/workflows`, `.github/actions/setup` und der CWK-Quelle `cwk/files/.github/workflows/ci.yml` (#106, ersetzt #108); erster Dependabot-PR für `github-actions`, Nachtrag AK-29 aus 04.
 - 2026-12-13 – Dependabot fasst in Projekt-Repos keine CWK-Dateien mehr an (`exclude-paths` für `ci.yml`, `.github/actions/setup`, `.github/actions/cwk-source` in der Vorlage und allen Projekt-Repos); Updates dafür kommen aus `werkstatt` per Sync; Test `action-pins.test.ts` hält die Pins in `cwk/files/.github/workflows/ci.yml` gleich denen in werkstatt (Change `2026-12-13-dependabot-cwk-dateien`).
