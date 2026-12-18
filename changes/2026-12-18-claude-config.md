@@ -1,6 +1,6 @@
 # Change: Persönliche Claude-Code-Konfiguration in `claude-config/`
 
-> Klasse: **K** · Status: **Entwurf** · Stand: 2026-12-18
+> Klasse: **K** · Status: **Freigegeben** · Stand: 2026-12-18
 > Bezug: `CONSTITUTION.md` (v1.1.0), `docs/prozess/aenderungsklassen.md`
 > Notfall: nein
 
@@ -107,4 +107,4 @@ Summen: Arbeit und Gesamt bis zum Commit, Ist gerundet 0,25 h; Wartezeit auf die
 
 ## Freigabe
 
-Freigegeben durch den Inhaber am: offen
+Freigegeben durch den Inhaber am: 2026-12-18
