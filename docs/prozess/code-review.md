@@ -30,7 +30,7 @@ Die Trennung bei Ebene 2 ist wichtig: Wer den Code geschrieben hat, übersieht d
 
 ### Wo das Review landet
 
-Die aufrufende Sitzung führt die Ergebnisse zusammen. Sie erhält alle Befunde im Wortlaut mit Modellangabe und ergänzt jeweils eine Zeile zur Umsetzung oder begründeten Entscheidung. Ein offener 🔴 aus einer der Prüfungen blockiert. Auch ohne Befunde bleiben Urteil und Checkliste stehen.
+Die aufrufende Sitzung führt die Ergebnisse zusammen. Sie erhält alle Befunde im Wortlaut mit Modellangabe und ergänzt jeweils eine Zeile zur Umsetzung oder begründeten Entscheidung. Ein offener 🔴 blockiert, bei zweiter Meinung aus jeder der Prüfungen. Auch ohne Befunde bleiben Urteil und Checkliste stehen.
 
 ```md
 ## Review <PR, Head> · ✅ mergebar / ❌ blockiert
@@ -38,7 +38,7 @@ Die aufrufende Sitzung führt die Ergebnisse zusammen. Sie erhält alle Befunde 
 - <🔴/🟡/🔵> <Modell> · <Datei:Zeile> · <Problem mit Fehlerfall> → <Vorschlag>
   Umsetzung: <Änderung oder Entscheidung>
 
-Checkliste 1–12: ✅ außer <Nr. mit Befund oder – für nicht relevant, je Modell>
+Checkliste 1–12: ✅ außer <Nr. mit Befund oder – für nicht relevant, bei zweiter Meinung je Modell>
 ```
 
 | Klasse (`aenderungsklassen.md`) | Ablage                                                                                                               |

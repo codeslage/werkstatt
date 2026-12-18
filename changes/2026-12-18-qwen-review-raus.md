@@ -31,7 +31,7 @@ Seit Change `2026-12-18-review-schlank` prüft Qwen 4 bei M allein und bei K und
 | Prüfung                                   | Testart                           | Ergebnis                                           |
 | ----------------------------------------- | --------------------------------- | -------------------------------------------------- |
 | Blindtest Qwen ohne und mit Werkzeugen    | manuell, 30 + 28 Läufe 2026-12-18 | ✅ Ergebnis 6/36 und 8/36 rot, ohne #1/#27 0 und 1 |
-| Rechtschreibung, Formatierung, Spec-Check | automatisiert (lokal und CI)      | offen                                              |
+| Rechtschreibung, Formatierung, Spec-Check | automatisiert (lokal und CI #137) | ✅                                                 |
 
 ## Modell und Arbeitszeit
 
@@ -40,3 +40,28 @@ Ausführendes Modell Claude Opus 5.5, Ausweichmodell Claude Sonnet 5.5 (deutsche
 | Was    | Modell          | Start | Ende  | Dauer |
 | ------ | --------------- | ----- | ----- | ----- |
 | Change | Claude Opus 5.5 | 20:30 | 20:40 | 0:10  |
+
+## Constitution-Kurzcheck
+
+| Artikel                    | Bewertung | Anmerkung                                                             |
+| -------------------------- | --------- | --------------------------------------------------------------------- |
+| II Tests beweisen die Spec | ✅        | Review bleibt in jeder Klasse Pflicht, jetzt mit dem stärkeren Prüfer |
+| XIV Messen statt schätzen  | ✅        | Entscheidung stützt sich auf den Blindtest                            |
+
+## Review
+
+Geprüft hat `code-reviewer` (Claude Opus 5.5) in frischem Kontext:
+
+> ## Review feature/qwen-review-raus, 898a547 · ✅ mergebar
+>
+> Keine Blocker. Der Diff tut, was die Change-Seite beschreibt; außerhalb von `changes/` kein Verweis mehr auf Qwen als Reviewer, Secrets lokal bleibt.
+>
+> - 🟡 Change-Seite · Abschnitte „Constitution-Kurzcheck“ und „Freigabe“ fehlen → nach Vorlage ergänzen. Umsetzung: ✅
+> - 🔵 Change-Seite · Nachweis Rechtschreibung/Format/Spec-Check steht auf „offen“ → auf ✅ setzen. Umsetzung: ✅
+> - 🔵 `docs/prozess/code-review.md` · „aus einer der Prüfungen“ und „je Modell“ klingen nach zwei Prüfern → „(bei zweiter Meinung)“. Umsetzung: ✅
+>
+> Checkliste 1–12: ✅ außer 1 🟡; 3, 4, 6–8, 10, 11 – (reine Doku). Lokal grün: spellcheck, format, spec-check.
+
+## Freigabe
+
+Freigegeben durch den Inhaber am: 2026-12-18 (Chat: „Nimm Qwen als Reviewer raus“)
