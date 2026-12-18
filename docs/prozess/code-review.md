@@ -1,6 +1,6 @@
 # Code-Review
 
-> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-18 (Teststand bei V, Review nach Klasse und Merge im Auftrag, Review je PR-Gruppe, Merge nur auf geprüftem Head, zweite Meinung bei Risiko-PRs); 2026-12-05 (kein Auto-Merge für PRs, die veröffentlichen); 2026-11-19 (Hinweis Abnahme auf `main` bis Phase S)
+> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-18 (Qwen nicht mehr im Review, Teststand bei V, Review nach Klasse und Merge im Auftrag, Review je PR-Gruppe, Merge nur auf geprüftem Head, zweite Meinung bei Risiko-PRs); 2026-12-05 (kein Auto-Merge für PRs, die veröffentlichen); 2026-11-19 (Hinweis Abnahme auf `main` bis Phase S)
 > Verbindlich über `CONSTITUTION.md`, Abschnitt „Verbindliche Prozesse“. Gilt für jeden PR und für SDD-Stufe 7 (Verify).
 
 ## Ziel
@@ -9,17 +9,16 @@ Ein Review stellt sicher, dass ein PR **genau das** tut, was Spec und Task verla
 
 ## Drei Ebenen
 
-| Ebene          | Wer                                          | Was                                                                 | Ergebnis                                                                              |
-| -------------- | -------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| 1. Automatisch | CI                                           | Lint, Typecheck, Tests, Secret-Scan, Code-Qualität (XV), Spec-Check | grün/rot – rot blockiert immer                                                        |
-| 2. KI-Review   | Qwen und/oder `code-reviewer` je nach Klasse | die Checkliste unten                                                | Befundliste mit Schweregrad als Review-Datei (siehe unten)                            |
-| 3. Mensch      | Inhaber                                      | Zusammenfassung, Blocker, Verhalten auf int                         | Abnahme und prod-Freigabe beim Release (`release.md`); bis Phase S Abnahme auf `main` |
+| Ebene          | Wer             | Was                                                                 | Ergebnis                                                                              |
+| -------------- | --------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 1. Automatisch | CI              | Lint, Typecheck, Tests, Secret-Scan, Code-Qualität (XV), Spec-Check | grün/rot – rot blockiert immer                                                        |
+| 2. KI-Review   | `code-reviewer` | die Checkliste unten                                                | Befundliste mit Schweregrad als Review-Datei (siehe unten)                            |
+| 3. Mensch      | Inhaber         | Zusammenfassung, Blocker, Verhalten auf int                         | Abnahme und prod-Freigabe beim Release (`release.md`); bis Phase S Abnahme auf `main` |
 
 ### Review nach Klasse
 
-- **M:** Qwen prüft allein, lokal über OpenCode (Modell laut persönlicher `modelle.md`). Ist Ollama aus, übernimmt `code-reviewer`.
-- **K und V:** Zuerst prüft Qwen lokal, danach der Agent `code-reviewer`. Beide prüfen denselben Stand in getrennten frischen Sitzungen nach derselben Checkliste. Halte die Ausgabe von Qwen bis zum Abschluss beider Prüfungen außerhalb von Branch, PR und Kontext des zweiten Prüfers. Das gilt auch bei Wiederholungen für die neue Runde.
-- Beide erhalten die Prüfanweisung aus `.claude/agents/code-reviewer.md`. Bei M genügt die PR-Beschreibung mit Diff als fachliche Grundlage.
+- **In jeder Klasse** prüft der Agent `code-reviewer` in einer frischen Sitzung. Bei M genügt die PR-Beschreibung mit Diff als fachliche Grundlage.
+- Qwen 4 lokal prüft nicht mehr mit. Im Blindtest vom 2026-12-18 erkannte es auch mit Werkzeugen nur 1 von 24 bekannten Blocker-Befunden als rot (Change `2026-12-18-qwen-review-raus`).
 
 Die Trennung bei Ebene 2 ist wichtig: Wer den Code geschrieben hat, übersieht die eigenen Annahmen. Deshalb gilt für den Agent:
 
