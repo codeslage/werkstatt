@@ -1,6 +1,6 @@
 # Change: Fünf SDD-Stufen und präziseres Review
 
-> Klasse: **K** · Status: **Entwurf** · Stand: 2026-12-18
+> Klasse: **K** · Status: **Freigegeben** · Stand: 2026-12-18
 > Bezug: Constitution v1.2.1, `docs/prozess/sdd-ablauf.md`, `docs/prozess/code-review.md`
 
 ## Ziel
@@ -31,8 +31,15 @@ Astra für die Umsetzung, Opus als Ausweichmodell, Sol für die historischen Rev
 
 ## Review
 
-Ausstehend.
+### Review `29ae21c` · ❌ blockiert
+
+- 🔴 GPT-6.2 Sol · `.claude/commands/sdd-specify.md:11` · Bei einer bestehenden Spec mit offenen Fragen verweist der Change auf `/sdd-specify`. Der Befehl beginnt mit dem Anlegen von `spec.md` und `zeiten.md` aus Vorlagen. Beim Nachholen der Klärung können dadurch bestehende Entscheidungen und Zeitnachweise überschrieben werden. → Vorhandene Dateien einlesen und fortschreiben.
+  Umsetzung: Specify erhält Entscheidungen und hängt neue Zeiten an.
+- 🔴 GPT-6.2 Sol · `.claude/commands/sdd-plan.md:11,19` · Fehlt bei einem laufenden Vorhaben nur die Analyse, weist `/sdd-plan` trotzdem an, `plan.md` und `tasks.md` aus Vorlagen anzulegen. Damit können bestehende Task-Zuordnungen und Erledigt-Status beim Nachholen verloren gehen. → Bestehende Pläne und Tasks übernehmen, fehlende Angaben ergänzen und die Analyse darauf ausführen.
+  Umsetzung: Plan übernimmt bestehende Dateien und springt bei fehlender Analyse direkt zur Konsistenzprüfung.
+
+Checkliste 1–12: 1 ✅ · 2 🔴 · 3 ✅ · 4–8 — · 9 ✅ · 10–11 — · 12 🔴
 
 ## Freigabe
 
-Fünf Stufen und Zusammenlegung laut Entscheidung vom 18.12.2026. Die konkrete Fassung steht zur Prüfung.
+Fünf Stufen und Zusammenlegung laut Entscheidung vom 18.12.2026. Der Inhaber hat am 18.12.2026 im Chat den Merge nach Sol-Review und grüner CI beauftragt.
