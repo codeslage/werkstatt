@@ -40,7 +40,7 @@ Ausführendes Modell Claude Opus 5.5, Ausweichmodell Claude Sonnet 5.5 (deutsche
 
 | Was    | Modell          | Start | Ende  | Dauer |
 | ------ | --------------- | ----- | ----- | ----- |
-| Change | Claude Opus 5.5 | 21:45 | 21:55 | 0:10  |
+| Change | Claude Opus 5.5 | 21:05 | 21:15 | 0:10  |
 
 ## Constitution-Kurzcheck
 
