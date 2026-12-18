@@ -1,7 +1,7 @@
 # Laufende Kosten
 
 > Stand: 2026-12-18 (alle Beträge brutto, KI-Abos ausgewiesen; ChatGPT Plus für Codex); 2026-11-26 · Bezug: Constitution XI und XIV, `specs/04-fundament/spec.md` (AK-15), ADR 0009
-> Ziel in Phase 1: **0 €/Monat** zusätzlich. Bestehende Kosten (Domain, Google Workspace, Claude-Abo) sind nicht Teil dieses Projekts; sie gehören zum Gesamtbudget von ca. 30 €/Monat aus `specs/01-vision.md` und stehen unten unter „Bestehende Kosten“.
+> Ziel in Phase 1: **0 €/Monat** zusätzlich. Bestehende Kosten (Domain, Google Workspace, KI-Abos von Claude und ChatGPT) sind nicht Teil dieses Projekts und stehen unten unter „Bestehende Kosten“. Das Gesamtbudget von ca. 30 €/Monat aus `specs/01-vision.md` gilt ohne die KI-Abos (Entscheidung des Inhabers vom 2026-12-18); die KI-Abos werden bewusst zusätzlich getragen.
 
 | Dienst                            | Tarif                     | Kosten/Monat | Hinweis                                                                                                                                    | Nachweis                                                                                                                                                       |
 | --------------------------------- | ------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -17,7 +17,7 @@
 
 Diese Kosten bestanden schon vor Phase 1 bzw. gehören zum Betrieb von codeslage insgesamt. AK-15 nimmt Domain und Google Workspace ausdrücklich aus; sie stehen hier, damit die Gesamtkosten sichtbar sind (Constitution XIV).
 
-Alle Beträge **brutto**, also das, was tatsächlich gezahlt wird.
+Alle Beträge **brutto**, also das, was tatsächlich gezahlt wird. Wo der Nachweis mit ⬜ markiert ist, ist der Betrag vorläufig.
 
 | Dienst                | Tarif                                     | Brutto/Monat                                       | Hinweis                                                     | Nachweis                                                                     |
 | --------------------- | ----------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------- |
