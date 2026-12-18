@@ -63,3 +63,7 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext, als erstes Review nach
 > - 🟡 GPT-6.2 Sol · `claude-config/modelle.md:9` · Fällt Sol bei einem Risiko-PR aus, wäre Opus Erst- und Zweitprüfer, entgegen „durch ein anderes Modell“ → für diesen Fall ein anderes Modell nennen. Umsetzung: ✅ dann Sonnet 5.5 als zweite Meinung.
 >
 > Lokal grün: spellcheck, format, spec-check, typecheck, lint, 634 Unit-Tests, `git diff --check`. Checkliste 1–12: 1 ✅ · 2 🟡 · 3 ✅ · 4 – · 5 ✅ · 6 🔴 · 7 – · 8 – · 9 ✅ · 10 – · 11 – · 12 🔴/🟡.
+
+Nachprüfung durch Sol auf `0be3da2`: beide Befunde behoben, ✅ mergebar.
+
+> - 🟡 GPT-6.2 Sol · `docs/prozess/code-review.md:23` · Qwen pauschal ausgeschlossen, obwohl `modelle.md` es für sensible Daten vorsieht → Ausschluss auf reguläre Reviews beschränken. Umsetzung: ✅
