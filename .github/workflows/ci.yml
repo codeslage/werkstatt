@@ -36,6 +36,15 @@ jobs:
       - name: OpenTofu und tflint installieren
         run: sh .github/scripts/install-tofu.sh --with-tflint
 
+      # init allein lässt veraltete Versionsbeschränkungen in der Lock-Datei stehen.
+      - name: Provider-Lock-Dateien für Linux prüfen
+        run: |
+          for root in infra/tofu/*/; do
+            git ls-files --error-unmatch -- "${root}.terraform.lock.hcl"
+            tofu -chdir="$root" providers lock -platform=linux_amd64
+            git diff --exit-code HEAD -- "${root}.terraform.lock.hcl"
+          done
+
       - name: Gegenbeispiele für fmt und tflint (Negativtests, AK-18, AK-30)
         run: pnpm test:infra hcl.test.ts
 

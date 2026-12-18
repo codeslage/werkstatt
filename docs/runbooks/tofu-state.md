@@ -37,6 +37,21 @@ done
 pnpm test:infra hcl.test.ts
 ```
 
+### Lock-Dateien bei Provider-Updates
+
+Auch für Dependabot gilt bei OpenTofu-Providern [Klasse K](../prozess/aenderungsklassen.md#abhängigkeits-updates-per-dependabot). Die Prüfung im Job „Infra-Tests“ ersetzt weder den Plan für das Update noch die Freigabe. Ein erfolgreiches `tofu init` allein kann eine alte Versionseinschränkung übersehen.
+
+Im sauberen Arbeitsverzeichnis des PRs ausführen. Der Befehl aktualisiert die Lock-Dateien für die CI-Plattform ohne Backend oder Zugangsdaten:
+
+```bash
+for root in infra/tofu/*/; do
+  tofu -chdir="$root" providers lock -platform=linux_amd64 || break
+  git diff HEAD -- "${root}.terraform.lock.hcl"
+done
+```
+
+Die CI bricht bei einer fehlenden oder geänderten Lock-Datei ab. Bei einem Diff die gewählte Version und `constraints` mit der Provider-Vorgabe vergleichen und die Herkunft der Prüfsummen prüfen. Erwartete Änderungen im selben PR committen und die Prüfung wiederholen. Bei einer falschen Prüfsumme die Ursache klären und die vorhandenen Hashes beibehalten.
+
 ## Erstaufbau (Henne-Ei, einmalig am 2026-11-12 erledigt)
 
 Der Bucket für den State muss existieren, bevor ein State darin liegen kann. Deshalb:
