@@ -23,19 +23,20 @@ export default defineConfig({
   testDir: 'e2e',
   forbidOnly: Boolean(process.env.CI),
   reporter: process.env.CI ? 'github' : 'list',
+  // Auch lokal darf keine Vorschau einer anderen Sitzung den eigenen Build ersetzen.
   webServer: [
     {
       command: serve(PORT),
       url: `http://127.0.0.1:${PORT}/`,
       env: placeholders,
-      reuseExistingServer: !process.env.CI,
+      reuseExistingServer: false,
       timeout: 120_000,
     },
     {
       command: serve(BEACON_PORT),
       url: `http://127.0.0.1:${BEACON_PORT}/`,
       env: { ...placeholders, PUBLIC_CF_BEACON_TOKEN: BEACON_TEST_TOKEN, WEB_OUT_DIR: './dist-beacon' },
-      reuseExistingServer: !process.env.CI,
+      reuseExistingServer: false,
       timeout: 120_000,
     },
   ],
