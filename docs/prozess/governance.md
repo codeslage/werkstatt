@@ -1,6 +1,6 @@
 # Governance
 
-> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-18 (Constitution-Check nur in Specs, nur betroffene Artikel); 2026-11-27 (CWK-Sync automatisch nur in öffentliche Repos; Scan in privaten Repos nur auf Secrets, Plan 05); 2026-11-18 (lokaler Pfad zu `codeslage/internal` für den Mac)
+> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-18 (Review nach Klasse und Merge im Auftrag, Constitution-Check nur in Specs, nur betroffene Artikel); 2026-11-27 (CWK-Sync automatisch nur in öffentliche Repos; Scan in privaten Repos nur auf Secrets, Plan 05); 2026-11-18 (lokaler Pfad zu `codeslage/internal` für den Mac)
 > Verbindlich über `CONSTITUTION.md`, Abschnitt „Verbindliche Prozesse“.
 
 ## Rangfolge
@@ -11,11 +11,13 @@ Bei Widersprüchen gilt das höhere Dokument. Der Widerspruch wird behoben, nich
 
 ## Änderungen
 
-| Was                        | Wie                                                   | Freigabe              |
-| -------------------------- | ----------------------------------------------------- | --------------------- |
-| Constitution               | PR mit Begründung, Version und Stand im Kopf anpassen | Inhaber, ausdrücklich |
-| Prozessdokumente           | PR mit Begründung                                     | Inhaber               |
-| Vorlagen, `/sdd-*`-Befehle | PR, Bezug auf das Prozessdokument, das sie umsetzen   | Inhaber               |
+| Was                        | Wie                                                   | Freigabe                     |
+| -------------------------- | ----------------------------------------------------- | ---------------------------- |
+| Constitution               | PR mit Begründung, Version und Stand im Kopf anpassen | Inhaber ausdrücklich im Chat |
+| Prozessdokumente           | PR mit Begründung                                     | Inhaber im Chat              |
+| Vorlagen, `/sdd-*`-Befehle | PR, Bezug auf das Prozessdokument, das sie umsetzen   | Inhaber im Chat              |
+
+Die zustimmende Antwort im Chat gilt als Freigabe für die beschriebene Änderung. Der Agent dokumentiert sie, fasst den PR kurz zusammen und mergt nach `code-review.md` selbst. Veröffentlichungen und ihre Vorgaben bleiben dem Inhaber vorbehalten.
 
 Änderungsvorschläge entstehen meist in der Retro (SDD-Stufe 8) und werden dort festgehalten.
 

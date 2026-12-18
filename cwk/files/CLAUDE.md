@@ -27,7 +27,7 @@ Claude führt diese Befehle auch **selbst** aus, wenn die Situation es verlangt,
 ## Vor jeder Änderung – immer, auch bei Kleinigkeiten
 
 1. **Einstufen und nennen:** M, K oder V (`aenderungsklassen.md`), in einem Satz in der Antwort, **bevor** die erste Datei geändert wird.
-2. **Prozess wählen** nach `aenderungsklassen.md`. CI und Review-Agent laufen in jeder Klasse. Bei einem laufenden Vorhaben kein Gate überspringen.
+2. **Prozess wählen** nach `aenderungsklassen.md`. In jeder Klasse laufen CI und Review nach `docs/prozess/code-review.md`. Bei einem laufenden Vorhaben kein Gate überspringen.
 3. **Branch prüfen:** Gearbeitet wird auf einem **eigenen** Branch je PR bzw. je Change, abgezweigt vom aktuellen `main`; ein `hotfix/…` vom aktuellen prod-Tag. Nie auf `main` arbeiten, nie auf dem Branch einer anderen Aufgabe.
 4. **Fremde Änderungen** im Arbeitsverzeichnis werden nicht angefasst, sondern dem Inhaber gemeldet.
 

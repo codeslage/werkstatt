@@ -1,6 +1,6 @@
 # Code-Review
 
-> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-18 (Review je PR-Gruppe, Merge nur auf geprüftem Head, zweite Meinung bei Risiko-PRs); 2026-12-05 (kein Auto-Merge für PRs, die veröffentlichen); 2026-11-19 (Hinweis Abnahme auf `main` bis Phase S)
+> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-18 (Review nach Klasse und Merge im Auftrag, Review je PR-Gruppe, Merge nur auf geprüftem Head, zweite Meinung bei Risiko-PRs); 2026-12-05 (kein Auto-Merge für PRs, die veröffentlichen); 2026-11-19 (Hinweis Abnahme auf `main` bis Phase S)
 > Verbindlich über `CONSTITUTION.md`, Abschnitt „Verbindliche Prozesse“. Gilt für jeden PR und für SDD-Stufe 7 (Verify).
 
 ## Ziel
@@ -9,11 +9,17 @@ Ein Review stellt sicher, dass ein PR **genau das** tut, was Spec und Task verla
 
 ## Drei Ebenen
 
-| Ebene          | Wer                                                                                         | Was                                                                 | Ergebnis                                                                              |
-| -------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| 1. Automatisch | CI                                                                                          | Lint, Typecheck, Tests, Secret-Scan, Code-Qualität (XV), Spec-Check | grün/rot – rot blockiert immer                                                        |
-| 2. KI-Review   | **Agent `code-reviewer`** (`.claude/agents/code-reviewer.md`) mit eigenem, frischem Kontext | die Checkliste unten                                                | Befundliste mit Schweregrad als Review-Datei (siehe unten)                            |
-| 3. Mensch      | Inhaber                                                                                     | Zusammenfassung, Blocker, Verhalten auf int                         | Abnahme und prod-Freigabe beim Release (`release.md`); bis Phase S Abnahme auf `main` |
+| Ebene          | Wer                                          | Was                                                                 | Ergebnis                                                                              |
+| -------------- | -------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 1. Automatisch | CI                                           | Lint, Typecheck, Tests, Secret-Scan, Code-Qualität (XV), Spec-Check | grün/rot – rot blockiert immer                                                        |
+| 2. KI-Review   | Qwen und/oder `code-reviewer` je nach Klasse | die Checkliste unten                                                | Befundliste mit Schweregrad als Review-Datei (siehe unten)                            |
+| 3. Mensch      | Inhaber                                      | Zusammenfassung, Blocker, Verhalten auf int                         | Abnahme und prod-Freigabe beim Release (`release.md`); bis Phase S Abnahme auf `main` |
+
+### Review nach Klasse
+
+- **M:** Qwen prüft allein, lokal über OpenCode (Modell laut persönlicher `modelle.md`). Ist Ollama aus, übernimmt `code-reviewer`.
+- **K und V:** Zuerst prüft Qwen lokal, danach der Agent `code-reviewer`. Beide prüfen denselben Stand in getrennten frischen Sitzungen nach derselben Checkliste. Halte die Ausgabe von Qwen bis zum Abschluss beider Prüfungen außerhalb von Branch, PR und Kontext des zweiten Prüfers. Das gilt auch bei Wiederholungen für die neue Runde.
+- Beide erhalten die Prüfanweisung aus `.claude/agents/code-reviewer.md`. Bei M genügt die PR-Beschreibung mit Diff als fachliche Grundlage.
 
 Die Trennung bei Ebene 2 ist wichtig: Wer den Code geschrieben hat, übersieht die eigenen Annahmen. Deshalb gilt für den Agent:
 
@@ -25,7 +31,16 @@ Die Trennung bei Ebene 2 ist wichtig: Wer den Code geschrieben hat, übersieht d
 
 ### Wo das Review landet
 
-Der Agent schreibt nicht selbst. Die aufrufende Sitzung übernimmt seine Ausgabe **unverändert**:
+Die aufrufende Sitzung führt die Ergebnisse zusammen. Sie erhält alle Befunde im Wortlaut mit Modellangabe und ergänzt jeweils eine Zeile zur Umsetzung oder begründeten Entscheidung. Ein offener 🔴 aus einer der Prüfungen blockiert. Auch ohne Befunde bleiben Urteil und Checkliste stehen.
+
+```md
+## Review <PR, Head> · ✅ mergebar / ❌ blockiert
+
+- <🔴/🟡/🔵> <Modell> · <Datei:Zeile> · <Problem mit Fehlerfall> → <Vorschlag>
+  Umsetzung: <Änderung oder Entscheidung>
+
+Checkliste 1–12: ✅ außer <Nr. mit Befund oder – für nicht relevant, je Modell>
+```
 
 | Klasse (`aenderungsklassen.md`) | Ablage                                                                                                               |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
@@ -66,7 +81,7 @@ Vorerst nicht nötig, weil der Agent fest im SDD-Ablauf und in `/change` eingepl
 | -------------- | ------------------------------------------------------------------------- | -------------------------------------------------- |
 | 🔴 **Blocker** | Fehlverhalten, Sicherheits- oder Datenschutzproblem, Constitution-Verstoß | muss vor dem Merge behoben werden                  |
 | 🟡 **Sollte**  | Qualitätsmangel ohne akutes Risiko                                        | im selben PR beheben oder als Issue mit Begründung |
-| ⚪ **Hinweis** | Geschmack, kleine Verbesserung                                            | optional                                           |
+| 🔵 **Hinweis** | Geschmack, kleine Verbesserung                                            | optional                                           |
 
 Jeder Befund nennt **Datei/Zeile** und einen **konkreten Fehlerfall** („bei Eingabe X passiert Y“). Befunde ohne Beleg zählen nicht.
 
@@ -74,8 +89,8 @@ Jeder Befund nennt **Datei/Zeile** und einen **konkreten Fehlerfall** („bei Ei
 
 Gilt nach `docs/prozess/release.md`. Kurz:
 
-- **Nach `main` (= dev):** automatisch, wenn die CI auf genau dem geprüften Head grün ist (`gh pr merge --match-head-commit <sha>`), das Review keine offenen 🔴-Befunde hat und bei Klasse K die Change-Seite freigegeben ist. Änderungen an `CONSTITUTION.md` und `docs/prozess/` brauchen immer die Freigabe des Inhabers.
-- **Was veröffentlicht oder künftige Veröffentlichungen prägt** (z. B. ein Post, die öffentliche Ablage eines Posts, ein Styleguide für KI-Texte): mergt nur der Inhaber, auch bei grüner CI. Claude schaltet dafür kein Auto-Merge ein und mergt solche PRs nicht selbst; der Merge auf `main` gilt als Abnahme (Constitution IX).
+- **Nach `main` (= dev):** automatisch, wenn die CI auf genau dem geprüften Head grün ist (`gh pr merge --match-head-commit <sha>`), das Review keine offenen 🔴-Befunde hat und bei Klasse K die Change-Seite freigegeben ist. Der Agent fasst den PR vor dem Merge für den Inhaber kurz zusammen und mergt selbst. Das gilt auch für Constitution und Prozesse nach Freigabe im Chat (`governance.md`).
+- **Was veröffentlicht oder künftige Veröffentlichungen prägt** (z. B. ein Post, die öffentliche Ablage eines Posts, ein Styleguide für KI-Texte): mergt nur der Inhaber, auch bei grüner CI. Der Agent schaltet dafür kein Auto-Merge ein und mergt solche PRs nicht selbst; der Merge auf `main` gilt als Abnahme (Constitution IX).
 - **Nach prod:** nur über `/release` mit Abnahme auf int und Freigabe des Inhabers.
 
 ## Was der Inhaber prüft (Ebene 3)

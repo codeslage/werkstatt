@@ -35,7 +35,7 @@ Nur Artikel mit Bezug nennen (✅/⚠️), z. B. V, VI, VII, X.
 
 ## Review
 
-Ergebnis des Agents `code-reviewer` (unverändert eingefügt).
+Kurzreview nach `code-review.md` mit Modell und Umsetzung je Befund.
 
 ## Freigabe
 
