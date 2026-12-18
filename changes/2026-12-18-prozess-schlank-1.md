@@ -15,7 +15,7 @@ Der Prozess soll weniger Tokens kosten und mehrere Modelle nutzen können. Erste
 - **Schlanke Steuerung in Stufe 6** (Prozessteil aus PR #65, ohne das Werkzeug `tools/sdd-dirigent`, weil T3 Code Sitzungen je Task schon startet; Artikel XI): je Task eine frische Sitzung mit Kontextpaket, Review je PR-Gruppe, Verify meldet nur.
 - **Retro-Vorschläge werden umgesetzt** (`sdd-ablauf.md`, Vorlage `retro.md`, `/sdd-retro`, `/sdd-specify`): jeder Vorschlag ja, nein oder vertagt bis Datum; jedes „ja“ wird Change oder Task; Stufe 1 legt überfällige Vorschläge vor.
 - **Retro 06, Vorschläge 1, 2, 5** (`release.md`, `code-review.md`): Merge nur auf geprüftem Head (`--match-head-commit`), Pflicht-Checks erst per PR, dann Branch-Schutz umstellen, Branch mit offenem PR per Merge statt Rebase aktualisieren.
-- **Codex als Dienstleister** in `docs/dsgvo.md` (ohne DPA, wie Anthropic, solange nur Daten des Inhabers) und `docs/kosten.md` (Betrag offen); lokale Modelle als Nicht-Dienstleister erklärt.
+- **Codex als Dienstleister** in `docs/dsgvo.md` (ohne DPA, wie Anthropic, solange nur Daten des Inhabers) und `docs/kosten.md` (23 €/Monat); lokale Modelle als Nicht-Dienstleister erklärt.
 
 ## Daten
 
