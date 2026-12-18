@@ -26,12 +26,14 @@ Bisher galt für Routine-Code „lokal vor Abo“, also zuerst Qwen 4. Zwei Mess
 
 ## Nachweis
 
-| Prüfung                                                  | Testart                                     | Ergebnis                                  |
-| -------------------------------------------------------- | ------------------------------------------- | ----------------------------------------- |
-| Vergleich Qwen gegen Sonnet bei derselben Coding-Aufgabe | manuell, Sitzung des Inhabers am 2026-12-18 | ✅ Sonnet schneller, besser, wenig Tokens |
-| Rechtschreibung, Formatierung, Spec-Check                | automatisiert (CI)                          | offen                                     |
+| Prüfung                                                  | Testart                                     | Ergebnis                                                                            |
+| -------------------------------------------------------- | ------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Vergleich Qwen gegen Sonnet bei derselben Coding-Aufgabe | manuell, Sitzung des Inhabers am 2026-12-18 | ✅ Sonnet schneller, besser, wenig Tokens; Qwen 13 Minuten für `spec-check` in #133 |
+| Rechtschreibung, Formatierung, Spec-Check                | automatisiert (CI)                          | offen                                                                               |
 
-## Arbeitszeit
+## Modell und Arbeitszeit
+
+Ausführendes Modell Claude Opus 5.5, Ausweichmodell Claude Sonnet 5.5 (deutsche Texte laut `modelle.md`).
 
 | Was    | Modell          | Start | Ende  | Dauer |
 | ------ | --------------- | ----- | ----- | ----- |
@@ -46,7 +48,17 @@ Bisher galt für Routine-Code „lokal vor Abo“, also zuerst Qwen 4. Zwei Mess
 
 ## Review
 
-Ergebnis des Reviews, unverändert eingefügt.
+Qwen-Vorprüfung ausgelassen: Ollama war während des Reviews durch den laufenden Blindtest (Qwen über OpenCode) belegt, ein zweiter Lauf hätte die Messung verfälscht. Geprüft hat `code-reviewer` (Claude Opus 5.5) in frischem Kontext:
+
+> ## Review feature/routine-sonnet, d2eeef5 · ✅ mergebar
+>
+> Keine Blocker. Der Diff tut, was die Change-Seite beschreibt; Ausnahmen (Secrets nur lokal, Qwen im Review) bleiben; nirgends mehr „lokal vor Abo“.
+>
+> - 🔵 `claude-config/modelle.md:23`, Change-Seite · „etwa fünfmal langsamer“ ist nicht nachrechenbar (Sonnet-Zeit fehlt) → Zahl belegen oder „deutlich langsamer“. Umsetzung: ✅ „deutlich langsamer (13 Minuten für rund 45 Zeilen samt Tests)“
+> - 🔵 Change-Seite · Abschnitt heißt „Arbeitszeit“ statt „Modell und Arbeitszeit“, Ausweichmodell fehlt → nach Vorlage. Umsetzung: ✅
+> - 🔵 `claude-config/modelle.md:3` · Kopf schreibt die neue Routine-Zeile der Abstimmung mit Astra zu → Verweis auf diesen Change. Umsetzung: ✅
+>
+> Checkliste 1–12: ✅ außer 2–4, 6–8, 10, 11 – (reine Doku); 12 ✅ mit Hinweisen. Lokal grün: spellcheck, format, spec-check.
 
 ## Freigabe
 
