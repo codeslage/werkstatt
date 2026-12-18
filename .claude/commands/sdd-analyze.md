@@ -13,7 +13,8 @@ Lies `CONSTITUTION.md` sowie `spec.md`, `plan.md` und `tasks.md` in `specs/<NN-n
 - Jede Task verweist auf ein AK (kein Code ohne Auftrag, Artikel XV).
 - Plan und Tasks widersprechen weder der Spec noch der Constitution.
 - Abhängigkeiten und Reihenfolge sind schlüssig, nichts ist doppelt.
+- Jede Task hat PR-Gruppe, Plan-Abschnitt, Dateien, Modell und Ausweichmodell; Tasks mit Secrets sind nur lokalen Modellen zugeordnet.
 
 Trage das Ergebnis in den Abschnitt „Analyse“ von `tasks.md` ein. Behebe Lücken (bei Spec- oder Plan-Änderungen: zurück zur Stufe und deren Gate). Melde dem Inhaber das Ergebnis.
 
-Zeit: Trage die Zeit dieser Stufe in `specs/<NN-name>/zeiten.md` ein (Systemuhr, Wartezeit auf den Inhaber in eigenen Zeilen, Spalte „Art“).
+Zeit: Trage die Arbeitszeit dieser Stufe mit Modell in `specs/<NN-name>/zeiten.md` ein (Systemuhr; Warten auf den Inhaber zählt nicht).

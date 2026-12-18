@@ -286,3 +286,8 @@ Rechnerspezifisches
 mktemp
 Astra
 Portkonflikte
+modelle
+Ollama
+ollama
+Qwen
+qwen
