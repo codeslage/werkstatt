@@ -29,7 +29,7 @@ Bisher galt für Routine-Code „lokal vor Abo“, also zuerst Qwen 4. Zwei Mess
 | Prüfung                                                  | Testart                                     | Ergebnis                                                                            |
 | -------------------------------------------------------- | ------------------------------------------- | ----------------------------------------------------------------------------------- |
 | Vergleich Qwen gegen Sonnet bei derselben Coding-Aufgabe | manuell, Sitzung des Inhabers am 2026-12-18 | ✅ Sonnet schneller, besser, wenig Tokens; Qwen 13 Minuten für `spec-check` in #133 |
-| Rechtschreibung, Formatierung, Spec-Check                | automatisiert (CI)                          | offen                                                                               |
+| Rechtschreibung, Formatierung, Spec-Check                | automatisiert (lokal und CI #136)           | ✅                                                                                  |
 
 ## Modell und Arbeitszeit
 
