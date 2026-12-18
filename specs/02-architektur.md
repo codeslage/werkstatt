@@ -245,7 +245,7 @@ Details und Abläufe: `docs/prozess/release.md`, Änderungsklassen: `docs/prozes
 | **int wird bei Bedarf eingeschaltet** und nach dem Release wieder aus            | spart RAM und Kosten; bei echten Testern später ggf. dauerhaft                                                     |
 | **Ein Branch (`main`) + Tags** statt Branches pro Umgebung                       | keine auseinanderlaufenden Branches, keine Merge-Konflikte zwischen Umgebungen                                     |
 | **Build once, promote:** int und prod bekommen dasselbe Image                    | in prod läuft nachweislich das, was in int abgenommen wurde                                                        |
-| **Auto-Merge nach dev** bei grüner CI und Review ohne 🔴                         | dev ist ein Entwicklungsstand; die menschliche Kontrolle sitzt bei Release-Kandidat und prod                       |
+| **Merge nach dev** gemäß `docs/prozess/code-review.md`                           | Für dev gelten die Freigaben nach Klasse und Governance. Veröffentlichungen mergt nur der Inhaber.                 |
 | dev und int nur über **Cloudflare Access**, nur mit Seed-/Testdaten              | Datenschutz (Artikel VIII), keine Echtdaten außerhalb von prod                                                     |
 | Ressourcen-Limits je Umgebung                                                    | dev und int dürfen prod nicht ausbremsen                                                                           |
 

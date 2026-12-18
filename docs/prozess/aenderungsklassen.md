@@ -36,7 +36,7 @@ Befehle: M braucht keinen eigenen Befehl, K läuft über `/change`, V über `/sd
 Die Klassen verkürzen den **Prozess**, nie die Grundsätze:
 
 - Tests beweisen die Änderung (Artikel II) – bei Bugfixes zuerst ein Test, der den Fehler zeigt.
-- Review nach `code-review.md` in frischem Kontext. Bei M prüft Qwen lokal allein (OpenCode, `ollama/qwen4-iq2m-32k`), bei ausgeschaltetem Ollama übernimmt `code-reviewer`. Bei K und V prüft zuerst Qwen, dann `code-reviewer` ohne Kenntnis der ersten Befunde. Jeder Befund nennt das Modell.
+- Review nach `code-review.md` in frischem Kontext. Bei M prüft Qwen lokal allein über OpenCode, bei ausgeschaltetem Ollama übernimmt `code-reviewer`. Bei K und V prüft zuerst Qwen, dann `code-reviewer` ohne Kenntnis der ersten Befunde. Jeder Befund nennt das Modell.
 - Das ausführende Modell wird nach `sdd-ablauf.md` („Modellwahl“) gewählt; Daten bestimmen den Anbieter, Secrets nur lokal.
 - Keine Secrets, keine zerstörerischen Aktionen ohne Freigabe (Artikel V, VI).
 - Doku im selben PR (Artikel XII).

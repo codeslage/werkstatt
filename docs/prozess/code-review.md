@@ -17,7 +17,7 @@ Ein Review stellt sicher, dass ein PR **genau das** tut, was Spec und Task verla
 
 ### Review nach Klasse
 
-- **M:** Qwen prüft allein, lokal über OpenCode (`ollama/qwen4-iq2m-32k`). Ist Ollama aus, übernimmt `code-reviewer`.
+- **M:** Qwen prüft allein, lokal über OpenCode (Modell laut persönlicher `modelle.md`). Ist Ollama aus, übernimmt `code-reviewer`.
 - **K und V:** Zuerst prüft Qwen lokal, danach der Agent `code-reviewer`. Beide prüfen denselben Stand in getrennten frischen Sitzungen nach derselben Checkliste. Halte die Ausgabe von Qwen bis zum Abschluss beider Prüfungen außerhalb von Branch, PR und Kontext des zweiten Prüfers. Das gilt auch bei Wiederholungen für die neue Runde.
 - Beide erhalten die Prüfanweisung aus `.claude/agents/code-reviewer.md`. Bei M genügt die PR-Beschreibung mit Diff als fachliche Grundlage.
 
