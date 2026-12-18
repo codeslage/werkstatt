@@ -13,7 +13,7 @@ Specify klärt offene Fragen vor der Freigabe. Plan enthält Tasks, Modellwahl u
 
 ## Risiko & Rückweg
 
-Alte Protokolle behalten ihre Nummern. Bei laufenden Vorhaben zählt der Inhalt der erledigten Schritte. Fehlende Klärung oder Analyse im jeweiligen neuen Befehl nachholen. Bei Problemen den Commit zurücknehmen und das Kit erneut synchronisieren.
+Alte Protokolle behalten ihre Nummern. Bei laufenden Vorhaben zählt der Inhalt der erledigten Schritte. Fehlende Klärung oder Analyse im jeweiligen neuen Befehl nachholen. Getrennte Freigaben gelten für unveränderte Teile weiter. Fehlende Zustimmungen vor der nächsten Umsetzung einholen und in `plan.md` dokumentieren. Bei Problemen den Commit zurücknehmen und das Kit erneut synchronisieren.
 
 ## Nachweis
 
@@ -37,6 +37,15 @@ Astra für die Umsetzung, Opus als Ausweichmodell, Sol für die historischen Rev
   Umsetzung: Specify erhält Entscheidungen und hängt neue Zeiten an.
 - 🔴 GPT-6.2 Sol · `.claude/commands/sdd-plan.md:11,19` · Fehlt bei einem laufenden Vorhaben nur die Analyse, weist `/sdd-plan` trotzdem an, `plan.md` und `tasks.md` aus Vorlagen anzulegen. Damit können bestehende Task-Zuordnungen und Erledigt-Status beim Nachholen verloren gehen. → Bestehende Pläne und Tasks übernehmen, fehlende Angaben ergänzen und die Analyse darauf ausführen.
   Umsetzung: Plan übernimmt bestehende Dateien und springt bei fehlender Analyse direkt zur Konsistenzprüfung.
+
+Checkliste 1–12: 1 ✅ · 2 🔴 · 3 ✅ · 4–8 — · 9 ✅ · 10–11 — · 12 🔴
+
+### Nachreview `bbd4f69` · ❌ blockiert
+
+Beide bisherigen Befunde sind behoben.
+
+- 🔴 GPT-6.2 Sol · `.claude/commands/sdd-implement.md:10` · Ein laufendes Vorhaben mit freigegebenem Plan und abgeschlossener Analyse kann am neuen Gate hängen bleiben. Nach dem bisherigen Ablauf wurde der Plan vor der Task- und Modellwahl freigegeben. `/sdd-implement` verlangt jetzt auch deren Freigabe. Der Change erklärt nur, wie fehlende Klärung oder Analyse nachzuholen ist. → Festlegen, wie dokumentierte Altfreigaben zählen und wie eine fehlende Zustimmung eingeholt wird.
+  Umsetzung: Übergang in Ablauf, Plan und Implement geregelt. Frühere Zustimmungen gelten im dokumentierten Umfang weiter.
 
 Checkliste 1–12: 1 ✅ · 2 🔴 · 3 ✅ · 4–8 — · 9 ✅ · 10–11 — · 12 🔴
 

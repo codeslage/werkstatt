@@ -31,6 +31,6 @@ Lies `CONSTITUTION.md` sowie `spec.md`, `plan.md` und `tasks.md` in `specs/<NN-n
 - Abhängigkeiten und Reihenfolge sind schlüssig, nichts ist doppelt.
 - Jede Task hat PR-Gruppe, Plan-Abschnitt, Dateien, Modell und Ausweichmodell; Tasks mit Secrets sind nur lokalen Modellen zugeordnet.
 
-Trage das Ergebnis in den Abschnitt „Analyse“ von `tasks.md` ein. Behebe Lücken und wiederhole die Prüfung. Ändert sich die Spec, hole ihre Freigabe erneut ein. Bitte erst bei geschlossener Analyse um gemeinsame Freigabe von Plan, Tasks und Modellwahl. Dokumentiere die Zustimmung in `plan.md`.
+Trage das Ergebnis in den Abschnitt „Analyse“ von `tasks.md` ein. Behebe Lücken und wiederhole die Prüfung. Ändert sich die Spec, hole ihre Freigabe erneut ein. Bitte erst bei geschlossener Analyse um gemeinsame Freigabe von Plan, Tasks und Modellwahl. Bei laufenden Vorhaben gilt die Übergangsregel in `sdd-ablauf.md` („Laufende Vorhaben“). Frage nur nach fehlenden Freigaben. Dokumentiere Umfang und Datum der Zustimmung in `plan.md`.
 
 Zeit: Trage die Arbeitszeit dieser Stufe mit Modell in `specs/<NN-name>/zeiten.md` ein (Systemuhr; Warten auf den Inhaber zählt nicht).

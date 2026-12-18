@@ -15,6 +15,7 @@ Jedes Vorhaben (Phase oder Feature) bekommt einen Ordner `specs/NN-name/`. Die S
 
 Regeln:
 
+- **Laufende Vorhaben:** Dokumentierte Freigaben gelten für unveränderte Inhalte weiter, auch wenn Plan, Tasks und Modellwahl einzeln bestätigt wurden. Eine frühere Planfreigabe allein deckt später erstellte Tasks und Modellwahl nicht ab. Fehlen Angaben oder die Analyse, ergänze sie in `/sdd-plan`. Lege dem Inhaber vor der nächsten Umsetzung nur die noch nicht bestätigten oder geänderten Teile zur Freigabe vor. Halte Umfang und Datum der Zustimmung in `plan.md` fest.
 - Vorlagen für alle Dateien liegen in `specs/_vorlagen/`.
 - In Claude Code gibt es für jede Stufe einen Befehl (`/sdd-specify` … `/sdd-retro`, definiert in `.claude/commands/`).
 - Ändert sich in einer späteren Stufe etwas Grundlegendes, geht es zurück zur betroffenen Stufe, und deren Gate gilt erneut.
