@@ -1,6 +1,6 @@
 # codeslage – Constitution
 
-> Version: **1.2.0** · Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-18 (Constitution-Check nur in der Spec und nur betroffene Artikel; Soll/Ist je Vorhaben)
+> Version: **1.2.1** · Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-18 (Stufenzahl im Prozessverweis aktualisiert)
 > Diese Constitution gilt für **alle** codeslage-Repos, Specs, Pläne, PRs und KI-Sitzungen.
 > Rangfolge bei Widersprüchen: **Constitution > Prozesse > Spec > Plan > Tasks > Code** (siehe `docs/prozess/governance.md`).
 
@@ -97,7 +97,7 @@ Die Artikel oben sind die Grundsätze. Wie sie im Alltag umgesetzt werden, regel
 
 | Dokument                                                                 | Regelt                                                                                  | Bezug                              |
 | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- | ---------------------------------- |
-| [`docs/prozess/sdd-ablauf.md`](docs/prozess/sdd-ablauf.md)               | die 8 Stufen von Specify bis Retro, Gates, Vorlagen, Befehle                            | Artikel I, II, III                 |
+| [`docs/prozess/sdd-ablauf.md`](docs/prozess/sdd-ablauf.md)               | die 5 Stufen von Specify bis Retro, Gates, Vorlagen, Befehle                            | Artikel I, II, III                 |
 | [`docs/prozess/code-review.md`](docs/prozess/code-review.md)             | was ein Code-Review prüft, wer es macht, wann ein PR mergen darf                        | Artikel II, V–IX, XI, XII, XV, XVI |
 | [`docs/prozess/aenderungsklassen.md`](docs/prozess/aenderungsklassen.md) | wie viel Prozess eine Änderung braucht (M · K · V), Notfall-Änderungen                  | Artikel I, II, V                   |
 | [`docs/prozess/release.md`](docs/prozess/release.md)                     | Branches, Umgebungen dev · int · prod, Releases, Hotfixes, Rückweg                      | Artikel III, V, X                  |

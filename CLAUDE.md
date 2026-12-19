@@ -17,7 +17,7 @@ Diese Regeln gelten für jede Claude-Code-Sitzung in diesem Repo.
 
 | Befehl                        | Wofür                                           |
 | ----------------------------- | ----------------------------------------------- |
-| `/sdd-specify` … `/sdd-retro` | die 8 Stufen eines Vorhabens (Klasse V)         |
+| `/sdd-specify` … `/sdd-retro` | die 5 Stufen eines Vorhabens (Klasse V)         |
 | `/change`                     | kleine Änderung (Klasse K) mit Change-Seite     |
 | `/release`                    | Release-Kandidat → int → prod                   |
 | `/hotfix`                     | Fehler in prod beheben, wählt den passenden Weg |

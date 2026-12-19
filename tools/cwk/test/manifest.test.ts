@@ -63,3 +63,14 @@ describe('cwk/manifest.json (AK-1, AK-9)', () => {
     expect(ci).toMatch(/^ {2}ci-ok:\n {4}name: ci-ok\n {4}if: always\(\)$/m);
   });
 });
+
+it('liefert genau die fünf SDD-Befehle in der richtigen Stufe aus', () => {
+  const stages = ['Specify', 'Plan', 'Implement', 'Verify', 'Retro'];
+  const commands = stages.map((stage) => `.claude/commands/sdd-${stage.toLowerCase()}.md`);
+  expect(targets.filter((target) => target.startsWith('.claude/commands/sdd-')).toSorted()).toEqual(
+    commands.toSorted(),
+  );
+  commands.forEach((command, index) => {
+    expect(readFileSync(join(REPO_ROOT, command), 'utf8')).toContain(`SDD-Stufe ${index + 1} **${stages[index]}**`);
+  });
+});

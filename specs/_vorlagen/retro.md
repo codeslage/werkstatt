@@ -1,9 +1,9 @@
 # NN – Titel: Retro
 
 > Stand: JJJJ-MM-TT
-> SDD-Stufen: 7 Verify · 8 Retro
+> SDD-Stufen: 4 Verify · 5 Retro
 
-## Abnahme (Stufe 7)
+## Abnahme (Stufe 4)
 
 | AK   | Nachweis         | Ergebnis |
 | ---- | ---------------- | -------- |

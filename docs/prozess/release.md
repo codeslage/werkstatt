@@ -61,11 +61,11 @@ Ausnahmen:
 
 ## Release (`/release`)
 
-1. **Auslöser:** Ein Vorhaben hat SDD-Stufe 7 erreicht, oder der Inhaber will Changes bündeln. Bis Phase S gibt es kein int; Stufe 7 wird dann auf `main` abgenommen, und `/release` entfällt (`sdd-ablauf.md`, „Verify ohne int“).
+1. **Auslöser:** Ein Vorhaben hat SDD-Stufe 4 erreicht, oder der Inhaber will Changes bündeln. Bis Phase S gibt es kein int; Stufe 4 wird dann auf `main` abgenommen, und `/release` entfällt (`sdd-ablauf.md`, „Verify ohne int“).
 2. **Freigabe 1 – Release-Kandidat:** Inhaber bestätigt Version und Inhalt (Changelog). Vorher trägt Claude gemergte Dependabot-Updates ohne Eintrag als Sammeleintrag nach (`aenderungsklassen.md`).
 3. Tag `vX.Y.Z` auf `main`, Image wird **einmal** gebaut.
 4. int einschalten, Image deployen, Migrationen ausführen, E2E-, Härtungs- und Smoke-Tests laufen lassen.
-5. **Abnahme auf int** durch den Inhaber (= SDD-Stufe 7).
+5. **Abnahme auf int** durch den Inhaber (= SDD-Stufe 4).
 6. **Freigabe 2 – prod:** Inhaber gibt frei → dasselbe Image nach prod, Smoke-Tests auf prod.
 7. int ausschalten, Changelog und Soll/Ist aktualisieren.
 

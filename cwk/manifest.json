@@ -97,18 +97,6 @@
       "mode": "exact"
     },
     {
-      "source": ".claude/commands/sdd-analyze.md",
-      "target": ".claude/commands/sdd-analyze.md",
-      "part": "rules",
-      "mode": "exact"
-    },
-    {
-      "source": ".claude/commands/sdd-clarify.md",
-      "target": ".claude/commands/sdd-clarify.md",
-      "part": "rules",
-      "mode": "exact"
-    },
-    {
       "source": ".claude/commands/sdd-implement.md",
       "target": ".claude/commands/sdd-implement.md",
       "part": "rules",
@@ -129,12 +117,6 @@
     {
       "source": ".claude/commands/sdd-specify.md",
       "target": ".claude/commands/sdd-specify.md",
-      "part": "rules",
-      "mode": "exact"
-    },
-    {
-      "source": ".claude/commands/sdd-tasks.md",
-      "target": ".claude/commands/sdd-tasks.md",
       "part": "rules",
       "mode": "exact"
     },

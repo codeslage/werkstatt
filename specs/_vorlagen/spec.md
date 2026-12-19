@@ -3,7 +3,7 @@
 > Status: **Entwurf** | Geklärt | Freigegeben | Umgesetzt
 > Stand: JJJJ-MM-TT
 > Bezug: `CONSTITUTION.md` (vX.Y.Z), weitere Specs …
-> SDD-Stufe: 1 Specify · 2 Clarify
+> SDD-Stufe: 1 Specify
 
 <!-- Nur WAS und WARUM. Keine Technik – die gehört in plan.md. -->
 
