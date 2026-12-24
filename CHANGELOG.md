@@ -98,6 +98,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Behoben
 
+- 2026-12-24 – Change `2026-12-18-qwen-review-raus`: Treffer von Qwen 4 ohne Werkzeuge im Blindtest korrigiert (1 statt 0 von 24, ein Treffer war in der Summe nicht mitgezählt). Die Entscheidung bleibt gleich (#140).
 - 2026-11-30 – CWK: `knip.json` kennt die optionalen Projektdateien `eslint.project.js` und `prettier.project.js` als Einstiegspunkte (neben Knips Standard-Startdateien), damit Knip sie und ihre Plugins nicht als ungenutzt meldet; Nachzug zu #91.
 - 2026-11-27 – Spec-Check übergeht Dateien unter `specs/*/reviews/`; ein Review darf jetzt `spec.md` oder `plan.md` heißen, ohne dass die CI rot wird (Change `2026-11-27-spec-check-reviews`).
 - 2026-11-27 – Lock-Dateien in `infra/tofu/live` und `infra/tofu/bootstrap`: Einschränkung auf 5.29.0 nachgezogen und fehlenden `zh:`-Hash ergänzt; der Dependabot-PR #22 hatte nur die Version gehoben (Retro Phase 2, Vorschlag 6, #86).
