@@ -8,7 +8,7 @@
 
 ## Ziel
 
-Seit Change `2026-12-18-review-schlank` prüft Qwen 4 bei M allein und bei K und V vor `code-reviewer`. Der Blindtest vom 2026-12-18 hat 10 alte PRs mit bekannten 🔴-Befunden je dreimal prüfen lassen. Ohne die zwei Fälle mit Ersatzpatches erkannte Qwen ohne Werkzeuge und mit OpenCode und Werkzeugen jeweils 1 von 24 Blocker-Befunden als rot (Zahl ohne Werkzeuge am 2026-12-24 korrigiert, vorher stand hier 0). Ein Review dauerte im Median 7 Minuten. Das reicht weder als alleinige Prüfung bei M noch als Vorprüfung bei K und V, die vor allem Zeit kostet. Der Inhaber hat entschieden, Qwen als Reviewer ganz zu streichen.
+Seit Change `2026-12-18-review-schlank` prüft Qwen 4 bei M allein und bei K und V vor `code-reviewer`. Der Blindtest vom 2026-12-18 hat 10 alte PRs mit bekannten 🔴-Befunden je dreimal prüfen lassen. Ohne die zwei Fälle mit Ersatzpatches erkannte Qwen ohne Werkzeuge und mit OpenCode und Werkzeugen jeweils 1 von 24 Blocker-Befunden als rot (Zahl ohne Werkzeuge am 2026-12-24 korrigiert, vorher stand hier 0). Ein Review mit Werkzeugen dauerte im Median 7 Minuten. Das reicht weder als alleinige Prüfung bei M noch als Vorprüfung bei K und V, die vor allem Zeit kostet. Der Inhaber hat entschieden, Qwen als Reviewer ganz zu streichen.
 
 ## Änderung
 
