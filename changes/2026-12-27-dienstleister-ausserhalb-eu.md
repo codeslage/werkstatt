@@ -16,7 +16,7 @@ Artikel VIII verlangte, dass personenbezogene Daten in der EU liegen. Mehrere er
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `CONSTITUTION.md`           | 1.4.0 (MINOR): Dienstleister außerhalb der EU mit AVV, gültiger Grundlage und Eintrag erlaubt                                                                              |
 | `specs/11-site-kit/spec.md` | AK-17, AK-18 und Constitution-Check an Artikel VIII angeglichen; AK-18 verlangt für Repos und CI außerhalb der EU jetzt auch die Grundlage der Übermittlung, samt Nachweis |
-| `docs/dsgvo.md`             | Grundlage der Übermittlung bei Google Workspace ergänzt (laut Cloud Data Processing Addendum)                                                                              |
+| `docs/dsgvo.md`             | Grundlage der Übermittlung bei Google Workspace ergänzt (EU-US Data Privacy Framework, wie in der Datenschutzerklärung der Webseite)                                       |
 
 **Nicht geändert:** Die Ausnahme für Claude Pro und ChatGPT Plus in `docs/dsgvo.md`. Dort fehlt ein AVV, die neue Regel greift also nicht.
 
