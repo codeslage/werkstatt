@@ -127,7 +127,7 @@ Umstellung auf das Kit in einem neuen privaten Repo ohne alte Stände. Der Inhab
 
 ### Schritt 8 – Nachweise
 
-Probe der Anleitung durch eine Sitzung ohne Vorwissen, Kostenübersicht, manuelle Tests. Der Inhaber setzt echte Angaben lokal ein, gibt je Pilotseite einen Stand frei und lädt ihn in die Vorschau. Danach Stufe 4.
+Probe der Anleitung durch eine Sitzung ohne Vorwissen, Kostenübersicht, manuelle Tests. Der Inhaber setzt echte Angaben lokal ein. Nach der Datenschutz-Prüfung legt er die Projekte `a` und `b` an, weist ihre Sperre mit erfundenen Daten nach und schaltet erst dann die Kundenzugänge frei. Danach gibt er je Pilotseite einen Stand frei und lädt ihn in die Vorschau. Danach Stufe 4.
 
 ## Teststrategie
 
