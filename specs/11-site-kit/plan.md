@@ -1,6 +1,6 @@
 # 11 – Site-Kit: Plan
 
-> Status: **Entwurf**, Freigabe von Plan, Tasks und Modellwahl steht aus
+> Status: **Freigegeben** am 2026-12-27 vom Inhaber im Chat: Plan, Tasks und Modellwahl gemeinsam
 > Stand: 2026-12-27
 > Bezug: `spec.md` (Status: Freigegeben), `CONSTITUTION.md` (v1.4.0), ADR 0014, ADR 0019, ADR 0020
 > SDD-Stufe: 2 Plan
@@ -70,8 +70,8 @@ Abhängigkeiten zeigen nur in eine Richtung: Kundenrepo und `apps/site-kit-demo`
 - `site-kit build` baut mit Beispielwerten. `site-kit build --echt` ersetzt durch echte Werte, prüft danach dieselben Schemas und schreibt nur nach `SITE_PRIVATE_DIR/build/<Prüfsumme>/`.
 - `--echt` bricht ab, wenn eine CI erkannt wird, der Ordner in einem Repo liegt, ein Platzhalter fehlt oder übrig bleibt.
 - `site-kit check-private` sucht die echten Werte und Bilder im Arbeitsverzeichnis und in der Git-Historie des Kundenrepos. Die Ausgabe nennt nur Angabe und Datei, nie den Wert. Er läuft vor jedem Commit und Push.
-- **Repos und CI (offener Befund aus #141):** In diesem Vorhaben kommen personenbezogene Inhalte dort gar nicht hin. Es gibt bewusst keinen Schalter, der das erlaubt. Soll sich das ändern, braucht es AVV, Löschfrist und bei Verarbeitung außerhalb der EU eine gültige Grundlage.
-- **CI:** Kundenrepos bauen dort nur mit Beispielwerten und führen den Secret-Scan aus. Ein Test mit erfundenen Kundendaten prüft Eingaben, Protokolle und Ergebnisse des Laufs, auch wenn ein Eintrag in `docs/dsgvo.md` fehlt oder unvollständig ist.
+- **Repos und CI (offener Befund aus #141):** In diesem Vorhaben kommen personenbezogene Inhalte dort gar nicht hin. Es gibt bewusst keinen Schalter, der das erlaubt (AK-18).
+- **CI:** Kundenrepos bauen dort nur mit Beispielwerten und führen den Secret-Scan aus. Ein Test mit erfundenen Kundendaten prüft Eingaben, Protokolle und Ergebnisse des Laufs.
 - **KI-Nutzung:** Vor der ersten Umsetzung prüft der Inhaber, dass kostenpflichtige Zusatznutzung in beiden Abos ausgeschaltet ist. Jede Sitzung bekommt einen Eintrag mit Datum, Modell, Zweck und Zahl der Aufrufe, hier in `zeiten.md`, bei Kundenseiten im privaten Repo.
 - Der Ordner ist für Cloud-KI gesperrt: Leseverbot in den Einstellungen und Ausschluss in der Sandbox, in beiden Werkzeugen. Schritt 4 prüft das mit einer erfundenen Datei. Hält die Sperre nicht, führt nur der Inhaber die Befehle mit `--echt` aus.
 
