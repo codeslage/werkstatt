@@ -88,8 +88,14 @@ Dritte Nachprüfung durch Sol auf `468dbd2`, ❌ blockiert:
 Vierte Nachprüfung durch Sol auf `64015ff`, ❌ blockiert:
 
 - 🔴 GPT-6.2 Sol · `docs/dsgvo.md:26` · Löschfrist mehrdeutig für Sitzungen, die über den Livegang hinweg laufen → Startpunkt festlegen.
-  Umsetzung: ✅ es zählt der Beginn der Sitzung, die kürzere Frist gilt.
+  Umsetzung: ✅ der Beginn der Sitzung bestimmt, welcher Fall gilt.
 - 🟡 GPT-6.2 Sol · `CHANGELOG.md:75` · „und“ statt „oder“ → an Artikel VIII angleichen. Umsetzung: ✅
+
+Fünfte Nachprüfung durch Sol auf `fff6d5c`, ❌ blockiert:
+
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:26` · Getrennt gespeicherte Dateien beim Anbieter haben keine Löschfrist → in die Frist aufnehmen.
+  Umsetzung: ✅ Dateien, Projekte, Merkfunktionen und lokale Protokolle ergänzt.
+- 🟡 GPT-6.2 Sol · Change-Seite · Nachtrag „kürzere Frist“ passt nicht zur Regel → angleichen. Umsetzung: ✅
 
 ## Freigabe
 
