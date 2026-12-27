@@ -295,3 +295,7 @@ qwen
 Abgleich
 abgleich
 Testcommit
+Konfigurator
+Kundenrepos
+Pilotseite
+Pilotseiten
