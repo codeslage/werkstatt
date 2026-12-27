@@ -113,6 +113,12 @@ Achte Nachprüfung durch Sol auf `a9f979c`, ❌ blockiert:
 - 🔴 GPT-6.2 Sol · `docs/dsgvo.md:23` · Ausnahme erfasst auch sensible Daten, z. B. eine Diagnose im Erfahrungsbericht → ausnehmen. Umsetzung: ✅ in beiden Regeln.
 - 🔴 GPT-6.2 Sol · `docs/dsgvo.md:26` · Bewertungen und Fehlerberichte kann der Anbieter bis zu fünf Jahre speichern → ausschließen. Umsetzung: ✅
 
+Neunte Nachprüfung durch Sol auf `a708bee`, ❌ blockiert:
+
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:23` · Verarbeitet der KI-Anbieter personenbezogene Daten im Auftrag, verlangt Art. 28 Abs. 3 DSGVO einen Vertrag; Veröffentlichung und Kundenwahl ersetzen ihn nicht → auf Inhalte ohne personenbezogene Daten begrenzen oder Vertrag voraussetzen.
+  Umsetzung: **offen**, Entscheidung des Inhabers.
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:26` · Merkfunktionen könnten Daten in Sitzungen anderer Kunden tragen → vorab ausschalten. Umsetzung: ✅
+
 ## Freigabe
 
 Freigegeben durch den Inhaber am: 2026-12-27 (Chat: öffentliche Texte sind vorerst eine ausdrückliche Ausnahme vom AVV; Verarbeitung auch mit personenbezogenen Angaben, dazu zwei Wege für Kunden; Wortlaut für Artikel VIII und Löschfrist von 30 Tagen freigegeben)
