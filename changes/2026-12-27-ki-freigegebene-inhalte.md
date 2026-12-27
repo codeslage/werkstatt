@@ -85,6 +85,12 @@ Dritte Nachprüfung durch Sol auf `468dbd2`, ❌ blockiert:
 - 🔴 GPT-6.2 Sol · `docs/dsgvo.md:26` · Löschfrist mit zwei möglichen Startpunkten → eindeutig festlegen, auch für Sitzungen nach dem Livegang.
   Umsetzung: ✅ drei Fälle festgelegt.
 
+Vierte Nachprüfung durch Sol auf `64015ff`, ❌ blockiert:
+
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:26` · Löschfrist mehrdeutig für Sitzungen, die über den Livegang hinweg laufen → Startpunkt festlegen.
+  Umsetzung: ✅ es zählt der Beginn der Sitzung, die kürzere Frist gilt.
+- 🟡 GPT-6.2 Sol · `CHANGELOG.md:75` · „und“ statt „oder“ → an Artikel VIII angleichen. Umsetzung: ✅
+
 ## Freigabe
 
 Freigegeben durch den Inhaber am: 2026-12-27 (Chat: öffentliche Texte sind vorerst eine ausdrückliche Ausnahme vom AVV; Verarbeitung auch mit personenbezogenen Angaben, dazu zwei Wege für Kunden; Wortlaut für Artikel VIII und Löschfrist von 30 Tagen freigegeben)

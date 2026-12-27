@@ -72,7 +72,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Geändert
 
-- 2026-12-27 – Constitution 1.3.0: Artikel VIII erlaubt öffentliche und vom Kunden freigegebene Inhalte außerhalb der EU, wenn der Kunde zustimmt; zwei Wege mit und ohne Cloud-KI in `docs/dsgvo.md` und `modelle.md` (Change `2026-12-27-ki-freigegebene-inhalte`, #142).
+- 2026-12-27 – Constitution 1.3.0: Artikel VIII erlaubt die Verarbeitung von Inhalten außerhalb der EU, die öffentlich sind oder die der Kunde zur Veröffentlichung freigegeben hat, wenn der Kunde zustimmt; zwei Wege mit und ohne Cloud-KI in `docs/dsgvo.md` und `modelle.md` (Change `2026-12-27-ki-freigegebene-inhalte`, #142).
 - 2026-12-18 – Klasse V erhält unabhängige Abnahmetests vor der Umsetzung und eine Vorlage für den Modellabgleich (Change `2026-12-18-abnahmetests`).
 - 2026-12-18 – Review nach Klasse mit Qwen, kürzere Befunde und Merge durch den Agenten nach Zusammenfassung (Change `2026-12-18-review-schlank`).
 - 2026-12-18 – Constitution 1.2.0: Constitution-Check nur in der Spec und nur für berührte Artikel, Plan ohne eigenen Check; Artikel XIV Soll/Ist je Vorhaben; `spec-check` angepasst (Change `2026-12-18-constitution-1-2`).
