@@ -18,6 +18,8 @@ Geprüft am 2026-11-18 (T-43). Einschätzung, keine Rechtsberatung: Solange nur 
 
 **Regel:** Bevor Daten Dritter verarbeitet werden (Kunden, Besucher), sind für alle beteiligten Dienstleister AVVs abgeschlossen. Bei Anthropic heißt das: kommerzieller Tarif (Team oder API) statt Pro; bei OpenAI: Business, Enterprise oder API statt Plus.
 
+**Kundenwahl:** Unabhängig von Tarif, AVV und Verarbeitungsort bekommt Cloud-KI echte Kundeninhalte nur, wenn der Kunde diesen Weg gewählt hat und die Wahl dokumentiert ist. Sonst arbeitet sie nur mit Platzhaltern oder erfundenen Inhalten. Das gilt auch nach dem Ende der Ausnahme unten.
+
 **Vorläufige Ausnahme für Anthropic und OpenAI** (Entscheidung des Inhabers vom 2026-12-27): Sie gilt nur für Claude Pro und ChatGPT Plus und nur für die zwei unbezahlten Pilot-Webseiten aus `specs/11-site-kit`. Sie endet mit dem ersten bezahlten Kundenauftrag oder einem Tarif mit AVV, je nachdem, was zuerst eintritt.
 
 - **Normalfall Platzhalter:** Cloud-KI arbeitet mit Platzhaltern oder erfundenen Inhalten. Echte Angaben setzt der Inhaber von Hand, mit einem lokalen Skript oder einem lokalen Modell ein. Das gilt immer, wenn der Kunde „ohne Cloud-KI“ gewählt hat oder keine Wahl dokumentiert ist.

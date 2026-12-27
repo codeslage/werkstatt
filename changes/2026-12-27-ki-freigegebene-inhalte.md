@@ -154,6 +154,11 @@ Fünfzehnte Nachprüfung durch Sol auf `01a9a53`, ❌ blockiert nur noch wegen d
 
 Checkliste 1–12: ✅ außer 6 🔴 · 12 🟡 · 4 – · 7 – · 8 – · 9 – · 10 – · 11 –
 
+Sechzehnte Nachprüfung durch Sol auf `3a1ccbf`, ❌ blockiert:
+
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:24` · Fehlender AVV nach Art. 28 Abs. 3 DSGVO. Entscheidung des Inhabers: Risiko akzeptiert, nicht behoben (siehe „Akzeptiertes Risiko“).
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:19` · Kundenwahl gilt nur innerhalb der Ausnahme → allgemein verankern. Umsetzung: ✅ in beiden Dateien.
+
 ## Freigabe
 
 Freigegeben durch den Inhaber am: 2026-12-27 (Chat: öffentliche Texte sind vorerst eine ausdrückliche Ausnahme vom AVV; Verarbeitung auch mit personenbezogenen Angaben, dazu zwei Wege für Kunden; Wortlaut für Artikel VIII und Löschfrist von 30 Tagen freigegeben; Risiko ohne AVV akzeptiert, solange nur mit den Abos gearbeitet wird)
