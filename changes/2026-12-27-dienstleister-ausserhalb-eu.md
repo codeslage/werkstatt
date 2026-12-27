@@ -60,8 +60,9 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt, alle
 - `b36a88e`: Change-Seite nennt AK-18 nicht → ergänzen. Umsetzung: ✅
 - `b83d582`: Grundlage bei Google anders als in der Datenschutzerklärung → angleichen. Umsetzung: ✅
 - `5797181`: Review fehlt auf der Change-Seite → hier ablegen. Umsetzung: ✅
+- `c5c3d6a`: Definition und Frage 4 schließen die geschützte Vorschau nicht ein → ergänzen. Umsetzung: ✅
 
-Checkliste 1–12 auf `5797181`: 1 ✅ · 2 🔴 · 3 🔴 · 5 ✅ · 6 🔴 · 12 🔴, übrige –.
+Checkliste 1–12 auf `c5c3d6a`: ✅ außer 2 🔴 · 6 🔴 · 12 🔴 · 4 – · 8 – bis 11 –.
 
 ## Freigabe
 
