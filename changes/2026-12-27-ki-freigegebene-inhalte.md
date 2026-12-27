@@ -142,6 +142,11 @@ Dreizehnte Nachprüfung durch Sol auf `888a489`, ❌ blockiert:
 - 🔴 GPT-6.2 Sol · `docs/dsgvo.md:24` · Fehlender AVV nach Art. 28 Abs. 3 DSGVO. Entscheidung des Inhabers: Risiko akzeptiert, nicht behoben (siehe „Akzeptiertes Risiko“).
 - 🔴 GPT-6.2 Sol · `docs/dsgvo.md:25` · Vermerk über die Zustimmung bliebe in der Git-Historie → Ablage mit wirksamer Löschung. Umsetzung: ✅ nur noch lokal, eine gemeinsame Frist.
 
+Vierzehnte Nachprüfung durch Sol auf `f7a67de`, ❌ blockiert:
+
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:24` · Fehlender AVV nach Art. 28 Abs. 3 DSGVO. Entscheidung des Inhabers: Risiko akzeptiert, nicht behoben (siehe „Akzeptiertes Risiko“).
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:25` · Löschfrist fehlt, wenn kein Auftrag zustande kommt → ergänzen. Umsetzung: ✅
+
 ## Freigabe
 
 Freigegeben durch den Inhaber am: 2026-12-27 (Chat: öffentliche Texte sind vorerst eine ausdrückliche Ausnahme vom AVV; Verarbeitung auch mit personenbezogenen Angaben, dazu zwei Wege für Kunden; Wortlaut für Artikel VIII und Löschfrist von 30 Tagen freigegeben; Risiko ohne AVV akzeptiert, solange nur mit den Abos gearbeitet wird)
