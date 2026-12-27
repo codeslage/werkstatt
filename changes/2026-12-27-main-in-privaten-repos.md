@@ -31,7 +31,7 @@ GitHub Free kann `main` in privaten Repos nicht schützen (P1 in Plan 05). Artik
 | Prüfung                                   | Testart                      | Ergebnis                               |
 | ----------------------------------------- | ---------------------------- | -------------------------------------- |
 | Rechtschreibung, Formatierung, Spec-Check | automatisiert (lokal)        | ✅                                     |
-| Hook sperrt direkten Push auf `main`      | automatisiert, je Kundenrepo | in T-12, T-16 und T-23 von Vorhaben 11 |
+| Hook sperrt direkten Push auf `main`      | automatisiert, je Kundenrepo | in T-12, T-16 und T-24 von Vorhaben 11 |
 
 ## Modell und Arbeitszeit
 
