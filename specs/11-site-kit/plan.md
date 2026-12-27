@@ -71,17 +71,18 @@ Abhängigkeiten zeigen nur in eine Richtung: Kundenrepo und `apps/site-kit-demo`
 - `--echt` bricht ab, wenn eine CI erkannt wird, der Ordner in einem Repo liegt, ein Platzhalter fehlt oder übrig bleibt.
 - `site-kit check-private` sucht die echten Werte und Bilder im Arbeitsverzeichnis und in der Git-Historie des Kundenrepos. Die Ausgabe nennt nur Angabe und Datei, nie den Wert. Git-Hooks in jedem Kundenrepo prüfen damit vor jedem Commit den vorgemerkten Inhalt und vor jedem Push die neuen Commits; ein Treffer bricht ab. Fehlt der private Ordner auf einem Rechner, brechen Commit und Push ebenfalls ab.
 - **Repos und CI (offener Befund aus #141):** In diesem Vorhaben kommen personenbezogene Inhalte dort gar nicht hin. Es gibt bewusst keinen Schalter, der das erlaubt (AK-18).
-- **CI:** Kundenrepos bauen dort nur mit Beispielwerten und führen den Secret-Scan aus. Ein Test mit erfundenen Kundendaten prüft Eingaben, Protokolle und Ergebnisse des Laufs.
+- **CI:** Kundenrepos haben einen Workflow für jeden PR und jeden Push auf `main`. Er baut nur mit Beispielwerten und führt Secret-Scan und `pnpm test` aus (`site.spec.ts`, bei Pilotseite B auch `compare.test.ts` gegen einen Referenzstand mit Platzhaltern). GitHub Free erzwingt in privaten Repos keinen Pflicht-Check. Deshalb laufen dieselben Prüfungen auch im Git-Hook vor dem Push, und gemergt wird nur bei grünem Lauf. Den Vergleich mit dem echten Referenzstand macht der Inhaber lokal. Ein Test mit erfundenen Kundendaten prüft Eingaben, Protokolle und Ergebnisse des Laufs.
 - **KI-Nutzung:** Vor der ersten Umsetzung prüft der Inhaber, dass kostenpflichtige Zusatznutzung in beiden Abos ausgeschaltet ist. Jede Sitzung bekommt einen Eintrag mit Datum, Modell, Zweck und Zahl der Aufrufe, hier in `zeiten.md`, bei Kundenseiten im privaten Repo.
 - Der Ordner ist für Cloud-KI gesperrt: Leseverbot in den Einstellungen und Ausschluss in der Sandbox, in beiden Werkzeugen. Schritt 4 prüft das mit einer erfundenen Datei. Hält die Sperre nicht, führt nur der Inhaber die Befehle mit `--echt` aus.
 
 ### Vorschau
 
-- `previews.tf` legt je Kennung (`a`, `b`, dazu `test`) Projekt, Domain, DNS und Access an. Mail-Listen kommen aus `TF_VAR_preview_emails` und stehen nie im Repo. Ohne Adresse gibt es keinen Zugang.
+- `previews.tf` legt je Kennung (`a`, `b`, dazu `test-a` und `test-b` mit getrennten Zugangslisten) Projekt, Domain, DNS und Access an. Mail-Listen kommen aus `TF_VAR_preview_emails` und stehen nie im Repo. Ohne Adresse gibt es keinen Zugang.
 - `site-preview upload <Kennung> <Ordner>` zeigt Prüfsumme, Dateizahl und Zieladresse. Es kopiert den Stand zuerst in einen eigenen Ordner, bildet die Prüfsumme über diese Kopie und lädt nur sie hoch. Die Eingabe von Kennung und Prüfsumme gilt nur für diesen Stand; weicht die Kopie danach ab, bricht es ab.
 - Den Upload führt nur der Inhaber aus. Der Token liegt im Schlüsselbund und wird bei jeder Nutzung einzeln freigegeben, nie in einer Datei oder Umgebungsvariable. So kann eine KI-Sitzung nicht selbst hochladen.
 - Direkt vor dem ersten echten Upload und vor jedem neuen Kundenzugang prüft der Inhaber AVV, Verarbeitungsort, gültige Grundlage der Übermittlung und Löschfristen. Fehlt etwas oder ist die Grundlage weggefallen, bleiben beide gesperrt.
-- Vor jedem Upload prüft es, dass die Zieladresse ohne Anmeldung gesperrt ist.
+- Vor jedem Upload prüft es, dass alle Adressen des Zielprojekts ohne Anmeldung gesperrt sind: eigene Domain, `pages.dev` und die Adressen einzelner Stände. Nach dem Upload ruft es jede Datei des neuen Stands auf allen Adressen ohne Anmeldung ab. Ist eine offen, meldet es einen Fehler und nennt den Befehl zum Löschen dieses Stands.
+- Fristen: Verantwortlich ist der Inhaber. Bei Livegang oder Abbruch trägt er das Datum ein und legt einen Kalendertermin nach 20 Tagen an. Dann gibt er die Löschung frei und prüft, dass keine Adresse mehr antwortet. Das Runbook beschreibt die Schritte.
 - **Löschfristen (offener Befund aus #141):**
 
 | Daten                       | Frist                                                                                                                         |
@@ -117,7 +118,7 @@ Neues privates Repo mit Platzhaltern. Inhalte und Theme nach dem neuen Flyer, Sp
 
 ### Schritt 6 – Geschützte Vorschau
 
-Datenschutz-Einträge, Infrastruktur, Upload-Werkzeug, Runbook. Erst mit der Kennung `test` und erfundenen Inhalten prüfen, dann Kundenzugänge einrichten.
+Datenschutz-Einträge, Infrastruktur, Upload-Werkzeug, Runbook. Erst mit den Kennungen `test-a` und `test-b` und erfundenen Inhalten prüfen, dann Kundenzugänge einrichten.
 
 ### Schritt 7 – Pilotseite B
 
