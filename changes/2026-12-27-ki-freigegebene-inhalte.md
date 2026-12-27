@@ -18,13 +18,15 @@ Bisher durfte Cloud-KI Kundendaten nur mit AVV verarbeiten. Für Texte, die ohne
 | `claude-config/modelle.md` | Regel „Daten Dritter“: vorläufige Ausnahme und ihre Grenzen                                               |
 | `docs/dsgvo.md`            | dieselbe Ausnahme bei der AVV-Regel, nur für Anthropic und OpenAI                                         |
 
-**Geltungsbereich:** Artikel VIII nennt den Grundsatz, im vom Inhaber freigegebenen Wortlaut bewusst ohne Dienst oder Seitentyp. Er allein erlaubt noch keinen Dienstleister: Jeder braucht weiterhin einen Eintrag in `docs/dsgvo.md` und einen AVV. Vom AVV ausgenommen sind nur Claude Pro und ChatGPT Plus, und nur für die Arbeit an der Webseite des jeweiligen Kunden.
+**Geltungsbereich:** Artikel VIII nennt den Grundsatz, im vom Inhaber freigegebenen Wortlaut bewusst ohne Dienst oder Seitentyp. Er allein erlaubt noch keinen Dienstleister: Jeder braucht weiterhin einen Eintrag in `docs/dsgvo.md` und einen AVV. Vom AVV ausgenommen sind vorläufig nur Claude Pro und ChatGPT Plus für die zwei unbezahlten Pilot-Webseiten, unter den Bedingungen in `docs/dsgvo.md`.
+
+**Akzeptiertes Risiko:** Die Zustimmung des Kunden ersetzt den AVV nach Art. 28 DSGVO nicht. Diese Lücke ist bekannt und nicht behoben. Der Inhaber akzeptiert sie vorläufig, solange nur mit den Abos gearbeitet wird, und gibt den Merge trotz dieses Befunds frei.
 
 **Laufende Vorhaben** (`governance.md`, MINOR): Die Ausnahme erweitert nur Erlaubtes. Bestehende Specs bleiben gültig; `11-site-kit` (#141) übernimmt sie mit AK-18.
 
 ## Risiko & Rückweg
 
-- Auch öffentliche Angaben können personenbezogen sein. Das Restrisiko trägt der Inhaber bewusst; dies ist eine Einschätzung, keine Rechtsberatung.
+- Mit Anthropic und OpenAI besteht kein AVV (siehe „Akzeptiertes Risiko“). Einschätzung, keine Rechtsberatung.
 - Nicht freigegebene Inhalte könnten versehentlich bei Cloud-KI landen. Deshalb muss die Freigabe vorher im privaten Repo dokumentiert sein.
 - Rückweg: Revert, dann gilt wieder die strenge Regel.
 
@@ -46,10 +48,10 @@ Ausführendes Modell Claude Opus 5.6, Ausweichmodell Claude Sonnet 5.5 (deutsche
 
 ## Constitution-Kurzcheck
 
-| Artikel               | Bewertung | Anmerkung                                                                                                                                      |
-| --------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| VIII Datenschutz & EU | ✅        | Ausnahme im Artikel ergänzt (1.3.0); nur mit Zustimmung des Kunden und nur für freigegebene Inhalte; Zweck und Löschfrist stehen in `dsgvo.md` |
-| IX Mensch im Loop     | ✅        | Freigabe durch den Kunden vor der Verarbeitung                                                                                                 |
+| Artikel               | Bewertung | Anmerkung                                                                                                                 |
+| --------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------- |
+| VIII Datenschutz & EU | ⚠️        | Ausnahme im Artikel ergänzt (1.3.0), Zweck und Löschfrist in `dsgvo.md`; der fehlende AVV ist ein akzeptiertes Restrisiko |
+| IX Mensch im Loop     | ✅        | Freigabe durch den Kunden vor der Verarbeitung                                                                            |
 
 ## Review
 
@@ -116,9 +118,14 @@ Achte Nachprüfung durch Sol auf `a9f979c`, ❌ blockiert:
 Neunte Nachprüfung durch Sol auf `a708bee`, ❌ blockiert:
 
 - 🔴 GPT-6.2 Sol · `docs/dsgvo.md:23` · Verarbeitet der KI-Anbieter personenbezogene Daten im Auftrag, verlangt Art. 28 Abs. 3 DSGVO einen Vertrag; Veröffentlichung und Kundenwahl ersetzen ihn nicht → auf Inhalte ohne personenbezogene Daten begrenzen oder Vertrag voraussetzen.
-  Umsetzung: **offen**, Entscheidung des Inhabers.
+  Entscheidung des Inhabers vom 2026-12-27: **Risiko akzeptiert, nicht behoben.** Dafür enger gefasst: nur zwei unbezahlte Pilot-Webseiten, Platzhalter als Normalfall, sonst nur Angaben des Kunden über sich selbst mit schriftlicher Zustimmung.
 - 🔴 GPT-6.2 Sol · `docs/dsgvo.md:26` · Merkfunktionen könnten Daten in Sitzungen anderer Kunden tragen → vorab ausschalten. Umsetzung: ✅
+
+Zehnte Nachprüfung durch Sol auf `0f25c97`, ❌ blockiert:
+
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:21` · Ausnahme gilt für jede Kundenseite → auf die zwei Pilot-Webseiten und eigene Angaben des Kunden begrenzen. Umsetzung: ✅ lag beim Review noch nicht im geprüften Commit.
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:23` · Fehlender AVV nach Art. 28 Abs. 3 DSGVO bleibt auch bei engerer Regel eine Lücke. Entscheidung des Inhabers: Risiko akzeptiert, nicht behoben (siehe „Akzeptiertes Risiko“).
 
 ## Freigabe
 
-Freigegeben durch den Inhaber am: 2026-12-27 (Chat: öffentliche Texte sind vorerst eine ausdrückliche Ausnahme vom AVV; Verarbeitung auch mit personenbezogenen Angaben, dazu zwei Wege für Kunden; Wortlaut für Artikel VIII und Löschfrist von 30 Tagen freigegeben)
+Freigegeben durch den Inhaber am: 2026-12-27 (Chat: öffentliche Texte sind vorerst eine ausdrückliche Ausnahme vom AVV; Verarbeitung auch mit personenbezogenen Angaben, dazu zwei Wege für Kunden; Wortlaut für Artikel VIII und Löschfrist von 30 Tagen freigegeben; Risiko ohne AVV akzeptiert, solange nur mit den Abos gearbeitet wird)
