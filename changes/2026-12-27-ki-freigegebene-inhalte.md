@@ -132,6 +132,11 @@ Elfte Nachprüfung durch Sol auf `ee3fa69`, ❌ blockiert:
 - 🔴 GPT-6.2 Sol · `docs/dsgvo.md:28` · Grenzfall „ab dem Livegang“ und Ende der Nutzung fehlen → ergänzen. Umsetzung: ✅
 - 🟡 GPT-6.2 Sol · `claude-config/modelle.md:20` · „freigegeben“ ist mehrdeutig → Wortlaut angleichen. Umsetzung: ✅
 
+Zwölfte Nachprüfung durch Sol auf `20212bd`, ❌ blockiert:
+
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:24` · Fehlender AVV nach Art. 28 Abs. 3 DSGVO. Entscheidung des Inhabers: Risiko akzeptiert, nicht behoben (siehe „Akzeptiertes Risiko“).
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:25` · Löschfrist für den Nachweis der Zustimmung fehlt → festlegen. Umsetzung: ✅
+
 ## Freigabe
 
 Freigegeben durch den Inhaber am: 2026-12-27 (Chat: öffentliche Texte sind vorerst eine ausdrückliche Ausnahme vom AVV; Verarbeitung auch mit personenbezogenen Angaben, dazu zwei Wege für Kunden; Wortlaut für Artikel VIII und Löschfrist von 30 Tagen freigegeben; Risiko ohne AVV akzeptiert, solange nur mit den Abos gearbeitet wird)
