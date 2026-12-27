@@ -1,0 +1,51 @@
+# Change: `main` in privaten Repos
+
+> Klasse: **K** · Status: **Freigegeben** · Stand: 2026-12-27
+> Bezug: `CONSTITUTION.md` (v1.5.0, Artikel III), `docs/prozess/governance.md`, `specs/11-site-kit/plan.md`
+> Notfall: nein
+
+**Einstufung K:** Ändert eine Regel mit Wirkung auf die Sicherheit der Repos. Neue AKs gibt es nicht. Der Change kommt mit dem Plan zu Vorhaben 11 (#144), weil dieser ihn voraussetzt.
+
+## Ziel
+
+GitHub Free kann `main` in privaten Repos nicht schützen (P1 in Plan 05). Artikel III verlangte es trotzdem. Die Kundenseiten liegen in privaten Repos, und das Vorhaben darf keine Zusatzkosten verursachen (AK-16).
+
+## Änderung
+
+| Datei                | Änderung                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `CONSTITUTION.md`    | 1.5.0 (MINOR): Git-Hook sperrt direkte Pushes, Merge nur per PR mit grüner CI, wenn der Tarif keinen Schutz bietet |
+| `specs/11-site-kit/` | Constitution-Check, Plan und Tasks angeglichen                                                                     |
+
+**Laufende Vorhaben** (`governance.md`, MINOR): Bestehende Specs bleiben gültig. Öffentliche Repos sind nicht betroffen, dort gilt der Schutz durch GitHub weiter. In bestehenden privaten Repos (`platform`, `internal`) fehlt der Git-Hook vermutlich noch; das ist nicht geprüft und wird als eigener Change nachgezogen.
+
+## Risiko & Rückweg
+
+- Ein Git-Hook wirkt nur, wo er eingerichtet ist, und lässt sich umgehen. Der Inhaber hat das akzeptiert, solange nur er Schreibrecht hat.
+- Rückweg: Revert und GitHub Team buchen.
+
+## Nachweis
+
+| Prüfung                                   | Testart                      | Ergebnis                               |
+| ----------------------------------------- | ---------------------------- | -------------------------------------- |
+| Rechtschreibung, Formatierung, Spec-Check | automatisiert (lokal)        | ✅                                     |
+| Hook sperrt direkten Push auf `main`      | automatisiert, je Kundenrepo | in T-12, T-16 und T-23 von Vorhaben 11 |
+
+## Modell und Arbeitszeit
+
+Claude Opus 5.6, Ausweichmodell Claude Sonnet 5.5. Die Zeit steht in `specs/11-site-kit/zeiten.md`.
+
+## Constitution-Kurzcheck
+
+| Artikel             | Bewertung | Anmerkung                               |
+| ------------------- | --------- | --------------------------------------- |
+| III Kleine Schritte | ✅        | Artikel geändert                        |
+| XI Einfach          | ✅        | kein bezahlter Tarif nur für zwei Repos |
+
+## Review
+
+Liegt mit dem Review des Plans in `specs/11-site-kit/reviews/PR-02.md`.
+
+## Freigabe
+
+Freigegeben durch den Inhaber am: 2026-12-27 (Auswahl im Chat, Wortlaut vorgelegt)

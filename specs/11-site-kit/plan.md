@@ -2,7 +2,7 @@
 
 > Status: **Freigegeben** am 2026-12-27 vom Inhaber im Chat: Plan, Tasks und Modellwahl gemeinsam
 > Stand: 2026-12-27
-> Bezug: `spec.md` (Status: Freigegeben), `CONSTITUTION.md` (v1.4.0), ADR 0014, ADR 0019, ADR 0020
+> Bezug: `spec.md` (Status: Freigegeben), `CONSTITUTION.md` (v1.5.0), ADR 0014, ADR 0019, ADR 0020
 > SDD-Stufe: 2 Plan
 
 ## Technischer Ansatz
@@ -71,7 +71,7 @@ Abhängigkeiten zeigen nur in eine Richtung: Kundenrepo und `apps/site-kit-demo`
 - `--echt` bricht ab, wenn eine CI erkannt wird, der Ordner in einem Repo liegt, ein Platzhalter fehlt oder übrig bleibt.
 - `site-kit check-private` sucht die echten Werte und Bilder im Arbeitsverzeichnis und in der Git-Historie des Kundenrepos. Die Ausgabe nennt nur Angabe und Datei, nie den Wert. Git-Hooks in jedem Kundenrepo prüfen damit vor jedem Commit den vorgemerkten Inhalt und vor jedem Push die neuen Commits; ein Treffer bricht ab. Fehlt der private Ordner auf einem Rechner, brechen Commit und Push ebenfalls ab.
 - **Repos und CI (offener Befund aus #141):** In diesem Vorhaben kommen personenbezogene Inhalte dort gar nicht hin. Es gibt bewusst keinen Schalter, der das erlaubt (AK-18).
-- **CI:** Kundenrepos haben einen Workflow für jeden PR und jeden Push auf `main`. Er baut nur mit Beispielwerten und führt Secret-Scan, `pnpm test:e2e` (Playwright, `test/site.spec.ts`) und `pnpm test:unit` aus (Vitest, bei Pilotseite B `test/compare.test.ts` gegen einen Referenzstand mit Platzhaltern). GitHub Free kann `main` in privaten Repos nicht schützen (P1 in Plan 05), und ein bezahlter Tarif widerspräche AK-16. Dieser Konflikt mit Artikel III ist vor dem Anlegen des ersten Kundenrepos verbindlich zu lösen: Der Inhaber entscheidet vor T-16 und T-23 zwischen einer Änderung der Constitution nach `governance.md` und einem Tarif mit Branch-Schutz samt Änderung von AK-16. Ohne Entscheidung entsteht kein Kundenrepo. Unabhängig davon sperrt der Git-Hook direkte Pushes auf `main`, dieselben Prüfungen laufen auch dort vor dem Push, und gemergt wird nur bei grünem Lauf. Den Vergleich mit dem echten Referenzstand macht der Inhaber lokal. Ein Test mit erfundenen Kundendaten prüft Eingaben, Protokolle und Ergebnisse des Laufs.
+- **CI:** Kundenrepos haben einen Workflow für jeden PR und jeden Push auf `main`. Er baut nur mit Beispielwerten und führt Secret-Scan, `pnpm test:e2e` (Playwright, `test/site.spec.ts`) und `pnpm test:unit` aus (Vitest, bei Pilotseite B `test/compare.test.ts` gegen einen Referenzstand mit Platzhaltern). GitHub Free kann `main` in privaten Repos nicht schützen (P1 in Plan 05), und ein bezahlter Tarif widerspräche AK-16. Nach Artikel III (ab v1.5.0) sperrt deshalb der Git-Hook direkte Pushes auf `main`, dieselben Prüfungen laufen auch dort vor dem Push, und gemergt wird nur bei grünem Lauf. Den Vergleich mit dem echten Referenzstand macht der Inhaber lokal. Ein Test mit erfundenen Kundendaten prüft Eingaben, Protokolle und Ergebnisse des Laufs.
 - **KI-Nutzung:** Vor dem ersten KI-Aufruf in Stufe 3, also auch vor Testaufbau, Testentwurf und Ausweichmodellen, prüft der Inhaber, dass kostenpflichtige Zusatznutzung in beiden Abos ausgeschaltet ist. Jede Sitzung bekommt einen Eintrag mit Datum, Modell, Zweck und Zahl der Aufrufe, hier in `zeiten.md`, bei Kundenseiten im privaten Repo.
 - Der Ordner ist für Cloud-KI gesperrt: Leseverbot in den Einstellungen und Ausschluss in der Sandbox, in beiden Werkzeugen. Schritt 4 prüft das mit einer erfundenen Datei. Hält die Sperre nicht, führt nur der Inhaber die Befehle mit `--echt` aus.
 

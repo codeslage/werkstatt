@@ -72,6 +72,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Geändert
 
+- 2026-12-27 – Constitution 1.5.0: Artikel III regelt private Repos, in denen der Tarif `main` nicht schützen kann (Change `2026-12-27-main-in-privaten-repos`, #144).
 - 2026-12-27 – Constitution 1.4.0: Artikel VIII erlaubt Dienstleister außerhalb der EU, wenn AVV und gültige Grundlage für die Übermittlung bestehen und in `docs/dsgvo.md` stehen; AK-17 und AK-18 im Vorhaben 11 angepasst (Change `2026-12-27-dienstleister-ausserhalb-eu`).
 - 2026-12-27 – Constitution 1.3.0: Artikel VIII erlaubt die Verarbeitung von Inhalten außerhalb der EU, die öffentlich sind oder die der Kunde zur Veröffentlichung freigegeben hat, wenn der Kunde zustimmt; zwei Wege mit und ohne Cloud-KI in `docs/dsgvo.md` und `modelle.md` (Change `2026-12-27-ki-freigegebene-inhalte`, #142).
 - 2026-12-18 – Klasse V erhält unabhängige Abnahmetests vor der Umsetzung und eine Vorlage für den Modellabgleich (Change `2026-12-18-abnahmetests`).
