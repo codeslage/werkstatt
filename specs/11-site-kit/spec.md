@@ -2,7 +2,7 @@
 
 > Status: **Freigegeben** am 2026-12-27 (AK-1 bis AK-16; danach ergänzt und vom Inhaber bestätigt: AK-17 geschützte Vorschau, AK-18 Kundeninhalte und Cloud-KI)
 > Stand: 2026-12-27
-> Bezug: `CONSTITUTION.md` (v1.2.1), `01-vision.md` (Prinzip „Wiederverwendbar“), `02-architektur.md` (A1, A9), ADR 0014, `06-webseite`
+> Bezug: `CONSTITUTION.md` (v1.3.0), `01-vision.md` (Prinzip „Wiederverwendbar“), `02-architektur.md` (A1, A9), ADR 0014, `06-webseite`
 > SDD-Stufe: 1 Specify
 
 <!-- Nur WAS und WARUM. Keine Technik – die gehört in plan.md. Dieses Repo ist öffentlich: keine Kundennamen, keine Kontaktdaten. -->
