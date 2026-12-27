@@ -12,11 +12,11 @@ Artikel VIII verlangte, dass personenbezogene Daten in der EU liegen. Mehrere er
 
 ## Änderung
 
-| Datei                       | Änderung                                                                                                                                                                   |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `CONSTITUTION.md`           | 1.4.0 (MINOR): Dienstleister außerhalb der EU mit AVV, gültiger Grundlage und Eintrag erlaubt                                                                              |
-| `specs/11-site-kit/spec.md` | AK-17, AK-18 und Constitution-Check an Artikel VIII angeglichen; AK-18 verlangt für Repos und CI außerhalb der EU jetzt auch die Grundlage der Übermittlung, samt Nachweis |
-| `docs/dsgvo.md`             | Grundlage der Übermittlung bei Google Workspace ergänzt (EU-US Data Privacy Framework, wie in der Datenschutzerklärung der Webseite)                                       |
+| Datei                       | Änderung                                                                                                                                                    |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CONSTITUTION.md`           | 1.4.0 (MINOR): Dienstleister außerhalb der EU mit AVV, gültiger Grundlage und Eintrag erlaubt                                                               |
+| `specs/11-site-kit/spec.md` | AK-17 und Constitution-Check an Artikel VIII angeglichen; AK-18 schließt personenbezogene Kundeninhalte in Repos und CI ganz aus, wie im freigegebenen Plan |
+| `docs/dsgvo.md`             | Grundlage der Übermittlung bei Google Workspace ergänzt (EU-US Data Privacy Framework, wie in der Datenschutzerklärung der Webseite)                        |
 
 **Nicht geändert:** Die Ausnahme für Claude Pro und ChatGPT Plus in `docs/dsgvo.md`. Dort fehlt ein AVV, die neue Regel greift also nicht.
 
@@ -51,8 +51,18 @@ Ausführendes Modell Claude Opus 5.6, Ausweichmodell Claude Sonnet 5.5 (deutsche
 
 ## Review
 
-Ergebnis und Modell stehen in der PR-Beschreibung, damit der geprüfte Head unverändert gemergt wird.
+Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt, alle 🔴 und alle umgesetzt:
+
+- `b2ea17a`: AK-17 ließ einen EU-Dienst ohne AVV zu → AVV immer Pflicht. Umsetzung: ✅
+- `b2ea17a`: Grundlage der Übermittlung bei Google fehlt → ergänzen. Umsetzung: ✅
+- `26bef4b`: Eigene Daten des Inhabers bei KI-Abos ohne AVV widersprechen Artikel VIII → Ausnahme vorlegen. Umsetzung: ✅ Satz ergänzt, vom Inhaber freigegeben.
+- `26bef4b`, `5797181`: AK-18 zu Repos und CI unvollständig und im Widerspruch zur Definition der Kundenseite → angleichen. Umsetzung: ✅ personenbezogene Kundeninhalte dort ganz ausgeschlossen.
+- `b36a88e`: Change-Seite nennt AK-18 nicht → ergänzen. Umsetzung: ✅
+- `b83d582`: Grundlage bei Google anders als in der Datenschutzerklärung → angleichen. Umsetzung: ✅
+- `5797181`: Review fehlt auf der Change-Seite → hier ablegen. Umsetzung: ✅
+
+Checkliste 1–12 auf `5797181`: 1 ✅ · 2 🔴 · 3 🔴 · 5 ✅ · 6 🔴 · 12 🔴, übrige –.
 
 ## Freigabe
 
-Freigegeben durch den Inhaber am: 2026-12-27 (Chat: Wortlaut, Anpassung von AK-17 und Satz zu den eigenen Daten des Inhabers; die Grundlage der Übermittlung für Repos und CI, die AK-18 übernimmt, mit der Freigabe des Plans zu Vorhaben 11)
+Freigegeben durch den Inhaber am: 2026-12-27 (Chat: Wortlaut, Anpassung von AK-17 und Satz zu den eigenen Daten des Inhabers; AK-18 ohne personenbezogene Inhalte in Repos und CI mit der Freigabe des Plans zu Vorhaben 11)
