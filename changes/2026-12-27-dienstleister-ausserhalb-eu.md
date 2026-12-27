@@ -18,7 +18,9 @@ Artikel VIII verlangte, dass personenbezogene Daten in der EU liegen. Mehrere er
 | `specs/11-site-kit/spec.md` | AK-17 und Constitution-Check an Artikel VIII angeglichen; AK-18 schließt personenbezogene Kundeninhalte in Repos und CI ganz aus, wie im freigegebenen Plan |
 | `docs/dsgvo.md`             | Grundlage der Übermittlung bei Google Workspace ergänzt (EU-US Data Privacy Framework, wie in der Datenschutzerklärung der Webseite)                        |
 
-**Nicht geändert:** Die Ausnahme für Claude Pro und ChatGPT Plus in `docs/dsgvo.md`. Dort fehlt ein AVV, die neue Regel greift also nicht.
+**Nicht geändert:** Die Ausnahme für Claude Pro und ChatGPT Plus in `docs/dsgvo.md`. Sie stützt sich weiter auf die Ausnahme für freigegebene Inhalte in Artikel VIII.
+
+**Zusammenspiel:** Der neue Satz ist eine zusätzliche Erlaubnis („auch außerhalb der EU“) neben dieser Ausnahme. Er schränkt sie nicht ein und hebt die AVV-Regel in `docs/dsgvo.md` nicht auf. Beispiel: Ein freigegebenes Kundenporträt darf an Claude Pro nur nach der Ausnahme in `docs/dsgvo.md` gehen, mit Zustimmung, nur für die zwei Pilotseiten und mit dem dort akzeptierten Restrisiko. Ohne diese Ausnahme bliebe es ohne AVV gesperrt.
 
 **Laufende Vorhaben** (`governance.md`, MINOR): Die Änderung erweitert nur Erlaubtes. Bestehende Specs bleiben gültig, nur `11-site-kit` enthielt die strengere Vorgabe.
 
@@ -29,10 +31,11 @@ Artikel VIII verlangte, dass personenbezogene Daten in der EU liegen. Mehrere er
 
 ## Nachweis
 
-| Prüfung                                              | Testart               | Ergebnis     |
-| ---------------------------------------------------- | --------------------- | ------------ |
-| Rechtschreibung, Formatierung, Spec-Check            | automatisiert (lokal) | ✅           |
-| Constitution, Spec und Doku widersprechen sich nicht | manuell (Review)      | siehe Review |
+| Prüfung                                                                                 | Testart               | Ergebnis                 |
+| --------------------------------------------------------------------------------------- | --------------------- | ------------------------ |
+| Rechtschreibung, Formatierung, Spec-Check                                               | automatisiert (lokal) | ✅                       |
+| Constitution, Spec und Doku widersprechen sich nicht                                    | manuell (Review)      | siehe Review             |
+| Fall „freigegebenes Kundenporträt, Dienstleister ohne AVV“ hat ein eindeutiges Ergebnis | manuell (Abgleich)    | ✅ siehe „Zusammenspiel“ |
 
 ## Modell und Arbeitszeit
 
@@ -66,8 +69,9 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt, alle
 - `f74dabf`: Frage 4 enger als AK-18 → auf AK-17 und AK-18 verweisen. Umsetzung: ✅
 - `8f48e57`: 🔴 Nachweis zu AK-17 prüft die Gültigkeit der Grundlage nicht → ergänzen. Umsetzung: ✅
 - `8f48e57`: 🟡 Zuordnung von Befund und Commit unklar → erklären. Umsetzung: ✅
+- `0cd637c`: 🔴 Verhältnis des neuen Satzes zur Ausnahme für freigegebene Inhalte offen → festlegen. Umsetzung: ✅ Abschnitt „Zusammenspiel“ und Hinweis in `docs/dsgvo.md`; der freigegebene Wortlaut der Constitution bleibt.
 
-Checkliste 1–12 auf `8f48e57`: ✅ außer 3 🔴 · 12 🟡 · 4 – · 8 – bis 11 –.
+Checkliste 1–12 auf `0cd637c`: ✅ außer 2 🔴 · 6 🔴 · 12 🔴 · 4 – · 8 – bis 11 –.
 
 ## Freigabe
 
