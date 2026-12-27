@@ -8,7 +8,7 @@
 
 ## Ziel
 
-Bisher durfte Cloud-KI Kundendaten nur mit AVV verarbeiten. Für Texte, die ohnehin auf einer öffentlichen Webseite stehen oder stehen werden, ist das strenger als nötig. Der Inhaber nimmt sie vorläufig aus, bis ein AVV die Frage regelt.
+Bisher durfte Cloud-KI Kundendaten nur mit AVV verarbeiten. Für Texte, die ohnehin auf einer öffentlichen Webseite stehen oder stehen werden, ist das strenger als nötig. Der Inhaber nimmt sie vorläufig aus, bis ein AVV die Frage regelt. Wer keine Cloud-KI möchte, wählt den Weg „ohne Cloud-KI“; er gilt auch, solange keine Wahl dokumentiert ist.
 
 ## Änderung
 
@@ -34,30 +34,38 @@ Bisher durfte Cloud-KI Kundendaten nur mit AVV verarbeiten. Für Texte, die ohne
 
 Ausführendes Modell Claude Opus 5.6, Ausweichmodell Claude Sonnet 5.5 (deutsche Texte laut `modelle.md`).
 
-| Was    | Modell          | Start | Ende  | Dauer |
-| ------ | --------------- | ----- | ----- | ----- |
-| Change | Claude Opus 5.6 | 12:26 | 12:26 | 0:01  |
+| Was                   | Modell          | Start | Ende  | Dauer |
+| --------------------- | --------------- | ----- | ----- | ----- |
+| Change                | Claude Opus 5.6 | 12:26 | 12:26 | 0:01  |
+| Zwei Wege, Löschfrist | Claude Opus 5.6 | 14:21 | 14:21 | 0:01  |
 
 ## Constitution-Kurzcheck
 
-| Artikel               | Bewertung | Anmerkung                                                                  |
-| --------------------- | --------- | -------------------------------------------------------------------------- |
-| VIII Datenschutz & EU | ⚠️        | bewusste, vorläufige Ausnahme; eng begrenzt und in `dsgvo.md` dokumentiert |
-| IX Mensch im Loop     | ✅        | Freigabe durch den Kunden vor der Verarbeitung                             |
+| Artikel               | Bewertung | Anmerkung                                                                                                                                                                                  |
+| --------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| VIII Datenschutz & EU | ⚠️        | bewusste, vorläufige Abweichung bei der Vorgabe „in der EU“: Verarbeitung in den USA nur auf Wunsch des Kunden und nur für freigegebene Inhalte; Zweck und Löschfrist stehen in `dsgvo.md` |
+| IX Mensch im Loop     | ✅        | Freigabe durch den Kunden vor der Verarbeitung                                                                                                                                             |
 
 ## Review
 
 Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext, Head `24cfa5c`, ❌ blockiert. Befunde gekürzt:
 
 - 🔴 GPT-6.2 Sol · `docs/dsgvo.md:21` · Freigegebene Inhalte können Namen enthalten und gingen an Anbieter in den USA, entgegen der EU-Vorgabe aus Artikel VIII; eine Löschfrist fehlt → auf Inhalte ohne personenbezogene Daten begrenzen oder Artikel VIII vorher erfüllen.
-  Umsetzung: **offen**, Entscheidung des Inhabers.
+  Umsetzung: ✅ Entscheidung des Inhabers vom 2026-12-27: Verarbeitung ist erlaubt, der Kunde wählt aber zwischen zwei Wegen. Löschfrist ergänzt, Verarbeitung in den USA als Abweichung ⚠️ begründet.
 - 🔴 GPT-6.2 Sol · `claude-config/modelle.md:20` · Geltungsbereich weiter als in `dsgvo.md` (alle Inhalte statt Kundenseiten, Anbieter nicht genannt) → angleichen.
   Umsetzung: ✅ beide nennen Kundenseiten und dieselben zwei Anbieter.
 - 🔴 GPT-6.2 Sol · `docs/dsgvo.md:13` · Übersicht der Dienstleister widerspricht der Ausnahme → Zeilen anpassen.
   Umsetzung: ✅ beide Zeilen verweisen auf die Ausnahme.
 
-Checkliste 1–12: 1 🔴 · 2 🔴 · 3 🔴 · 4 – · 5 ✅ · 6 🔴 · 7 – · 8 – · 9 – · 10 – · 11 – · 12 🔴. Die Nachprüfung folgt nach der Entscheidung.
+Checkliste 1–12: 1 🔴 · 2 🔴 · 3 🔴 · 4 – · 5 ✅ · 6 🔴 · 7 – · 8 – · 9 – · 10 – · 11 – · 12 🔴.
+
+Nachprüfung durch Sol auf `8b61628`, ❌ blockiert:
+
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:21` · Eine dokumentierte Risikoübernahme hebt die EU-Vorgabe aus Artikel VIII nicht auf → personenbezogene Inhalte ausnehmen oder Artikel VIII über den Governance-Prozess ändern.
+  Umsetzung: **offen**, Änderung von Artikel VIII dem Inhaber vorgeschlagen.
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:21` · Kundenwahl und Löschfrist fehlen → beides voraussetzen.
+  Umsetzung: ✅ ergänzt, lag beim Review noch nicht im geprüften Commit.
 
 ## Freigabe
 
-Freigegeben durch den Inhaber am: 2026-12-27 (Chat: öffentliche Texte sind vorerst eine ausdrückliche Ausnahme vom AVV)
+Freigegeben durch den Inhaber am: 2026-12-27 (Chat: öffentliche Texte sind vorerst eine ausdrückliche Ausnahme vom AVV; Verarbeitung auch mit personenbezogenen Angaben, dazu zwei Wege für Kunden)
