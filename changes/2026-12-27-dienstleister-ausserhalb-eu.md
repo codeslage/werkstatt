@@ -51,7 +51,7 @@ Ausführendes Modell Claude Opus 5.6, Ausweichmodell Claude Sonnet 5.5 (deutsche
 
 ## Review
 
-Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt, alle 🔴 und alle umgesetzt:
+Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt, alle umgesetzt. Genannt ist der geprüfte Stand; die Korrektur kommt jeweils mit dem nächsten Commit:
 
 - `b2ea17a`: AK-17 ließ einen EU-Dienst ohne AVV zu → AVV immer Pflicht. Umsetzung: ✅
 - `b2ea17a`: Grundlage der Übermittlung bei Google fehlt → ergänzen. Umsetzung: ✅
@@ -64,8 +64,10 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt, alle
 - `0f50f7d`: Nachweis zu AK-17 prüft den Eintrag in `docs/dsgvo.md` nicht → ergänzen. Umsetzung: ✅
 - `4f7049c`: Zuordnung der Pilotseiten steht laut Spec im privaten Repo, AK-18 schließt das aus → lokal. Umsetzung: ✅
 - `f74dabf`: Frage 4 enger als AK-18 → auf AK-17 und AK-18 verweisen. Umsetzung: ✅
+- `8f48e57`: 🔴 Nachweis zu AK-17 prüft die Gültigkeit der Grundlage nicht → ergänzen. Umsetzung: ✅
+- `8f48e57`: 🟡 Zuordnung von Befund und Commit unklar → erklären. Umsetzung: ✅
 
-Checkliste 1–12 auf `f74dabf`: ✅ außer 2 🔴 · 6 🔴 · 12 🔴 · 4 – · 8 – bis 11 –.
+Checkliste 1–12 auf `8f48e57`: ✅ außer 3 🔴 · 12 🟡 · 4 – · 8 – bis 11 –.
 
 ## Freigabe
 
