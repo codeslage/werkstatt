@@ -47,7 +47,16 @@ Ausführendes Modell Claude Opus 5.6, Ausweichmodell Claude Sonnet 5.5 (deutsche
 
 ## Review
 
-Steht noch aus.
+Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext, Head `24cfa5c`, ❌ blockiert. Befunde gekürzt:
+
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:21` · Freigegebene Inhalte können Namen enthalten und gingen an Anbieter in den USA, entgegen der EU-Vorgabe aus Artikel VIII; eine Löschfrist fehlt → auf Inhalte ohne personenbezogene Daten begrenzen oder Artikel VIII vorher erfüllen.
+  Umsetzung: **offen**, Entscheidung des Inhabers.
+- 🔴 GPT-6.2 Sol · `claude-config/modelle.md:20` · Geltungsbereich weiter als in `dsgvo.md` (alle Inhalte statt Kundenseiten, Anbieter nicht genannt) → angleichen.
+  Umsetzung: ✅ beide nennen Kundenseiten und dieselben zwei Anbieter.
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:13` · Übersicht der Dienstleister widerspricht der Ausnahme → Zeilen anpassen.
+  Umsetzung: ✅ beide Zeilen verweisen auf die Ausnahme.
+
+Checkliste 1–12: 1 🔴 · 2 🔴 · 3 🔴 · 4 – · 5 ✅ · 6 🔴 · 7 – · 8 – · 9 – · 10 – · 11 – · 12 🔴. Die Nachprüfung folgt nach der Entscheidung.
 
 ## Freigabe
 
