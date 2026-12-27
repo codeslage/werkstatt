@@ -16,7 +16,7 @@ Das Kit entsteht nicht auf Vorrat, sondern an einem echten Bedarf:
 - **Pilotseite A:** neue Seite für einen lokalen Geschenkservice. Sie bestimmt, welche Bauteile gebaut werden.
 - **Pilotseite B:** bestehender Entwurf einer Seite für Massage und Gespräche. Sie wird umgestellt und zeigt, ob die Bauteile wirklich wiederverwendbar sind.
 
-Wer hinter den Pilotseiten steht, ist nur in den privaten Kundenrepos dokumentiert.
+Wer hinter den Pilotseiten steht, ist nur lokal beim Inhaber dokumentiert, nicht in einem Repo.
 
 ## Begriffe
 

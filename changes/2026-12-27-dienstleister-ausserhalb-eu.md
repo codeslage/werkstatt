@@ -62,8 +62,9 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt, alle
 - `5797181`: Review fehlt auf der Change-Seite → hier ablegen. Umsetzung: ✅
 - `c5c3d6a`: Definition und Frage 4 schließen die geschützte Vorschau nicht ein → ergänzen. Umsetzung: ✅
 - `0f50f7d`: Nachweis zu AK-17 prüft den Eintrag in `docs/dsgvo.md` nicht → ergänzen. Umsetzung: ✅
+- `4f7049c`: Zuordnung der Pilotseiten steht laut Spec im privaten Repo, AK-18 schließt das aus → lokal. Umsetzung: ✅
 
-Checkliste 1–12 auf `0f50f7d`: ✅ außer 3 🔴 · 4 – · 8 – bis 11 –.
+Checkliste 1–12 auf `4f7049c`: ✅ außer 2 🔴 · 6 🔴 · 12 🔴 · 4 – · 7 – bis 11 –.
 
 ## Freigabe
 
