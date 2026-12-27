@@ -12,10 +12,11 @@ GitHub Free kann `main` in privaten Repos nicht schützen (P1 in Plan 05). Artik
 
 ## Änderung
 
-| Datei                | Änderung                                                                                                           |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `CONSTITUTION.md`    | 1.5.0 (MINOR): Git-Hook sperrt direkte Pushes, Merge nur per PR mit grüner CI, wenn der Tarif keinen Schutz bietet |
-| `specs/11-site-kit/` | Constitution-Check, Plan und Tasks angeglichen                                                                     |
+| Datei                                      | Änderung                                                                                                             |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `CONSTITUTION.md`                          | 1.5.0 (MINOR): Git-Hook sperrt direkte Pushes, Merge nur per PR mit grüner CI, wenn der Tarif keinen Schutz bietet   |
+| `specs/11-site-kit/`                       | Constitution-Check, Plan und Tasks angeglichen                                                                       |
+| `docs/prozess/release.md`, `governance.md` | CI-Nachweis auf dem geprüften Head statt Pflicht-Check in privaten Repos ohne Branch-Schutz; Übergang bis 2027-01-31 |
 
 **Laufende Vorhaben** (`governance.md`, MINOR): Bestehende Specs bleiben gültig. Öffentliche Repos sind nicht betroffen, dort gilt der Schutz durch GitHub weiter.
 

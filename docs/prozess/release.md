@@ -1,6 +1,6 @@
 # Branches, Umgebungen & Releases
 
-> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-18 (Review nach Klasse und Merge im Auftrag, Merge nur auf geprüftem Head, Merge statt Rebase bei offenem PR, Reihenfolge bei Pflicht-Checks; Retro 06); 2026-12-05 (kein Auto-Merge für PRs, die veröffentlichen); 2026-11-19 (Hinweis „Verify ohne int“); 2026-11-18 (Dependabot-Sammeleintrag vor Freigabe 1)
+> Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-27 (private Repos ohne Branch-Schutz); 2026-12-18 (Review nach Klasse und Merge im Auftrag, Merge nur auf geprüftem Head, Merge statt Rebase bei offenem PR, Reihenfolge bei Pflicht-Checks; Retro 06); 2026-12-05 (kein Auto-Merge für PRs, die veröffentlichen); 2026-11-19 (Hinweis „Verify ohne int“); 2026-11-18 (Dependabot-Sammeleintrag vor Freigabe 1)
 > Verbindlich über `CONSTITUTION.md`, Artikel III, V und X. Änderungen nach `docs/prozess/governance.md`.
 
 ## Auf einen Blick
@@ -51,6 +51,8 @@ Ein PR wird **automatisch** gemergt und nach dev deployt, wenn:
 3. bei Klasse K die Change-Seite freigegeben ist.
 
 Der Agent fasst den PR kurz für den Inhaber zusammen und mergt selbst. Gemergt wird nur der geprüfte Stand: Der Pflicht-Check ist auf **genau diesem Head** grün (`gh pr checks`), der Merge nennt ihn (`gh pr merge --match-head-commit <sha>`). „CI grün“ für einen älteren Head zählt nicht.
+
+**Private Repos ohne Branch-Schutz** (Artikel III): GitHub kann dort keinen Pflicht-Check erzwingen. An seine Stelle tritt der CI-Lauf des PRs: Alle Jobs sind auf genau diesem Head grün (`gh pr checks`), und der Merge nennt ihn (`--match-head-commit`). Der Git-Hook sperrt direkte Pushes auf `main`.
 
 Ändert sich ein Pflicht-Check, kommt zuerst der Job per PR nach `main`, danach wird die Regel für den Branch-Schutz umgestellt. Umgekehrt kann kein PR mehr mergen.
 
