@@ -24,7 +24,7 @@ Geprüft am 2026-11-18 (T-43). Einschätzung, keine Rechtsberatung: Solange nur 
 - **Ohne Cloud-KI:** Kundeninhalte werden nur von Hand oder mit einem lokalen Modell bearbeitet. Cloud-KI arbeitet nur mit Platzhaltern oder erfundenen Inhalten.
 - **In beiden Wegen:** Nicht freigegebene Entwürfe, Anfragen und Daten der Endkunden bleiben lokal. Fotos und Zitate Dritter brauchen auch deren Zustimmung.
 - **Löschfrist:** Das Training mit Eingaben ist bei beiden Anbietern abgeschaltet. Sitzungen mit Kundeninhalten löscht der Inhaber spätestens 30 Tage nach dem Livegang der Seite oder dem Ende des Auftrags. Laut Hilfeseiten der Anbieter (Stand 2026-12-27) bewahrt Anthropic Daten ohne Trainingsfreigabe 30 Tage auf, OpenAI entfernt gelöschte Chats innerhalb von 30 Tagen; Ausnahmen aus rechtlichen Gründen oder zur Sicherheit sind möglich.
-- **Abweichung von Artikel VIII:** Beide Anbieter verarbeiten in den USA, nicht in der EU. Der Inhaber trägt dieses Restrisiko vorläufig und bewusst. Sobald ein AVV besteht, regelt er beide Wege und ersetzt diese Ausnahme.
+- **Verarbeitung in den USA:** Erlaubt nach der Ausnahme in Artikel VIII der Constitution (ab v1.3.0). Dass noch kein AVV mit dem KI-Anbieter besteht, ist ein Restrisiko; der Inhaber trägt es vorläufig und bewusst. Sobald ein AVV besteht, regelt er beide Wege und ersetzt diese Ausnahme.
 
 **Lokale Modelle** (z. B. über Ollama) verarbeiten Daten nur auf dem Rechner des Inhabers und sind kein Dienstleister. Deshalb dürfen sie auch Secrets und sensible Daten verarbeiten (`docs/prozess/sdd-ablauf.md`, „Modellwahl“); Cloud-Funktionen des Werkzeugs bleiben dafür abgeschaltet.
 
