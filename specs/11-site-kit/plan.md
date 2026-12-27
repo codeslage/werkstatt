@@ -80,6 +80,7 @@ Abhängigkeiten zeigen nur in eine Richtung: Kundenrepo und `apps/site-kit-demo`
 - `previews.tf` legt je Kennung (`a`, `b`, dazu `test`) Projekt, Domain, DNS und Access an. Mail-Listen kommen aus `TF_VAR_preview_emails` und stehen nie im Repo. Ohne Adresse gibt es keinen Zugang.
 - `site-preview upload <Kennung> <Ordner>` zeigt Prüfsumme, Dateizahl und Zieladresse. Es kopiert den Stand zuerst in einen eigenen Ordner, bildet die Prüfsumme über diese Kopie und lädt nur sie hoch. Die Eingabe von Kennung und Prüfsumme gilt nur für diesen Stand; weicht die Kopie danach ab, bricht es ab.
 - Den Upload führt nur der Inhaber aus. Der Token liegt im Schlüsselbund und wird bei jeder Nutzung einzeln freigegeben, nie in einer Datei oder Umgebungsvariable. So kann eine KI-Sitzung nicht selbst hochladen.
+- Direkt vor dem ersten echten Upload und vor jedem neuen Kundenzugang prüft der Inhaber AVV, Verarbeitungsort, gültige Grundlage der Übermittlung und Löschfristen. Fehlt etwas oder ist die Grundlage weggefallen, bleiben beide gesperrt.
 - Vor jedem Upload prüft es, dass die Zieladresse ohne Anmeldung gesperrt ist.
 - **Löschfristen (offener Befund aus #141):**
 
