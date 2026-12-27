@@ -20,7 +20,7 @@ GitHub Free kann `main` in privaten Repos nicht schützen (P1 in Plan 05). Artik
 
 **Laufende Vorhaben** (`governance.md`, MINOR): Bestehende Specs bleiben gültig. Öffentliche Repos sind nicht betroffen, dort gilt der Schutz durch GitHub weiter.
 
-**Übergang bis 2027-01-31:** Geprüft am 2026-12-27: In keinem der bestehenden privaten Repos gibt es den Git-Hook. Bis zur Frist gilt dort: Änderungen an `main` nur per PR, ohne technische Sperre. Die Hooks kommen als eigener Change. Neue private Repos bekommen den Hook sofort.
+**Übergang bis 2027-01-31:** Geprüft am 2026-12-27: In keinem der bestehenden privaten Repos gibt es den Git-Hook. Bis zur Frist gilt dort: Änderungen an `main` nur per PR, ohne technische Sperre. Die Hooks kommen als eigener Change; verantwortlich ist der Inhaber, umgesetzt wird er von Claude in seinem Auftrag bis 2027-01-31. Abnahme je Repo mit protokolliertem Versuch: Push nach `main` scheitert, derselbe Commit auf einen Feature-Branch gelingt. Neue private Repos bekommen den Hook sofort.
 
 ## Risiko & Rückweg
 
