@@ -1,0 +1,31 @@
+# ADR 0020 – Geschützte Vorschau: Cloudflare Pages und Access, Upload vom Rechner des Inhabers
+
+> Status: **Vorgeschlagen** · Stand: 2026-12-27
+> Bezug: `specs/11-site-kit/spec.md` (AK-9, AK-16 bis AK-18), `specs/11-site-kit/plan.md`, ADR 0004, ADR 0013, ADR 0015, Constitution VII, VIII, IX
+
+## Kontext
+
+Kunden sollen ihren Entwurf auf dem eigenen Handy sehen, sonst niemand. Echte Kundendaten sollen nicht in Repos oder die CI. Zusätzliche laufende Kosten sind ausgeschlossen (AK-16).
+
+## Optionen
+
+|                  | Pages und Access                          | Eigener Server in der EU            | Gemeinsames Passwort |
+| ---------------- | ----------------------------------------- | ----------------------------------- | -------------------- |
+| Kosten           | 0 €                                       | Server kostet monatlich             | 0 €                  |
+| Entzug je Person | ja                                        | ja, mit eigenem Login               | nein                 |
+| Aufwand          | Muster vom internen Docs-Portal vorhanden | Server, Login, Mailversand, Updates | eigener Code         |
+| Verarbeitung     | auch USA; AVV und Data Privacy Framework  | EU möglich                          | je nach Hosting      |
+
+## Entscheidung
+
+- Je Kundenseite ein eigenes Pages-Projekt und eine eigene Access-Anwendung mit eigener Mail-Liste. Adressen heißen neutral `vorschau-a.codeslage.de` und `vorschau-b.codeslage.de`.
+- Geschützt sind Domain, `pages.dev`-Adresse und jede Adresse alter Stände. Anmeldung per Einmal-Code, Sitzung 7 Tage.
+- **Der Upload ist die Freigabe.** Neue Stände bleiben auf dem Rechner des Inhabers. Das Upload-Werkzeug verlangt eine Eingabe des Inhabers für genau diesen Stand. Was nicht freigegeben ist, liegt nicht bei Cloudflare.
+- Der Upload kommt nicht aus der CI, damit echte Angaben dort nie ankommen.
+
+## Folgen
+
+- Constitution 1.4.0 (Artikel VIII) ist Voraussetzung. Dienst, AVV, Grundlage und Löschfristen stehen vor dem ersten Kundenzugang in `docs/dsgvo.md`.
+- Entzug braucht zwei Schritte: Adresse aus der Liste nehmen und die Sitzung beenden. Beides steht im Runbook und wird mit einer Test-Adresse geprüft.
+- Das Löschen einer Vorschau entfernt das ganze Projekt samt alten Ständen. Es ist zerstörerisch und braucht jedes Mal die Freigabe des Inhabers (Artikel V).
+- Neuer Token nur mit „Cloudflare Pages: Edit“, nur lokal beim Inhaber. Wie in ADR 0015 gilt das Recht für alle Pages-Projekte des Kontos.

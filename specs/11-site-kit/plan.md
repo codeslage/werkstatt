@@ -1,0 +1,179 @@
+# 11 – Site-Kit: Plan
+
+> Status: **Entwurf**, Freigabe von Plan, Tasks und Modellwahl steht aus
+> Stand: 2026-12-27
+> Bezug: `spec.md` (Status: Freigegeben), `CONSTITUTION.md` (v1.4.0), ADR 0014, ADR 0019, ADR 0020
+> SDD-Stufe: 2 Plan
+
+## Technischer Ansatz
+
+- **Kit:** `packages/site-kit` mit Astro-Bauteilen als Quelltext, ohne ausgeliefertes JavaScript (ADR 0014). Kundenseiten binden es per Git-Tag ein (ADR 0019).
+- **Musterseite:** `apps/site-kit-demo` mit erfundenen Inhalten und zwei Themes. Sie wird nur lokal und in der CI gebaut, nicht veröffentlicht.
+- **Prüfung der Inhalte:** Jedes Bauteil prüft seine Angaben mit einem Schema (`astro/zod`, in Astro enthalten). Fehler brechen den Build ab und nennen Bauteil und Angabe.
+- **Echte Angaben:** Im Kundenrepo stehen Platzhalter und Beispielwerte. Echte Werte und Bilder liegen in einem Ordner außerhalb jedes Repos. Ein Skript setzt sie beim Bauen lokal ein.
+- **Vorschau:** Cloudflare Pages hinter Access, je Kunde getrennt. Der Inhaber gibt jeden Stand durch den Upload frei (ADR 0020).
+
+Neue Abhängigkeiten im Repo: keine neuen Pakete. Astro, Playwright, axe, Lighthouse CI und `wrangler` sind bereits im Einsatz (`apps/web`); Kit und Musterseite nutzen dieselben Versionen.
+
+## Bausteine & Struktur
+
+| Baustein                               | Aufgabe                                                                                          |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `packages/site-kit/src/components/`    | die Bauteile aus der Spec, je eine `.astro`-Datei                                                |
+| `packages/site-kit/src/schema/`        | Schema je Bauteil und für das Theme, `parseProps` mit einheitlicher Fehlermeldung                |
+| `packages/site-kit/src/integration.ts` | Astro-Integration: prüft Einstellungen, erzeugt `/theme.css`, setzt die Sperre für Suchmaschinen |
+| `packages/site-kit/src/private/`       | Platzhalter ersetzen, echte Werte im Repo suchen, Ausgabe außerhalb des Repos                    |
+| `packages/site-kit/testing/`           | gemeinsame Browser-Prüfungen für Musterseite und Kundenseiten                                    |
+| `apps/site-kit-demo/`                  | Musterseite, zwei Themes, Browser-Tests, Lighthouse                                              |
+| `tools/site-preview/`                  | Upload eines freigegebenen Stands und Liste alter Stände                                         |
+| `infra/tofu/live/previews.tf`          | Pages-Projekte, Domains, DNS und Access je Vorschau                                              |
+| Kundenrepo (privat)                    | Seiten, Beispielwerte, Theme, Prüfaufruf; keine Bauteile, keine echten Angaben                   |
+
+Abhängigkeiten zeigen nur in eine Richtung: Kundenrepo und `apps/site-kit-demo` → `packages/site-kit`. Das Kit importiert nichts aus Apps, Tools oder Infrastruktur (Dependency-Cruiser und `tools/astro-imports` prüfen das).
+
+`02-architektur.md` bekommt `packages/site-kit` und `apps/site-kit-demo`; `packages/ui` bleibt für spätere Apps mit Next.js (Annahme A3 der Spec).
+
+## Datenmodell & Schnittstellen
+
+### Integration
+
+`siteKit({ theme, live })` in `astro.config`:
+
+- `theme`: Farben, Schriften, Abstände, Rundungen. Alle Angaben sind Pflicht und werden geprüft. Daraus entsteht `/theme.css`; Inline-CSS gibt es nicht, damit eine strenge Content-Security-Policy möglich bleibt.
+- `live`: Standard `false`. Dann trägt jede Seite `noindex`, und `_headers` enthält `X-Robots-Tag: noindex`. `robots.txt` sperrt den Abruf nicht, weil Suchmaschinen `noindex` sonst nicht lesen.
+
+### Bauteile
+
+| Bauteil                | Name                       | Pflicht                         | Optional                      |
+| ---------------------- | -------------------------- | ------------------------------- | ----------------------------- |
+| Grundgerüst            | `SiteLayout`               | Titel, Beschreibung, Seitenname | Bild für geteilte Links       |
+| Kopf- und Fußbereich   | `SiteHeader`, `SiteFooter` | Name, Links, Pflichtseiten      | Logo                          |
+| Einstieg               | `Hero`                     | Leitsatz                        | Text, Bild, Handlungsaufruf   |
+| Leistungen             | `Services`                 | Überschrift, Einträge           | Preis, Dauer, Bild je Eintrag |
+| Galerie                | `Gallery`                  | Bilder mit Beschreibung         | Bildunterschrift              |
+| Anlässe                | `Occasions`                | Stichworte                      | Einleitung                    |
+| Ablauf                 | `Steps`                    | Schritte                        | Einleitung                    |
+| Über mich              | `About`                    | Text                            | Porträt mit Beschreibung      |
+| Häufige Fragen         | `Faq`                      | Fragen und Antworten            | Einleitung                    |
+| Kontakt                | `Contact`                  | mindestens Telefon oder Mail    | Profil, Buchung               |
+| Rahmen für Pflichttext | `LegalPage`                | Titel, Text                     | Stand                         |
+
+- Unbekannte Angaben sind Fehler. Links sind nur mit `https:`, `mailto:`, `tel:` oder als Pfad der eigenen Seite erlaubt.
+- Fehlermeldung: `site-kit: <Bauteil>.<Angabe>: <Grund>`, ohne den eingegebenen Wert, damit keine Kundendaten in Protokolle geraten.
+- Menü und Fragen nutzen HTML-Elemente mit eingebauter Tastaturbedienung (`details`, `summary`), also kein JavaScript.
+- Das Kit enthält keine festen sichtbaren Texte. Auch Beschriftungen wie „Menü“ kommen von der Seite.
+
+### Echte Angaben
+
+- Im Kundenrepo: `angaben.beispiel.json` mit erfundenen Werten und Inhalte mit Platzhaltern wie `{{name}}`.
+- Beim Inhaber: ein Ordner mit `angaben.json` und `bilder/`. Der Pfad kommt aus `SITE_PRIVATE_DIR` und muss außerhalb jedes Git-Repos liegen.
+- `site-kit build` baut mit Beispielwerten. `site-kit build --echt` ersetzt durch echte Werte, prüft danach dieselben Schemas und schreibt nur nach `SITE_PRIVATE_DIR/build/<Prüfsumme>/`.
+- `--echt` bricht ab, wenn eine CI erkannt wird, der Ordner in einem Repo liegt, ein Platzhalter fehlt oder übrig bleibt.
+- `site-kit check-private` sucht die echten Werte und Bilder im Arbeitsverzeichnis und in der Git-Historie des Kundenrepos. Die Ausgabe nennt nur Angabe und Datei, nie den Wert. Er läuft vor jedem Commit und Push.
+- **Repos und CI (offener Befund aus #141):** In diesem Vorhaben kommen personenbezogene Inhalte dort gar nicht hin. Es gibt bewusst keinen Schalter, der das erlaubt. Soll sich das ändern, braucht es AVV, Löschfrist und bei Verarbeitung außerhalb der EU eine gültige Grundlage.
+- Der Ordner ist für Cloud-KI gesperrt: Leseverbot in den Einstellungen und Ausschluss in der Sandbox, in beiden Werkzeugen. Schritt 4 prüft das mit einer erfundenen Datei. Hält die Sperre nicht, führt nur der Inhaber die Befehle mit `--echt` aus.
+
+### Vorschau
+
+- `previews.tf` legt je Kennung (`a`, `b`, dazu `test`) Projekt, Domain, DNS und Access an. Mail-Listen kommen aus `TF_VAR_preview_emails` und stehen nie im Repo. Ohne Adresse gibt es keinen Zugang.
+- `site-preview upload <Kennung> <Ordner>` zeigt Prüfsumme, Dateizahl und Zieladresse. Erst die Eingabe der Prüfsumme durch den Inhaber startet den Upload. Ohne Terminal bricht es ab, sodass eine KI-Sitzung nicht freigeben kann.
+- Vor jedem Upload prüft es, dass die Zieladresse ohne Anmeldung gesperrt ist.
+- **Löschfristen (offener Befund aus #141):**
+
+| Daten                       | Frist                                                                                                                         |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Mail-Adresse des Zugangs    | bis zum Entzug, spätestens mit der Vorschau                                                                                   |
+| Nutzereintrag in Access     | wird mit dem Entzug gelöscht                                                                                                  |
+| Anmeldeprotokoll            | 24 Stunden im genutzten Tarif laut [Cloudflare](https://developers.cloudflare.com/cloudflare-one/insights/logs/); kein Export |
+| Vorschau samt alten Ständen | spätestens 30 Tage nach Livegang oder Abbruch                                                                                 |
+
+- **Tracking auf dem Server (offener Befund aus #141):** Es werden nur statische Dateien hochgeladen, keine Functions und keine Besuchsmessung. Ein Test prüft beides an der Konfiguration der Projekte. Die technischen Protokolle von Cloudflare stehen in `docs/dsgvo.md`; wir werten sie nicht aus. Dasselbe gilt später für die öffentliche Seite und steht in der Anleitung als Bedingung für den Livegang.
+
+## Schritte (je ein PR)
+
+### Schritt 1 – Fundament
+
+Paket, Schemas, Integration, Theme, Grundgerüst, Kopf- und Fußbereich, Pflichttext, Musterseite mit zwei Themes, CI-Job „Site-Kit (E2E + Lighthouse)“ in `ci-ok`.
+
+### Schritt 2 – Angebot zeigen
+
+Einstieg, Leistungen, Galerie, Anlässe.
+
+### Schritt 3 – Vertrauen und Kontakt
+
+Ablauf, Über mich, Häufige Fragen, Kontakt. Danach ist die Musterseite vollständig.
+
+### Schritt 4 – Echte Angaben, feste Fassung, Anleitung
+
+Platzhalter, Prüfung auf echte Werte, Sperre für Cloud-KI, Anleitung. Nach dem Merge setzt der Inhaber den Tag `site-kit-v0.1.0`, oder Claude auf seinen Auftrag.
+
+### Schritt 5 – Pilotseite A
+
+Neues privates Repo mit Platzhaltern. Inhalte und Theme nach dem neuen Flyer, Sperre für Suchmaschinen aktiv.
+
+### Schritt 6 – Geschützte Vorschau
+
+Datenschutz-Einträge, Infrastruktur, Upload-Werkzeug, Runbook. Erst mit der Kennung `test` und erfundenen Inhalten prüfen, dann Kundenzugänge einrichten.
+
+### Schritt 7 – Pilotseite B
+
+Umstellung auf das Kit. Vorher ersetzt der Inhaber echte Angaben im bestehenden Repo durch Platzhalter, oder die schriftliche Zustimmung nach `docs/dsgvo.md` liegt vor. Ob die Git-Historie bereinigt wird, entscheidet der Inhaber getrennt (Artikel V).
+
+### Schritt 8 – Nachweise
+
+Probe der Anleitung durch eine Sitzung ohne Vorwissen, Kostenübersicht, manuelle Tests. Danach Stufe 4.
+
+## Teststrategie
+
+| AK    | Testart                    | Wo                                                                                                                                                              |
+| ----- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AK-1  | E2E                        | `apps/site-kit-demo/e2e/components.spec.ts`                                                                                                                     |
+| AK-2  | CI, Review                 | Öffentlich-Scan; Unit-Test, dass Bauteile keinen festen sichtbaren Text enthalten                                                                               |
+| AK-3  | E2E                        | `apps/site-kit-demo/e2e/theme.spec.ts`: gleicher Inhalt, andere berechnete Farben und Schriften                                                                 |
+| AK-4  | Unit, Build                | `packages/site-kit/test/schema.test.ts`, `build-errors.test.ts`: fehlende Pflicht, ungültige Pflicht, ungültige optionale Angabe                                |
+| AK-5  | E2E                        | `apps/site-kit-demo/e2e/optional.spec.ts`: Seite nur mit Pflichtangaben                                                                                         |
+| AK-6  | E2E                        | `packages/site-kit/testing/`: 375 px und Desktop, Musterseite und Pilotseiten                                                                                   |
+| AK-7  | E2E                        | `packages/site-kit/testing/`: axe und eigener Tastaturtest, jedes Theme                                                                                         |
+| AK-8  | Lighthouse                 | Musterseite in der CI, Pilotseiten lokal; SEO am Build mit `live: true`                                                                                         |
+| AK-9  | E2E, Infra, manuell        | alle Anfragen, Cookies, Speicher; `infra/tests/previews.test.ts` für Functions und Messung; Protokoll der Anmeldung                                             |
+| AK-10 | Unit, Integration          | `testing/pinned.ts` prüft Tag und Commit; Versuch mit zwei Fassungen: neue Fassung ändert die Seite nicht                                                       |
+| AK-11 | Review                     | Pilotseite A enthält keine Datei aus dem Kit                                                                                                                    |
+| AK-12 | E2E                        | Pilotseite A: Telefon, Mail, Profil mit Beispielwerten; mit echten Werten lokal, Ausgabe nur „ok“ oder Name der Angabe                                          |
+| AK-13 | Skript, manuell            | Texte, Links, Reihenfolge vor und nach der Umstellung, Ausgabe ohne Inhalte; Bilder vergleicht der Inhaber                                                      |
+| AK-14 | E2E, manuell               | `noindex` in Seite und Header bei `live: false`; Freigabe liegt lokal vor                                                                                       |
+| AK-15 | manuell                    | Protokoll einer Sitzung ohne Vorwissen                                                                                                                          |
+| AK-16 | Dokument                   | `docs/kosten.md`                                                                                                                                                |
+| AK-17 | Infra, manuell             | `infra/tests/previews.test.ts`: jede Datei eines Stands ohne Anmeldung gesperrt, auf allen Adressen; Protokoll mit zwei Test-Zugängen und allen Fällen der Spec |
+| AK-18 | Unit, Integration, manuell | `packages/site-kit/test/private.test.ts` mit erfundenen Kundendaten; Prüfliste je Bedingung aus `docs/dsgvo.md`                                                 |
+
+## Abnahmetests
+
+Nach `sdd-ablauf.md` schreibt ein anderes Modell die Tests vor der Umsetzung. Aufruf für Browser-Tests: `pnpm --filter @codeslage/site-kit-demo test:e2e`, für Unit-Tests `pnpm test`.
+
+| PR    | Von außen prüfbar                                                                                                       | Eingabe → Ergebnis                                                                           | Reservierte Testpfade                                                                                                         |
+| ----- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| PR-01 | `siteKit()`, `SiteLayout`, `SiteHeader`, `SiteFooter`, `LegalPage`; Seiten `/`, `/impressum/`, `/datenschutz/`          | fehlende Farbe → Build bricht mit `theme.<Angabe>` ab; `live: false` → `noindex`             | `packages/site-kit/test/schema.test.ts`, `build-errors.test.ts`; `apps/site-kit-demo/e2e/base.spec.ts`, `theme.spec.ts`       |
+| PR-02 | Abschnitte mit `data-kit="hero"`, `services`, `gallery`, `occasions`                                                    | ohne Preis → kein leeres Element; ungültiger Bildlink → Build bricht ab                      | `apps/site-kit-demo/e2e/offer.spec.ts`, `packages/site-kit/test/offer.test.ts`                                                |
+| PR-03 | Abschnitte mit `data-kit="steps"`, `about`, `faq`, `contact`; vollständige Musterseite und Seite nur mit Pflichtangaben | ohne Telefon und Mail → Build bricht ab; Frage per Tastatur auf und zu                       | `apps/site-kit-demo/e2e/components.spec.ts`, `optional.spec.ts`, `keyboard.spec.ts`, `packages/site-kit/test/contact.test.ts` |
+| PR-04 | Befehle `site-kit build`, `build --echt`, `check-private`; `pinned`                                                     | `CI=1` und `--echt` → Abbruch ohne Ausgabe; echter Wert im Repo → Fehler ohne den Wert       | `packages/site-kit/test/private.test.ts`, `pinned.test.ts`                                                                    |
+| PR-05 | Seiten von Pilotseite A mit Beispielwerten                                                                              | Telefonlink → `tel:` mit Beispielnummer; Kit-Fassung nicht festgelegt → Fehler               | im Kundenrepo `test/site.spec.ts`                                                                                             |
+| PR-06 | `previews.tf`, `site-preview upload`                                                                                    | Abruf ohne Anmeldung → Weiterleitung zur Anmeldung, kein Inhalt; ohne Terminal → kein Upload | `infra/tests/previews.test.ts`, `tools/site-preview/test/upload.test.ts`                                                      |
+| PR-07 | Seiten von Pilotseite B, Vergleichsskript                                                                               | Text fehlt oder Reihenfolge anders → Fehler mit Abschnitt, ohne Inhalt                       | im Kundenrepo `test/site.spec.ts`, `test/compare.test.ts`                                                                     |
+
+PR-08 enthält nur Doku und Protokolle, keine Oberfläche und keinen Code; dort gibt es keine Abnahmetests.
+
+## Risiken
+
+| Risiko                                                    | Gegenmaßnahme                                                                                   |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Cloud-KI liest trotz Sperre echte Angaben                 | Ordner außerhalb der Repos, Sperre mit erfundener Datei prüfen, sonst führt nur der Inhaber aus |
+| `check-private` übersieht umgeformte Werte                | Telefonnummern und Schreibweisen vereinheitlichen; Platzhalter bleiben Pflicht                  |
+| Ein Upload landet im falschen Projekt                     | Kennung und Adresse vor der Freigabe anzeigen, Prüfsumme eintippen                              |
+| Vorschau ist vor dem Zugriffsschutz erreichbar            | Access und Projekt entstehen zusammen; Upload prüft die Sperre vorher                           |
+| Entzug beendet laufende Sitzung nicht sofort              | Sitzung zusätzlich beenden, Fall mit Test-Zugang nachweisen                                     |
+| Pilotseite A hat noch keine Fotos und kein Logo als Datei | Beispielbilder; echte Bilder setzt der Inhaber lokal ein (Frage 4 der Spec)                     |
+| Pilotseite B sieht nach der Umstellung anders aus         | Vergleich durch Skript, Bilder bestätigt der Inhaber                                            |
+
+## Schätzung
+
+Soll: rund 8 Stunden Arbeitszeit der KI-Modelle für das ganze Vorhaben, ohne Wartezeit und ohne die Schritte des Inhabers. Das ist eine Annahme; für dieses Vorgehen gibt es noch keine Vergleichswerte.
