@@ -69,7 +69,7 @@ Abhängigkeiten zeigen nur in eine Richtung: Kundenrepo und `apps/site-kit-demo`
 - Beim Inhaber: ein Ordner mit `angaben.json` und `bilder/`. Der Pfad kommt aus `SITE_PRIVATE_DIR` und muss außerhalb jedes Git-Repos liegen.
 - `site-kit build` baut mit Beispielwerten. `site-kit build --echt` ersetzt durch echte Werte, prüft danach dieselben Schemas und schreibt nur nach `SITE_PRIVATE_DIR/build/<Prüfsumme>/`.
 - `--echt` bricht ab, wenn eine CI erkannt wird, der Ordner in einem Repo liegt, ein Platzhalter fehlt oder übrig bleibt.
-- `site-kit check-private` sucht die echten Werte und Bilder im Arbeitsverzeichnis und in der Git-Historie des Kundenrepos. Die Ausgabe nennt nur Angabe und Datei, nie den Wert. Er läuft vor jedem Commit und Push.
+- `site-kit check-private` sucht die echten Werte und Bilder im Arbeitsverzeichnis und in der Git-Historie des Kundenrepos. Die Ausgabe nennt nur Angabe und Datei, nie den Wert. Git-Hooks in jedem Kundenrepo prüfen damit vor jedem Commit den vorgemerkten Inhalt und vor jedem Push die neuen Commits; ein Treffer bricht ab. Fehlt der private Ordner auf einem Rechner, brechen Commit und Push ebenfalls ab.
 - **Repos und CI (offener Befund aus #141):** In diesem Vorhaben kommen personenbezogene Inhalte dort gar nicht hin. Es gibt bewusst keinen Schalter, der das erlaubt (AK-18).
 - **CI:** Kundenrepos bauen dort nur mit Beispielwerten und führen den Secret-Scan aus. Ein Test mit erfundenen Kundendaten prüft Eingaben, Protokolle und Ergebnisse des Laufs.
 - **KI-Nutzung:** Vor der ersten Umsetzung prüft der Inhaber, dass kostenpflichtige Zusatznutzung in beiden Abos ausgeschaltet ist. Jede Sitzung bekommt einen Eintrag mit Datum, Modell, Zweck und Zahl der Aufrufe, hier in `zeiten.md`, bei Kundenseiten im privaten Repo.
