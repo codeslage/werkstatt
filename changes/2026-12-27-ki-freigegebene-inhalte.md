@@ -103,6 +103,11 @@ Sechste Nachprüfung durch Sol auf `e9daab4`, ❌ blockiert:
   Umsetzung: ✅
 - 🔴 GPT-6.2 Sol · `docs/dsgvo.md:26` · Sitzung, die genau beim Livegang beginnt, ist nicht erfasst → „ab dem Livegang“. Umsetzung: ✅
 
+Siebte Nachprüfung durch Sol auf `f52288f`, ❌ blockiert:
+
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:26` · Bei pausierten Projekten fehlt ein spätester Löschtermin → absolute Höchstfrist. Umsetzung: ✅ 6 Monate ab Beginn der Sitzung.
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:26` · Gelöschte Dateien können im Papierkorb liegen bleiben → endgültig löschen. Umsetzung: ✅
+
 ## Freigabe
 
 Freigegeben durch den Inhaber am: 2026-12-27 (Chat: öffentliche Texte sind vorerst eine ausdrückliche Ausnahme vom AVV; Verarbeitung auch mit personenbezogenen Angaben, dazu zwei Wege für Kunden; Wortlaut für Artikel VIII und Löschfrist von 30 Tagen freigegeben)
