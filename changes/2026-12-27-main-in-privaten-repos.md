@@ -17,7 +17,9 @@ GitHub Free kann `main` in privaten Repos nicht schützen (P1 in Plan 05). Artik
 | `CONSTITUTION.md`    | 1.5.0 (MINOR): Git-Hook sperrt direkte Pushes, Merge nur per PR mit grüner CI, wenn der Tarif keinen Schutz bietet |
 | `specs/11-site-kit/` | Constitution-Check, Plan und Tasks angeglichen                                                                     |
 
-**Laufende Vorhaben** (`governance.md`, MINOR): Bestehende Specs bleiben gültig. Öffentliche Repos sind nicht betroffen, dort gilt der Schutz durch GitHub weiter. In bestehenden privaten Repos (`platform`, `internal`) fehlt der Git-Hook vermutlich noch; das ist nicht geprüft und wird als eigener Change nachgezogen.
+**Laufende Vorhaben** (`governance.md`, MINOR): Bestehende Specs bleiben gültig. Öffentliche Repos sind nicht betroffen, dort gilt der Schutz durch GitHub weiter.
+
+**Übergang bis 2027-01-31:** Geprüft am 2026-12-27: In keinem der bestehenden privaten Repos gibt es den Git-Hook. Bis zur Frist gilt dort: Änderungen an `main` nur per PR, ohne technische Sperre. Die Hooks kommen als eigener Change. Neue private Repos bekommen den Hook sofort.
 
 ## Risiko & Rückweg
 
@@ -48,4 +50,4 @@ Liegt mit dem Review des Plans in `specs/11-site-kit/reviews/PR-02.md`.
 
 ## Freigabe
 
-Freigegeben durch den Inhaber am: 2026-12-27 (Auswahl im Chat, Wortlaut vorgelegt)
+Freigegeben durch den Inhaber am: 2026-12-27 (Auswahl im Chat, Wortlaut vorgelegt; ebenso die Übergangsfrist bis 2027-01-31)

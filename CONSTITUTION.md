@@ -20,7 +20,7 @@ Jedes Akzeptanzkriterium wird durch einen Test abgedeckt, automatisiert wo mögl
 
 ## III. Kleine, überprüfbare Schritte
 
-Ein PR = eine oder wenige Tasks = ein überprüfbares Ergebnis. `main` ist geschützt und wird nur per PR geändert. Kann der Tarif `main` in einem privaten Repo nicht schützen, sperrt ein Git-Hook direkte Pushes; gemergt wird nur per PR mit grüner CI.
+Ein PR = eine oder wenige Tasks = ein überprüfbares Ergebnis. `main` ist geschützt und wird nur per PR geändert. Kann der Tarif `main` in einem privaten Repo nicht schützen, sperrt ein Git-Hook direkte Pushes; gemergt wird nur per PR mit grüner CI. In privaten Repos, die es am 2026-12-27 schon gab, ist der Git-Hook ab 2027-02-01 Pflicht.
 
 ## IV. Fragen statt raten
 
