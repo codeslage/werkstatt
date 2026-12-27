@@ -20,6 +20,7 @@ Kunden sollen ihren Entwurf auf dem eigenen Handy sehen, sonst niemand. Echte Ku
 
 - Je Kundenseite ein eigenes Pages-Projekt und eine eigene Access-Anwendung mit eigener Mail-Liste. Adressen heißen neutral `vorschau-a.codeslage.de` und `vorschau-b.codeslage.de`.
 - Geschützt sind Domain, `pages.dev`-Adresse und jede Adresse alter Stände. Anmeldung per Einmal-Code, Sitzung 7 Tage.
+- **Zwei Schranken:** Access vor dem Projekt und zusätzlich eine feste Pages Function in jedem Stand, die das signierte Access-Token prüft. So bleibt ein Stand auch dann gesperrt, wenn eine Access-Regel fehlt.
 - **Der Upload ist die Freigabe.** Neue Stände bleiben auf dem Rechner des Inhabers. Nur der Inhaber führt das Upload-Werkzeug aus. Es friert den Stand ein und verlangt die Eingabe seiner Prüfsumme. Was nicht freigegeben ist, liegt nicht bei Cloudflare.
 - Der Upload kommt nicht aus der CI, damit echte Angaben dort nie ankommen.
 
