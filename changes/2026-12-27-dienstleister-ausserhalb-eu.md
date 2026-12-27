@@ -4,7 +4,7 @@
 > Bezug: `CONSTITUTION.md` (v1.4.0, Artikel VIII), `docs/prozess/governance.md`, `docs/dsgvo.md`, `specs/11-site-kit/spec.md` (AK-17)
 > Notfall: nein
 
-**Einstufung K:** Berührt personenbezogene Daten, damit mindestens K. AK-17 wird angepasst, neue AKs gibt es nicht.
+**Einstufung K:** Berührt personenbezogene Daten, damit mindestens K. AK-17 und AK-18 werden angepasst, neue AKs gibt es nicht.
 
 ## Ziel
 
@@ -12,11 +12,11 @@ Artikel VIII verlangte, dass personenbezogene Daten in der EU liegen. Mehrere er
 
 ## Änderung
 
-| Datei                       | Änderung                                                                                      |
-| --------------------------- | --------------------------------------------------------------------------------------------- |
-| `CONSTITUTION.md`           | 1.4.0 (MINOR): Dienstleister außerhalb der EU mit AVV, gültiger Grundlage und Eintrag erlaubt |
-| `specs/11-site-kit/spec.md` | AK-17 und Constitution-Check an Artikel VIII angeglichen                                      |
-| `docs/dsgvo.md`             | Grundlage der Übermittlung bei Google Workspace ergänzt (laut Cloud Data Processing Addendum) |
+| Datei                       | Änderung                                                                                                                                                                   |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CONSTITUTION.md`           | 1.4.0 (MINOR): Dienstleister außerhalb der EU mit AVV, gültiger Grundlage und Eintrag erlaubt                                                                              |
+| `specs/11-site-kit/spec.md` | AK-17, AK-18 und Constitution-Check an Artikel VIII angeglichen; AK-18 verlangt für Repos und CI außerhalb der EU jetzt auch die Grundlage der Übermittlung, samt Nachweis |
+| `docs/dsgvo.md`             | Grundlage der Übermittlung bei Google Workspace ergänzt (laut Cloud Data Processing Addendum)                                                                              |
 
 **Nicht geändert:** Die Ausnahme für Claude Pro und ChatGPT Plus in `docs/dsgvo.md`. Dort fehlt ein AVV, die neue Regel greift also nicht.
 
@@ -55,4 +55,4 @@ Ergebnis und Modell stehen in der PR-Beschreibung, damit der geprüfte Head unve
 
 ## Freigabe
 
-Freigegeben durch den Inhaber am: 2026-12-27 (Chat: Wortlaut, Anpassung von AK-17 und Satz zu den eigenen Daten des Inhabers)
+Freigegeben durch den Inhaber am: 2026-12-27 (Chat: Wortlaut, Anpassung von AK-17 und Satz zu den eigenen Daten des Inhabers; die Grundlage der Übermittlung für Repos und CI, die AK-18 übernimmt, mit der Freigabe des Plans zu Vorhaben 11)
