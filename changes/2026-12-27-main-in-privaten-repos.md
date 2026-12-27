@@ -24,7 +24,7 @@ GitHub Free kann `main` in privaten Repos nicht schützen (P1 in Plan 05). Artik
 
 ## Risiko & Rückweg
 
-- Ein Git-Hook wirkt nur, wo er eingerichtet ist, und lässt sich umgehen. Der Inhaber hat das akzeptiert, solange nur er Schreibrecht hat.
+- Ein Git-Hook wirkt nur, wo er eingerichtet ist, und lässt sich umgehen. Deshalb gilt die Regel nur, solange der Inhaber als einzige Person Schreibrecht hat (`release.md`, Prüfung vor jedem Merge).
 - Rückweg: Revert und GitHub Team buchen.
 
 ## Nachweis
