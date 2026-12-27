@@ -78,6 +78,13 @@ Zweite Nachprüfung durch Sol auf `5c90768`, ❌ blockiert:
 - 🔴 GPT-6.2 Sol · `docs/dsgvo.md:23` · Der Zweck der Verarbeitung fehlt → auf die Arbeit an der jeweiligen Kundenseite begrenzen.
   Umsetzung: ✅ in `dsgvo.md` und `modelle.md` ergänzt.
 
+Dritte Nachprüfung durch Sol auf `468dbd2`, ❌ blockiert:
+
+- 🔴 GPT-6.2 Sol · `claude-config/modelle.md:20` · Ausdrücklich gewähltes „ohne Cloud-KI“ fehlt, mit AVV wäre Cloud-KI dann doch lesbar → gewählt und nicht dokumentiert gleich behandeln.
+  Umsetzung: ✅ in beiden Dateien.
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:26` · Löschfrist mit zwei möglichen Startpunkten → eindeutig festlegen, auch für Sitzungen nach dem Livegang.
+  Umsetzung: ✅ drei Fälle festgelegt.
+
 ## Freigabe
 
 Freigegeben durch den Inhaber am: 2026-12-27 (Chat: öffentliche Texte sind vorerst eine ausdrückliche Ausnahme vom AVV; Verarbeitung auch mit personenbezogenen Angaben, dazu zwei Wege für Kunden; Wortlaut für Artikel VIII und Löschfrist von 30 Tagen freigegeben)
