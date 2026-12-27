@@ -118,7 +118,7 @@ Neues privates Repo mit Platzhaltern. Inhalte und Theme nach dem neuen Flyer, Sp
 
 ### Schritt 6 – Geschützte Vorschau
 
-Datenschutz-Einträge, Infrastruktur, Upload-Werkzeug, Runbook. Erst mit den Kennungen `test-a` und `test-b` und erfundenen Inhalten prüfen, dann Kundenzugänge einrichten.
+Datenschutz-Einträge, Infrastruktur, Upload-Werkzeug, Runbook. Erst mit den Kennungen `test-a` und `test-b` und erfundenen Inhalten sowie Test-Zugängen prüfen, danach beide über den Code wieder abbauen. Kundenzugänge entstehen hier nicht, sondern erst in Schritt 8 nach der Datenschutz-Prüfung (T-28).
 
 ### Schritt 7 – Pilotseite B
 

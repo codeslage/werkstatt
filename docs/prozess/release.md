@@ -52,7 +52,7 @@ Ein PR wird **automatisch** gemergt und nach dev deployt, wenn:
 
 Der Agent fasst den PR kurz für den Inhaber zusammen und mergt selbst. Gemergt wird nur der geprüfte Stand: Der Pflicht-Check ist auf **genau diesem Head** grün (`gh pr checks`), der Merge nennt ihn (`gh pr merge --match-head-commit <sha>`). „CI grün“ für einen älteren Head zählt nicht.
 
-**Private Repos ohne Branch-Schutz** (Artikel III): GitHub kann dort keinen Pflicht-Check erzwingen. An seine Stelle tritt der CI-Lauf des PRs: Alle Jobs sind auf genau diesem Head grün (`gh pr checks`), und der Merge nennt ihn (`--match-head-commit`). Der Git-Hook sperrt direkte Pushes auf `main`.
+**Private Repos ohne Branch-Schutz** (Artikel III): GitHub kann dort keinen Pflicht-Check erzwingen. An seine Stelle tritt der CI-Lauf des PRs: Alle Jobs sind auf genau diesem Head grün (`gh pr checks`), und der Merge nennt ihn (`--match-head-commit`). Der Git-Hook sperrt direkte Pushes auf `main`; in bestehenden privaten Repos darf er bis 2027-01-31 noch fehlen (`governance.md`). Der grüne CI-Lauf auf dem geprüften Head ist auch in dieser Zeit Pflicht.
 
 Ändert sich ein Pflicht-Check, kommt zuerst der Job per PR nach `main`, danach wird die Regel für den Branch-Schutz umgestellt. Umgekehrt kann kein PR mehr mergen.
 
