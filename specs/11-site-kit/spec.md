@@ -41,10 +41,12 @@ Wer hinter den Pilotseiten steht, ist nur in den privaten Kundenrepos dokumentie
 | Kontakt                | Telefon, Mail, optional Link zu Profil oder Buchung                   | x   | x   |
 | Rahmen für Pflichttext | Impressum und Datenschutz, Text kommt von der Kundenseite             | x   | x   |
 
+Dazu kommt der Zugangsschutz für die Vorschau der Entwürfe (AK-17). Er ist kein Bauteil, sondern liegt vor der Seite.
+
 ## Nicht im Umfang
 
 - Umstellung von `codeslage.de` auf das Kit; dort läuft die Neupositionierung (Vorhaben 10)
-- Kontaktformular, Newsletter, Shop, Bezahlung, Login, eingebettete Karten oder Social-Media-Feeds
+- Kontaktformular, Newsletter, Shop, Bezahlung, Login für Besucher der öffentlichen Seite, eingebettete Karten oder Social-Media-Feeds
 - Kundenstimmen und Geschenk-Konfigurator; sie kommen erst, wenn ein Kunde sie braucht
 - Redaktionssystem zum Bearbeiten im Browser
 - automatische Änderungs-Pipeline für Kundenwünsche
