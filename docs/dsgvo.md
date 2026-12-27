@@ -18,6 +18,8 @@ Geprüft am 2026-11-18 (T-43). Einschätzung, keine Rechtsberatung: Solange nur 
 
 **Regel:** Bevor Daten Dritter verarbeitet werden (Kunden, Besucher), sind für alle beteiligten Dienstleister AVVs abgeschlossen. Bei Anthropic heißt das: kommerzieller Tarif (Team oder API) statt Pro; bei OpenAI: Business, Enterprise oder API statt Plus.
 
+**Vorläufige Ausnahme für Anthropic und OpenAI** (Entscheidung des Inhabers vom 2026-12-27): Inhalte einer Kundenseite, die öffentlich sind oder die der Kunde zur Veröffentlichung freigegeben hat, dürfen auch ohne AVV verarbeitet werden. Die Freigabe ist im privaten Repo dokumentiert. Nicht freigegebene Entwürfe, Anfragen und Daten der Endkunden bleiben lokal, Fotos und Zitate Dritter brauchen auch deren Zustimmung. Auch öffentliche Angaben können personenbezogen sein; das Restrisiko trägt der Inhaber bewusst. Sobald ein AVV besteht, wird die Ausnahme dort geregelt und hier ersetzt.
+
 **Lokale Modelle** (z. B. über Ollama) verarbeiten Daten nur auf dem Rechner des Inhabers und sind kein Dienstleister. Deshalb dürfen sie auch Secrets und sensible Daten verarbeiten (`docs/prozess/sdd-ablauf.md`, „Modellwahl“); Cloud-Funktionen des Werkzeugs bleiben dafür abgeschaltet.
 
 ## Webseite (Phase 2)
