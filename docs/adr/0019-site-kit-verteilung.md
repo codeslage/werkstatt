@@ -20,7 +20,7 @@ Kundenseiten liegen in eigenen privaten Repos, das Kit liegt öffentlich in `wer
 
 - `packages/site-kit` enthält Astro-Bauteile als Quelltext, ohne Build-Schritt. Astro übersetzt sie in der Kundenseite.
 - Kundenseiten binden es als `github:codeslage/werkstatt#site-kit-vX.Y.Z&path:/packages/site-kit` ein und installieren mit eingefrorenem Lockfile.
-- Die Installation eines Unterordners an einem festen Commit wurde am 2026-12-27 mit pnpm 12.23 an `packages/config` ausprobiert, auch mit eingefrorenem Lockfile. Mit einem Tag wird sie in Schritt 4 geprüft.
+- Die Installation eines Unterordners an einem festen Commit wurde am 2026-12-27 mit pnpm 12.23 an `packages/config` ausprobiert, auch mit eingefrorenem Lockfile. Mit Tags prüft sie Schritt 4 an einem Test-Repo und Schritt 5 am ersten echten Tag.
 - Tags `site-kit-v*` werden nie verschoben. Eine Korrektur bekommt eine neue Nummer.
 
 ## Folgen

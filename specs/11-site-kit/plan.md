@@ -71,12 +71,15 @@ Abhängigkeiten zeigen nur in eine Richtung: Kundenrepo und `apps/site-kit-demo`
 - `--echt` bricht ab, wenn eine CI erkannt wird, der Ordner in einem Repo liegt, ein Platzhalter fehlt oder übrig bleibt.
 - `site-kit check-private` sucht die echten Werte und Bilder im Arbeitsverzeichnis und in der Git-Historie des Kundenrepos. Die Ausgabe nennt nur Angabe und Datei, nie den Wert. Er läuft vor jedem Commit und Push.
 - **Repos und CI (offener Befund aus #141):** In diesem Vorhaben kommen personenbezogene Inhalte dort gar nicht hin. Es gibt bewusst keinen Schalter, der das erlaubt. Soll sich das ändern, braucht es AVV, Löschfrist und bei Verarbeitung außerhalb der EU eine gültige Grundlage.
+- **CI:** Kundenrepos bauen dort nur mit Beispielwerten und führen den Secret-Scan aus. Ein Test mit erfundenen Kundendaten prüft Eingaben, Protokolle und Ergebnisse des Laufs, auch wenn ein Eintrag in `docs/dsgvo.md` fehlt oder unvollständig ist.
+- **KI-Nutzung:** Vor der ersten Umsetzung prüft der Inhaber, dass kostenpflichtige Zusatznutzung in beiden Abos ausgeschaltet ist. Jede Sitzung bekommt einen Eintrag mit Datum, Modell, Zweck und Zahl der Aufrufe, hier in `zeiten.md`, bei Kundenseiten im privaten Repo.
 - Der Ordner ist für Cloud-KI gesperrt: Leseverbot in den Einstellungen und Ausschluss in der Sandbox, in beiden Werkzeugen. Schritt 4 prüft das mit einer erfundenen Datei. Hält die Sperre nicht, führt nur der Inhaber die Befehle mit `--echt` aus.
 
 ### Vorschau
 
 - `previews.tf` legt je Kennung (`a`, `b`, dazu `test`) Projekt, Domain, DNS und Access an. Mail-Listen kommen aus `TF_VAR_preview_emails` und stehen nie im Repo. Ohne Adresse gibt es keinen Zugang.
-- `site-preview upload <Kennung> <Ordner>` zeigt Prüfsumme, Dateizahl und Zieladresse. Erst die Eingabe der Prüfsumme durch den Inhaber startet den Upload. Ohne Terminal bricht es ab, sodass eine KI-Sitzung nicht freigeben kann.
+- `site-preview upload <Kennung> <Ordner>` zeigt Prüfsumme, Dateizahl und Zieladresse. Es kopiert den Stand zuerst in einen eigenen Ordner, bildet die Prüfsumme über diese Kopie und lädt nur sie hoch. Die Eingabe von Kennung und Prüfsumme gilt nur für diesen Stand; weicht die Kopie danach ab, bricht es ab.
+- Den Upload führt nur der Inhaber aus. Der Token liegt im Schlüsselbund und wird bei jeder Nutzung einzeln freigegeben, nie in einer Datei oder Umgebungsvariable. So kann eine KI-Sitzung nicht selbst hochladen.
 - Vor jedem Upload prüft es, dass die Zieladresse ohne Anmeldung gesperrt ist.
 - **Löschfristen (offener Befund aus #141):**
 
@@ -117,11 +120,11 @@ Datenschutz-Einträge, Infrastruktur, Upload-Werkzeug, Runbook. Erst mit der Ken
 
 ### Schritt 7 – Pilotseite B
 
-Umstellung auf das Kit. Vorher ersetzt der Inhaber echte Angaben im bestehenden Repo durch Platzhalter, oder die schriftliche Zustimmung nach `docs/dsgvo.md` liegt vor. Ob die Git-Historie bereinigt wird, entscheidet der Inhaber getrennt (Artikel V).
+Umstellung auf das Kit in einem neuen privaten Repo ohne alte Stände. Der Inhaber übernimmt den bestehenden Entwurf dorthin mit Platzhaltern, `check-private` muss grün sein. Erst danach arbeitet Cloud-KI daran. Den alten Stand für den Vergleich behält der Inhaber lokal. Was mit dem alten Repo passiert, entscheidet er getrennt (Artikel V).
 
 ### Schritt 8 – Nachweise
 
-Probe der Anleitung durch eine Sitzung ohne Vorwissen, Kostenübersicht, manuelle Tests. Danach Stufe 4.
+Probe der Anleitung durch eine Sitzung ohne Vorwissen, Kostenübersicht, manuelle Tests. Der Inhaber setzt echte Angaben lokal ein, gibt je Pilotseite einen Stand frei und lädt ihn in die Vorschau. Danach Stufe 4.
 
 ## Teststrategie
 
@@ -136,10 +139,10 @@ Probe der Anleitung durch eine Sitzung ohne Vorwissen, Kostenübersicht, manuell
 | AK-7  | E2E                        | `packages/site-kit/testing/`: axe und eigener Tastaturtest, jedes Theme                                                                                         |
 | AK-8  | Lighthouse                 | Musterseite in der CI, Pilotseiten lokal; SEO am Build mit `live: true`                                                                                         |
 | AK-9  | E2E, Infra, manuell        | alle Anfragen, Cookies, Speicher; `infra/tests/previews.test.ts` für Functions und Messung; Protokoll der Anmeldung                                             |
-| AK-10 | Unit, Integration          | `testing/pinned.ts` prüft Tag und Commit; Versuch mit zwei Fassungen: neue Fassung ändert die Seite nicht                                                       |
+| AK-10 | Unit, Integration          | `testing/pinned.ts` prüft Tag und Commit; Versuch mit zwei Tags in einem Test-Repo: neue Fassung ändert die Seite nicht; echter Tag vor Pilotseite A            |
 | AK-11 | Review                     | Pilotseite A enthält keine Datei aus dem Kit                                                                                                                    |
 | AK-12 | E2E                        | Pilotseite A: Telefon, Mail, Profil mit Beispielwerten; mit echten Werten lokal, Ausgabe nur „ok“ oder Name der Angabe                                          |
-| AK-13 | Skript, manuell            | Texte, Links, Reihenfolge vor und nach der Umstellung, Ausgabe ohne Inhalte; Bilder vergleicht der Inhaber                                                      |
+| AK-13 | Skript, manuell            | Texte, Links, Reihenfolge vor und nach der Umstellung, Ausgabe ohne Inhalte; alle sichtbaren Abweichungen am Handy und Desktop bestätigt der Inhaber            |
 | AK-14 | E2E, manuell               | `noindex` in Seite und Header bei `live: false`; Freigabe liegt lokal vor                                                                                       |
 | AK-15 | manuell                    | Protokoll einer Sitzung ohne Vorwissen                                                                                                                          |
 | AK-16 | Dokument                   | `docs/kosten.md`                                                                                                                                                |
@@ -150,15 +153,15 @@ Probe der Anleitung durch eine Sitzung ohne Vorwissen, Kostenübersicht, manuell
 
 Nach `sdd-ablauf.md` schreibt ein anderes Modell die Tests vor der Umsetzung. Aufruf für Browser-Tests: `pnpm --filter @codeslage/site-kit-demo test:e2e`, für Unit-Tests `pnpm test`.
 
-| PR    | Von außen prüfbar                                                                                                       | Eingabe → Ergebnis                                                                           | Reservierte Testpfade                                                                                                         |
-| ----- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| PR-01 | `siteKit()`, `SiteLayout`, `SiteHeader`, `SiteFooter`, `LegalPage`; Seiten `/`, `/impressum/`, `/datenschutz/`          | fehlende Farbe → Build bricht mit `theme.<Angabe>` ab; `live: false` → `noindex`             | `packages/site-kit/test/schema.test.ts`, `build-errors.test.ts`; `apps/site-kit-demo/e2e/base.spec.ts`, `theme.spec.ts`       |
-| PR-02 | Abschnitte mit `data-kit="hero"`, `services`, `gallery`, `occasions`                                                    | ohne Preis → kein leeres Element; ungültiger Bildlink → Build bricht ab                      | `apps/site-kit-demo/e2e/offer.spec.ts`, `packages/site-kit/test/offer.test.ts`                                                |
-| PR-03 | Abschnitte mit `data-kit="steps"`, `about`, `faq`, `contact`; vollständige Musterseite und Seite nur mit Pflichtangaben | ohne Telefon und Mail → Build bricht ab; Frage per Tastatur auf und zu                       | `apps/site-kit-demo/e2e/components.spec.ts`, `optional.spec.ts`, `keyboard.spec.ts`, `packages/site-kit/test/contact.test.ts` |
-| PR-04 | Befehle `site-kit build`, `build --echt`, `check-private`; `pinned`                                                     | `CI=1` und `--echt` → Abbruch ohne Ausgabe; echter Wert im Repo → Fehler ohne den Wert       | `packages/site-kit/test/private.test.ts`, `pinned.test.ts`                                                                    |
-| PR-05 | Seiten von Pilotseite A mit Beispielwerten                                                                              | Telefonlink → `tel:` mit Beispielnummer; Kit-Fassung nicht festgelegt → Fehler               | im Kundenrepo `test/site.spec.ts`                                                                                             |
-| PR-06 | `previews.tf`, `site-preview upload`                                                                                    | Abruf ohne Anmeldung → Weiterleitung zur Anmeldung, kein Inhalt; ohne Terminal → kein Upload | `infra/tests/previews.test.ts`, `tools/site-preview/test/upload.test.ts`                                                      |
-| PR-07 | Seiten von Pilotseite B, Vergleichsskript                                                                               | Text fehlt oder Reihenfolge anders → Fehler mit Abschnitt, ohne Inhalt                       | im Kundenrepo `test/site.spec.ts`, `test/compare.test.ts`                                                                     |
+| PR    | Von außen prüfbar                                                                                                       | Eingabe → Ergebnis                                                                                                                     | Reservierte Testpfade                                                                                                         |
+| ----- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| PR-01 | `siteKit()`, `SiteLayout`, `SiteHeader`, `SiteFooter`, `LegalPage`; Seiten `/`, `/impressum/`, `/datenschutz/`          | fehlende Farbe → Build bricht mit `theme.<Angabe>` ab; `live: false` → `noindex`                                                       | `packages/site-kit/test/schema.test.ts`, `build-errors.test.ts`; `apps/site-kit-demo/e2e/base.spec.ts`, `theme.spec.ts`       |
+| PR-02 | Abschnitte mit `data-kit="hero"`, `services`, `gallery`, `occasions`                                                    | ohne Preis → kein leeres Element; ungültiger Bildlink → Build bricht ab                                                                | `apps/site-kit-demo/e2e/offer.spec.ts`, `packages/site-kit/test/offer.test.ts`                                                |
+| PR-03 | Abschnitte mit `data-kit="steps"`, `about`, `faq`, `contact`; vollständige Musterseite und Seite nur mit Pflichtangaben | ohne Telefon und Mail → Build bricht ab; Frage per Tastatur auf und zu                                                                 | `apps/site-kit-demo/e2e/components.spec.ts`, `optional.spec.ts`, `keyboard.spec.ts`, `packages/site-kit/test/contact.test.ts` |
+| PR-04 | Befehle `site-kit build`, `build --echt`, `check-private`; `pinned`                                                     | `CI=1` und `--echt` → Abbruch ohne Ausgabe; echter Wert im Repo → Fehler ohne den Wert                                                 | `packages/site-kit/test/private.test.ts`, `pinned.test.ts`                                                                    |
+| PR-05 | Seiten von Pilotseite A mit Beispielwerten                                                                              | Telefonlink → `tel:` mit Beispielnummer; Kit-Fassung nicht festgelegt → Fehler                                                         | im Kundenrepo `test/site.spec.ts`                                                                                             |
+| PR-06 | `previews.tf`, `site-preview upload`                                                                                    | Abruf ohne Anmeldung → Weiterleitung zur Anmeldung, kein Inhalt; Datei nach der Freigabe geändert oder falsche Prüfsumme → kein Upload | `infra/tests/previews.test.ts`, `tools/site-preview/test/upload.test.ts`                                                      |
+| PR-07 | Seiten von Pilotseite B, Vergleichsskript                                                                               | Text fehlt oder Reihenfolge anders → Fehler mit Abschnitt, ohne Inhalt                                                                 | im Kundenrepo `test/site.spec.ts`, `test/compare.test.ts`                                                                     |
 
 PR-08 enthält nur Doku und Protokolle, keine Oberfläche und keinen Code; dort gibt es keine Abnahmetests.
 
@@ -172,7 +175,7 @@ PR-08 enthält nur Doku und Protokolle, keine Oberfläche und keinen Code; dort 
 | Vorschau ist vor dem Zugriffsschutz erreichbar            | Access und Projekt entstehen zusammen; Upload prüft die Sperre vorher                           |
 | Entzug beendet laufende Sitzung nicht sofort              | Sitzung zusätzlich beenden, Fall mit Test-Zugang nachweisen                                     |
 | Pilotseite A hat noch keine Fotos und kein Logo als Datei | Beispielbilder; echte Bilder setzt der Inhaber lokal ein (Frage 4 der Spec)                     |
-| Pilotseite B sieht nach der Umstellung anders aus         | Vergleich durch Skript, Bilder bestätigt der Inhaber                                            |
+| Pilotseite B sieht nach der Umstellung anders aus         | Vergleich durch Skript, sichtbare Abweichungen bestätigt der Inhaber                            |
 
 ## Schätzung
 

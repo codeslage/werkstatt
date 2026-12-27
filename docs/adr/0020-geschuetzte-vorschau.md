@@ -20,7 +20,7 @@ Kunden sollen ihren Entwurf auf dem eigenen Handy sehen, sonst niemand. Echte Ku
 
 - Je Kundenseite ein eigenes Pages-Projekt und eine eigene Access-Anwendung mit eigener Mail-Liste. Adressen heißen neutral `vorschau-a.codeslage.de` und `vorschau-b.codeslage.de`.
 - Geschützt sind Domain, `pages.dev`-Adresse und jede Adresse alter Stände. Anmeldung per Einmal-Code, Sitzung 7 Tage.
-- **Der Upload ist die Freigabe.** Neue Stände bleiben auf dem Rechner des Inhabers. Das Upload-Werkzeug verlangt eine Eingabe des Inhabers für genau diesen Stand. Was nicht freigegeben ist, liegt nicht bei Cloudflare.
+- **Der Upload ist die Freigabe.** Neue Stände bleiben auf dem Rechner des Inhabers. Nur der Inhaber führt das Upload-Werkzeug aus. Es friert den Stand ein und verlangt die Eingabe seiner Prüfsumme. Was nicht freigegeben ist, liegt nicht bei Cloudflare.
 - Der Upload kommt nicht aus der CI, damit echte Angaben dort nie ankommen.
 
 ## Folgen
@@ -28,4 +28,4 @@ Kunden sollen ihren Entwurf auf dem eigenen Handy sehen, sonst niemand. Echte Ku
 - Constitution 1.4.0 (Artikel VIII) ist Voraussetzung. Dienst, AVV, Grundlage und Löschfristen stehen vor dem ersten Kundenzugang in `docs/dsgvo.md`.
 - Entzug braucht zwei Schritte: Adresse aus der Liste nehmen und die Sitzung beenden. Beides steht im Runbook und wird mit einer Test-Adresse geprüft.
 - Das Löschen einer Vorschau entfernt das ganze Projekt samt alten Ständen. Es ist zerstörerisch und braucht jedes Mal die Freigabe des Inhabers (Artikel V).
-- Neuer Token nur mit „Cloudflare Pages: Edit“, nur lokal beim Inhaber. Wie in ADR 0015 gilt das Recht für alle Pages-Projekte des Kontos.
+- Neuer Token nur mit „Cloudflare Pages: Edit“, nur im Schlüsselbund des Inhabers, mit Freigabe bei jeder Nutzung. Wie in ADR 0015 gilt das Recht für alle Pages-Projekte des Kontos.
