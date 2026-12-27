@@ -18,6 +18,8 @@ Bisher durfte Cloud-KI Kundendaten nur mit AVV verarbeiten. Für Texte, die ohne
 | `claude-config/modelle.md` | Regel „Daten Dritter“: vorläufige Ausnahme und ihre Grenzen                                               |
 | `docs/dsgvo.md`            | dieselbe Ausnahme bei der AVV-Regel, nur für Anthropic und OpenAI                                         |
 
+**Geltungsbereich:** Artikel VIII nennt den Grundsatz, im vom Inhaber freigegebenen Wortlaut bewusst ohne Dienst oder Seitentyp. Er allein erlaubt noch keinen Dienstleister: Jeder braucht weiterhin einen Eintrag in `docs/dsgvo.md` und einen AVV. Vom AVV ausgenommen sind nur Claude Pro und ChatGPT Plus, und nur für die Arbeit an der Webseite des jeweiligen Kunden.
+
 **Laufende Vorhaben** (`governance.md`, MINOR): Die Ausnahme erweitert nur Erlaubtes. Bestehende Specs bleiben gültig; `11-site-kit` (#141) übernimmt sie mit AK-18.
 
 ## Risiko & Rückweg
@@ -68,6 +70,13 @@ Nachprüfung durch Sol auf `8b61628`, ❌ blockiert:
   Umsetzung: ✅ Artikel VIII geändert (Constitution 1.3.0), vom Inhaber am 2026-12-27 im Chat freigegeben.
 - 🔴 GPT-6.2 Sol · `docs/dsgvo.md:21` · Kundenwahl und Löschfrist fehlen → beides voraussetzen.
   Umsetzung: ✅ ergänzt, lag beim Review noch nicht im geprüften Commit.
+
+Zweite Nachprüfung durch Sol auf `5c90768`, ❌ blockiert:
+
+- 🔴 GPT-6.2 Sol · `CONSTITUTION.md:45` · Die Ausnahme gilt dem Wortlaut nach auch für andere Dienste und Inhalte als Cloud-KI bei Kundenseiten → Geltungsbereich begrenzen.
+  Entscheidung: Wortlaut bleibt, so vom Inhaber freigegeben. Die Change-Seite beschreibt jetzt den Geltungsbereich beider Ebenen; andere Dienste brauchen weiterhin Eintrag und AVV.
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:23` · Der Zweck der Verarbeitung fehlt → auf die Arbeit an der jeweiligen Kundenseite begrenzen.
+  Umsetzung: ✅ in `dsgvo.md` und `modelle.md` ergänzt.
 
 ## Freigabe
 
