@@ -27,7 +27,7 @@ Bisher durfte Cloud-KI Kundendaten nur mit AVV verarbeiten. Für Texte, die ohne
 ## Risiko & Rückweg
 
 - Mit Anthropic und OpenAI besteht kein AVV (siehe „Akzeptiertes Risiko“). Einschätzung, keine Rechtsberatung.
-- Nicht freigegebene Inhalte könnten versehentlich bei Cloud-KI landen. Deshalb muss die Freigabe vorher im privaten Repo dokumentiert sein.
+- Nicht freigegebene Inhalte könnten versehentlich bei Cloud-KI landen. Deshalb muss die Freigabe vorher schriftlich vorliegen.
 - Rückweg: Revert, dann gilt wieder die strenge Regel.
 
 ## Nachweis
@@ -136,6 +136,11 @@ Zwölfte Nachprüfung durch Sol auf `20212bd`, ❌ blockiert:
 
 - 🔴 GPT-6.2 Sol · `docs/dsgvo.md:24` · Fehlender AVV nach Art. 28 Abs. 3 DSGVO. Entscheidung des Inhabers: Risiko akzeptiert, nicht behoben (siehe „Akzeptiertes Risiko“).
 - 🔴 GPT-6.2 Sol · `docs/dsgvo.md:25` · Löschfrist für den Nachweis der Zustimmung fehlt → festlegen. Umsetzung: ✅
+
+Dreizehnte Nachprüfung durch Sol auf `888a489`, ❌ blockiert:
+
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:24` · Fehlender AVV nach Art. 28 Abs. 3 DSGVO. Entscheidung des Inhabers: Risiko akzeptiert, nicht behoben (siehe „Akzeptiertes Risiko“).
+- 🔴 GPT-6.2 Sol · `docs/dsgvo.md:25` · Vermerk über die Zustimmung bliebe in der Git-Historie → Ablage mit wirksamer Löschung. Umsetzung: ✅ nur noch lokal, eine gemeinsame Frist.
 
 ## Freigabe
 
