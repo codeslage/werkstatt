@@ -94,12 +94,12 @@ Module, die eine Kundenseite direkt aus `node_modules` lädt (`astro.config`, Pl
 
 Es gelten die Regeln aus dem Vertrag für PR-01 (Meldungen, Links, unbekannte Angaben, keine festen sichtbaren Texte). Import je Bauteil: `@codeslage/site-kit/<Name>.astro`.
 
-| Bauteil | `data-kit` | Angaben (Pflicht) | Angaben (optional) |
-| --- | --- | --- | --- |
-| `Hero` | `hero` | `title` (als `h1`) | `text`, `image`, `action` (Link mit `label`, `href`), `id` |
-| `Services` | `services` | `title` (als `h2`), `items` | `id` |
-| `Gallery` | `gallery` | `images` | `title` (als `h2`), `id` |
-| `Occasions` | `occasions` | `items` (Liste von Texten) | `title` (als `h2`), `intro`, `id` |
+| Bauteil     | `data-kit`  | Angaben (Pflicht)           | Angaben (optional)                                         |
+| ----------- | ----------- | --------------------------- | ---------------------------------------------------------- |
+| `Hero`      | `hero`      | `title` (als `h1`)          | `text`, `image`, `action` (Link mit `label`, `href`), `id` |
+| `Services`  | `services`  | `title` (als `h2`), `items` | `id`                                                       |
+| `Gallery`   | `gallery`   | `images`                    | `title` (als `h2`), `id`                                   |
+| `Occasions` | `occasions` | `items` (Liste von Texten)  | `title` (als `h2`), `intro`, `id`                          |
 
 - Ein Eintrag in `Services.items` hat `title` (als `h3`) und optional `text`, `price`, `duration`, `image`. `price` und `duration` sind fertige Texte, das Kit rechnet und ergänzt nichts.
 - Ein Bild hat `src` (Pfad der eigenen Seite) und `alt`, beide Pflicht. In `Gallery.images` kommt optional `caption` dazu.
