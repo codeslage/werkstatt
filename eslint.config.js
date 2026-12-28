@@ -17,10 +17,14 @@ const BROWSER_GLOBALS = Object.fromEntries(
   ),
 );
 
+// Die Module des Site-Kits laufen unter Node (astro.config) und im Endpunkt für /theme.css.
+const KIT_SOURCE_GLOBALS = { URL: 'readonly', Response: 'readonly' };
+
 export default defineConfig(
   { ignores: ['**/.astro/**', '**/dist-*/**', 'packages/*/test/.tmp-*/**'] },
   base,
   astro.configs.recommended,
   { files: ['apps/docs-trigger/src/**/*.js'], languageOptions: { globals: WORKER_GLOBALS } },
+  { files: ['packages/site-kit/src/**/*.js'], languageOptions: { globals: KIT_SOURCE_GLOBALS } },
   { files: ['packages/site-kit/testing/**/*.js'], languageOptions: { globals: BROWSER_GLOBALS } },
 );

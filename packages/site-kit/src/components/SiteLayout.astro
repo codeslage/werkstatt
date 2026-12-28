@@ -1,4 +1,26 @@
 ---
+import { live } from 'virtual:site-kit/config';
+import { parseProps } from '../schema/index.js';
+
+const { title, description, siteName } = parseProps('SiteLayout', Astro.props);
 ---
 
-<slot />
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:site_name" content={siteName} />
+    <link rel="stylesheet" href="/theme.css" />
+    {!live && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <slot name="header" />
+    <main id="inhalt">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>
