@@ -6,6 +6,7 @@
     "typecheck": "tsc -p ."
   },
   "devDependencies": {
-    "@codeslage/config": "workspace:*"
+    "@codeslage/config": "workspace:*",
+    "wrangler": "4.168.0"
   }
 }
