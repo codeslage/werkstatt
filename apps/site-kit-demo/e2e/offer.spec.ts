@@ -88,6 +88,17 @@ async function imageUrls(page: Page): Promise<string[]> {
   );
 }
 
+// Elemente der vier Bauteile, die weder Text noch ein Bild enthalten. Ausgenommen sind Bilder und alles in <picture>.
+async function emptyElements(page: Page): Promise<string[]> {
+  const selector = OFFER.map((name) => `[data-kit="${name}"], [data-kit="${name}"] *`).join(', ');
+  return page.locator(selector).evaluateAll((elements) =>
+    elements
+      .filter((element) => element.localName !== 'img' && element.closest('picture') === null)
+      .filter((element) => (element.textContent ?? '').trim() === '' && element.querySelector('img') === null)
+      .map((element) => element.outerHTML),
+  );
+}
+
 test.describe('AK-1: Musterseite / zeigt Hero und Services', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
@@ -235,6 +246,13 @@ test.describe('AK-5: /minimal/ nur mit Pflichtangaben', () => {
     expect(await offerOrder(page)).toEqual(OFFER);
   });
 });
+
+for (const path of ['/', '/minimal/']) {
+  test(`AK-5: auf ${path} hat kein Element der vier Bauteile weder Text noch Bild`, async ({ page }) => {
+    await page.goto(path);
+    expect(await emptyElements(page), 'leere Elemente (outerHTML)').toEqual([]);
+  });
+}
 
 for (const path of ['/', '/minimal/']) {
   for (const width of [375, 1280]) {
