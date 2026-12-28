@@ -71,7 +71,7 @@ Module, die eine Kundenseite direkt aus `node_modules` lädt (`astro.config`, Pl
 
 **Theme:** `colors` mit `background`, `surface`, `text`, `textMuted`, `accent`, `onAccent`, `border` (je sechs Hex-Stellen, z. B. `#1a2b3c`), `fonts` mit `heading`, `body` (Schriftliste als Text), `spacing` mit `section`, `gap` und dazu `radius` (Zahl mit `rem` oder `px`, `radius` auch `0`). Alles ist Pflicht.
 
-**Integration:** `siteKit({ theme, live })`, `live` ist optional (`false`). Sie erzeugt `/theme.css` mit den Variablen `--kit-color-background`, `--kit-color-surface`, `--kit-color-text`, `--kit-color-text-muted`, `--kit-color-accent`, `--kit-color-on-accent`, `--kit-color-border`, `--kit-font-heading`, `--kit-font-body`, `--kit-space-section`, `--kit-space-gap`, `--kit-radius` auf `:root`. Bei `live: false` steht in jeder Seite `<meta name="robots" content="noindex">`, und `_headers` im Build enthält für `/*` die Zeile `X-Robots-Tag: noindex`; eigene Einträge aus `public/_headers` bleiben erhalten. Bei `live: true` fehlt beides. `robots.txt` erzeugt sie nie.
+**Integration:** `siteKit({ theme, live })`, `live` ist optional (`false`). Sie erzeugt `/theme.css` mit den Variablen `--kit-color-background`, `--kit-color-surface`, `--kit-color-text`, `--kit-color-text-muted`, `--kit-color-accent`, `--kit-color-on-accent`, `--kit-color-border`, `--kit-font-heading`, `--kit-font-body`, `--kit-space-section`, `--kit-space-gap`, `--kit-radius` auf `:root`. Bei `live: false` steht in jeder Seite `<meta name="robots" content="noindex">`, und `_headers` im Build enthält für `/*` die Zeile `X-Robots-Tag: noindex`; eigene Einträge aus `public/_headers` bleiben erhalten. Bei `live: true` fehlt beides. `robots.txt` erzeugt sie nur bei `live: true` (Vertrag für PR-05).
 
 | Bauteil      | Angaben (Pflicht)                                           | Angaben (optional)                                       | Slots                                                  |
 | ------------ | ----------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------ |
@@ -156,13 +156,23 @@ Es gelten die Regeln aus PR-01 und PR-02, auch für `id`, Bilder und Überschrif
 - Gesucht werden alle Texte aus `angaben.json` ab 4 Zeichen, die nicht auch in `angaben.beispiel.json` (im Hauptordner des Repos) an derselben Stelle stehen, ohne Rücksicht auf Groß- und Kleinschreibung. Telefonnummern werden auch in anderer Schreibweise gefunden (andere Trennzeichen, `+49` statt `0`). Bilder aus `bilder/` werden am unveränderten Dateiinhalt erkannt.
 - Die Meldung nennt je Treffer nur Angabe und Datei, z. B. `site-kit: kontakt.telefon steht in src/pages/index.astro` oder `site-kit: bilder/portrait.jpg steht in public/photo.jpg`; bei Nachrichten `Commit-Nachricht`. Enthält der Pfad selbst eine echte Angabe, nennt sie statt der Datei nur `einem Dateinamen`. Werte stehen nie darin.
 
+### Festgelegter Vertrag für PR-05 (Auffindbarkeit)
+
+Ziel: Suchmaschinen und KI-Assistenten verstehen, wer was wo anbietet. Eine gute Platzierung kann das nicht garantieren; den größten Anteil haben klare Texte auf der Seite.
+
+- `SiteLayout` bekommt optional `business`: `name`, `description`, `areaServed` (Liste von Orten oder Gebieten) sind Pflicht; optional sind `telephone`, `email`, `address` (`street`, `postalCode`, `city`, alle Pflicht), `image` (Pfad der eigenen Seite), `priceRange` und `profiles` (Liste von `https:`-Links). Leere Texte und Listen, unbekannte Angaben und eine `telephone` oder `email` in falscher Form sind Fehler wie bei anderen Angaben. `telephone` steht international (`+4930…`, nur Ziffern nach dem Plus).
+- Daraus entsteht im `<head>` genau ein `<script type="application/ld+json">` mit `@context` `https://schema.org`, `@type` `LocalBusiness`, `url` (Startseite, absolut), `image` absolut, `address` als `PostalAddress` mit `streetAddress`, `postalCode`, `addressLocality`, `addressCountry` `DE`, `sameAs` aus `profiles`. Fehlende Angaben fehlen auch dort. `<` steht darin nur als `<`, damit ein Text das Element nicht beenden kann. Ohne `business` gibt es das Element nicht.
+- Bei `live: true` erzeugt `siteKit()` im Build `sitemap.xml` mit den absoluten Adressen aller Seiten ohne `404.html` und ohne Seiten mit `noindex`, alphabetisch, und, falls es keine eigene gibt, `robots.txt` mit `User-agent: *`, `Allow: /` und `Sitemap: <absolute Adresse>`. Ohne `site` in der Astro-Konfiguration bricht der Build mit `site-kit: site fehlt in der Astro-Konfiguration` ab. Bei `live: false` entsteht keine der beiden Dateien; eine eigene `robots.txt` oder `sitemap.xml` aus `public/` bleibt immer unverändert.
+
+**Musterseite:** Alle Seiten außer `/minimal/` übergeben `business`: `name` „Musterladen“, `areaServed` „Musterstadt“ und „Musterdorf“, `telephone` `+493023125000`, `email` `hallo@example.com`, `address` (Musterweg 1, 12345 Musterstadt), `image` `/cards.svg`, `priceRange` „ab 4 €“, `profiles` mit `https://beispiel.example/profil`.
+
 ### Echte Angaben
 
 - Im Kundenrepo: `angaben.beispiel.json` mit erfundenen Werten und Beispielbilder.
 - Beim Inhaber: ein Ordner mit `angaben.json` und `bilder/`. Der Pfad kommt aus `SITE_PRIVATE_DIR` und liegt außerhalb jedes Git-Repos.
 - **Laden:** Eine Funktion des Kits liest die Angaben, ohne `SITE_PRIVATE_DIR` die Beispielwerte, sonst die echten. Beide Dateien müssen dieselben Angaben enthalten, danach prüfen die Schemas der Bauteile. Mit echten Werten schreibt der Build nur in den privaten Ordner. In der CI oder mit einem Ordner innerhalb eines Repos bricht er ab.
 - **Prüfung vor dem Push:** Ein Git-Hook sucht die echten Werte und Bilder in den neuen Commits. Die Meldung nennt nur Angabe und Datei. Ohne privaten Ordner oder bei einem Treffer bricht der Push ab, direkte Pushes auf `main` ebenso (Artikel III). In Kundenrepos pusht nur der Inhaber.
-- **Sperre für Cloud-KI:** Der Ordner ist in den Einstellungen beider Werkzeuge gesperrt, geprüft mit einer erfundenen Datei. Hält die Sperre nicht, kommen echte Daten in ein eigenes Benutzerkonto auf dem Mac. Mit echten Angaben baut nur der Inhaber.
+- **Cloud-KI und echte Angaben:** Pilotseite A hat zugestimmt, ihre Inhalte werden ohnehin veröffentlicht. Der Inhaber hat deshalb am 2026-12-28 entschieden, dass Cloud-KI sie im privaten Ordner lesen und einsetzen darf. Eine technische Sperre entfällt. Die Ausnahme in `docs/dsgvo.md` gilt weiter: keine Daten anderer Personen, nichts Unveröffentlichtes, Löschfristen. Ohne Zustimmung bleibt es bei Beispielwerten.
 - **CI der Kundenrepos:** Sie baut nur mit Beispielwerten und nutzt die vorhandenen CI-Bausteine aus `werkstatt` (Secret-Scan, Code-Qualität), dazu die gemeinsamen Browser-Prüfungen und Lighthouse. Ein Job `ci-ok` setzt Secret-Scan, Code-Qualität, Build, Browser-Prüfungen und Lighthouse voraus und ist rot, wenn einer davon scheitert oder übersprungen wird. Das Review prüft die Liste einmal je Repo. Gemergt wird nur, wenn `ci-ok` grün ist.
 
 ### Vorschau
@@ -201,11 +211,15 @@ Ablauf, Über mich, Häufige Fragen, Kontakt. Dazu das Laden der echten Angaben 
 
 Neues privates Repo mit Beispielwerten. Inhalte und Theme nach dem Flyer, Sperre für Suchmaschinen aktiv. Mehrere Seiten statt einer langen (Vorgabe in der Spec); oben auf jeder Seite steht `Hero` als Überschrift, außer bei Impressum und Datenschutz: Dort bringt `LegalPage` sie mit. Den Seitenplan legt Claude dem Inhaber vor dem Bau vor. Die Musterseite bleibt ein Katalog aller Bauteile auf einer Seite.
 
-### Schritt 5 – Geschützte Vorschau und Anleitung (PR-05)
+### Schritt 5 – Auffindbarkeit (PR-05)
+
+Unternehmensdaten für Suchmaschinen und KI-Assistenten, Sitemap und `robots.txt` (AK-19).
+
+### Schritt 6 – Geschützte Vorschau und Anleitung (PR-06)
 
 Datenschutz-Einträge, Infrastruktur, Upload-Skript und eine Anleitung, die auf den Erfahrungen mit Pilotseite A beruht. Nach der Probe mit erfundenen Inhalten lädt der Inhaber den echten Entwurf von Pilotseite A hoch.
 
-### Schritt 6 – Pilotseite B (PR-06)
+### Schritt 7 – Pilotseite B (PR-07)
 
 Umstellung in einem neuen privaten Repo ohne alte Stände, durch eine frische Sitzung nur nach der Anleitung. Der Inhaber ersetzt vorher die echten Angaben durch Beispielwerte, vergleicht am Ende alt und neu und lädt den echten Entwurf hoch. Was mit dem alten Repo passiert, entscheidet er getrennt (Artikel V). Danach Stufe 4.
 
@@ -215,26 +229,27 @@ Je PR ein Review und nach den Korrekturen eine Nachprüfung. Danach blockieren n
 
 ## Teststrategie
 
-| AK    | Testart         | Wo                                                                                                                                        |
-| ----- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| AK-1  | E2E             | `apps/site-kit-demo/e2e/components.spec.ts`                                                                                               |
-| AK-2  | CI, Review      | Öffentlich-Scan; Unit-Test, dass Bauteile keinen festen sichtbaren Text enthalten                                                         |
-| AK-3  | E2E             | `apps/site-kit-demo/e2e/theme.spec.ts`: gleicher Inhalt, gleiche Bauteile in gleicher Reihenfolge, andere berechnete Farben und Schriften |
-| AK-4  | Unit, Build     | `packages/site-kit/test/schema.test.ts`, `build-errors.test.ts`: fehlende Pflicht, ungültige Pflicht, ungültige optionale Angabe          |
-| AK-5  | E2E             | `apps/site-kit-demo/e2e/optional.spec.ts`: Seite nur mit Pflichtangaben                                                                   |
-| AK-6  | E2E             | `packages/site-kit/testing/`: 375 px und Desktop, Musterseite und Pilotseiten                                                             |
-| AK-7  | E2E             | `packages/site-kit/testing/`: axe und eigener Tastaturtest, jedes Theme                                                                   |
-| AK-8  | Lighthouse      | Musterseite und beide Pilotseiten in der CI; SEO am Build mit `live: true`                                                                |
-| AK-9  | E2E, manuell    | alle Anfragen, Cookies, Speicher; Anmeldung der Vorschau einmal von Hand                                                                  |
-| AK-10 | Review          | Tag in `package.json` und Commit im Lockfile der Kundenrepos                                                                              |
-| AK-11 | Review          | Pilotseite A enthält keine Datei aus dem Kit                                                                                              |
-| AK-12 | E2E, manuell    | Pilotseite A mit Beispielwerten; echte Links klickt der Inhaber vor dem Upload einmal an                                                  |
-| AK-13 | manuell         | der Inhaber vergleicht beide Stände lokal nebeneinander, am Handy und Desktop                                                             |
-| AK-14 | E2E, manuell    | `noindex` in Seite und Header bei `live: false`; Freigabe liegt lokal vor                                                                 |
-| AK-15 | manuell         | Protokoll der Umstellung von Pilotseite B                                                                                                 |
-| AK-16 | Dokument        | `docs/kosten.md`                                                                                                                          |
-| AK-17 | Skript, manuell | Prüfung der Sperre im Upload-Skript; Probe mit erfundenen Inhalten und zwei Test-Adressen, protokolliert                                  |
-| AK-18 | Unit, manuell   | `packages/site-kit/test/private.test.ts` mit erfundenen Angaben; kurze Prüfliste in der Anleitung                                         |
+| AK    | Testart          | Wo                                                                                                                                        |
+| ----- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| AK-1  | E2E              | `apps/site-kit-demo/e2e/components.spec.ts`                                                                                               |
+| AK-2  | CI, Review       | Öffentlich-Scan; Unit-Test, dass Bauteile keinen festen sichtbaren Text enthalten                                                         |
+| AK-3  | E2E              | `apps/site-kit-demo/e2e/theme.spec.ts`: gleicher Inhalt, gleiche Bauteile in gleicher Reihenfolge, andere berechnete Farben und Schriften |
+| AK-4  | Unit, Build      | `packages/site-kit/test/schema.test.ts`, `build-errors.test.ts`: fehlende Pflicht, ungültige Pflicht, ungültige optionale Angabe          |
+| AK-5  | E2E              | `apps/site-kit-demo/e2e/optional.spec.ts`: Seite nur mit Pflichtangaben                                                                   |
+| AK-6  | E2E              | `packages/site-kit/testing/`: 375 px und Desktop, Musterseite und Pilotseiten                                                             |
+| AK-7  | E2E              | `packages/site-kit/testing/`: axe und eigener Tastaturtest, jedes Theme                                                                   |
+| AK-8  | Lighthouse       | Musterseite und beide Pilotseiten in der CI; SEO am Build mit `live: true`                                                                |
+| AK-9  | E2E, manuell     | alle Anfragen, Cookies, Speicher; Anmeldung der Vorschau einmal von Hand                                                                  |
+| AK-10 | Review           | Tag in `package.json` und Commit im Lockfile der Kundenrepos                                                                              |
+| AK-11 | Review           | Pilotseite A enthält keine Datei aus dem Kit                                                                                              |
+| AK-12 | E2E, manuell     | Pilotseite A mit Beispielwerten; echte Links klickt der Inhaber vor dem Upload einmal an                                                  |
+| AK-13 | manuell          | der Inhaber vergleicht beide Stände lokal nebeneinander, am Handy und Desktop                                                             |
+| AK-14 | E2E, manuell     | `noindex` in Seite und Header bei `live: false`; Freigabe liegt lokal vor                                                                 |
+| AK-15 | manuell          | Protokoll der Umstellung von Pilotseite B                                                                                                 |
+| AK-16 | Dokument         | `docs/kosten.md`                                                                                                                          |
+| AK-17 | Skript, manuell  | Prüfung der Sperre im Upload-Skript; Probe mit erfundenen Inhalten und zwei Test-Adressen, protokolliert                                  |
+| AK-18 | Unit, manuell    | `packages/site-kit/test/private.test.ts` mit erfundenen Angaben; kurze Prüfliste in der Anleitung                                         |
+| AK-19 | Unit, Build, E2E | `packages/site-kit/test/discovery.test.ts`, `apps/site-kit-demo/e2e/discovery.spec.ts`                                                    |
 
 ## Abnahmetests
 
@@ -246,8 +261,9 @@ Nach `sdd-ablauf.md` schreibt ein anderes Modell die Tests vor der Umsetzung. Au
 | PR-02 | Abschnitte mit `data-kit="hero"`, `services`, `gallery`, `occasions`                                                                                             | ohne Preis → kein leeres Element; ungültiger Bildlink → Build bricht ab                                                                                                   | `apps/site-kit-demo/e2e/offer.spec.ts`, `packages/site-kit/test/offer.test.ts`                                                                   |
 | PR-03 | Abschnitte mit `data-kit="steps"`, `about`, `faq`, `contact`; vollständige Musterseite und Seite nur mit Pflichtangaben; Laden der Angaben, Prüfung vor dem Push | ohne Telefon und Mail → Build bricht ab; Frage per Tastatur auf und zu; echte Angaben und `CI=1` → Abbruch; echter Wert im Commit → Push bricht ab, Meldung ohne den Wert | `apps/site-kit-demo/e2e/components.spec.ts`, `optional.spec.ts`, `keyboard.spec.ts`, `packages/site-kit/test/contact.test.ts`, `private.test.ts` |
 | PR-04 | Seiten von Pilotseite A mit Beispielwerten                                                                                                                       | Telefonlink → `tel:` mit Beispielnummer                                                                                                                                   | im Kundenrepo `test/site.spec.ts`                                                                                                                |
-| PR-05 | Upload-Skript                                                                                                                                                    | eine Seite ohne `noindex` oder fehlender Header → kein Upload; Adresse ohne Anmeldung offen → kein Upload                                                                 | `tools/site-preview/test/upload.test.ts`                                                                                                         |
-| PR-06 | Seiten von Pilotseite B mit Beispielwerten                                                                                                                       | gemeinsame Prüfungen grün                                                                                                                                                 | im Kundenrepo `test/site.spec.ts`                                                                                                                |
+| PR-05 | `business` in `SiteLayout`; `sitemap.xml` und `robots.txt` im Build                                                                                              | ohne `areaServed` → Build bricht ab; `live: false` → keine Sitemap                                                                                                        | `packages/site-kit/test/discovery.test.ts`, `apps/site-kit-demo/e2e/discovery.spec.ts`                                                           |
+| PR-06 | Upload-Skript                                                                                                                                                    | eine Seite ohne `noindex` oder fehlender Header → kein Upload; Adresse ohne Anmeldung offen → kein Upload                                                                 | `tools/site-preview/test/upload.test.ts`                                                                                                         |
+| PR-07 | Seiten von Pilotseite B mit Beispielwerten                                                                                                                       | gemeinsame Prüfungen grün                                                                                                                                                 | im Kundenrepo `test/site.spec.ts`                                                                                                                |
 
 ## Risiken
 
