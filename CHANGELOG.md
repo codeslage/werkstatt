@@ -10,6 +10,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Hinzugefügt
 
+- 2026-12-28 – Vorhaben 11, PR-02 (Angebot zeigen): Bauteile `Hero`, `Services`, `Gallery` und `Occasions` im Site-Kit, auf der Musterseite mit erfundenen Inhalten zu sehen.
 - 2026-12-28 – Vorhaben 11, PR-01 (Fundament des Site-Kits): Paket `@codeslage/site-kit` mit Schemas, Theme, Suchmaschinen-Sperre, Kopf, Fuß und Pflichttext, dazu die Musterseite `apps/site-kit-demo`; neuer CI-Job „Site-Kit (E2E + Lighthouse)“, in `ci-ok` aufgenommen.
 - 2026-12-18 – Persönliche Claude-Code-Konfiguration in `claude-config/`: `CLAUDE.md` mit Sprache und Grundsätzen für alle Projekte, `settings.json` ohne Secrets, `skills/`, Install-Skripte für macOS (`install.sh`) und Windows (`install.ps1`), die `~/.claude` idempotent und mit Sicherung einrichten; Rechnerspezifisches nur optional aus dem privaten Repo (Change `2026-12-18-claude-config`).
 - 2026-12-15 – Phase 1.5, Schritt 6 (PR-6a, PR-6b, T-30 bis T-35): internes Docs-Portal `docs-internal.codeslage.de` hinter Cloudflare Access (Einmal-Code, Mail-Liste aus Secret) per Tofu, gebaut von `portal.yml` in `platform` mit der CWK-Übersicht als Seite; Infra-Test `docs-internal.test.ts` wöchentlich im Drift-Check; Runbook für Zugang erteilen und entziehen (#123, #125).

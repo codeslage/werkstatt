@@ -1,10 +1,18 @@
 ---
+import Hero from '@codeslage/site-kit/Hero.astro';
+import Services from '@codeslage/site-kit/Services.astro';
+import Gallery from '@codeslage/site-kit/Gallery.astro';
+import Occasions from '@codeslage/site-kit/Occasions.astro';
 import Page from '../Page.astro';
 import LegalPage from '@codeslage/site-kit/LegalPage.astro';
 const title = 'Über uns';
 ---
 
 <Page title={title} description="Wir sammeln Muster aus der Natur und drucken sie auf Papier." minimal>
+  <Hero title="Muster aus der Natur" />
+  <Services title="Was wir machen" items={[{ title: 'Karten' }]} />
+  <Gallery images={[{ src: '/lines.svg', alt: 'Karte mit Linien' }]} />
+  <Occasions items={['Geburtstag']} />
   <LegalPage title={title}>
     <p>Wir sammeln Muster aus der Natur und drucken sie auf Papier.</p>
   </LegalPage>

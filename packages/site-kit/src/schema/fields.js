@@ -36,7 +36,14 @@ const href = z.string().refine(isLink, {
   error: 'erlaubt sind nur https:, mailto:, tel:, Pfade ab / und #anker',
 });
 
-const link = z.strictObject({ label: text, href });
+export const link = z.strictObject({ label: text, href });
 export const links = z.array(link).min(1, { error: 'braucht mindestens einen Eintrag' });
 
-export const logo = z.strictObject({ src: ownPath, alt: text });
+export const image = z.strictObject({ src: ownPath, alt: text });
+
+export const id = z
+  .string()
+  .regex(/^[a-z][a-z0-9-]*$/, {
+    error: 'muss mit einem Kleinbuchstaben beginnen und darf nur Kleinbuchstaben, Ziffern und Bindestriche enthalten',
+  })
+  .optional();

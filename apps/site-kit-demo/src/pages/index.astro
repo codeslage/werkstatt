@@ -1,8 +1,44 @@
 ---
+import Hero from '@codeslage/site-kit/Hero.astro';
+import Services from '@codeslage/site-kit/Services.astro';
+import Gallery from '@codeslage/site-kit/Gallery.astro';
+import Occasions from '@codeslage/site-kit/Occasions.astro';
 import Page from '../Page.astro';
 ---
 
 <Page title="Musterladen für Papier" description="Von Hand bedruckte Karten und Hefte aus dem Musterladen.">
-  <h1>Papier mit Muster</h1>
-  <p>Wir drucken Wellen, Punkte und feine Linien auf Karten und Hefte. Jede Farbe tragen wir einzeln von Hand auf.</p>
+  <Hero
+    title="Papier mit Muster"
+    text="Wir drucken Wellen, Punkte und feine Linien auf Karten und Hefte. Jede Farbe tragen wir einzeln von Hand auf."
+    image={{ src: '/cards.svg', alt: 'Bunt bedruckte Karten' }}
+    action={{ label: 'Angebot ansehen', href: '#angebot' }}
+  />
+  <Services
+    title="Unser Angebot"
+    id="angebot"
+    items={[
+      {
+        title: 'Karten',
+        text: 'Wir falten jede Karte von Hand und legen einen passenden Umschlag dazu.',
+        price: 'ab 4 €',
+        duration: '3 Tage',
+        image: { src: '/card.svg', alt: 'Karte mit Wellen' },
+      },
+      { title: 'Hefte', text: 'Für Skizzen und Gedanken auf feinem Papier.', price: 'ab 9 €' },
+      { title: 'Beratung' },
+    ]}
+  />
+  <Gallery
+    title="Aus der Werkstatt"
+    images={[
+      { src: '/dots.svg', alt: 'Heft mit Punkten', caption: 'Punkte in zwei Farben' },
+      { src: '/lines.svg', alt: 'Karte mit Linien' },
+      { src: '/waves.svg', alt: 'Bogen mit Wellen' },
+    ]}
+  />
+  <Occasions
+    title="Passt zu"
+    intro="Für diese Anlässe drucken wir auch kleine Serien."
+    items={['Geburtstag', 'Hochzeit', 'Einzug']}
+  />
 </Page>
