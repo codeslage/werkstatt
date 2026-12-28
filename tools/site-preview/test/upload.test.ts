@@ -176,7 +176,9 @@ describe('checkBuild', () => {
 describe('upload: Eingaben und Build', () => {
   it.each([{ 'index.html': HTML_WITHOUT_NOINDEX }, { _headers: null }, { '_worker.js': '' }, { 'functions/a.js': '' }])(
     'AK-14 lädt einen ungültigen Build nicht hoch und fragt nicht nach (%o)',
-    async (files) => rejectOffline({ id: 'a' }, files),
+    async (files) => {
+      await rejectOffline({ id: 'a' }, files);
+    },
   );
 
   it.each(['c', 'A', '', 'a ', '../a'])('AK-17 lehnt die unbekannte Kennung "%s" vor jedem Netzaufruf ab', async (id) =>
@@ -287,7 +289,7 @@ describe('upload: Stil und Kennung', () => {
 
 describe('upload: Sperre erkennen', () => {
   it.each<[number, string?]>([[301, LOGIN], [302, LOGIN], [303, LOGIN], [307, LOGIN], [308, LOGIN], [401], [403]])(
-    'AK-17 wertet %i mit Umleitungsziel %s als Sperre',
+    'AK-17 wertet %i mit Ziel %s als Sperre',
     async (code, location) => {
       const { env } = setup(() => status(code, location));
       await upload({ id: 'a', dir: await makeBuild() }, env);
