@@ -32,7 +32,7 @@ const HEADERS_WITHOUT_ROBOTS = '/*\n  X-Frame-Options: DENY\n';
 const HEADERS_OTHER_BLOCK = `${HEADERS_WITHOUT_ROBOTS}/a/*\n  X-Robots-Tag: noindex\n`;
 
 type Responder = (url: URL, afterDeploy: boolean) => Response | Promise<Response>;
-type UploadId = Parameters<typeof upload>[0]['id'];
+type UploadInput = Parameters<typeof upload>[0];
 
 interface Fetched {
   url: URL;
@@ -110,16 +110,6 @@ const trimSlash = (url: string): string => url.replace(/\/$/, '');
 // Simuliert ein deploy, das den Build-Ordner nach dem Upload entfernt.
 const removeDir = async ({ dir }: DeployArgs): Promise<void> => rm(dir, { recursive: true, force: true });
 
-async function failure(promise: Promise<unknown>): Promise<Error> {
-  try {
-    await promise;
-  } catch (error) {
-    if (error instanceof Error) return error;
-    throw error;
-  }
-  throw new Error('upload hätte fehlschlagen müssen');
-}
-
 async function expectAbortBeforeUpload(respond: Responder): Promise<void> {
   const dir = await makeBuild();
   const { env } = setup(respond);
@@ -128,11 +118,23 @@ async function expectAbortBeforeUpload(respond: Responder): Promise<void> {
   expect(env.deploy).not.toHaveBeenCalled();
 }
 
-function expectAlarm(error: Error, host: string): void {
-  expect(error.message).toMatch(/^ACHTUNG/);
-  expect(error.message).toContain(host);
-  expect(error.message).toMatch(/sofort/);
-  expect(error.message).toMatch(/gelöscht/);
+// Erwartet eine Ablehnung ohne Netzaufruf, Rückfrage und Upload; gibt die Attrappen für weitere Prüfungen zurück.
+async function rejectOffline(input: Omit<UploadInput, 'dir'>, files?: Record<string, string | null>) {
+  const { env } = setup();
+  await expect(upload({ ...input, dir: await makeBuild(files) }, env)).rejects.toBeInstanceOf(Error);
+  for (const fn of [env.fetch, env.confirm, env.deploy]) expect(fn).not.toHaveBeenCalled();
+  return env;
+}
+
+// Erwartet, dass upload mit einem Error abbricht, dessen Meldung den Alarm für host enthält.
+async function expectAlarm(promise: Promise<unknown>, host: string): Promise<void> {
+  const error = await promise.catch((caught: unknown) => caught);
+  expect(error).toBeInstanceOf(Error);
+  const { message } = error as Error;
+  expect(message).toMatch(/^ACHTUNG/);
+  expect(message).toContain(host);
+  expect(message).toMatch(/sofort/);
+  expect(message).toMatch(/gelöscht/);
 }
 
 describe('checkBuild', () => {
@@ -174,35 +176,16 @@ describe('checkBuild', () => {
 describe('upload: Eingaben und Build', () => {
   it.each([{ 'index.html': HTML_WITHOUT_NOINDEX }, { _headers: null }, { '_worker.js': '' }, { 'functions/a.js': '' }])(
     'AK-14 lädt einen ungültigen Build nicht hoch und fragt nicht nach (%o)',
-    async (files) => {
-      const { env } = setup();
-      await expect(upload({ id: 'a', dir: await makeBuild(files) }, env)).rejects.toBeInstanceOf(Error);
-      expect(env.fetch).not.toHaveBeenCalled();
-      expect(env.confirm).not.toHaveBeenCalled();
-      expect(env.deploy).not.toHaveBeenCalled();
-    },
+    async (files) => rejectOffline({ id: 'a' }, files),
   );
 
-  it.each(['c', 'A', '', 'a ', '../a'])(
-    'AK-17 lehnt die unbekannte Kennung "%s" vor jedem Netzaufruf ab',
-    async (id) => {
-      const { env } = setup();
-      await expect(upload({ id: id as UploadId, dir: await makeBuild() }, env)).rejects.toBeInstanceOf(Error);
-      expect(env.fetch).not.toHaveBeenCalled();
-      expect(env.pagesHost).not.toHaveBeenCalled();
-      expect(env.deploy).not.toHaveBeenCalled();
-    },
+  it.each(['c', 'A', '', 'a ', '../a'])('AK-17 lehnt die unbekannte Kennung "%s" vor jedem Netzaufruf ab', async (id) =>
+    expect((await rejectOffline({ id: id as UploadInput['id'] })).pagesHost).not.toHaveBeenCalled(),
   );
 
   it.each(['main', 'Creme', 'creme_1', 'creme.evil', 'creme/x', 'crème', ' creme'])(
     'AK-17 lehnt den ungültigen Stil "%s" vor jedem Netzaufruf ab',
-    async (style) => {
-      const { env } = setup();
-      await expect(upload({ id: 'a', dir: await makeBuild(), style }, env)).rejects.toBeInstanceOf(Error);
-      expect(env.fetch).not.toHaveBeenCalled();
-      expect(env.pagesHost).not.toHaveBeenCalled();
-      expect(env.deploy).not.toHaveBeenCalled();
-    },
+    async (style) => expect((await rejectOffline({ id: 'a', style })).pagesHost).not.toHaveBeenCalled(),
   );
 });
 
@@ -275,7 +258,7 @@ describe('upload: Prüfung nach dem Upload', () => {
   it('AK-17 meldet ACHTUNG für ein offenes Bild, auch wenn deploy den Ordner gelöscht hat', async () => {
     const isOpen = (url: URL, after: boolean): boolean => after && url.host === DOMAIN && url.pathname === '/bild.png';
     const { env } = setup((url, after) => (isOpen(url, after) ? status(200) : status(302, LOGIN)), true, removeDir);
-    expectAlarm(await failure(upload({ id: 'a', dir: await makeBuild({ 'bild.png': 'png' }) }, env)), DOMAIN);
+    await expectAlarm(upload({ id: 'a', dir: await makeBuild({ 'bild.png': 'png' }) }, env), DOMAIN);
   });
 });
 
@@ -303,17 +286,14 @@ describe('upload: Stil und Kennung', () => {
 });
 
 describe('upload: Sperre erkennen', () => {
-  it.each([301, 302, 303, 307, 308])('AK-17 wertet Umleitung %i auf die Access-Anmeldung als Sperre', async (code) => {
-    const { env } = setup(() => status(code, LOGIN));
-    await upload({ id: 'a', dir: await makeBuild() }, env);
-    expect(env.deploy).toHaveBeenCalledTimes(1);
-  });
-
-  it.each([401, 403])('AK-17 wertet %i als Sperre', async (code) => {
-    const { env } = setup(() => status(code));
-    await upload({ id: 'a', dir: await makeBuild() }, env);
-    expect(env.deploy).toHaveBeenCalledTimes(1);
-  });
+  it.each<[number, string?]>([[301, LOGIN], [302, LOGIN], [303, LOGIN], [307, LOGIN], [308, LOGIN], [401], [403]])(
+    'AK-17 wertet %i mit Umleitungsziel %s als Sperre',
+    async (code, location) => {
+      const { env } = setup(() => status(code, location));
+      await upload({ id: 'a', dir: await makeBuild() }, env);
+      expect(env.deploy).toHaveBeenCalledTimes(1);
+    },
+  );
 
   it.each<[string, Responder]>([
     ['200', () => status(200)],
@@ -353,17 +333,17 @@ describe('upload: Rückfrage und Alarm', () => {
     const { env } = setup((url) =>
       url.host === DEPLOYED_HOST && url.pathname === '/bild.png' ? status(200) : status(302, LOGIN),
     );
-    expectAlarm(await failure(upload({ id: 'a', dir: await makeBuild({ 'bild.png': 'png' }) }, env)), DEPLOYED_HOST);
+    await expectAlarm(upload({ id: 'a', dir: await makeBuild({ 'bild.png': 'png' }) }, env), DEPLOYED_HOST);
   });
 
   it('AK-17 meldet ACHTUNG, wenn die Domain nach dem Upload offen ist', async () => {
     const { env } = setup((url, after) => (after && url.host === DOMAIN ? status(200) : status(302, LOGIN)));
-    expectAlarm(await failure(upload({ id: 'a', dir: await makeBuild() }, env)), DOMAIN);
+    await expectAlarm(upload({ id: 'a', dir: await makeBuild() }, env), DOMAIN);
   });
 
   it('AK-17 meldet ACHTUNG, wenn die Adresse des Stils nach dem Upload offen ist', async () => {
     const styleHost = `creme.${PAGES}`;
     const { env } = setup((url, after) => (after && url.host === styleHost ? status(200) : status(302, LOGIN)));
-    expectAlarm(await failure(upload({ id: 'a', dir: await makeBuild(), style: 'creme' }, env)), styleHost);
+    await expectAlarm(upload({ id: 'a', dir: await makeBuild(), style: 'creme' }, env), styleHost);
   });
 });
