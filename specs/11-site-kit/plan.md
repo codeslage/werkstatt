@@ -130,9 +130,9 @@ Es gelten die Regeln aus dem Vertrag für PR-01 (Meldungen, Links, unbekannte An
 
 - `infra/tofu/previews/` mit eigenem, verschlüsseltem State legt je Kennung (`a`, `b`) Projekt, Domain, DNS und Access an. Mail-Listen liegen im privaten Ordner, nie im Repo oder in der CI. Angewendet wird nur lokal durch den Inhaber.
 - Access schützt eigene Domain, `pages.dev`-Adresse und mit einem Platzhalter alle Adressen einzelner Stände, jeweils für alle Pfade und damit jede Datei. Anmeldung per Einmal-Code, Sitzung 7 Tage.
-- **Upload-Skript:** Es bricht ab, wenn `noindex` in einer HTML-Datei oder `X-Robots-Tag` in `_headers` fehlt oder eine Adresse ohne Anmeldung antwortet. Dann zeigt es Ordner und Ziel, fragt nach und lädt mit `wrangler` hoch. Danach prüft es die Sperre auch an der neuen Adresse des Stands. Ist sie offen, meldet es das deutlich und nennt den Befehl zum Löschen.
+- **Upload-Skript:** Es bricht ab, wenn `noindex` in einer HTML-Datei oder `X-Robots-Tag: noindex` für `/*` in `_headers` fehlt oder eine Adresse ohne Anmeldung antwortet. Dazu gehört eine erfundene Stand-Adresse, damit auch der Platzhalter geprüft ist. Dann zeigt es Ordner und Ziel, fragt nach und lädt mit `wrangler` hoch. Danach prüft es die Sperre auch an der neuen Adresse des Stands. Ist sie offen, meldet es das deutlich und nennt den Befehl zum Löschen.
 - Den Upload führt nur der Inhaber aus. Der Token liegt in seinem Schlüsselbund.
-- **Probe vor den ersten echten Daten:** beide Projekte mit erfundenen Inhalten und zwei Test-Adressen füllen. Prüfen, dass jeder nur seinen Entwurf sieht, ein Entzug auch bei laufender Sitzung wirkt, ein alter Stand nach dem Löschen nicht mehr abrufbar ist und die Anmeldung kein Tracking lädt (AK-9).
+- **Probe vor den ersten echten Daten:** beide Projekte mit erfundenen Inhalten und zwei Test-Adressen füllen. Prüfen, dass jeder nur seinen Entwurf sieht, ein Entzug auch bei laufender Sitzung wirkt, ein alter Stand nach dem Löschen nicht mehr abrufbar ist und die Anmeldung nur technisch nötige Cookies setzt, sonst nichts speichert und nichts Fremdes lädt (AK-9).
 - **Akzeptiertes Risiko:** Es gibt nur eine Schranke. Ist Access falsch eingestellt, wäre ein Entwurf offen, bis das Skript oder der Inhaber es bemerkt. Der Inhaber hat dem am 2026-12-28 für die beiden Pilotseiten zugestimmt. Vor bezahlten Aufträgen wird neu entschieden.
 - **Löschfristen:**
 
@@ -172,7 +172,7 @@ Umstellung in einem neuen privaten Repo ohne alte Stände, durch eine frische Si
 
 ### Review
 
-Je PR ein Review und nach den Korrekturen eine Nachprüfung. Danach blockieren nur Befunde mit einem Fehler, der im aktuellen Stand wirklich auftritt. Denkbare Testlücken bei richtigem Code sind 🟡 und werden kurz entschieden (`code-review.md`, „Schweregrade“).
+Je PR ein Review und nach den Korrekturen eine Nachprüfung. Danach blockieren nur Befunde mit einem Fehler, der im aktuellen Stand wirklich auftritt. Fehlt einem AK jeder Nachweis, bleibt das ein Blocker (Artikel II). Weitere denkbare Testfälle zu richtigem Code sind 🟡 (`code-review.md`, „Schweregrade“).
 
 ## Teststrategie
 

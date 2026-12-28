@@ -219,3 +219,15 @@ Checkliste 1–12: ✅ außer 2 🔴 · 3 🔴 · 5 🔴 · 6 🔴 · 8 🔴 · 
 - 🔴 GPT-6.2 Sol · `spec.md:87` · Protokoll der einzelnen KI-Aufrufe entfallen → Werkzeugprotokoll beibehalten. Umsetzung: ✅
 
 Checkliste 1–12: ✅ außer 2 🔴 · 3 🔴 · 5 🔴 · 6 🔴 · 7 🔴 · 12 🔴 · 9 – · 10 –
+
+## Nachprüfung #148, `df8e068` · ❌ blockiert
+
+- 🔴 GPT-6.2 Sol · `plan.md:175` · Review-Regel könnte fehlende Nachweise durchlassen → Artikel II nennen. Umsetzung: ✅
+- 🔴 GPT-6.2 Sol · `tasks.md:33` · Datenschutz-Eintrag vor Pilotseite B nicht erneut geprüft → ergänzen. Umsetzung: ✅ T-28
+- 🔴 GPT-6.2 Sol · `plan.md:132` · Platzhalter-Regel vor dem Upload ungeprüft → prüfen. Umsetzung: ✅ Das Skript ruft vorab eine erfundene Stand-Adresse ab.
+- 🔴 GPT-6.2 Sol · `plan.md:133` · Header-Prüfung zu ungenau → `noindex` für `/*` verlangen. Umsetzung: ✅
+- 🔴 GPT-6.2 Sol · `plan.md:135` · Cookies und Speicher fehlen in der Probe → ergänzen. Umsetzung: ✅
+
+Checkliste 1–12: ✅ außer 2 🔴 · 3 🔴 · 5 🔴 · 6 🔴 · 12 🔴 · 9 – · 10 –
+
+Diese Korrekturen hat kein weiteres Review geprüft (Regel „ein Review, eine Nachprüfung“).
