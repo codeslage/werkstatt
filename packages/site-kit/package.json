@@ -10,6 +10,10 @@
     "./SiteHeader.astro": "./src/components/SiteHeader.astro",
     "./SiteFooter.astro": "./src/components/SiteFooter.astro",
     "./LegalPage.astro": "./src/components/LegalPage.astro",
+    "./Hero.astro": "./src/components/Hero.astro",
+    "./Services.astro": "./src/components/Services.astro",
+    "./Gallery.astro": "./src/components/Gallery.astro",
+    "./Occasions.astro": "./src/components/Occasions.astro",
     "./testing": "./testing/site-checks.js"
   },
   "scripts": {

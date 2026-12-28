@@ -1,0 +1,46 @@
+---
+import { parseProps } from '../schema/index.js';
+const { id, title, items } = parseProps('Services', Astro.props);
+---
+
+<section data-kit="services" id={id}>
+  <h2>{title}</h2>
+  <ul class="kit-grid" role="list">
+    {items.map(({ title, text, price, duration, image }) => (
+      <li>
+        <h3>{title}</h3>
+        {text && <p>{text}</p>}
+        {(price || duration) && (
+          <div>
+            {price && <strong>{price}</strong>}
+            {duration && <span>{duration}</span>}
+          </div>
+        )}
+        {image && <img {...image} loading="lazy" decoding="async" />}
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  li {
+    display: grid;
+    gap: var(--kit-space-gap);
+    padding: var(--kit-space-gap);
+    background: var(--kit-color-surface);
+    border: 1px solid var(--kit-color-border);
+    border-radius: var(--kit-radius);
+  }
+  h3,
+  p {
+    margin: 0;
+  }
+  h3 {
+    font-size: 1.55rem;
+  }
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--kit-space-gap);
+  }
+</style>

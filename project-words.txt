@@ -310,3 +310,6 @@ anker
 wcag
 bild
 viewports
+angebot
+inhalte
+kitmenu

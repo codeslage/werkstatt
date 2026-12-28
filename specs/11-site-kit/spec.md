@@ -1,6 +1,6 @@
 # 11 – Site-Kit, wiederverwendbare Bauteile für Webseiten: Spec
 
-> Status: **Freigegeben** am 2026-12-27 (AK-1 bis AK-16; danach ergänzt und vom Inhaber bestätigt: AK-17 geschützte Vorschau, AK-18 Kundeninhalte und Cloud-KI; AK-17 am selben Tag an Constitution 1.4.0 angepasst)
+> Status: **Freigegeben** am 2026-12-27 (AK-1 bis AK-16; danach ergänzt und vom Inhaber bestätigt: AK-17 geschützte Vorschau, AK-18 Kundeninhalte und Cloud-KI; AK-17 am selben Tag an Constitution 1.4.0 angepasst; am 2026-12-28 vom Inhaber im Chat klargestellt: kein eigenes Buchungswerkzeug, solange es niemand fordert)
 > Stand: 2026-12-27
 > Bezug: `CONSTITUTION.md` (v1.5.0), `01-vision.md` (Prinzip „Wiederverwendbar“), `02-architektur.md` (A1, A9), ADR 0014, `06-webseite`
 > SDD-Stufe: 1 Specify
@@ -47,7 +47,7 @@ Dazu kommt der Zugangsschutz für die Vorschau der Entwürfe (AK-17). Er ist kei
 
 - Umstellung von `codeslage.de` auf das Kit; dort läuft die Neupositionierung (Vorhaben 10)
 - Kontaktformular, Newsletter, Shop, Bezahlung, Login für Besucher der öffentlichen Seite, eingebettete Karten oder Social-Media-Feeds
-- Kundenstimmen und Geschenk-Konfigurator; sie kommen erst, wenn ein Kunde sie braucht
+- Kundenstimmen, Geschenk-Konfigurator und eigenes Buchungswerkzeug; sie kommen erst, wenn ein Kunde sie braucht
 - Redaktionssystem zum Bearbeiten im Browser
 - automatische Änderungs-Pipeline für Kundenwünsche
 - Livegang der Pilotseiten mit eigener Domain; er folgt je Seite als eigener Schritt nach der Freigabe (Frage 2)

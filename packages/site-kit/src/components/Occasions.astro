@@ -1,0 +1,26 @@
+---
+import { parseProps } from '../schema/index.js';
+const { id, title, intro, items } = parseProps('Occasions', Astro.props);
+---
+
+<section data-kit="occasions" id={id}>
+  {title && <h2>{title}</h2>}
+  {intro && <p>{intro}</p>}
+  <ul role="list">
+    {items.map((item) => (
+      <li>{item}</li>
+    ))}
+  </ul>
+</section>
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    font: italic 1.4rem var(--kit-font-heading);
+    color: var(--kit-color-accent);
+  }
+  li {
+    border-inline-start: 2px solid currentColor;
+    padding-inline-start: calc(var(--kit-space-gap) / 2);
+  }
+</style>

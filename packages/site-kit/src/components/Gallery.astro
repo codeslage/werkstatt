@@ -1,0 +1,34 @@
+---
+import { parseProps } from '../schema/index.js';
+const { id, title, images } = parseProps('Gallery', Astro.props);
+---
+
+<section data-kit="gallery" id={id}>
+  {title && <h2>{title}</h2>}
+  <ul class="kit-grid" role="list">
+    {images.map(({ caption, ...image }) => {
+      const picture = <img {...image} loading="lazy" decoding="async" />;
+      return (
+        <li>
+          {caption ? (
+            <figure>
+              {picture}
+              <figcaption>{caption}</figcaption>
+            </figure>
+          ) : (
+            picture
+          )}
+        </li>
+      );
+    })}
+  </ul>
+</section>
+<style>
+  figure {
+    margin: 0;
+  }
+  figcaption {
+    margin-top: calc(var(--kit-space-gap) / 2);
+    color: var(--kit-color-text-muted);
+  }
+</style>
