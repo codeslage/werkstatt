@@ -74,7 +74,7 @@ Ausführendes Modell Claude Opus 5.6, Ausweichmodell Claude Sonnet 5.5 (deutsche
 | Artikel                 | Bewertung | Anmerkung                                                                                                                                                                                   |
 | ----------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | VIII Datenschutz & EU   | ⚠️        | Kein AVV mit Anthropic, OpenAI und GitHub (Tarife bleiben); ausgeglichen, indem sie keine personenbezogenen Kundendaten bekommen; die Ausnahme für die Pilotseiten steht in `docs/dsgvo.md` |
-| IX Mensch im Loop       | ✅        | Freigabe durch den Inhaber liegt vor; rechtliche Prüfung vor der ersten Unterschrift steht aus                                                                                                                       |
+| IX Mensch im Loop       | ✅        | Freigabe durch den Inhaber liegt vor; rechtliche Prüfung vor der ersten Unterschrift steht aus                                                                                              |
 | XII Offen dokumentieren | ✅        | Vorlage ohne Kundendaten; ausgefüllte Verträge nur in der lokalen Kundenablage                                                                                                              |
 
 ## Review
