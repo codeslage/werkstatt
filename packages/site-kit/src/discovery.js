@@ -12,7 +12,9 @@ const XML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'"
 /** @param {string} html */
 function hasNoindex(html) {
   const tags = html.match(/<meta\b[^>]*>/gi) ?? [];
-  return tags.some((tag) => /\bname=["']?robots\b/i.test(tag) && /\bcontent=["']?[^"'>]*\bnoindex/i.test(tag));
+  return tags.some(
+    (tag) => /\sname\s*=\s*["']?robots\b/i.test(tag) && /\scontent\s*=\s*["']?[^"'>]*\bnoindex/i.test(tag),
+  );
 }
 
 /**

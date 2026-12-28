@@ -63,6 +63,11 @@ const OWN_SITEMAP = '<?xml version="1.0" encoding="UTF-8"?>\n<!-- eigene Sitemap
 const NOINDEX_PAGE =
   '<html lang="de"><head><meta name="robots" content="noindex"><title>Geheim</title></head><body></body></html>\n';
 const NOT_FOUND_PAGE = '<html lang="de"><head><title>Nicht gefunden</title></head><body><p>404</p></body></html>\n';
+// Leerzeichen um = sperren die Seite trotzdem; data-name ist kein name-Attribut und sperrt nicht.
+const SPACED_NOINDEX_PAGE =
+  '<html lang="de"><head><meta name = "robots" content = "noindex"><title>Gesperrt</title></head><body></body></html>\n';
+const DATA_NAME_PAGE =
+  '<html lang="de"><head><meta data-name="robots" content="noindex"><title>Offen</title></head><body></body></html>\n';
 const SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>';
 
 const P = 'SiteLayout.business';
@@ -80,6 +85,7 @@ const INVALID_CASES: [string, unknown, string][] = [
   ['Telefon mit Strich', { ...MINIMAL_BUSINESS, telephone: '+49-301234' }, `${P}.telephone`],
   ['E-Mail ohne @', { ...MINIMAL_BUSINESS, email: 'hallo-example.com' }, `${P}.email`],
   ['leere E-Mail', { ...MINIMAL_BUSINESS, email: '' }, `${P}.email`],
+  ['E-Mail mit doppeltem Punkt', { ...MINIMAL_BUSINESS, email: 'hallo..muster@example.com' }, `${P}.email`],
   ['Adresse ohne street', { ...MINIMAL_BUSINESS, address: { postalCode: '1', city: 'A' } }, `${P}.address.street`],
   ['Adresse mit leerer city', { ...MINIMAL_BUSINESS, address: { ...ADDRESS, city: '' } }, `${P}.address.city`],
   ['fremdes Bild', { ...MINIMAL_BUSINESS, image: 'https://fremd.example/b.png' }, `${P}.image`],
@@ -169,13 +175,20 @@ function useBuild(options: unknown, files: Record<string, string>): () => BuiltS
   };
 }
 
-async function withBuild(options: unknown, files: Record<string, string>, check: (s: BuiltSite) => Promise<void>) {
-  const site = await buildSite({ options, files });
-  try {
-    await check(site);
-  } finally {
-    await site.cleanup();
-  }
+// Eigener Build je Test mit THEME und live; räumt immer auf.
+function itBuilds(name: string, live: boolean, files: Record<string, string>, check: (s: BuiltSite) => Promise<void>) {
+  it(
+    name,
+    async () => {
+      const site = await buildSite({ options: { theme: THEME, live }, files });
+      try {
+        await check(site);
+      } finally {
+        await site.cleanup();
+      }
+    },
+    BUILD_TIMEOUT,
+  );
 }
 
 describe('AK-19: Schema für SiteLayout.business', () => {
@@ -219,6 +232,8 @@ describe('AK-19: Build mit live: true', () => {
       'src/pages/alpha/index.astro': layoutPage(FULL_BUSINESS),
       'src/pages/geheim/index.astro': NOINDEX_PAGE,
       'src/pages/404.astro': NOT_FOUND_PAGE,
+      'public/leerzeichen/index.html': SPACED_NOINDEX_PAGE,
+      'public/datenname/index.html': DATA_NAME_PAGE,
       'public/bild.svg': SVG,
     },
   );
@@ -242,8 +257,16 @@ describe('AK-19: Build mit live: true', () => {
     expect(locsOf(sitemap)).toEqual([
       'https://beispiel.example/',
       'https://beispiel.example/alpha/',
+      'https://beispiel.example/datenname/',
       'https://beispiel.example/zeta/',
     ]);
+  });
+
+  it('AK-19: noindex mit Leerzeichen um = sperrt, data-name="robots" sperrt nicht', async () => {
+    expect(await site().built('leerzeichen/index.html')).toBeDefined();
+    const locs = locsOf(await site().built('sitemap.xml'));
+    expect(locs).not.toContain('https://beispiel.example/leerzeichen/');
+    expect(locs).toContain('https://beispiel.example/datenname/');
   });
 
   it('AK-19: robots.txt erlaubt alles und nennt die Sitemap absolut', async () => {
@@ -292,47 +315,26 @@ describe('AK-19: Build mit live: false', () => {
 
 describe('AK-19: eigene Dateien und fehlendes site', () => {
   const index = layoutPage(MINIMAL_BUSINESS);
+  const files = { 'src/pages/index.astro': index, 'public/robots.txt': OWN_ROBOTS };
 
-  it.each([true, false])(
-    'AK-19: eigene robots.txt und sitemap.xml bleiben bei live: %s unverändert',
-    async (live) => {
-      const files = {
-        'src/pages/index.astro': index,
-        'public/robots.txt': OWN_ROBOTS,
-        'public/sitemap.xml': OWN_SITEMAP,
-      };
-      await withBuild({ theme: THEME, live }, files, async (site) => {
-        expect(site.ok, site.output).toBe(true);
-        expect(await site.built('robots.txt')).toBe(OWN_ROBOTS);
-        expect(await site.built('sitemap.xml')).toBe(OWN_SITEMAP);
-      });
-    },
-    BUILD_TIMEOUT,
-  );
+  for (const live of [true, false]) {
+    const name = `AK-19: eigene robots.txt und sitemap.xml bleiben bei live: ${live} unverändert`;
+    itBuilds(name, live, { ...files, 'public/sitemap.xml': OWN_SITEMAP }, async (site) => {
+      expect(site.ok, site.output).toBe(true);
+      expect(await site.built('robots.txt')).toBe(OWN_ROBOTS);
+      expect(await site.built('sitemap.xml')).toBe(OWN_SITEMAP);
+    });
+  }
 
-  it(
-    'AK-19: nur eigene robots.txt: sie bleibt, die Sitemap entsteht trotzdem',
-    async () => {
-      const files = { 'src/pages/index.astro': index, 'public/robots.txt': OWN_ROBOTS };
-      await withBuild({ theme: THEME, live: true }, files, async (site) => {
-        expect(site.ok, site.output).toBe(true);
-        expect(await site.built('robots.txt')).toBe(OWN_ROBOTS);
-        expect(locsOf(await site.built('sitemap.xml'))).toEqual(['https://beispiel.example/']);
-      });
-    },
-    BUILD_TIMEOUT,
-  );
+  itBuilds('AK-19: nur eigene robots.txt: sie bleibt, die Sitemap entsteht trotzdem', true, files, async (site) => {
+    expect(site.ok, site.output).toBe(true);
+    expect(await site.built('robots.txt')).toBe(OWN_ROBOTS);
+    expect(locsOf(await site.built('sitemap.xml'))).toEqual(['https://beispiel.example/']);
+  });
 
-  it(
-    'AK-19: Build mit live: true ohne site bricht mit Meldung ab',
-    async () => {
-      const options = { theme: THEME, live: true };
-      const files = { 'astro.config.mjs': customConfig(options), 'src/pages/index.astro': index };
-      await withBuild(options, files, async (site) => {
-        expect(site.ok).toBe(false);
-        expect(site.output).toContain('site-kit: site fehlt in der Astro-Konfiguration');
-      });
-    },
-    BUILD_TIMEOUT,
-  );
+  const noSite = { 'astro.config.mjs': customConfig({ theme: THEME, live: true }), 'src/pages/index.astro': index };
+  itBuilds('AK-19: Build mit live: true ohne site bricht mit Meldung ab', true, noSite, async (site) => {
+    expect(site.ok).toBe(false);
+    expect(site.output).toContain('site-kit: site fehlt in der Astro-Konfiguration');
+  });
 });
