@@ -210,3 +210,12 @@ Checkliste 1–12: ✅ außer 2 🔴 · 3 🔴 · 5 🔴 · 6 🔴 · 12 🔴 ·
 - 🟡 GPT-6.2 Sol · `plan.md:170` · PR-08 ändert auch Infrastruktur → beschreiben. Umsetzung: ✅
 
 Checkliste 1–12: ✅ außer 2 🔴 · 3 🔴 · 5 🔴 · 6 🔴 · 8 🔴 · 11 🔴 · 12 🔴 · 9 –
+
+## Review #148 (Kürzung), `e309746` · ❌ blockiert
+
+- 🔴 GPT-6.2 Sol · `plan.md:133` · Umfang der Prüfung auf `noindex` unklar → jede HTML-Datei und den Header prüfen. Umsetzung: ✅
+- 🔴 GPT-6.2 Sol · `spec.md:86` · Schutz jeder Datei und Löschen alter Stände ohne Nachweis → über die Access-Regel und einmal in der Probe nachweisen. Umsetzung: ✅
+- 🔴 GPT-6.2 Sol · `plan.md:127` · `ci-ok` ohne festgelegte Pflichtjobs → Liste festhalten. Umsetzung: ✅
+- 🔴 GPT-6.2 Sol · `spec.md:87` · Protokoll der einzelnen KI-Aufrufe entfallen → Werkzeugprotokoll beibehalten. Umsetzung: ✅
+
+Checkliste 1–12: ✅ außer 2 🔴 · 3 🔴 · 5 🔴 · 6 🔴 · 7 🔴 · 12 🔴 · 9 – · 10 –
