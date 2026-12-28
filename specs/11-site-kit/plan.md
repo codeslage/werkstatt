@@ -103,7 +103,7 @@ Es gelten die Regeln aus dem Vertrag für PR-01 (Meldungen, Links, unbekannte An
 
 - Ein Eintrag in `Services.items` hat `title` (als `h3`) und optional `text`, `price`, `duration`, `image`. `price` und `duration` sind fertige Texte, das Kit rechnet und ergänzt nichts.
 - Ein Bild hat `src` (Pfad der eigenen Seite) und `alt`, beide Pflicht. In `Gallery.images` kommt optional `caption` dazu.
-- `id` macht den Abschnitt zum Ziel für Links im Menü. Erlaubt sind Kleinbuchstaben, Ziffern und Bindestrich, beginnend mit einem Buchstaben. Ohne `id` hat das Element mit `data-kit` kein `id`-Attribut.
+- `id` macht den Abschnitt zum Ziel für Links im Menü. Erlaubt sind Kleinbuchstaben, Ziffern und Bindestrich, beginnend mit einem Buchstaben. Das Kit belegt `inhalt` und alles mit `kit-` am Anfang selbst; solche Werte sind ungültig. Dass keine `id` auf einer Seite doppelt vorkommt, prüfen die gemeinsamen Browser-Tests. Ohne `id` hat das Element mit `data-kit` kein `id`-Attribut.
 - `Services.items`, `Gallery.images` und `Occasions.items` haben mindestens einen Eintrag, werden als Liste (`ul` mit je einem `li`) in der gelieferten Reihenfolge ausgegeben.
 - Fehlt eine optionale Angabe, gibt es ihr Element nicht: ohne `image` kein `img`, ohne `action` kein `a`, ohne `title` keine Überschrift, ohne `caption` kein `figcaption`.
 - Bilder ragen nicht aus ihrem Abschnitt und verschieben beim Laden nichts.

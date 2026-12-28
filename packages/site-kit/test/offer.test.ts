@@ -107,7 +107,13 @@ const INVALID_OPTIONAL: Case[] = [
   ['Occasions', 'title', occasions({ title: '' })],
   ['Occasions', 'intro', occasions({ intro: '' })],
   ['Occasions', 'id', occasions({ id: 'Anlaesse' })],
+  // vom Kit belegt: id des Hauptinhalts und alles mit kit- am Anfang
+  ['Hero', 'id', hero({ id: 'inhalt' })],
+  ['Services', 'id', services({ id: 'kit-menu' })],
 ];
+
+// ähnlich wie die vom Kit belegten ids, aber nicht belegt
+const LOOKALIKE_IDS = ['inhalte', 'inhalt-2', 'mein-inhalt', 'kit', 'kitmenu', 'mein-kit-menu'];
 
 // Pfad mit bekanntem Namen, Beispielobjekt mit fremdem Namen, ein Name, der in der Meldung als erlaubt stehen muss
 const UNKNOWN_NESTED: [string, unknown, string][] = [
@@ -150,6 +156,11 @@ describe('AK-4: parseProps für gültige Angaben', () => {
 
   it.each(Object.entries(FULL))('AK-4: %s nimmt alle Angaben an', (component, props) => {
     expect(parseProps(component as Component, props)).toEqual(props);
+  });
+
+  it.each(LOOKALIKE_IDS)('AK-4: id %s ist gültig, obwohl sie einer belegten id ähnelt', (id) => {
+    const props = hero({ id });
+    expect(parseProps('Hero', props)).toEqual(props);
   });
 });
 

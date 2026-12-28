@@ -1,6 +1,6 @@
 # 11 – Site-Kit, wiederverwendbare Bauteile für Webseiten: Spec
 
-> Status: **Freigegeben** am 2026-12-27 (AK-1 bis AK-16; danach ergänzt und vom Inhaber bestätigt: AK-17 geschützte Vorschau, AK-18 Kundeninhalte und Cloud-KI; AK-17 am selben Tag an Constitution 1.4.0 angepasst)
+> Status: **Freigegeben** am 2026-12-27 (AK-1 bis AK-16; danach ergänzt und vom Inhaber bestätigt: AK-17 geschützte Vorschau, AK-18 Kundeninhalte und Cloud-KI; AK-17 am selben Tag an Constitution 1.4.0 angepasst; am 2026-12-28 vom Inhaber im Chat klargestellt: kein eigenes Buchungswerkzeug, solange es niemand fordert)
 > Stand: 2026-12-27
 > Bezug: `CONSTITUTION.md` (v1.5.0), `01-vision.md` (Prinzip „Wiederverwendbar“), `02-architektur.md` (A1, A9), ADR 0014, `06-webseite`
 > SDD-Stufe: 1 Specify

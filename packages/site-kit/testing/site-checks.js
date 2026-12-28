@@ -47,6 +47,7 @@ export function defineSiteChecks({ paths, menuLabel }) {
       defineMobileMenuClickCheck(path, menuLabel);
       defineDesktopMenuCheck(path, menuLabel);
       defineLegalTextCheck(path);
+      defineUniqueIdCheck(path);
       definePrivacyCheck(path);
     });
   }
@@ -387,5 +388,20 @@ function defineLegalTextCheck(path) {
       expect(block.textParts, `${name}: nicht genau ein Element mit data-kit-part="text"`).toBe(1);
       expect(block.visibleText, `${name}: kein sichtbarer Text im Textelement`).not.toBe('');
     }
+  });
+}
+
+/**
+ * Doppelte ids machen Sprungziele mehrdeutig. Das Schema kann das nicht prüfen, weil es nur ein Bauteil sieht.
+ * @param {string} path
+ */
+function defineUniqueIdCheck(path) {
+  test(`AK-7 ${path}: Sprungziele sind eindeutig, keine id kommt mehrfach vor`, async ({ page }) => {
+    await page.goto(path);
+    const duplicates = await page.evaluate(() => {
+      const ids = Array.from(document.querySelectorAll('[id]'), (element) => element.id);
+      return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+    });
+    expect(duplicates, `doppelte ids: ${duplicates.join(', ')}`).toEqual([]);
   });
 }
