@@ -80,7 +80,22 @@ describe('visibleText', () => {
     '<p>&nbsp;A&nbsp;</p>',
     '<p>&lt;script&gt;</p>',
     '<img alt="x">Text',
+    '<span title="a > b"></span>Text',
+    'a < b',
   ])('zählt %j als Text', (html) => {
     expect(visibleText(html).trim()).not.toBe('');
+  });
+});
+
+describe('Sonderzeichen in Tag-Werten', () => {
+  it.each(['<span title="a > b"></span>', '<script>if (a > b) {}</script>', '<p title="<!--">&nbsp;</p>'])(
+    'zählt %j nicht als Text',
+    (html) => {
+      expect(visibleText(html).trim()).toBe('');
+    },
+  );
+
+  it('erkennt hidden trotz `<!--` in einem Wert', () => {
+    expect(hasHiddenContent('<p title="<!--" hidden>Versteckt</p><p title="-->">Sichtbar</p>')).toBe(true);
   });
 });

@@ -146,3 +146,10 @@ describe('Unbekannte Schlüssel', () => {
     expect(() => parseProps('LegalPage', input)).toThrow(/^[^\n]+$/);
   });
 });
+
+describe('Texte aus unsichtbaren Zeichen', () => {
+  it.each(['​', '­', '﻿', ' ​ ', '⁠'])('lehnt %j als menuLabel ab', (menuLabel) => {
+    const props = { name: 'Testladen', links: [{ label: 'Start', href: '/' }], menuLabel };
+    expect(() => parseProps('SiteHeader', props)).toThrow('site-kit: SiteHeader.menuLabel');
+  });
+});

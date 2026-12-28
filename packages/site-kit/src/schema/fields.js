@@ -1,7 +1,8 @@
 import { z } from 'astro/zod';
+import { isBlank } from '../visible-text.js';
 
-// Eine Angabe ohne Inhalt (auch nur Leerzeichen) ist nie gültig.
-export const text = z.string().refine((value) => value.trim() !== '', { error: 'darf nicht leer sein' });
+// Eine Angabe ohne Inhalt (auch nur Leerzeichen oder unsichtbare Zeichen) ist nie gültig.
+export const text = z.string().refine((value) => !isBlank(value), { error: 'darf nicht leer sein' });
 
 // Nur eigene Pfade: `//host` und `/\host` würde der Browser als fremde Adresse lesen.
 const OWN_PATH = /^\/(?![/\\])\S*$/;
