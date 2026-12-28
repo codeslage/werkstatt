@@ -13,6 +13,8 @@ export interface SiteInput {
   options: unknown;
   /** Dateien relativ zum Seitenordner, z. B. `src/pages/index.astro` oder `public/_headers`. */
   files: Record<string, string>;
+  /** Zusätzliche Umgebungsvariablen; `undefined` entfernt eine vorhandene. */
+  env?: Record<string, string | undefined>;
 }
 
 export interface SiteResult {
@@ -45,7 +47,7 @@ export async function buildSite(input: SiteInput): Promise<SiteResult> {
   const { bin } = JSON.parse(await readFile(astroPackage, 'utf8')) as { bin: { astro: string } };
   const cli = join(dirname(astroPackage), bin.astro);
   const { ok, output } = await new Promise<{ ok: boolean; output: string }>((resolve) => {
-    const env = { ...process.env, ASTRO_TELEMETRY_DISABLED: '1', NO_COLOR: '1' };
+    const env = { ...process.env, ASTRO_TELEMETRY_DISABLED: '1', NO_COLOR: '1', ...input.env };
     execFile(process.execPath, [cli, 'build', '--root', root], { env }, (error, stdout, stderr) => {
       resolve({ ok: error === null, output: `${stdout}\n${stderr}` });
     });

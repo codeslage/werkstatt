@@ -313,3 +313,4 @@ viewports
 angebot
 inhalte
 kitmenu
+telefon
