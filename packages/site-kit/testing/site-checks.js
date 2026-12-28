@@ -28,6 +28,7 @@ const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const HEADER = '[data-kit="header"]';
 const MAX_TABS = 100;
 const LEGAL = '[data-kit="legal"]';
+const LEGAL_TEXT = '[data-kit-part="text"]';
 // Wert von NodeFilter.SHOW_TEXT; NodeFilter selbst gehört nicht zu den erlaubten Browser-Globalen
 const SHOW_TEXT = 4;
 
@@ -311,26 +312,25 @@ function defineDesktopMenuCheck(path, menuLabel) {
 /**
  * @typedef {object} LegalInfo
  * @property {boolean} headingVisible das Bauteil hat eine sichtbare h1
- * @property {string} visibleText sichtbarer Text im Bauteil außerhalb jeder h1, gekürzt
+ * @property {number} textParts Zahl der Textelemente (data-kit-part="text") im Bauteil
+ * @property {string} visibleText sichtbarer Text im ersten Textelement, gekürzt
  */
 
 /**
  * Beschreibt jedes Pflichttext-Bauteil der Seite. Text zählt nur, wenn sein Textknoten eine Fläche hat und
  * kein Vorfahr bis zum Bauteil per hidden, display, visibility, opacity oder Größe null verborgen ist.
- * Grenze: Die Stand-Angabe (erster p direkt nach der h1, falls vorhanden) ist als Text nicht vom Pflichttext
- * zu unterscheiden. Sie auszunehmen hieße raten, ob es sie gibt; ein Pflichttext aus nur einem Absatz direkt
- * nach der h1 würde sonst fälschlich scheitern. Deshalb verlangt die Prüfung nur sichtbaren Text neben der h1;
- * ein Bauteil mit nur h1 und sichtbarer Stand-Angabe besteht sie. Dafür fehlt ein Merkmal im Vertrag.
  * @param {Page} page
  * @returns {Promise<LegalInfo[]>}
  */
 function describeLegalBlocks(page) {
   return page.evaluate(
-    ({ selector, showText }) => {
+    ({ selector, textSelector, showText }) => {
       const view = document.defaultView;
       /** @type {(element: Element, root: Element) => boolean} */
       const shown = (element, root) => {
-        for (let current = element; current !== null; current = current.parentElement) {
+        /** @type {Element | null} */
+        let current = element;
+        while (current !== null) {
           if (!current.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
           // display: contents hat keine eigene Box und darum immer die Größe null
           if (view?.getComputedStyle(current).display !== 'contents') {
@@ -338,26 +338,36 @@ function describeLegalBlocks(page) {
             if (box.width === 0 || box.height === 0) return false;
           }
           if (current === root) return true;
+          current = current.parentElement;
         }
         return false;
       };
-      return Array.from(document.querySelectorAll(selector)).map((legal) => {
-        const heading = legal.querySelector('h1');
-        const walker = document.createTreeWalker(legal, showText);
+      /** @type {(container: Element, root: Element) => string} */
+      const visibleText = (container, root) => {
+        const walker = document.createTreeWalker(container, showText);
         let text = '';
         for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
           const parent = node.parentElement;
           const content = (node.textContent ?? '').trim();
-          if (parent === null || content === '' || legal.contains(parent.closest('h1'))) continue;
+          if (parent === null || content === '') continue;
           const range = document.createRange();
           range.selectNodeContents(node);
           const sized = Array.from(range.getClientRects()).some((rect) => rect.width > 0 && rect.height > 0);
-          if (sized && shown(parent, legal)) text += `${content} `;
+          if (sized && shown(parent, root)) text += `${content} `;
         }
-        return { headingVisible: heading !== null && shown(heading, legal), visibleText: text.trim().slice(0, 80) };
+        return text.trim().slice(0, 80);
+      };
+      return Array.from(document.querySelectorAll(selector)).map((legal) => {
+        const heading = legal.querySelector('h1');
+        const part = legal.querySelector(textSelector);
+        return {
+          headingVisible: heading !== null && shown(heading, legal),
+          textParts: legal.querySelectorAll(textSelector).length,
+          visibleText: part === null ? '' : visibleText(part, legal),
+        };
       });
     },
-    { selector: LEGAL, showText: SHOW_TEXT },
+    { selector: LEGAL, textSelector: LEGAL_TEXT, showText: SHOW_TEXT },
   );
 }
 
@@ -366,12 +376,16 @@ function describeLegalBlocks(page) {
  * @param {string} path
  */
 function defineLegalTextCheck(path) {
-  test(`AK-4 ${path}: Pflichttext-Bauteil zeigt, falls vorhanden, neben der h1 sichtbaren Text`, async ({ page }) => {
+  test(`AK-4 ${path}: Pflichttext-Bauteil zeigt, falls vorhanden, h1 und genau ein Textelement mit sichtbarem Text`, async ({
+    page,
+  }) => {
     await page.goto(path);
     const blocks = await describeLegalBlocks(page);
     for (const [index, block] of blocks.entries()) {
-      expect(block.headingVisible, `Pflichttext-Bauteil ${index + 1}: keine sichtbare h1`).toBe(true);
-      expect(block.visibleText, `Pflichttext-Bauteil ${index + 1}: kein sichtbarer Text neben der h1`).not.toBe('');
+      const name = `Pflichttext-Bauteil ${index + 1}`;
+      expect(block.headingVisible, `${name}: keine sichtbare h1`).toBe(true);
+      expect(block.textParts, `${name}: nicht genau ein Element mit data-kit-part="text"`).toBe(1);
+      expect(block.visibleText, `${name}: kein sichtbarer Text im Textelement`).not.toBe('');
     }
   });
 }
