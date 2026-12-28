@@ -10,10 +10,10 @@
 - **Wann der Vertrag nötig ist:** sobald codeslage personenbezogene Daten im Auftrag des Kunden verarbeitet. Dazu gehören das Hosting der Seite im Konto von codeslage und das Einpflegen von Namen, Fotos oder Kontaktdaten. Hostet der Kunde im eigenen Konto, schließt er den AVV mit dem Hoster selbst; die Zeile entfällt in Anlage 3.
 - **Zwei Fassungen, ein Text:** Der Kunde wählt in § 6. Alles andere gilt für beide Fassungen und wird nur hier gepflegt. Vor dem Versand wird Folgendes gelöscht:
 
-| Gewählt                      | Löschen                              |
-| ---------------------------- | ------------------------------------ |
-| **Fassung 1: mit Cloud-KI**  | § 6 Fassung 2                        |
-| **Fassung 2: ohne Cloud-KI** | § 6 Fassung 1 und die ganze Anlage 4 |
+| Gewählt                      | Löschen                                                               |
+| ---------------------------- | --------------------------------------------------------------------- |
+| **Fassung 1: mit Cloud-KI**  | § 6 Fassung 2                                                         |
+| **Fassung 2: ohne Cloud-KI** | § 6 Fassung 1 und die ganze Anlage 4; „versehentliche Eingabe“ bleibt |
 
 - **Kein AVV mit KI-Anbietern und GitHub:** codeslage nutzt Claude Pro, ChatGPT Plus und GitHub Free. Für diese Tarife gibt es keinen AVV oder er ist nicht belegt (`docs/dsgvo.md`, „AVV nach Tarif und Kosten“). Sie bekommen deshalb in **beiden** Fassungen keine personenbezogenen Daten im Auftrag des Kunden und stehen nicht in Anlage 3. Der Vertrag sagt das dem Kunden offen (§ 5 Absatz 7).
 - **Geltungsbereich von Fassung 1:** Sie ist für Kundenaufträge nach dem Vorhaben 11 gedacht. Im Vorhaben 11 selbst gilt AK-18: Echte Kundeninhalte verarbeitet Cloud-KI dort nur nach der Ausnahme in `docs/dsgvo.md`, nicht auf Grundlage von Fassung 1. Außerhalb des Vorhabens gelten die Regel und die Kundenwahl in `docs/dsgvo.md`: keine Daten Dritter ohne AVV, echte Inhalte nur nach dokumentierter Wahl. Fassung 1 hält beides ein, weil sie nur Inhalte ohne Personenbezug zulässt und die Wahl festhält.
@@ -46,7 +46,7 @@ und
 2. Verpflichtet das Recht der EU oder eines Mitgliedstaats den Auftragnehmer zu einer anderen Verarbeitung, teilt er das dem Auftraggeber vorher mit, sofern das Gesetz die Mitteilung nicht wegen eines wichtigen öffentlichen Interesses verbietet.
 3. Hält der Auftragnehmer eine Weisung für rechtswidrig, informiert er den Auftraggeber unverzüglich. Er setzt die Ausführung aus, bis die Rechtmäßigkeit geklärt ist oder der Auftraggeber eine rechtmäßige Weisung erteilt. Eine bloße Bestätigung genügt nicht, solange der Rechtsverstoß fortbesteht.
 4. Der Auftragnehmer nutzt die Daten nicht für eigene Zwecke, insbesondere nicht für Werbung, Referenzen oder das Training von KI-Modellen.
-5. Ergebnisse von KI prüft der Auftragnehmer vor jeder Weitergabe. Veröffentlicht werden sie erst, wenn der Auftragnehmer und der Auftraggeber die neue Fassung freigegeben haben. Das gilt auch für spätere Änderungen an der veröffentlichten Webseite.
+5. Ergebnisse von KI gehen erst an den Auftraggeber oder andere, wenn der Auftragnehmer sie geprüft und freigegeben hat. Veröffentlicht werden sie erst, wenn der Auftragnehmer und der Auftraggeber die neue Fassung freigegeben haben. Das gilt auch für spätere Änderungen an der veröffentlichten Webseite.
 
 ### § 3 Pflichten des Auftraggebers
 
@@ -88,6 +88,10 @@ Cloud-KI sind KI-Dienste, die Eingaben auf Servern eines Anbieters verarbeiten. 
 3. **Trennung:** Cloud-KI hat keinen Zugriff auf die lokale Kundenablage, die Vorschau, Mails und Dateien mit Kundeninhalten. Das gilt auch für automatische Code-Prüfungen und Fehlersuche.
 4. **KI-Funktionen anderer Dienste:** Unterauftragnehmer aus Anlage 3 bieten teilweise eigene KI-Funktionen an und nennen dafür KI-Anbieter als weitere Unterauftragnehmer. Der Auftragnehmer nutzt diese Funktionen nicht für Kundeninhalte und schaltet sie ab, soweit das möglich ist.
 5. **Wechsel:** Sollen Kundeninhalte später mit Cloud-KI bearbeitet werden, vereinbaren die Parteien das vorher ausdrücklich in Textform.
+
+#### Für beide Fassungen: versehentliche Eingabe
+
+Gelangen personenbezogene Daten oder nicht erlaubte Kundeninhalte in Cloud-KI, löscht der Auftragnehmer die Sitzung und getrennt gespeicherte Dateien unverzüglich beim Anbieter und auf dem eigenen Rechner, spätestens am nächsten Tag. Er informiert den Auftraggeber nach § 8 und nennt dabei die Fristen, nach denen der Anbieter die Daten endgültig entfernt.
 
 ### § 7 Unterstützung des Auftraggebers
 
@@ -138,7 +142,7 @@ Die Webseite hat kein Kontaktformular, keinen Login und keine Besuchsmessung. Ko
 
 ## Anlage 2: Technische und organisatorische Maßnahmen
 
-Der Inhaber hakt vor der Unterschrift nur ab, was nachweislich gilt. Nicht Abgehaktes wird umgesetzt oder gestrichen.
+Der Inhaber hakt vor der Unterschrift nur ab, was nachweislich gilt. Nicht Abgehaktes wird vor der Unterschrift umgesetzt. Gestrichen wird eine Zeile nur, wenn die Verarbeitung dazu nicht vereinbart ist, z. B. „Vorschau“ ohne Vorschau.
 
 | Bereich              | Maßnahme                                                                                                                                                               | Geprüft |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |

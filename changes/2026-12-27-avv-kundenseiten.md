@@ -95,6 +95,9 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt; gena
 - `9be1624`: 🟡 Rechtschreibprüfung rot → korrigieren. Umsetzung: ✅
 - `6957204`: 🔴 Dauerhafter Nachweis je KI-Sitzung fehlt → Maßnahme in Anlage 2. Umsetzung: ✅
 - `6957204`: 🟡 ChatGPT Business mit 1 Platz nur für manche Kunden → kennzeichnen. Umsetzung: ✅ auf der Hilfeseite bestätigt
+- `316d4fb`: 🔴 KI-Entwürfe gehen ohne Freigabe an den Kunden → Freigabe vor jeder Weitergabe. Umsetzung: ✅
+- `316d4fb`: 🔴 Verbindliche Maßnahmen lassen sich streichen → nur bei nicht vereinbarter Verarbeitung. Umsetzung: ✅
+- `316d4fb`: 🔴 Löschung nach versehentlicher Eingabe in Cloud-KI fehlt → regeln. Umsetzung: ✅ § 6
 
 ## Freigabe
 
