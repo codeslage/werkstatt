@@ -88,8 +88,11 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt; gena
 - `7a95815`: 🔴 Löschfrist alter Vorschaustände widersprüchlich → kürzere Frist geht vor, Nachweis vor dem ersten Zugang. Umsetzung: ✅
 - `7a95815`: 🔴 Rechtswidrige Weisung nach Bestätigung ausführbar → ausschließen. Umsetzung: ✅
 - `ff448f8`: 🔴 Sperre greift nicht, wenn ein Nachweis später wegfällt → dauerhaft prüfen. Umsetzung: ✅
-- `ff448f8`: 🔴 Löschfrist für Protokolle des Hostings offen → Pflichtfeld vor dem Livegang. Umsetzung: ✅
+- `ff448f8`: 🔴 Löschfrist für Protokolle beim Hoster offen → Pflichtfeld vor dem Livegang. Umsetzung: ✅
 - `ff448f8`: 🔴 Freigabe von KI-Ergebnissen vor der Veröffentlichung fehlt → festschreiben. Umsetzung: ✅ § 2 Absatz 5
+- `9be1624`: 🔴 Löschfrist für übrige Kopien bei Cloudflare offen → Pflichtfeld vor dem Hosting. Umsetzung: ✅
+- `9be1624`: 🔴 Kostenlimit für Cloud-KI fehlt → Maßnahme in Anlage 2. Umsetzung: ✅
+- `9be1624`: 🟡 Rechtschreibprüfung rot → korrigieren. Umsetzung: ✅
 
 ## Freigabe
 
