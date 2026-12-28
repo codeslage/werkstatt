@@ -109,6 +109,8 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt; gena
 - `b781fec`: 🟡 Spalte „Grundlage“ nennt bei GitHub noch den AVV → entfernen. Umsetzung: ✅
 - `897db2a`: 🔴 Mit dem Hosting entfällt auch die Vorschau aus Anlage 3 → getrennte Zeilen. Umsetzung: ✅
 - `897db2a`: 🔴 Ablageort des KI-Nachweises fehlt → privates Repo der Kundenseite. Umsetzung: ✅
+- `cd729e5`: 🔴 Prüfung der Grundlage erst ab der Grenze des EWR → ab der Grenze der EU. Umsetzung: ✅
+- `cd729e5`: 🔴 Ausnahme von der Löschpflicht weiter als Art. 28 → auf Recht der EU und der Mitgliedstaaten begrenzen. Umsetzung: ✅
 
 ## Freigabe
 
