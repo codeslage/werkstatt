@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { cp, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { writeDiscoveryFiles } from './discovery.js';
 import { withNoindexHeader } from './headers.js';
 import { resolvePrivateDir } from './private/dir.js';
 import { parseOptions } from './schema/index.js';
@@ -54,6 +55,8 @@ export function siteKit(options) {
   const { theme, live = false } = parseOptions(options);
   const themeCss = themeToCss(theme);
   const privateDir = resolvePrivateDir();
+  /** @type {import('./discovery.js').UrlRules | undefined} */
+  let rules;
   return {
     name: '@codeslage/site-kit',
     hooks: {
@@ -65,9 +68,16 @@ export function siteKit(options) {
         });
         injectRoute({ pattern: '/theme.css', entrypoint: new URL('./theme-route.js', import.meta.url) });
       },
+      'astro:config:done': ({ config }) => {
+        if (!live) return;
+        // Ohne Adresse der Seite wären die Einträge der Sitemap nicht absolut
+        if (!config.site) throw new Error('site-kit: site fehlt in der Astro-Konfiguration');
+        rules = { site: config.site, trailingSlash: config.trailingSlash, format: config.build.format };
+      },
       'astro:build:done': async ({ dir }) => {
         if (privateDir) await copyPrivateImages(privateDir, dir);
-        if (!live) await addNoindexHeader(dir);
+        if (rules) await writeDiscoveryFiles(dir, rules);
+        else await addNoindexHeader(dir);
       },
     },
   };

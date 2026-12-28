@@ -1,9 +1,12 @@
 ---
 import { live } from 'virtual:site-kit/config';
+import { businessJsonLd } from '../json-ld.js';
 import { parseProps } from '../schema/index.js';
 
-const { title, description, siteName, skipLabel, image } = parseProps('SiteLayout', Astro.props);
+const { title, description, siteName, skipLabel, image, business } = parseProps('SiteLayout', Astro.props);
 const base = Astro.site ?? Astro.url;
+// `set:html` schreibt den Text unverändert; `<` ist darin schon maskiert.
+const jsonLd = business && businessJsonLd(business, base);
 ---
 
 <!doctype html>
@@ -19,6 +22,7 @@ const base = Astro.site ?? Astro.url;
     {image && <meta property="og:image" content={new URL(image, base).href} />}
     <link rel="canonical" href={new URL(Astro.url.pathname, base)} />
     <link rel="stylesheet" href="/theme.css" />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
     {!live && <meta name="robots" content="noindex" />}
   </head>
   <body>
