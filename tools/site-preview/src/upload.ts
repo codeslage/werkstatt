@@ -20,11 +20,15 @@ export interface UploadEnvironment {
 
 const IDS = new Set(['a', 'b']);
 const STYLE = /^[a-z0-9-]+$/;
+const MAIN_BRANCH = 'main';
 
 function validate(input: UploadInput): void {
   if (!IDS.has(input.id)) throw new Error(`Unbekannte Kennung: ${JSON.stringify(input.id)}`);
-  if (input.style !== undefined && !STYLE.test(input.style)) {
-    throw new Error(`Ungültiger Stil: ${JSON.stringify(input.style)} (erlaubt: Kleinbuchstaben, Ziffern, Bindestrich)`);
+  // `main` ist der Zweig der Hauptvorschau und würde sie überschreiben.
+  if (input.style !== undefined && (!STYLE.test(input.style) || input.style === MAIN_BRANCH)) {
+    throw new Error(
+      `Ungültiger Stil: ${JSON.stringify(input.style)} (erlaubt: Kleinbuchstaben, Ziffern, Bindestrich, nicht main)`,
+    );
   }
 }
 
@@ -41,9 +45,7 @@ async function checkLockBeforeUpload(environment: UploadEnvironment, hosts: stri
   if (open.length > 0) throw new Error(`Sperre nicht nachgewiesen, kein Upload: ${open.join(', ')}`);
 }
 
-async function checkLockAfterUpload(environment: UploadEnvironment, dir: string, hosts: string[]): Promise<void> {
-  const image = await findImage(dir);
-  const paths = image === undefined ? ['/'] : ['/', image];
+async function checkLockAfterUpload(environment: UploadEnvironment, paths: string[], hosts: string[]): Promise<void> {
   const open = await unlocked(
     environment,
     hosts.flatMap((host) => paths.map((path) => `https://${host}${path}`)),
@@ -60,6 +62,10 @@ export async function upload(input: UploadInput, environment: UploadEnvironment)
   const problems = await checkBuild(input.dir);
   if (problems.length > 0) throw new Error(`Der Build ist nicht hochladbar:\n${problems.join('\n')}`);
 
+  // Vor dem Upload ermittelt: Danach darf kein Lesefehler die Prüfung der Sperre verhindern.
+  const image = await findImage(input.dir);
+  const paths = image === undefined ? ['/'] : ['/', image];
+
   const project = `codeslage-vorschau-${input.id}`;
   const pagesHost = await environment.pagesHost(project);
   const domain = `vorschau-${input.id}.codeslage.de`;
@@ -70,7 +76,7 @@ export async function upload(input: UploadInput, environment: UploadEnvironment)
   const target = `https://${targetHost}`;
   if (!(await environment.confirm(`Ordner ${input.dir} nach ${target} hochladen?`))) throw new Error('Abgebrochen');
 
-  const deployed = await environment.deploy({ project, dir: input.dir, branch: input.style ?? 'main' });
-  await checkLockAfterUpload(environment, input.dir, [...new Set([new URL(deployed).host, targetHost])]);
+  const deployed = await environment.deploy({ project, dir: input.dir, branch: input.style ?? MAIN_BRANCH });
+  await checkLockAfterUpload(environment, paths, [...new Set([new URL(deployed).host, targetHost])]);
   return { url: target };
 }

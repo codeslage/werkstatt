@@ -180,9 +180,10 @@ Ziel: Suchmaschinen und KI-Assistenten verstehen, wer was wo anbietet. Eine gute
 - Reihenfolge: `checkBuild`, dann Sperre auf Domain, `pages.dev`-Adresse und einer erfundenen, bei jedem Aufruf anderen Unteradresse prüfen, dann `confirm` mit Ordner und Zieladresse im Text, dann `deploy`, dann Sperre an der neuen Adresse und an der Zieladresse prüfen, je für `/` und, falls vorhanden, ein Bild aus dem Ordner.
 - Gesperrt heißt: ohne Folgen von Umleitungen antwortet die Adresse mit einer Umleitung (301, 302, 303, 307, 308) auf `https://<name>.cloudflareaccess.com/cdn-cgi/access/login…` oder mit 401 oder 403. Alles andere, auch ein Netzfehler, 404 oder 5xx, gilt vor dem Upload als „nicht nachgewiesen“ und bricht ab.
 - Bei einem Problem vor dem Upload wirft `upload` einen `Error` und ruft `deploy` nie auf. Lehnt `confirm` ab, wirft es `Abgebrochen`. Ist nach dem Upload eine Adresse nicht gesperrt, wirft es einen `Error`, der mit `ACHTUNG` beginnt, die Adresse nennt und sagt, dass der Stand sofort gelöscht werden muss.
+- Der Ordner wird nach dem Upload nicht mehr gelesen; ein auskommentiertes `noindex` zählt nicht.
 - Auch ein Netzfehler, 404 oder 5xx nach dem Upload gilt als nicht gesperrt.
 - Erfolg liefert `{ url }` mit der Zieladresse.
-- Unbekannte Kennung oder ungültiger `stil`, auch ein leerer, werfen vor jedem Netzaufruf.
+- Unbekannte Kennung oder ungültiger `stil`, auch ein leerer oder `main`, werfen vor jedem Netzaufruf.
 
 ### Echte Angaben
 

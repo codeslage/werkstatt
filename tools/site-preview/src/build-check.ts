@@ -5,6 +5,10 @@ const NOINDEX_META = /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*\bnoin
 const NOINDEX_HEADER = /^\s*x-robots-tag:.*\bnoindex\b/im;
 const IMAGE = /\.(png|jpe?g|gif|webp|avif|svg)$/i;
 
+function withoutComments(html: string): string {
+  return html.replace(/<!--[\s\S]*?-->/g, '');
+}
+
 async function listFiles(dir: string): Promise<string[]> {
   const files = await readdir(dir, { recursive: true });
   return files.map((file) => file.split(sep).join('/')).sort();
@@ -32,7 +36,9 @@ async function pageProblems(dir: string, files: string[]): Promise<string[]> {
   const pages = files.filter((file) => file.endsWith('.html'));
   const checked = await Promise.all(
     pages.map(async (page) =>
-      NOINDEX_META.test(await readFile(join(dir, page), 'utf8')) ? [] : [`${page}: noindex-Meta-Tag fehlt`],
+      NOINDEX_META.test(withoutComments(await readFile(join(dir, page), 'utf8')))
+        ? []
+        : [`${page}: noindex-Meta-Tag fehlt`],
     ),
   );
   return [...missingIndex, ...checked.flat()];
