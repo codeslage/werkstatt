@@ -68,7 +68,7 @@ Ausführendes Modell Claude Opus 5.6, Ausweichmodell Claude Sonnet 5.5 (deutsche
 | Geplanter Wechsel zu Claude Team  | Claude Opus 5.6 | 17:31 | 17:31 | 0:00  |
 | Ausnahme für Pilotseiten          | Claude Opus 5.6 | 17:44 | 17:45 | 0:01  |
 | Abgleich mit #142 bis #144        | Claude Opus 5.6 | 01:44 | 01:44 | 0:00  |
-| Befunde aus dem Review umsetzen   | Claude Opus 5.6 | 02:04 | 02:17 | 0:13  |
+| Befunde aus dem Review umsetzen   | Claude Opus 5.6 | 02:04 | 02:21 | 0:17  |
 
 ## Constitution-Kurzcheck
 
@@ -111,6 +111,8 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt; gena
 - `897db2a`: 🔴 Ablageort des KI-Nachweises fehlt → privates Repo der Kundenseite. Umsetzung: ✅
 - `cd729e5`: 🔴 Prüfung der Grundlage erst ab der Grenze des EWR → ab der Grenze der EU. Umsetzung: ✅
 - `cd729e5`: 🔴 Ausnahme von der Löschpflicht weiter als Art. 28 → auf Recht der EU und der Mitgliedstaaten begrenzen. Umsetzung: ✅
+- `91aba18`: 🔴 Anlage 1 nennt für die Vorschau keine Entwurfsinhalte → ergänzen. Umsetzung: ✅
+- `91aba18`: 🔴 Speicherort der Zweitkopie offen → EU, Dienstleister nur mit AVV. Umsetzung: ✅
 
 ## Freigabe
 
