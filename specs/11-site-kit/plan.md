@@ -1,6 +1,6 @@
 # 11 – Site-Kit: Plan
 
-> Status: **Freigegeben** am 2026-12-27 vom Inhaber im Chat: Plan, Tasks und Modellwahl gemeinsam. **Gekürzt am 2026-12-28 auf Wunsch des Inhabers, Freigabe der gekürzten Fassung offen**
+> Status: **Freigegeben** am 2026-12-27 vom Inhaber im Chat: Plan, Tasks und Modellwahl gemeinsam. **Gekürzt am 2026-12-28 auf Wunsch des Inhabers, gekürzte Fassung am selben Tag freigegeben**
 > Stand: 2026-12-28
 > Bezug: `spec.md` (Status: Freigegeben), `CONSTITUTION.md` (v1.5.0), ADR 0014, ADR 0019, ADR 0020
 > SDD-Stufe: 2 Plan

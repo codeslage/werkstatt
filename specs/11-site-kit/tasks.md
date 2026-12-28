@@ -1,6 +1,6 @@
 # 11 – Site-Kit: Tasks
 
-> Stand: 2026-12-28 (gekürzt auf Wunsch des Inhabers, Freigabe der gekürzten Fassung offen; T-13, T-24, T-26 und T-27 entfallen)
+> Stand: 2026-12-28 (gekürzt auf Wunsch des Inhabers, gekürzte Fassung am selben Tag freigegeben; T-13, T-24, T-26 und T-27 entfallen)
 > Bezug: `spec.md`, `plan.md` (gemeinsam mit den Tasks freigegeben am 2026-12-27)
 > SDD-Stufen: 2 Plan · 3 Implement
 
