@@ -76,7 +76,7 @@ Preisquellen: [Claude](https://claude.com/pricing) und [Mindestgröße Team](htt
 3. Diese Seite und die AVV-Vorlage anpassen: Anthropic als Unterauftragnehmer in Anlage 3, dazu § 5 Absatz 7, § 6 und Anlage 4.
 4. Bestehenden Kunden den neuen Unterauftragnehmer mindestens 30 Tage vorher in Textform ankündigen (§ 5 Absatz 2 der Vorlage). Die Kundenwahl gilt weiter; Fassung 2 bleibt ohne Cloud-KI.
 
-Mit dem Wechsel endet die vorläufige Ausnahme oben auch für ChatGPT Plus. Codex bekommt danach keine echten Kundeninhalte mit Personenbezug mehr.
+Die vorläufige Ausnahme oben endet unabhängig davon mit dem ersten bezahlten Kundenauftrag oder einem Tarif mit AVV, je nachdem, was zuerst eintritt. Das gilt für beide Anbieter: Danach bekommt auch Codex mit ChatGPT Plus keine echten Kundeninhalte mit Personenbezug mehr.
 
 ## Webseite (Phase 2)
 

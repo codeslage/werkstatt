@@ -79,7 +79,11 @@ Ausführendes Modell Claude Opus 5.6, Ausweichmodell Claude Sonnet 5.5 (deutsche
 
 ## Review
 
-Steht aus (nach der Freigabe, `code-review.md`).
+Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt; genannt ist der geprüfte Stand, die Korrektur kommt mit dem nächsten Commit:
+
+- `9d08165`: 🔴 Vorlage lässt Kundenzugänge vor den Nachweisen aus AK-17 zu → sperren, bis der Eintrag in `docs/dsgvo.md` steht. Umsetzung: ✅
+- `9d08165`: 🔴 Freigabe je Vorschaustand und Löschung alter Stände fehlen → ergänzen. Umsetzung: ✅
+- `9d08165`: 🔴 Ende der Pilot-Ausnahme missverständlich → denselben Endpunkt nennen. Umsetzung: ✅
 
 ## Freigabe
 

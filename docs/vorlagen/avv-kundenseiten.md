@@ -17,6 +17,7 @@
 
 - **Kein AVV mit KI-Anbietern und GitHub:** codeslage nutzt Claude Pro, ChatGPT Plus und GitHub Free. Für diese Tarife gibt es keinen AVV oder er ist nicht belegt (`docs/dsgvo.md`, „AVV nach Tarif und Kosten“). Sie bekommen deshalb in **beiden** Fassungen keine personenbezogenen Daten im Auftrag des Kunden und stehen nicht in Anlage 3. Der Vertrag sagt das dem Kunden offen (§ 5 Absatz 7).
 - **Pilotseiten mit Zustimmung zur Cloud-KI:** Für die zwei unbezahlten Pilotseiten gilt die vorläufige Ausnahme in `docs/dsgvo.md`. Sie erlaubt mehr als § 5 Absatz 7 und § 6. Diese Vorlage deshalb dort nicht unverändert verwenden; vorher rechtlich klären, wie beides zusammenpasst.
+- **Vorschau erst nach dem Eintrag:** Vor dem ersten Kundenzugang und vor dem ersten Upload echter Inhalte stehen in `docs/dsgvo.md`: Dienst, Ort, abgeschlossener AVV, gültige Grundlage für die Übermittlung und die Löschfristen für Zugänge, Protokolle und Vorschauinhalte samt alten Ständen (AK-17). Bis dahin ist beides gesperrt. Dieser Eintrag fehlt noch.
 - **Später Claude Team:** Der Wechsel ist geplant, bevor Claude für bezahlte Aufträge arbeitet. Erst danach darf Anthropic in Anlage 3 stehen; vorher § 5 Absatz 7, § 6 und Anlage 4 anpassen (`docs/dsgvo.md`, „Geplanter Wechsel zu Claude Team“).
 - **Offen für die rechtliche Prüfung:** ob ein Text ohne Namen und Kontaktdaten in Fassung 1 wirklich keinen Personenbezug mehr hat. Bei wörtlich veröffentlichten Texten lässt sich die Person oft über eine Suche finden.
 
@@ -122,12 +123,12 @@ Cloud-KI sind KI-Dienste, die Eingaben auf Servern eines Anbieters verarbeiten. 
 
 Nicht Zutreffendes streichen.
 
-| Tätigkeit              | Zweck                                 | Daten                                                                  | Betroffene Personen                             | Löschung                                                                                                |
-| ---------------------- | ------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Erstellung und Pflege  | Inhalte der Webseite einbauen, ändern | Name, Kontaktdaten, Texte, Fotos, Zitate                               | Auftraggeber, Mitarbeitende, abgebildete Dritte | nach § 10                                                                                               |
-| Hosting                | Webseite ausliefern und schützen      | IP-Adresse, Zeitpunkt, aufgerufene Adresse, Browser und Betriebssystem | Besucher der Webseite                           | nach den Fristen des Hosters                                                                            |
-| Geschützte Vorschau    | Entwurf nur Berechtigten zeigen       | Mail-Adresse, IP-Adresse, Zeitpunkt und Ergebnis der Anmeldung         | vom Auftraggeber benannte Personen              | Vorschau und Zugänge spätestens 30 Tage nach Livegang oder Abbruch; Protokolle nach Fristen des Hosters |
-| Austausch von Inhalten | Material und Freigaben empfangen      | Mail-Adresse, Inhalt und Anhänge                                       | Auftraggeber, in Inhalten genannte Dritte       | nach § 10                                                                                               |
+| Tätigkeit              | Zweck                                 | Daten                                                                  | Betroffene Personen                             | Löschung                                                                                                                       |
+| ---------------------- | ------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Erstellung und Pflege  | Inhalte der Webseite einbauen, ändern | Name, Kontaktdaten, Texte, Fotos, Zitate                               | Auftraggeber, Mitarbeitende, abgebildete Dritte | nach § 10                                                                                                                      |
+| Hosting                | Webseite ausliefern und schützen      | IP-Adresse, Zeitpunkt, aufgerufene Adresse, Browser und Betriebssystem | Besucher der Webseite                           | nach den Fristen des Hosters                                                                                                   |
+| Geschützte Vorschau    | Entwurf nur Berechtigten zeigen       | Mail-Adresse, IP-Adresse, Zeitpunkt und Ergebnis der Anmeldung         | vom Auftraggeber benannte Personen              | Vorschau samt alten Ständen und Zugänge spätestens 30 Tage nach Livegang oder Abbruch; Protokolle: [Frist aus `docs/dsgvo.md`] |
+| Austausch von Inhalten | Material und Freigaben empfangen      | Mail-Adresse, Inhalt und Anhänge                                       | Auftraggeber, in Inhalten genannte Dritte       | nach § 10                                                                                                                      |
 
 **Art der Verarbeitung:** Erheben, Speichern, Anpassen, Übermitteln, Veröffentlichen, Löschen. **Weisungsberechtigt:** [Name, Kontakt]. **Ansprechperson beim Auftragnehmer:** [Name, Kontakt].
 
@@ -137,28 +138,28 @@ Die Webseite hat kein Kontaktformular, keinen Login und keine Besuchsmessung. Ko
 
 Der Inhaber hakt vor der Unterschrift nur ab, was nachweislich gilt. Nicht Abgehaktes wird umgesetzt oder gestrichen.
 
-| Bereich              | Maßnahme                                                                                                                                       | Geprüft |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Zugang               | Zwei-Faktor-Anmeldung auf allen Konten aus Anlage 3                                                                                            | ☐       |
-| Zugriff              | Kundeninhalte nur in einem eigenen lokalen Ordner je Kunde, Zugriff nur für den Inhaber                                                        | ☐       |
-| Geräte               | Festplatte verschlüsselt, Bildschirmsperre, automatische Sicherheitsupdates                                                                    | ☐       |
-| Übertragung          | Webseite und Vorschau nur über HTTPS; Bau auf dem Rechner und direkter Upload zu Cloudflare, nicht über GitHub                                 | ☐       |
-| Vorschau             | Entwürfe nur nach Anmeldung, je Kunde getrennt, Zugang einzeln entziehbar                                                                      | ☐       |
-| Trennung             | keine personenbezogenen Kundendaten auf GitHub, auch nicht in privaten Repos, in der Historie oder in Issues; dort nur Technik und Platzhalter | ☐       |
-| Nachvollziehbarkeit  | Änderungen und Freigaben in einer lokalen Versionsgeschichte                                                                                   | ☐       |
-| Verfügbarkeit        | verschlüsselte zweite Kopie der Kundenablage außerhalb des Rechners, Wiederherstellung getestet                                                | ☐       |
-| KI-Nutzung           | Cloud-KI nur nach § 6; kein Zugriff von Cloud-KI-Werkzeugen und ihren Konnektoren auf Kundenablage, Mails und Vorschau; Training abgeschaltet  | ☐       |
-| Lokale KI-Protokolle | Sitzungsprotokolle von KI-Werkzeugen auf dem Rechner werden nach höchstens 30 Tagen gelöscht                                                   | ☐       |
-| Regelmäßige Prüfung  | Maßnahmen und Listen der Unterauftragnehmer mindestens einmal im Jahr und bei jedem neuen Dienst                                               | ☐       |
+| Bereich              | Maßnahme                                                                                                                                                               | Geprüft |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| Zugang               | Zwei-Faktor-Anmeldung auf allen Konten aus Anlage 3                                                                                                                    | ☐       |
+| Zugriff              | Kundeninhalte nur in einem eigenen lokalen Ordner je Kunde, Zugriff nur für den Inhaber                                                                                | ☐       |
+| Geräte               | Festplatte verschlüsselt, Bildschirmsperre, automatische Sicherheitsupdates                                                                                            | ☐       |
+| Übertragung          | Webseite und Vorschau nur über HTTPS; Bau auf dem Rechner und direkter Upload zu Cloudflare, nicht über GitHub                                                         | ☐       |
+| Vorschau             | Entwürfe nur nach Anmeldung, je Kunde getrennt, Zugang einzeln entziehbar; jeder neue Stand bleibt auch unter direkten Adressen gesperrt, bis der Inhaber ihn freigibt | ☐       |
+| Trennung             | keine personenbezogenen Kundendaten auf GitHub, auch nicht in privaten Repos, in der Historie oder in Issues; dort nur Technik und Platzhalter                         | ☐       |
+| Nachvollziehbarkeit  | Änderungen und Freigaben in einer lokalen Versionsgeschichte                                                                                                           | ☐       |
+| Verfügbarkeit        | verschlüsselte zweite Kopie der Kundenablage außerhalb des Rechners, Wiederherstellung getestet                                                                        | ☐       |
+| KI-Nutzung           | Cloud-KI nur nach § 6; kein Zugriff von Cloud-KI-Werkzeugen und ihren Konnektoren auf Kundenablage, Mails und Vorschau; Training abgeschaltet                          | ☐       |
+| Lokale KI-Protokolle | Sitzungsprotokolle von KI-Werkzeugen auf dem Rechner werden nach höchstens 30 Tagen gelöscht                                                                           | ☐       |
+| Regelmäßige Prüfung  | Maßnahmen und Listen der Unterauftragnehmer mindestens einmal im Jahr und bei jedem neuen Dienst                                                                       | ☐       |
 
 ## Anlage 3: Unterauftragnehmer
 
 Geprüft auf den Anbieterseiten am 2026-12-27, sofern nicht anders vermerkt. Vor der Unterschrift erneut prüfen und nicht genutzte Zeilen streichen. Alle genannten Anbieter können Daten in den USA verarbeiten.
 
-| Anbieter                                | Leistung                                      | Daten                                                    | Grundlage für Drittländer                                     | Löschung beim Anbieter                                                                     | Voraussetzung                                                     |
-| --------------------------------------- | --------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
-| Cloudflare, Inc.                        | Hosting (Pages), geschützte Vorschau (Access) | Seiteninhalte, Zugriffsdaten, Mail-Adressen der Vorschau | Data Privacy Framework, ersatzweise Standardvertragsklauseln  | nach Vertragsende auf Wunsch Löschung oder Rückgabe; Protokolle nach Fristen des Anbieters | keine; AVV ist Teil des Self-Serve-Vertrags                       |
-| Google [Vertragspartei aus dem Vertrag] | Mail (Workspace)                              | Mails und Anhänge                                        | laut Cloud Data Processing Addendum [vor Unterschrift prüfen] | höchstens 180 Tage nach der Löschung                                                       | AVV laut `docs/dsgvo.md`, am 2026-12-27 nicht vollständig geprüft |
+| Anbieter                                | Leistung                                      | Daten                                                    | Grundlage für Drittländer                                     | Löschung beim Anbieter                                                                     | Voraussetzung                                                                                       |
+| --------------------------------------- | --------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| Cloudflare, Inc.                        | Hosting (Pages), geschützte Vorschau (Access) | Seiteninhalte, Zugriffsdaten, Mail-Adressen der Vorschau | Data Privacy Framework, ersatzweise Standardvertragsklauseln  | nach Vertragsende auf Wunsch Löschung oder Rückgabe; Protokolle nach Fristen des Anbieters | AVV ist Teil des Self-Serve-Vertrags. Vorschau: erst nach dem Eintrag in `docs/dsgvo.md` (Hinweise) |
+| Google [Vertragspartei aus dem Vertrag] | Mail (Workspace)                              | Mails und Anhänge                                        | laut Cloud Data Processing Addendum [vor Unterschrift prüfen] | höchstens 180 Tage nach der Löschung                                                       | AVV laut `docs/dsgvo.md`, am 2026-12-27 nicht vollständig geprüft                                   |
 
 Eigene Unterauftragnehmer: [Cloudflare](https://www.cloudflare.com/gdpr/subprocessors/cloudflare-services/) · Google: [Link aus dem Vertrag].
 
