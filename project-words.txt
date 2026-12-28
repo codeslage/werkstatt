@@ -300,3 +300,7 @@ Kundenrepos
 Pilotseite
 Pilotseiten
 Kundenrepo
+inhalt
+anker
+wcag
+bild

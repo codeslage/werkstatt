@@ -9,12 +9,18 @@ const WORKER_GLOBALS = Object.fromEntries(
   ['AbortSignal', 'Response', 'TextEncoder', 'console', 'crypto', 'fetch'].map((name) => [name, 'readonly']),
 );
 
+// Die gemeinsamen Browser-Prüfungen des Site-Kits sind JavaScript, weil Kundenseiten sie aus node_modules laden
+// (Plan 11, Vertrag für PR-01). Ihre evaluate-Funktionen laufen im Browser.
+const BROWSER_GLOBALS = Object.fromEntries(
+  ['HTMLElement', 'URL', 'caches', 'document', 'indexedDB', 'localStorage', 'navigator', 'sessionStorage'].map(
+    (name) => [name, 'readonly'],
+  ),
+);
+
 export default defineConfig(
   { ignores: ['**/.astro/**', '**/dist-*/**', 'packages/*/test/.tmp-*/**'] },
   base,
   astro.configs.recommended,
-  {
-    files: ['apps/docs-trigger/src/**/*.js'],
-    languageOptions: { globals: WORKER_GLOBALS },
-  },
+  { files: ['apps/docs-trigger/src/**/*.js'], languageOptions: { globals: WORKER_GLOBALS } },
+  { files: ['packages/site-kit/testing/**/*.js'], languageOptions: { globals: BROWSER_GLOBALS } },
 );

@@ -1,6 +1,8 @@
 {
   "extends": ["@codeslage/config/tsconfig.json", "astro/tsconfigs/strict"],
   "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
     "lib": ["ES2024", "DOM"]
   }
 }
