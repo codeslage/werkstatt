@@ -1,4 +1,17 @@
 ---
+import { parseProps } from '../schema/index.js';
+const content = (await Astro.slots.render('default')) ?? '';
+const text = content.replace(/<!--[\s\S]*?-->|<[^>]*>|&nbsp;/gi, ' ');
+const { title, updated } = parseProps('LegalPage', { ...Astro.props, text });
 ---
 
-<slot />
+<article data-kit="legal">
+  <h1>{title}</h1>
+  {updated && <p>{updated}</p>}
+  <Fragment set:html={content} />
+</article>
+<style>
+  p {
+    color: var(--kit-color-text-muted);
+  }
+</style>

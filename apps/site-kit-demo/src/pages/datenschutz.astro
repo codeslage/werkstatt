@@ -1,11 +1,11 @@
 ---
+import Page from '../Page.astro';
+import LegalPage from '@codeslage/site-kit/LegalPage.astro';
+const title = 'Datenschutz';
 ---
 
-<!doctype html>
-<html lang="de">
-  <head>
-    <meta charset="utf-8" />
-    <title>Leere Seite</title>
-  </head>
-  <body></body>
-</html>
+<Page title={title} description="Diese Musterseite setzt keine Cookies und lädt alle Bilder und Schriften lokal.">
+  <LegalPage title={title}>
+    <p>Diese Musterseite setzt keine Cookies und lädt alle Bilder und Schriften lokal.</p>
+  </LegalPage>
+</Page>
