@@ -3,6 +3,10 @@ import Hero from '@codeslage/site-kit/Hero.astro';
 import Services from '@codeslage/site-kit/Services.astro';
 import Gallery from '@codeslage/site-kit/Gallery.astro';
 import Occasions from '@codeslage/site-kit/Occasions.astro';
+import Steps from '@codeslage/site-kit/Steps.astro';
+import About from '@codeslage/site-kit/About.astro';
+import Faq from '@codeslage/site-kit/Faq.astro';
+import Contact from '@codeslage/site-kit/Contact.astro';
 import Page from '../Page.astro';
 ---
 
@@ -40,5 +44,37 @@ import Page from '../Page.astro';
     title="Passt zu"
     intro="Für diese Anlässe drucken wir auch kleine Serien."
     items={['Geburtstag', 'Hochzeit', 'Einzug']}
+  />
+  <Steps
+    title="So läuft es ab"
+    intro="In drei Schritten zur eigenen Karte."
+    items={[
+      { title: 'Anfragen', text: 'Schreiben Sie uns, wie viele Karten Sie brauchen.' },
+      { title: 'Gestalten', text: 'Wir wählen gemeinsam Papier, Muster und Farben aus.' },
+      { title: 'Abholen' },
+    ]}
+  />
+  <About
+    title="Über den Musterladen"
+    paragraphs={[
+      'Unsere ersten Karten entstanden am Küchentisch. Heute drucken wir in einer kleinen Werkstatt hinter dem Laden.',
+      'Auf dem großen Tisch am Fenster liegen Papier und Farben bereit. Hier probieren wir neue Muster aus.',
+    ]}
+    image={{ src: '/table.svg', alt: 'Tisch mit Papier' }}
+  />
+  <Faq
+    title="Häufige Fragen"
+    intro="Was Sie vor der Bestellung wissen sollten."
+    items={[
+      { question: 'Wie lange dauert es?', answer: 'Für Karten brauchen wir drei Tage.' },
+      { question: 'Kann ich Muster ansehen?', answer: 'Ja, im Laden zeigen wir Ihnen alle Farben und Papiere.' },
+    ]}
+  />
+  <Contact
+    title="Kontakt"
+    intro="Rufen Sie uns an oder schreiben Sie uns Ihre Idee."
+    phone={{ label: '030 23125 000', href: 'tel:+493023125000' }}
+    mail={{ label: 'hallo@example.com', href: 'mailto:hallo@example.com' }}
+    links={[{ label: 'Profil', href: 'https://beispiel.example/profil' }]}
   />
 </Page>

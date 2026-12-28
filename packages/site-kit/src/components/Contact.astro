@@ -1,1 +1,34 @@
-<section data-kit="contact"></section>
+---
+import { parseProps } from '../schema/index.js';
+const { id, title, intro, phone, mail, links = [] } = parseProps('Contact', Astro.props);
+---
+
+<section data-kit="contact" id={id}>
+  {title && <h2>{title}</h2>}
+  {intro && <p>{intro}</p>}
+  <ul role="list">
+    {[phone, mail, ...links].map(
+      (link) =>
+        link && (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ),
+    )}
+  </ul>
+</section>
+<style>
+  section {
+    background: var(--kit-color-surface);
+    border-top: 4px solid var(--kit-color-accent);
+    border-radius: var(--kit-radius);
+    padding: var(--kit-space-gap);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  a {
+    display: block;
+  }
+</style>

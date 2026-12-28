@@ -3,7 +3,7 @@ import { parseProps } from '../schema/index.js';
 const { id, title, text, image, action } = parseProps('Hero', Astro.props);
 ---
 
-<section data-kit="hero" id={id}>
+<section class="kit-split" data-kit="hero" id={id}>
   <div>
     <h1>{title}</h1>
     {text && <p>{text}</p>}
@@ -12,16 +12,6 @@ const { id, title, text, image, action } = parseProps('Hero', Astro.props);
   {image && <img {...image} fetchpriority="high" />}
 </section>
 <style>
-  section {
-    display: grid;
-    gap: var(--kit-space-gap);
-    align-items: center;
-  }
-  @media (min-width: 768px) {
-    section:has(img) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
   a {
     display: inline-block;
     font-weight: bold;

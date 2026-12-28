@@ -63,11 +63,21 @@ const base = Astro.site ?? Astro.url;
   section[data-kit] h2 {
     font-size: clamp(1.65rem, 4vw, 2.5rem);
   }
-  section[data-kit] ul {
+  section[data-kit] :is(ul, ol) {
     list-style: none;
     padding: 0;
     margin: 0;
     gap: var(--kit-space-gap);
+  }
+  .kit-split {
+    display: grid;
+    gap: var(--kit-space-gap);
+    align-items: center;
+  }
+  @media (min-width: 768px) {
+    .kit-split:has(img) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .kit-grid {
     display: grid;
@@ -124,6 +134,7 @@ const base = Astro.site ?? Astro.url;
   .skip:focus {
     transform: none;
   }
+  [data-kit='contact'] a,
   [data-kit='hero'] a,
   .skip,
   [data-kit='header'] summary {

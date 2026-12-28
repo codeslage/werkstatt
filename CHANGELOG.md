@@ -10,6 +10,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Hinzugefügt
 
+- 2026-12-28 – Vorhaben 11, PR-03 (Vertrauen und Kontakt): Bauteile `Steps`, `About`, `Faq` und `Contact`, damit ist das Site-Kit vollständig. Dazu `loadDetails` für echte Angaben aus einem Ordner außerhalb der Repos und der Push-Hook `site-kit-check-push`.
 - 2026-12-28 – Vorhaben 11, PR-02 (Angebot zeigen): Bauteile `Hero`, `Services`, `Gallery` und `Occasions` im Site-Kit, auf der Musterseite mit erfundenen Inhalten zu sehen.
 - 2026-12-28 – Vorhaben 11, PR-01 (Fundament des Site-Kits): Paket `@codeslage/site-kit` mit Schemas, Theme, Suchmaschinen-Sperre, Kopf, Fuß und Pflichttext, dazu die Musterseite `apps/site-kit-demo`; neuer CI-Job „Site-Kit (E2E + Lighthouse)“, in `ci-ok` aufgenommen.
 - 2026-12-18 – Persönliche Claude-Code-Konfiguration in `claude-config/`: `CLAUDE.md` mit Sprache und Grundsätzen für alle Projekte, `settings.json` ohne Secrets, `skills/`, Install-Skripte für macOS (`install.sh`) und Windows (`install.ps1`), die `~/.claude` idempotent und mit Sicherung einrichten; Rechnerspezifisches nur optional aus dem privaten Repo (Change `2026-12-18-claude-config`).
