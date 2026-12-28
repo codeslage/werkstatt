@@ -68,6 +68,7 @@ Ausführendes Modell Claude Opus 5.6, Ausweichmodell Claude Sonnet 5.5 (deutsche
 | Geplanter Wechsel zu Claude Team  | Claude Opus 5.6 | 17:31 | 17:31 | 0:00  |
 | Ausnahme für Pilotseiten          | Claude Opus 5.6 | 17:44 | 17:45 | 0:01  |
 | Abgleich mit #142 bis #144        | Claude Opus 5.6 | 01:44 | 01:44 | 0:00  |
+| Befunde aus dem Review umsetzen   | Claude Opus 5.6 | 02:04 | 02:13 | 0:09  |
 
 ## Constitution-Kurzcheck
 
@@ -98,6 +99,7 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt; gena
 - `316d4fb`: 🔴 KI-Entwürfe gehen ohne Freigabe an den Kunden → Freigabe vor jeder Weitergabe. Umsetzung: ✅
 - `316d4fb`: 🔴 Verbindliche Maßnahmen lassen sich streichen → nur bei nicht vereinbarter Verarbeitung. Umsetzung: ✅
 - `316d4fb`: 🔴 Löschung nach versehentlicher Eingabe in Cloud-KI fehlt → regeln. Umsetzung: ✅ § 6
+- `ff0c570`: 🔴 Livegang ohne dokumentierte Nachweise möglich → Sperre auch für das Hosting. Umsetzung: ✅
 
 ## Freigabe
 
