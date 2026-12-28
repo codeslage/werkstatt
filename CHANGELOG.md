@@ -10,6 +10,7 @@ Alle nennenswerten Änderungen an `codeslage/werkstatt`. Neue Einträge stehen o
 
 ### Hinzugefügt
 
+- 2026-12-28 – Vorhaben 11, PR-05 (Auffindbarkeit): Unternehmensdaten als JSON-LD über `business` in `SiteLayout`, `sitemap.xml` und `robots.txt` nach der Freigabe einer Seite.
 - 2026-12-28 – Vorhaben 11, PR-03 (Vertrauen und Kontakt): Bauteile `Steps`, `About`, `Faq` und `Contact`, damit ist das Site-Kit vollständig. Dazu `loadDetails` für echte Angaben aus einem Ordner außerhalb der Repos und der Push-Hook `site-kit-check-push`.
 - 2026-12-28 – Vorhaben 11, PR-02 (Angebot zeigen): Bauteile `Hero`, `Services`, `Gallery` und `Occasions` im Site-Kit, auf der Musterseite mit erfundenen Inhalten zu sehen.
 - 2026-12-28 – Vorhaben 11, PR-01 (Fundament des Site-Kits): Paket `@codeslage/site-kit` mit Schemas, Theme, Suchmaschinen-Sperre, Kopf, Fuß und Pflichttext, dazu die Musterseite `apps/site-kit-demo`; neuer CI-Job „Site-Kit (E2E + Lighthouse)“, in `ci-ok` aufgenommen.

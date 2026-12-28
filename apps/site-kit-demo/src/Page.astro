@@ -17,6 +17,17 @@ const legalLinks = [
 const links = [{ label: 'Start', href: '/' }, ...legalLinks];
 const logo = { src: '/logo.svg', alt: 'Logo Musterladen' };
 const brand = minimal ? { name } : { name, logo };
+const business = {
+  name,
+  description,
+  areaServed: ['Musterstadt', 'Musterdorf'],
+  telephone: '+493023125000',
+  email: 'hallo@example.com',
+  address: { street: 'Musterweg 1', postalCode: '12345', city: 'Musterstadt' },
+  image: '/cards.svg',
+  priceRange: 'ab 4 €',
+  profiles: ['https://beispiel.example/profil'],
+};
 ---
 
 <SiteLayout
@@ -24,7 +35,7 @@ const brand = minimal ? { name } : { name, logo };
   description={description}
   siteName={name}
   skipLabel="Zum Inhalt"
-  {...(minimal ? {} : { image: logo.src })}
+  {...(minimal ? {} : { image: logo.src, business })}
 >
   <Fragment slot="header">
     <SiteHeader {...brand} links={links} menuLabel="Menü" />

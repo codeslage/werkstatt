@@ -1,5 +1,6 @@
 import { z } from 'astro/zod';
 import { hasHiddenContent, hasReadableText } from '../visible-text.js';
+import { business } from './business.js';
 import { id, image, link, links, mail, ownPath, phone, text } from './fields.js';
 
 // Der Slot-Inhalt ist HTML: Ohne sichtbaren Text oder mit versteckten Teilen (`hidden`, `<template>`) gilt der Pflichttext als nicht vorhanden.
@@ -42,6 +43,7 @@ export const componentSchemas = {
     siteName: text,
     skipLabel: text,
     image: ownPath.optional(),
+    business: business.optional(),
   }),
   SiteHeader: z.strictObject({ name: text, links, menuLabel: text, logo: image.optional() }),
   SiteFooter: z.strictObject({ name: text, legalLinks: links, links: links.optional(), logo: image.optional() }),

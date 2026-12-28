@@ -32,6 +32,8 @@ function isLink(value) {
   return [OWN_PATH, ANCHOR, MAIL, PHONE].some((pattern) => pattern.test(value)) || isWebLink(value);
 }
 
+export const webLink = z.string().refine(isWebLink, { error: 'muss ein https:-Link sein' });
+
 const href = z.string().refine(isLink, {
   error: 'erlaubt sind nur https:, mailto:, tel:, Pfade ab / und #anker',
 });
