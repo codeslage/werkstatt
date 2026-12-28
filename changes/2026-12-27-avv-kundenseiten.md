@@ -107,6 +107,8 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt; gena
 - `e341dbd`: 🟡 Claude Team verlangt zwei Mitglieder → als offene Voraussetzung festhalten. Umsetzung: ✅ auf der Hilfeseite bestätigt
 - `b781fec`: 🔴 Aussetzen gilt nicht bei weggefallenem AVV → ergänzen. Umsetzung: ✅ § 5 Absatz 6
 - `b781fec`: 🟡 Spalte „Grundlage“ nennt bei GitHub noch den AVV → entfernen. Umsetzung: ✅
+- `897db2a`: 🔴 Mit dem Hosting entfällt auch die Vorschau aus Anlage 3 → getrennte Zeilen. Umsetzung: ✅
+- `897db2a`: 🔴 Ablageort des KI-Nachweises fehlt → privates Repo der Kundenseite. Umsetzung: ✅
 
 ## Freigabe
 
