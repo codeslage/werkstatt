@@ -209,7 +209,7 @@ describe('AK-14 Sperre für Suchmaschinen', () => {
     });
   });
 
-  it('AK-14 mit live: true: weder noindex noch X-Robots-Tag, eigene Header bleiben, keine robots.txt', async () => {
+  it('AK-14 mit live: true: weder noindex noch X-Robots-Tag, eigene Header bleiben, robots.txt sperrt nichts', async () => {
     await withBuild({ theme, live: true }, siteFiles, async (site) => {
       expect(site.ok, stripVTControlCharacters(site.output)).toBe(true);
       for (const file of PAGES) {
@@ -220,7 +220,13 @@ describe('AK-14 Sperre für Suchmaschinen', () => {
       const headers = (await site.built('_headers')) ?? '';
       expect(headers).not.toContain('X-Robots-Tag');
       expect(headersFor(headers, '/_astro/*')).toContain(CUSTOM_HEADER_LINE);
-      expect(await site.built('robots.txt')).toBeUndefined();
+      const robots = await site.built('robots.txt');
+      expect(robots).toBeDefined();
+      const blocking = (robots ?? '')
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter((line) => line.toLowerCase().startsWith('disallow:') && line.slice('disallow:'.length).trim() !== '');
+      expect(blocking).toEqual([]);
     });
   });
 });

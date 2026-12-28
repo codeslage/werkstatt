@@ -128,11 +128,13 @@ function linePattern(path: string, rest = '\\S'): RegExp {
 }
 
 function jsonLdBlocks(html: string): string[] {
-  return [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  return [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(
+    (m) => m[1] ?? '',
+  );
 }
 
 function locsOf(sitemap: string | undefined): string[] {
-  return [...(sitemap ?? '').matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map((m) => m[1]);
+  return [...(sitemap ?? '').matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map((m) => m[1] ?? '');
 }
 
 async function htmlOf(site: BuiltSite, path: string): Promise<string> {
@@ -145,9 +147,10 @@ async function htmlOf(site: BuiltSite, path: string): Promise<string> {
 async function singleJsonLd(site: BuiltSite, path: string): Promise<{ raw: string; data: JsonLd }> {
   const html = await htmlOf(site, path);
   expect(jsonLdBlocks(html)).toHaveLength(1);
-  const headBlocks = jsonLdBlocks(html.split('</head>')[0]);
+  const headBlocks = jsonLdBlocks(html.split('</head>')[0] ?? '');
   expect(headBlocks).toHaveLength(1);
-  return { raw: headBlocks[0], data: JSON.parse(headBlocks[0]) as JsonLd };
+  const raw = headBlocks[0] ?? '';
+  return { raw, data: JSON.parse(raw) as JsonLd };
 }
 
 // Baut einmal je describe und räumt immer auf; der Getter prüft, dass der Build gelang.
