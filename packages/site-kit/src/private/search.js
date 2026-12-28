@@ -65,7 +65,7 @@ export function buildMatchers(real, example) {
     if (value.length < MIN_LENGTH || value === valueAt(example, key)) continue;
     const phone = phonePattern(value);
     const needle = value.toLowerCase();
-    matchers.push({ key, test: phone ? (text) => phone.test(text) : (text) => text.includes(needle) });
+    matchers.push({ key, test: (text) => text.includes(needle) || (phone?.test(text) ?? false) });
   }
   return matchers;
 }

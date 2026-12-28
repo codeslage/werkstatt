@@ -27,7 +27,9 @@ function scanObject({ id, type, content }, path, matchers, images) {
       ...findKeys(matchers, content.toString('utf8')),
       ...images.filter((image) => image.content.equals(content)).map((image) => image.key),
     ];
-    return found.map((key) => `site-kit: ${key} steht in ${path}`);
+    // Auch der Pfad selbst kann eine echte Angabe enthalten
+    const place = findKeys(matchers, path).length > 0 ? 'einem Dateinamen' : path;
+    return found.map((key) => `site-kit: ${key} steht in ${place}`);
   }
   if (type === 'tree') {
     const names = treeNames(content, id.length / 2);

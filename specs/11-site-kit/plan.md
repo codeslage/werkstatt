@@ -154,7 +154,7 @@ Es gelten die Regeln aus PR-01 und PR-02, auch für `id`, Bilder und Überschrif
 - Er bricht mit Exit-Code 1 ab bei einem Ziel `refs/heads/main`, ohne gültigen privaten Ordner und bei einem Treffer; sonst Exit-Code 0. Das Löschen eines Branches (lokaler Commit nur Nullen) prüft er nicht auf Treffer.
 - Gesucht wird in allen Dateien aller Commits, die das Ziel noch nicht hat, auch wenn ein späterer Commit sie wieder entfernt, dazu in Commit-Nachrichten und Dateinamen.
 - Gesucht werden alle Texte aus `angaben.json` ab 4 Zeichen, die nicht auch in `angaben.beispiel.json` (im Hauptordner des Repos) an derselben Stelle stehen, ohne Rücksicht auf Groß- und Kleinschreibung. Telefonnummern werden auch in anderer Schreibweise gefunden (andere Trennzeichen, `+49` statt `0`). Bilder aus `bilder/` werden am unveränderten Dateiinhalt erkannt.
-- Die Meldung nennt je Treffer nur Angabe und Datei, z. B. `site-kit: kontakt.telefon steht in src/pages/index.astro` oder `site-kit: bilder/portrait.jpg steht in public/photo.jpg`; bei Nachrichten `Commit-Nachricht`. Steht der Wert im Dateinamen, nennt sie statt der Datei nur `einem Dateinamen`. Werte stehen nie darin.
+- Die Meldung nennt je Treffer nur Angabe und Datei, z. B. `site-kit: kontakt.telefon steht in src/pages/index.astro` oder `site-kit: bilder/portrait.jpg steht in public/photo.jpg`; bei Nachrichten `Commit-Nachricht`. Enthält der Pfad selbst eine echte Angabe, nennt sie statt der Datei nur `einem Dateinamen`. Werte stehen nie darin.
 
 ### Echte Angaben
 
@@ -199,7 +199,7 @@ Ablauf, Über mich, Häufige Fragen, Kontakt. Dazu das Laden der echten Angaben 
 
 ### Schritt 4 – Pilotseite A (PR-04)
 
-Neues privates Repo mit Beispielwerten. Inhalte und Theme nach dem Flyer, Sperre für Suchmaschinen aktiv.
+Neues privates Repo mit Beispielwerten. Inhalte und Theme nach dem Flyer, Sperre für Suchmaschinen aktiv. Mehrere Seiten statt einer langen (Vorgabe in der Spec); oben auf jeder Seite steht `Hero` als Überschrift. Den Seitenplan legt Claude dem Inhaber vor dem Bau vor. Die Musterseite bleibt ein Katalog aller Bauteile auf einer Seite.
 
 ### Schritt 5 – Geschützte Vorschau und Anleitung (PR-05)
 

@@ -27,11 +27,11 @@ function compareShape(example, real, path, problems) {
   } else if (isRecord(example)) {
     if (!isRecord(real)) return void problems.push(`${path}: fehlt`);
     for (const key of Object.keys(example)) {
-      if (key in real) compareShape(example[key], real[key], joinPath(path, key), problems);
+      if (Object.hasOwn(real, key)) compareShape(example[key], real[key], joinPath(path, key), problems);
       else problems.push(`${joinPath(path, key)}: fehlt`);
     }
     for (const key of Object.keys(real)) {
-      if (!(key in example)) problems.push(`${joinPath(path, key)}: unbekannt`);
+      if (!Object.hasOwn(example, key)) problems.push(`${joinPath(path, key)}: unbekannt`);
     }
   }
 }
@@ -54,6 +54,19 @@ function readJson(file) {
 }
 
 /**
+ * Fehler beim Lesen können Teile der echten Angaben enthalten, darum ersetzt sie eine eigene Meldung.
+ * @param {string} privateDir
+ * @returns {unknown}
+ */
+function readPrivateDetails(privateDir) {
+  try {
+    return readJson(join(privateDir, 'angaben.json'));
+  } catch {
+    throw new Error('site-kit: angaben.json: fehlt oder ist kein gültiges JSON');
+  }
+}
+
+/**
  * Liest die Beispielangaben, mit SITE_PRIVATE_DIR stattdessen die echten. Beide Dateien müssen
  * dieselben Angaben haben; die Meldung nennt nur Pfade, nie Werte.
  * @param {string} examplePath JSON-Datei mit den Beispielwerten, relativ zum Arbeitsverzeichnis
@@ -63,7 +76,7 @@ export function loadDetails(examplePath) {
   const privateDir = resolvePrivateDir();
   const example = readJson(resolve(examplePath));
   if (!privateDir) return example;
-  const real = readJson(join(privateDir, 'angaben.json'));
+  const real = readPrivateDetails(privateDir);
   /** @type {string[]} */
   const problems = [];
   compareShape(example, real, '', problems);

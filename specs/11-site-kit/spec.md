@@ -43,6 +43,8 @@ Wer hinter den Pilotseiten steht, ist nur lokal beim Inhaber dokumentiert, nicht
 
 Dazu kommt der Zugangsschutz für die Vorschau der Entwürfe (AK-17). Er ist kein Bauteil, sondern liegt vor der Seite.
 
+**Mehrere Seiten:** Kundenseiten sind keine langen Einzelseiten. Jedes Thema (z. B. Angebot, Galerie, Über mich, Kontakt) bekommt eine eigene Seite mit eigenem Menüpunkt; die Startseite zeigt nur einen kurzen Überblick (Vorgabe des Inhabers vom 2026-12-28).
+
 ## Nicht im Umfang
 
 - Umstellung von `codeslage.de` auf das Kit; dort läuft die Neupositionierung (Vorhaben 10)
