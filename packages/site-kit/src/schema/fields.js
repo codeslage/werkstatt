@@ -41,9 +41,11 @@ export const links = z.array(link).min(1, { error: 'braucht mindestens einen Ein
 
 export const image = z.strictObject({ src: ownPath, alt: text });
 
+// `inhalt` ist das Ziel des Sprunglinks, `kit-…` nutzen die Bauteile selbst.
 export const id = z
   .string()
   .regex(/^[a-z][a-z0-9-]*$/, {
     error: 'muss mit einem Kleinbuchstaben beginnen und darf nur Kleinbuchstaben, Ziffern und Bindestriche enthalten',
   })
+  .regex(/^(?!inhalt$|kit-)/, { error: 'ist vom Kit belegt (inhalt und alles mit kit- am Anfang)' })
   .optional();
