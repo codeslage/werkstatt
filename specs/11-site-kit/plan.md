@@ -144,8 +144,8 @@ Es gelten die Regeln aus PR-01 und PR-02, auch für `id`, Bilder und Überschrif
 
 **Echte Angaben** (Umgebungsvariable `SITE_PRIVATE_DIR`, im Folgenden „privater Ordner“ mit `angaben.json` und optional `bilder/`):
 
-- `loadDetails(pfad)` aus `@codeslage/site-kit/private` liest ohne `SITE_PRIVATE_DIR` die JSON-Datei unter `pfad` (relativ zum Arbeitsverzeichnis) und gibt ihren Inhalt zurück, sonst den Inhalt von `angaben.json`.
-- Beide Dateien müssen genau dieselben Angaben haben. Fehlende und überzählige führen zu einem `Error` mit je einer Zeile `site-kit: angaben.json: <Pfad mit Punkten>: fehlt` oder `… : unbekannt`. Bei Listen zählt nur, dass jeder Eintrag die Angaben des ersten Beispieleintrags hat; die Länge ist frei. Werte stehen nie in der Meldung.
+- `loadDetails(pfad)` aus `@codeslage/site-kit/private` liest ohne `SITE_PRIVATE_DIR` die JSON-Datei unter `pfad` (relativ zum Arbeitsverzeichnis) und gibt ihren Inhalt zurück, sonst den Inhalt von `angaben.json`. Der Aufruf ist synchron.
+- Beide Dateien müssen genau dieselben Angaben haben. Fehlende und überzählige führen zu einem `Error` mit je einer Zeile `site-kit: angaben.json: <Pfad mit Punkten>: fehlt` oder `… : unbekannt`. Listenplätze stehen als Zahl im Pfad (`services.1.text`). Bei Listen zählt nur, dass jeder Eintrag die Angaben des ersten Beispieleintrags hat; die Länge ist frei. Werte stehen nie in der Meldung.
 - Mit `SITE_PRIVATE_DIR` schreibt `siteKit()` den Build nur nach `<privater Ordner>/build/` und legt `bilder/` als `/bilder/` darüber. Gleichnamige Beispielbilder werden ersetzt. Im Projekt entsteht kein `dist/`.
 - `loadDetails` und `siteKit()` werfen einen Fehler, wenn `SITE_PRIVATE_DIR` gesetzt ist und `CI` nicht leer ist, der Ordner fehlt oder in einem Git-Repo liegt (auch über einen Verweis). Es entsteht kein Build.
 
