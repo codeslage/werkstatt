@@ -45,7 +45,7 @@
     "@axe-core/playwright": "4.14.1",
     "@codeslage/config": "workspace:*",
     "@playwright/test": "1.65.1",
-    "astro": "7.4.13",
+    "astro": "7.5.3",
     "typescript": "6.0.3"
   }
 }
