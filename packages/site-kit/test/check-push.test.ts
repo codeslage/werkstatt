@@ -198,6 +198,17 @@ describe('AK-18 check-push: Treffer in Dateien', () => {
     expectNoValues(result.output);
   });
 
+  it('AK-18 findet eine Telefonnummer, die in angaben.json als tel:-Link steht, in anderer Schreibweise', async () => {
+    const linked = { ...real, kontakt: { ...real.kontakt, telefon: 'tel:+493023125417' } };
+    await writeFile(join(fx.privateDir, 'angaben.json'), JSON.stringify(linked, null, 2));
+    const sha = await commit({ 'contact.txt': 'Call 030 23125 417\n' });
+    const result = runHook(updateLine(sha));
+    expect(result.status).toBe(1);
+    expect(result.lines).toContain('site-kit: kontakt.telefon steht in contact.txt');
+    expect(result.output).not.toContain('tel:');
+    expectNoValues(result.output);
+  });
+
   it('AK-18 findet eine Ziffernfolge, die keine Telefonnummer ist, unverändert', async () => {
     const sha = await commit({ 'src/pages/contact.astro': '<p>10999 Berlin</p>\n' });
     const result = runHook(updateLine(sha));

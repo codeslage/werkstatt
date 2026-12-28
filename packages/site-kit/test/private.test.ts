@@ -136,7 +136,8 @@ describe('AK-18 loadDetails: abweichende Angaben', () => {
     const error = await errorOf(await makeExampleFile());
     const lines = error.message.split(/\r?\n/);
     expect(lines).toContain('site-kit: angaben.json: kontakt.telefon: fehlt');
-    expect(lines).toContain('site-kit: angaben.json: kontakt.fax: unbekannt');
+    expect(lines).toContain('site-kit: angaben.json: kontakt: unbekannte Angabe');
+    expect(error.message).not.toContain('fax');
     expectNoValues(error.message);
   });
 
@@ -149,9 +150,11 @@ describe('AK-18 loadDetails: abweichende Angaben', () => {
     vi.stubEnv('SITE_PRIVATE_DIR', await makePrivateDir({ ...real, services }));
     vi.stubEnv('CI', '');
     const error = await errorOf(await makeExampleFile());
-    // Die Schreibweise des Listenindex legt der Vertrag nicht fest
+    // Für „fehlt“ legt der Vertrag die Schreibweise des Listenindex nicht fest
     expect(error.message).toMatch(/^site-kit: angaben\.json: services\S*\.text: fehlt$/m);
-    expect(error.message).toMatch(/^site-kit: angaben\.json: services\S*\.price: unbekannt$/m);
+    const lines = error.message.split(/\r?\n/);
+    expect(lines).toContain('site-kit: angaben.json: services.2: unbekannte Angabe');
+    expect(error.message).not.toContain('price');
     expectNoValues(error.message);
   });
 });
@@ -163,7 +166,8 @@ describe('AK-18 loadDetails: Namen geerbter Eigenschaften', () => {
     const error = await errorOf(await makeExampleFile({ ...example, toString: 'Sample tagline' }));
     const lines = error.message.split(/\r?\n/);
     expect(lines).toContain('site-kit: angaben.json: toString: fehlt');
-    expect(lines).toContain('site-kit: angaben.json: constructor: unbekannt');
+    expect(lines).toContain('site-kit: angaben.json: unbekannte Angabe');
+    expect(error.message).not.toContain('constructor');
     expectNoValues(error.message);
   });
 });
