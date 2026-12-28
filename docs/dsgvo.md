@@ -47,7 +47,7 @@ Geprüft am 2026-12-27 auf den Seiten der Anbieter. Preise unter Vorbehalt: vor 
 Preisquellen: [Claude](https://claude.com/pricing) und [Mindestgröße Team](https://support.claude.com/en/articles/9266767-what-is-the-team-plan), [ChatGPT Business](https://openai.com/business/pricing/) und [Mindestgröße](https://help.openai.com/en/articles/8792828-chatgpt-business-overview), [Cloudflare](https://www.cloudflare.com/plans/) und [Zero Trust](https://www.cloudflare.com/plans/zero-trust-services/), [GitHub](https://github.com/pricing).
 
 - **GitHub Free:** Der AVV selbst gilt für Dienste unter einem „written and executed agreement“, die Übersicht der Customer Terms zählt Free nicht auf. Einen ausdrücklichen Ausschluss gibt es nicht. Bis GitHub etwas anderes bestätigt, gilt: kein AVV für Free. Personenbezogene Kundendaten kommen deshalb nicht auf GitHub, auch nicht in private Repos (AK-18 in `specs/11-site-kit`).
-- **Entscheidung des Inhabers vom 2026-12-27:** Alle Tarife bleiben vorerst (Claude Pro, ChatGPT Plus, Cloudflare Free, GitHub Free). Sobald codeslage Einnahmen erzielt, ist der Wechsel von Claude Pro zu Claude Team geplant (unten).
+- **Entscheidung des Inhabers vom 2026-12-27:** Alle Tarife bleiben vorerst (Claude Pro, ChatGPT Plus, Cloudflare Free, GitHub Free). Der Wechsel von Claude Pro zu Claude Team ist geplant; den Auslöser nennt der Abschnitt „Geplanter Wechsel zu Claude Team“.
 - **OpenAI:** Der AVV ist durch Verweis Teil des Services Agreement. OpenAI bietet zusätzlich ein [Formular](https://openai.com/enterprise-privacy/) für den Abschluss an; als Nachweis ausfüllen.
 - **Gesundheitsdaten:** Der AVV von Anthropic nennt keine besonderen Kategorien als Gegenstand, der von OpenAI sieht sie nicht vor. Die Vorlage schließt sie deshalb aus.
 
@@ -75,7 +75,7 @@ Preisquellen: [Claude](https://claude.com/pricing) und [Mindestgröße Team](htt
 
 1. Preis, Mindestgröße und AVV erneut prüfen; Claude Team buchen, Claude Pro kündigen, `docs/kosten.md` anpassen.
 2. Prüfen, dass Claude Code auf allen Rechnern mit dem Team-Konto angemeldet ist. Der AVV gilt nicht für Sitzungen im alten Konto.
-3. Diese Seite und die AVV-Vorlage anpassen: Anthropic als Unterauftragnehmer in Anlage 3, dazu § 5 Absatz 7, § 6 und Anlage 4.
+3. Diese Seite und die AVV-Vorlage anpassen: Anthropic als Unterauftragnehmer in Anlage 3, dazu § 5 Absatz 8, § 6 und Anlage 4.
 4. Bestehenden Kunden den neuen Unterauftragnehmer mindestens 30 Tage vorher in Textform ankündigen (§ 5 Absatz 2 der Vorlage). Die Kundenwahl gilt weiter; Fassung 2 bleibt ohne Cloud-KI.
 
 Die vorläufige Ausnahme oben endet unabhängig davon mit dem ersten bezahlten Kundenauftrag oder einem Tarif mit AVV, je nachdem, was zuerst eintritt. Das gilt für beide Anbieter: Danach bekommt auch Codex mit ChatGPT Plus keine echten Kundeninhalte mit Personenbezug mehr.

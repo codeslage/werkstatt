@@ -68,7 +68,7 @@ Ausführendes Modell Claude Opus 5.6, Ausweichmodell Claude Sonnet 5.5 (deutsche
 | Geplanter Wechsel zu Claude Team  | Claude Opus 5.6 | 17:31 | 17:31 | 0:00  |
 | Ausnahme für Pilotseiten          | Claude Opus 5.6 | 17:44 | 17:45 | 0:01  |
 | Abgleich mit #142 bis #144        | Claude Opus 5.6 | 01:44 | 01:44 | 0:00  |
-| Befunde aus dem Review umsetzen   | Claude Opus 5.6 | 02:04 | 02:21 | 0:17  |
+| Befunde aus dem Review umsetzen   | Claude Opus 5.6 | 02:04 | 02:25 | 0:21  |
 
 ## Constitution-Kurzcheck
 
@@ -116,6 +116,9 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt; gena
 - `3b8067c`: 🔴 Ersatzanbieter ohne Nachweise möglich → dieselben Nachweise verlangen. Umsetzung: ✅
 - `3b8067c`: 🔴 Erinnerung kann die Löschfrist verlängern → Fristen für Erinnerung und Löschung nennen. Umsetzung: ✅ § 10
 - `3b8067c`: 🟡 § 1 sagt Hosting auch beim Kundenkonto zu → streichbar machen. Umsetzung: ✅
+- `6e4a441`: 🔴 Entzug des Zugangs wirkt nicht erkennbar auf laufende Sitzungen → festschreiben. Umsetzung: ✅
+- `6e4a441`: 🔴 Volle Nachweise beim Ersatzanbieter stehen nur in den Hinweisen → in den Vertrag. Umsetzung: ✅ § 5 Absatz 7
+- `6e4a441`: 🟡 Zwei verschiedene Auslöser für Claude Team → nur noch einer. Umsetzung: ✅
 
 ## Freigabe
 
