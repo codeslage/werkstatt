@@ -107,3 +107,27 @@ describe('Schriftlisten', () => {
     expect(() => parseTheme(withBody(body))).toThrow(/^site-kit: theme\.fonts\.body: \S/);
   });
 });
+
+describe('Unbekannte Schlüssel', () => {
+  const messageFor = (key: string) => {
+    try {
+      parseProps('LegalPage', { title: 'Impressum', text: 'Text', [key]: 'x' });
+    } catch (error) {
+      return (error as Error).message;
+    }
+    return '';
+  };
+
+  it('nennt einen Schlüssel, der wie ein Bezeichner aussieht, mit Namen', () => {
+    expect(messageFor('extra-1_x')).toBe('site-kit: LegalPage.extra-1_x: unbekannte Angabe');
+  });
+
+  it.each(['kunde@example.com', '+49 30 1234567', '030123456', 'Max Muster wohnt in Berlin', 'a'.repeat(41)])(
+    'nennt den Schlüssel "%s" nicht, nur den bekannten Pfad',
+    (key) => {
+      const message = messageFor(key);
+      expect(message).toBe('site-kit: LegalPage: unbekannte Angabe mit ungültigem Namen');
+      expect(message).not.toContain(key);
+    },
+  );
+});

@@ -16,6 +16,19 @@ function label(prefix, path) {
   return [...prefix, ...path.map(String)].join('.') || 'siteKit';
 }
 
+// Ein unbekannter Schlüssel kann versehentlich Kundendaten enthalten (Mailadresse, Telefonnummer); nur Bezeichner dürfen ins Protokoll.
+const IDENTIFIER = /^[A-Za-z][A-Za-z0-9_-]{0,39}$/;
+
+/**
+ * @param {string[]} prefix
+ * @param {PropertyKey[]} path
+ * @param {string} key
+ */
+function unknownKeyLine(prefix, path, key) {
+  if (IDENTIFIER.test(key)) return `site-kit: ${label(prefix, [...path, key])}: unbekannte Angabe`;
+  return `site-kit: ${label(prefix, path)}: unbekannte Angabe mit ungültigem Namen`;
+}
+
 /**
  * @param {string[]} prefix
  * @param {import('astro/zod').z.core.$ZodIssue[]} issues
@@ -24,7 +37,7 @@ function label(prefix, path) {
 function lines(prefix, issues) {
   return issues.flatMap((issue) => {
     if (issue.code === 'unrecognized_keys') {
-      return issue.keys.map((key) => `site-kit: ${label(prefix, [...issue.path, key])}: unbekannte Angabe`);
+      return issue.keys.map((key) => unknownKeyLine(prefix, issue.path, key));
     }
     return [`site-kit: ${label(prefix, issue.path)}: ${reason(issue)}`];
   });
