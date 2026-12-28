@@ -1,0 +1,26 @@
+{
+  "name": "@codeslage/site-kit-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "build:live": "DEMO_LIVE=1 DEMO_OUT_DIR=./dist-live pnpm build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "typecheck": "ASTRO_TELEMETRY_DISABLED=1 astro check",
+    "test:e2e": "playwright test",
+    "lighthouse": "pnpm build:live && CHROME_PATH=\"$(node -e \"import('@playwright/test').then((m) => console.log(m.chromium.executablePath()))\")\" lhci autorun"
+  },
+  "dependencies": {
+    "@codeslage/site-kit": "workspace:*",
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@codeslage/config": "workspace:*",
+    "@lhci/cli": "0.16.1",
+    "@playwright/test": "1.65.1",
+    "typescript": "6.0.3"
+  }
+}

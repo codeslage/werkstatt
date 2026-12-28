@@ -2,6 +2,8 @@
 node_modules/
 dist/
 dist-beacon/
+dist-live/
+dist-theme-*/
 coverage/
 .astro/
 .lighthouseci/
@@ -27,5 +29,5 @@ playwright-report/
 .DS_Store
 Thumbs.db
 
-# Testordner von packages/config (project-extension.test.ts), falls ein Lauf abbricht
-packages/config/test/.tmp-*/
+# Testordner in packages/, falls ein Lauf abbricht
+packages/*/test/.tmp-*/

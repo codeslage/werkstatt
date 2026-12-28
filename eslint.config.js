@@ -9,7 +9,12 @@ const WORKER_GLOBALS = Object.fromEntries(
   ['AbortSignal', 'Response', 'TextEncoder', 'console', 'crypto', 'fetch'].map((name) => [name, 'readonly']),
 );
 
-export default defineConfig({ ignores: ['**/.astro/**', '**/dist-beacon/**'] }, base, astro.configs.recommended, {
-  files: ['apps/docs-trigger/src/**/*.js'],
-  languageOptions: { globals: WORKER_GLOBALS },
-});
+export default defineConfig(
+  { ignores: ['**/.astro/**', '**/dist-*/**', 'packages/*/test/.tmp-*/**'] },
+  base,
+  astro.configs.recommended,
+  {
+    files: ['apps/docs-trigger/src/**/*.js'],
+    languageOptions: { globals: WORKER_GLOBALS },
+  },
+);
