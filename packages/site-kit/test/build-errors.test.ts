@@ -236,13 +236,9 @@ describe('AK-3 theme.css aus den Theme-Angaben', () => {
       const root = /:root\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
       for (const [name, value] of Object.entries(expected)) {
         const declaration = root.split(';').find((part) => part.trim().startsWith(`${name}:`)) ?? '';
-        expect(
-          declaration
-            .slice(declaration.indexOf(':') + 1)
-            .trim()
-            .toLowerCase(),
-          name,
-        ).toBe(value);
+        const actual = declaration.slice(declaration.indexOf(':') + 1).trim();
+        const comparable = name.startsWith('--kit-color-') ? actual.toLowerCase() : actual;
+        expect(comparable, name).toBe(value);
       }
     });
   });
