@@ -393,6 +393,12 @@ importers:
         specifier: 3.10.1
         version: 3.10.1
 
+  tools/site-preview:
+    devDependencies:
+      '@codeslage/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+
   tools/spec-check:
     devDependencies:
       '@codeslage/config':

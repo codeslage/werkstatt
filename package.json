@@ -13,6 +13,7 @@
     "lint": "eslint .",
     "knip": "knip",
     "depcruise": "depcruise --config .dependency-cruiser.json --output-type err . && node tools/astro-imports/src/cli.ts",
+    "site-preview": "node tools/site-preview/src/cli.ts",
     "spec-check": "node tools/spec-check/src/cli.ts specs",
     "cwk": "node tools/cwk/src/cli.ts",
     "test:infra": "vitest run --project infra",

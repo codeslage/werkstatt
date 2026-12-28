@@ -166,6 +166,24 @@ Ziel: Suchmaschinen und KI-Assistenten verstehen, wer was wo anbietet. Eine gute
 
 **Musterseite:** Alle Seiten außer `/minimal/` übergeben `business`: `name` „Musterladen“, `areaServed` „Musterstadt“ und „Musterdorf“, `telephone` `+493023125000`, `email` `hallo@example.com`, `address` (Musterweg 1, 12345 Musterstadt), `image` `/cards.svg`, `priceRange` „ab 4 €“, `profiles` mit `https://beispiel.example/profil`.
 
+### Festgelegter Vertrag für PR-06 (Vorschau)
+
+**Infrastruktur** (`infra/tofu/previews/`, eigener State `previews.tfstate`): Variable `preview_emails` ordnet jeder Kennung (`a`, `b`) mindestens eine Mail-Adresse zu. Je Kennung entstehen Pages-Projekt `codeslage-vorschau-<kennung>`, Domain und DNS-Eintrag `vorschau-<kennung>.codeslage.de`, eine Access-Regel mit genau diesen Adressen und eine Access-Anwendung für Domain, `pages.dev`-Adresse und `*.<pages.dev-Adresse>`, Sitzung 7 Tage. Keine Web Analytics, keine Functions. Kennung entfernen löscht alles davon.
+
+**Upload** (`tools/site-preview`, Aufruf `pnpm site-preview upload <a|b> <ordner> [stil]`): `stil` ist ein Name aus Kleinbuchstaben, Ziffern und Bindestrich, z. B. `creme`; der Stand liegt dann unter `https://<stil>.<pages.dev-Adresse>`, ohne `stil` unter der eigenen Domain. `src/upload.ts` exportiert `checkBuild(ordner)` und `upload(eingabe, umgebung)`:
+
+- `checkBuild(ordner): Promise<string[]>` nennt je Problem eine Zeile, leer heißt gültig. Probleme: keine `index.html`; eine `.html`-Datei (auch in Unterordnern) ohne `<meta name="robots" content="noindex">`; `_headers` fehlt oder hat im Block `/*` kein `X-Robots-Tag: noindex`; `_worker.js` oder ein Ordner `functions` ist dabei. Zeilen nennen den Pfad relativ zum Ordner.
+- `upload({ id, dir, style }, { fetch, pagesHost, confirm, deploy })` mit
+  - `pagesHost(projekt): Promise<string>` liefert die `pages.dev`-Adresse des Projekts ohne `https://`,
+  - `confirm(text): Promise<boolean>` fragt den Inhaber,
+  - `deploy({ project, dir, branch }): Promise<string>` lädt hoch und liefert die Adresse des neuen Stands (`https://<hash>.<pages.dev-Adresse>`). `branch` ist `stil` oder `main`.
+- Reihenfolge: `checkBuild`, dann Sperre auf Domain, `pages.dev`-Adresse und einer erfundenen, bei jedem Aufruf anderen Unteradresse prüfen, dann `confirm` mit Ordner und Zieladresse im Text, dann `deploy`, dann Sperre an der neuen Adresse und an der Zieladresse prüfen, je für `/` und, falls vorhanden, ein Bild aus dem Ordner.
+- Gesperrt heißt: ohne Folgen von Umleitungen antwortet die Adresse mit einer Umleitung (301, 302, 303, 307, 308) auf `https://<name>.cloudflareaccess.com/cdn-cgi/access/login…` oder mit 401 oder 403. Alles andere, auch ein Netzfehler, 404 oder 5xx, gilt vor dem Upload als „nicht nachgewiesen“ und bricht ab.
+- Bei einem Problem vor dem Upload wirft `upload` einen `Error` und ruft `deploy` nie auf. Lehnt `confirm` ab, wirft es `Abgebrochen`. Ist nach dem Upload eine Adresse nicht gesperrt, wirft es einen `Error`, der mit `ACHTUNG` beginnt, die Adresse nennt und sagt, dass der Stand sofort gelöscht werden muss.
+- Auch ein Netzfehler, 404 oder 5xx nach dem Upload gilt als nicht gesperrt.
+- Erfolg liefert `{ url }` mit der Zieladresse.
+- Unbekannte Kennung oder ungültiger `stil`, auch ein leerer, werfen vor jedem Netzaufruf.
+
 ### Echte Angaben
 
 - Im Kundenrepo: `angaben.beispiel.json` mit erfundenen Werten und Beispielbilder.
