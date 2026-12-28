@@ -1,0 +1,39 @@
+{
+  "name": "@codeslage/site-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/integration.js",
+    "./schema": "./src/schema/index.js",
+    "./SiteLayout.astro": "./src/components/SiteLayout.astro",
+    "./SiteHeader.astro": "./src/components/SiteHeader.astro",
+    "./SiteFooter.astro": "./src/components/SiteFooter.astro",
+    "./LegalPage.astro": "./src/components/LegalPage.astro",
+    "./testing": "./testing/site-checks.js"
+  },
+  "scripts": {
+    "typecheck": "ASTRO_TELEMETRY_DISABLED=1 astro check"
+  },
+  "peerDependencies": {
+    "@axe-core/playwright": ">=4",
+    "@playwright/test": ">=1.60",
+    "astro": ">=7.4 <8"
+  },
+  "peerDependenciesMeta": {
+    "@axe-core/playwright": {
+      "optional": true
+    },
+    "@playwright/test": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@codeslage/config": "workspace:*",
+    "@playwright/test": "1.65.1",
+    "astro": "7.4.13",
+    "typescript": "6.0.3"
+  }
+}

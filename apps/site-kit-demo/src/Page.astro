@@ -1,0 +1,36 @@
+---
+import SiteLayout from '@codeslage/site-kit/SiteLayout.astro';
+import SiteHeader from '@codeslage/site-kit/SiteHeader.astro';
+import SiteFooter from '@codeslage/site-kit/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  minimal?: boolean;
+}
+const { title, description, minimal } = Astro.props;
+const name = 'Musterladen';
+const legalLinks = [
+  { label: 'Impressum', href: '/impressum/' },
+  { label: 'Datenschutz', href: '/datenschutz/' },
+];
+const links = [{ label: 'Start', href: '/' }, ...legalLinks];
+const logo = { src: '/logo.svg', alt: 'Logo Musterladen' };
+const brand = minimal ? { name } : { name, logo };
+---
+
+<SiteLayout
+  title={title}
+  description={description}
+  siteName={name}
+  skipLabel="Zum Inhalt"
+  {...(minimal ? {} : { image: logo.src })}
+>
+  <Fragment slot="header">
+    <SiteHeader {...brand} links={links} menuLabel="Menü" />
+  </Fragment>
+  <slot />
+  <Fragment slot="footer">
+    <SiteFooter {...brand} legalLinks={legalLinks} />
+  </Fragment>
+</SiteLayout>

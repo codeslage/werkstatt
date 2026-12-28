@@ -1,7 +1,7 @@
 # 02 – Architektur
 
 > Status: **Entwurf** – wartet auf Freigabe
-> Stand: 2026-12-15 (Phase S vor der ersten App, die live geht; Hetzner-Stand in A3); 2026-12-14 (A6: Firmen-Betriebssystem, ADR 0018; offene Frage 1 beantwortet; Phase S als Voraussetzung); 2026-11-19 (A1: Astro für `web`, ADR 0014; A3: Deploy der Webseite, ADR 0015); 2026-11-18 (A2: Entwicklung auf dem Mac; Server erst bei Bedarf, ADR 0009; Domains nach ADR 0004; pnpm ohne Turborepo nach ADR 0008)
+> Stand: 2026-12-28 (Vorhaben 11: `packages/site-kit` und `apps/site-kit-demo` in der Ordnerübersicht, `packages/ui` bleibt für spätere Next.js-Apps, ADR 0019); 2026-12-15 (Phase S vor der ersten App, die live geht; Hetzner-Stand in A3); 2026-12-14 (A6: Firmen-Betriebssystem, ADR 0018; offene Frage 1 beantwortet; Phase S als Voraussetzung); 2026-11-19 (A1: Astro für `web`, ADR 0014; A3: Deploy der Webseite, ADR 0015); 2026-11-18 (A2: Entwicklung auf dem Mac; Server erst bei Bedarf, ADR 0009; Domains nach ADR 0004; pnpm ohne Turborepo nach ADR 0008)
 > Bezug: `CONSTITUTION.md` (v1.1.0), `01-vision.md`
 
 ## Ziel
@@ -82,10 +82,12 @@ codeslage/
 │  └─ cloud-init/         # Server-Härtung beim ersten Boot
 ├─ apps/
 │  ├─ web/                # Marketing-Webseite          [Phase 2]
-│  └─ portal/             # Demo-Kundenportal           [Phase 4]
+│  ├─ portal/             # Demo-Kundenportal           [Phase 4]
+│  └─ site-kit-demo/      # Musterseite des Site-Kits   [Vorhaben 11]
 ├─ packages/
 │  ├─ config/             # tsconfig, eslint, prettier  [Phase 1]
-│  ├─ ui/                 # gemeinsame Komponenten      [Phase 2]
+│  ├─ ui/                 # Komponenten für Next.js-Apps, ADR 0019 [Phase 2]
+│  ├─ site-kit/           # Astro-Bausteine für Kundenseiten [Vorhaben 11]
 │  ├─ db/                 # Drizzle-Schema              [Betriebssystem]
 │  ├─ automations/        # KI-Aufruf mit Kostenlimit   [Betriebssystem]
 │  ├─ mcp/                # MCP-Grundgerüst             [Betriebssystem]

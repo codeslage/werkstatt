@@ -1,0 +1,13 @@
+{
+  "extends": ["@codeslage/config/tsconfig.json", "astro/tsconfigs/strict"],
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "paths": {
+      "@codeslage/site-kit": ["../../packages/site-kit/src/integration.js"],
+      "@codeslage/site-kit/schema": ["../../packages/site-kit/src/schema/index.js"],
+      "@codeslage/site-kit/testing": ["../../packages/site-kit/testing/site-checks.js"]
+    },
+    "lib": ["ES2024", "DOM"]
+  }
+}

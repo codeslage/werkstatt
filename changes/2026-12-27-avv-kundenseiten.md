@@ -123,6 +123,8 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt; gena
 - `ec783c3`: 🔴 Widerruf einzelner Freigaben wirkt nicht bei veröffentlichten Inhalten → sperren. Umsetzung: ✅
 - `ec783c3`: 🟡 Auslöser auf dieser Seite weicht ab → angleichen. Umsetzung: ✅
 
+Die Korrekturen zu `ec783c3` und die Zusammenführung mit `main` wurden nicht erneut geprüft. Der Inhaber hat den Merge am 2026-12-28 trotzdem freigegeben, sobald die CI grün ist.
+
 ## Freigabe
 
 Freigegeben durch den Inhaber am: 2026-12-28 (Chat: Vorlage, Datenschutz-Doku, Change-Seite und Merge bei grünem Review und grüner CI)

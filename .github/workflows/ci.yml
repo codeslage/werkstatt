@@ -77,6 +77,25 @@ jobs:
       - name: Lighthouse mobil, alle Seiten, alle Kategorien ≥ 90 (AK-6)
         run: pnpm --filter @codeslage/web lighthouse
 
+  site-kit:
+    name: Site-Kit (E2E + Lighthouse)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup
+
+      - name: Chromium für Playwright und Lighthouse
+        run: pnpm --filter @codeslage/site-kit-demo exec playwright install --with-deps chromium
+
+      # Baut die Musterseite und prüft sie über den eigenen Server der Playwright-Konfiguration.
+      - name: E2E – Musterseite, beide Themes (AK-1, AK-3, AK-5, AK-6, AK-7, AK-9, AK-14)
+        run: pnpm --filter @codeslage/site-kit-demo test:e2e
+
+      # Baut die Musterseite selbst (`build:live`); Berichte nur im Runner, kein öffentlicher Upload.
+      - name: Lighthouse mobil mit den Grenzwerten aus lighthouserc.json (AK-8)
+        run: pnpm --filter @codeslage/site-kit-demo lighthouse
+
   image:
     name: Image (Compose + Smoke)
     runs-on: ubuntu-latest
@@ -137,7 +156,7 @@ jobs:
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [rules, code, infra, web, image, content]
+    needs: [rules, code, infra, web, site-kit, image, content]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -47,7 +47,7 @@ Claude Opus 5.6, Ausweichmodell Claude Sonnet 5.5. Die Zeit steht in `specs/11-s
 
 ## Review
 
-Liegt mit dem Review des Plans in `specs/11-site-kit/reviews/PR-02.md`.
+Liegt mit dem Review des Plans in `specs/11-site-kit/reviews/plan-review.md`.
 
 ## Freigabe
 
