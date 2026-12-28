@@ -1,5 +1,5 @@
-// Gemeinsame Abnahmeprüfungen für jede Seite mit dem Site-Kit: AK-6 (Breite), AK-7 (Barrierefreiheit und Tastatur)
-// und AK-9 (keine Cookies, kein Speicher, keine fremden Anfragen, kein Tracking).
+// Gemeinsame Abnahmeprüfungen für jede Seite mit dem Site-Kit: AK-4 (Pflichttext sichtbar), AK-6 (Breite),
+// AK-7 (Barrierefreiheit und Tastatur) und AK-9 (keine Cookies, kein Speicher, keine fremden Anfragen, kein Tracking).
 // Die Datei kennt keine bestimmte Seite. Kundenseiten übergeben nur ihre Pfade und den Namen des Menü-Bedienelements;
 // ob der Kopf ein Logo oder nur den Namen zeigt, spielt keine Rolle.
 import { expect, test } from '@playwright/test';
@@ -27,6 +27,9 @@ import { DESKTOP, MOBILE } from './viewports.js';
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const HEADER = '[data-kit="header"]';
 const MAX_TABS = 100;
+const LEGAL = '[data-kit="legal"]';
+// Wert von NodeFilter.SHOW_TEXT; NodeFilter selbst gehört nicht zu den erlaubten Browser-Globalen
+const SHOW_TEXT = 4;
 
 /**
  * Legt die gemeinsamen Prüfungen für jede angegebene Seite an.
@@ -42,6 +45,7 @@ export function defineSiteChecks({ paths, menuLabel }) {
       defineMobileMenuKeyboardCheck(path, menuLabel);
       defineMobileMenuClickCheck(path, menuLabel);
       defineDesktopMenuCheck(path, menuLabel);
+      defineLegalTextCheck(path);
       definePrivacyCheck(path);
     });
   }
@@ -301,5 +305,73 @@ function defineDesktopMenuCheck(path, menuLabel) {
     expect(walk.triggerReached, 'Menü-Bedienelement bekommt am Desktop keinen Fokus').toBe(false);
     expect(walk.invisibleFocus, 'Fokus liegt nie auf unsichtbaren Elementen').toBe(0);
     expect([...walk.headerLinkIndexes].sort((a, b) => a - b)).toEqual([...Array(total).keys()]);
+  });
+}
+
+/**
+ * @typedef {object} LegalInfo
+ * @property {boolean} headingVisible das Bauteil hat eine sichtbare h1
+ * @property {string} visibleText sichtbarer Text im Bauteil außerhalb jeder h1, gekürzt
+ */
+
+/**
+ * Beschreibt jedes Pflichttext-Bauteil der Seite. Text zählt nur, wenn sein Textknoten eine Fläche hat und
+ * kein Vorfahr bis zum Bauteil per hidden, display, visibility, opacity oder Größe null verborgen ist.
+ * Grenze: Die Stand-Angabe (erster p direkt nach der h1, falls vorhanden) ist als Text nicht vom Pflichttext
+ * zu unterscheiden. Sie auszunehmen hieße raten, ob es sie gibt; ein Pflichttext aus nur einem Absatz direkt
+ * nach der h1 würde sonst fälschlich scheitern. Deshalb verlangt die Prüfung nur sichtbaren Text neben der h1;
+ * ein Bauteil mit nur h1 und sichtbarer Stand-Angabe besteht sie. Dafür fehlt ein Merkmal im Vertrag.
+ * @param {Page} page
+ * @returns {Promise<LegalInfo[]>}
+ */
+function describeLegalBlocks(page) {
+  return page.evaluate(
+    ({ selector, showText }) => {
+      const view = document.defaultView;
+      /** @type {(element: Element, root: Element) => boolean} */
+      const shown = (element, root) => {
+        for (let current = element; current !== null; current = current.parentElement) {
+          if (!current.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+          // display: contents hat keine eigene Box und darum immer die Größe null
+          if (view?.getComputedStyle(current).display !== 'contents') {
+            const box = current.getBoundingClientRect();
+            if (box.width === 0 || box.height === 0) return false;
+          }
+          if (current === root) return true;
+        }
+        return false;
+      };
+      return Array.from(document.querySelectorAll(selector)).map((legal) => {
+        const heading = legal.querySelector('h1');
+        const walker = document.createTreeWalker(legal, showText);
+        let text = '';
+        for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+          const parent = node.parentElement;
+          const content = (node.textContent ?? '').trim();
+          if (parent === null || content === '' || legal.contains(parent.closest('h1'))) continue;
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          const sized = Array.from(range.getClientRects()).some((rect) => rect.width > 0 && rect.height > 0);
+          if (sized && shown(parent, legal)) text += `${content} `;
+        }
+        return { headingVisible: heading !== null && shown(heading, legal), visibleText: text.trim().slice(0, 80) };
+      });
+    },
+    { selector: LEGAL, showText: SHOW_TEXT },
+  );
+}
+
+/**
+ * Seiten ohne Pflichttext-Bauteil liefern keine Einträge und damit keine Erwartung.
+ * @param {string} path
+ */
+function defineLegalTextCheck(path) {
+  test(`AK-4 ${path}: Pflichttext-Bauteil zeigt, falls vorhanden, neben der h1 sichtbaren Text`, async ({ page }) => {
+    await page.goto(path);
+    const blocks = await describeLegalBlocks(page);
+    for (const [index, block] of blocks.entries()) {
+      expect(block.headingVisible, `Pflichttext-Bauteil ${index + 1}: keine sichtbare h1`).toBe(true);
+      expect(block.visibleText, `Pflichttext-Bauteil ${index + 1}: kein sichtbarer Text neben der h1`).not.toBe('');
+    }
   });
 }
