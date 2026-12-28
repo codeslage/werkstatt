@@ -1,6 +1,6 @@
 # 12 – Galerie-Verwaltung für Kundenseiten: Spec
 
-> Status: **Entwurf**, wartet auf Antworten zu den offenen Fragen und auf Freigabe
+> Status: **Freigegeben** am 2026-12-28 vom Inhaber im Chat, samt Antworten auf die offenen Fragen; Plan und Bau nach dem Livegang von Pilotseite A
 > Stand: 2026-12-28
 > Bezug: `CONSTITUTION.md` (v1.5.0), `11-site-kit`, `02-architektur.md`, `docs/dsgvo.md`
 > SDD-Stufe: 1 Specify
@@ -106,9 +106,9 @@ Geprüft am 2026-12-28: `04-fundament` und `06-webseite`. Kein offener oder übe
 
 ## Offene Fragen
 
-| #   | Frage                                                                       | Blockiert? | Vorschlag                                                                                                                   | Antwort |
-| --- | --------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------- | ------- |
-| 1   | Wann wird gebaut?                                                           | ja         | Spec jetzt freigeben, Bau nach dem Livegang von Pilotseite A. Dann zeigt sich, was der Kunde wirklich braucht               |         |
-| 2   | Veröffentlicht der Kunde ohne Freigabe durch den Inhaber?                   | ja         | ja, es ist seine Seite; der Inhaber kann einen früheren Stand zurückholen                                                   |         |
-| 3   | Wie weit darf das Raster gehen?                                             | nein       | 2, 3 oder 4 nebeneinander, die Zahl der Reihen ergibt sich aus den Bildern. Ein festes 3×3 würde das zehnte Bild verstecken |         |
-| 4   | Soll die Verwaltung bei neuen Kunden immer dabei sein oder einzeln buchbar? | nein       | einzeln einschaltbar; Preis und Paket später                                                                                |         |
+| #   | Frage                                                                       | Blockiert? | Vorschlag                                                                                                                   | Antwort                       |
+| --- | --------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| 1   | Wann wird gebaut?                                                           | ja         | Spec jetzt freigeben, Bau nach dem Livegang von Pilotseite A. Dann zeigt sich, was der Kunde wirklich braucht               | 2026-12-28: wie vorgeschlagen |
+| 2   | Veröffentlicht der Kunde ohne Freigabe durch den Inhaber?                   | ja         | ja, es ist seine Seite; der Inhaber kann einen früheren Stand zurückholen                                                   | 2026-12-28: wie vorgeschlagen |
+| 3   | Wie weit darf das Raster gehen?                                             | nein       | 2, 3 oder 4 nebeneinander, die Zahl der Reihen ergibt sich aus den Bildern. Ein festes 3×3 würde das zehnte Bild verstecken | 2026-12-28: wie vorgeschlagen |
+| 4   | Soll die Verwaltung bei neuen Kunden immer dabei sein oder einzeln buchbar? | nein       | einzeln einschaltbar; Preis und Paket später                                                                                | 2026-12-28: wie vorgeschlagen |
