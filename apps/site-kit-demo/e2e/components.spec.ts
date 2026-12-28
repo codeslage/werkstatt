@@ -149,9 +149,11 @@ for (const width of [375, 1280]) {
     page,
   }) => {
     await page.setViewportSize({ width, height: 800 });
+    // Bilder werden angehalten, bis released gesetzt ist; danach laufen auch spät kommende Bilder direkt durch
     const held: Route[] = [];
+    let released = false;
     await page.route('**/*', async (route) => {
-      if (route.request().resourceType() === 'image') {
+      if (!released && route.request().resourceType() === 'image') {
         held.push(route);
         return;
       }
@@ -165,7 +167,8 @@ for (const width of [375, 1280]) {
     expect(blocked.imgHeight).toBeGreaterThan(0);
     expect(blocked.imgWidth).toBeGreaterThan(0);
 
-    await page.unroute('**/*');
+    // Kein page.unroute: Es gäbe angehaltene Anfragen selbst frei, und ein späteres continue würde scheitern
+    released = true;
     await Promise.all(held.splice(0).map((route) => route.continue()));
     await expectImageLoaded(about.locator('img'));
     const loaded = await measure(about);
