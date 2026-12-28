@@ -12,14 +12,14 @@ const ZERO = '0'.repeat(40);
 const example = {
   name: 'Sample Studio',
   slug: 'sample-studio',
-  kontakt: { email: 'info@example.com', telefon: '030 23125 000', city: 'Berlin', floor: 'A1' },
+  kontakt: { email: 'info@example.com', telefon: '030 23125 000', plz: '12043', city: 'Berlin', floor: 'A1' },
 };
 
 // city steht an derselben Stelle wie im Beispiel, floor ist kürzer als 4 Zeichen
 const real = {
   name: 'Lantern Harbor Studio',
   slug: 'lantern-harbor',
-  kontakt: { email: 'lantern@example.com', telefon: '030 23125 417', city: 'Berlin', floor: 'B2' },
+  kontakt: { email: 'lantern@example.com', telefon: '030 23125 417', plz: '10999', city: 'Berlin', floor: 'B2' },
 };
 
 const PORTRAIT = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x13, 0x37, 0x42, 0x99]);
@@ -198,6 +198,15 @@ describe('AK-18 check-push: Treffer in Dateien', () => {
     expectNoValues(result.output);
   });
 
+  it('AK-18 findet eine Ziffernfolge, die keine Telefonnummer ist, unverändert', async () => {
+    const sha = await commit({ 'src/pages/contact.astro': '<p>10999 Berlin</p>\n' });
+    const result = runHook(updateLine(sha));
+    expect(result.status).toBe(1);
+    expect(result.lines).toContain('site-kit: kontakt.plz steht in src/pages/contact.astro');
+    expect(result.output).not.toContain('10999');
+    expectNoValues(result.output);
+  });
+
   it('AK-18 erkennt Bilder aus bilder/ am unveränderten Dateiinhalt', async () => {
     const sha = await commit({ 'public/photo.jpg': PORTRAIT });
     const result = runHook(updateLine(sha));
@@ -229,6 +238,18 @@ describe('AK-18 check-push: Treffer in Nachrichten und Dateinamen', () => {
     const result = runHook(updateLine(sha));
     expect(result.status).toBe(1);
     expect(result.lines).toContain('site-kit: slug steht in einem Dateinamen');
+    expectNoValues(result.output);
+  });
+
+  it('AK-18 nennt den Pfad nicht, wenn Dateiname und Inhalt einer Datei Angaben enthalten', async () => {
+    const sha = await commit({ 'public/lantern-harbor.txt': 'Mail lantern@example.com\n' });
+    const result = runHook(updateLine(sha));
+    expect(result.status).toBe(1);
+    expect(result.lines).toContain('site-kit: slug steht in einem Dateinamen');
+    expect(result.lines).toContain('site-kit: kontakt.email steht in einem Dateinamen');
+    const hits = result.lines.filter((line) => line.includes(' steht in '));
+    expect(hits.filter((line) => !line.endsWith(' steht in einem Dateinamen'))).toEqual([]);
+    expect(result.output).not.toContain('public/');
     expectNoValues(result.output);
   });
 });

@@ -78,9 +78,9 @@ async function makePrivateDir(details: unknown = real): Promise<string> {
 }
 
 // Liefert den Pfad relativ zum Arbeitsverzeichnis, wie loadDetails ihn erwartet
-async function makeExampleFile(): Promise<string> {
+async function makeExampleFile(data: unknown = example): Promise<string> {
   const file = join(await makeTempDir(), 'angaben.beispiel.json');
-  await writeJson(file, example);
+  await writeJson(file, data);
   return relative(process.cwd(), file);
 }
 
@@ -153,6 +153,45 @@ describe('AK-18 loadDetails: abweichende Angaben', () => {
     expect(error.message).toMatch(/^site-kit: angaben\.json: services\S*\.text: fehlt$/m);
     expect(error.message).toMatch(/^site-kit: angaben\.json: services\S*\.price: unbekannt$/m);
     expectNoValues(error.message);
+  });
+});
+
+describe('AK-18 loadDetails: Namen geerbter Eigenschaften', () => {
+  it('AK-18 meldet Angaben mit Namen geerbter Eigenschaften als fehlt bzw. unbekannt', async () => {
+    vi.stubEnv('SITE_PRIVATE_DIR', await makePrivateDir({ ...real, constructor: 'Lantern note' }));
+    vi.stubEnv('CI', '');
+    const error = await errorOf(await makeExampleFile({ ...example, toString: 'Sample tagline' }));
+    const lines = error.message.split(/\r?\n/);
+    expect(lines).toContain('site-kit: angaben.json: toString: fehlt');
+    expect(lines).toContain('site-kit: angaben.json: constructor: unbekannt');
+    expectNoValues(error.message);
+  });
+});
+
+// Privater Ordner mit beliebigem Inhalt in angaben.json; ohne Inhalt fehlt die Datei
+async function makeRawPrivateDir(content?: string): Promise<string> {
+  const dir = join(await makeTempDir(), 'private');
+  await mkdir(dir);
+  if (content !== undefined) await writeFile(join(dir, 'angaben.json'), content);
+  return dir;
+}
+
+describe('AK-18 loadDetails: unlesbare angaben.json', () => {
+  it('AK-18 wirft bei ungültigem JSON ohne Teile des Inhalts', async () => {
+    vi.stubEnv('SITE_PRIVATE_DIR', await makeRawPrivateDir('{ "name": Lantern Harbor Studio }'));
+    vi.stubEnv('CI', '');
+    const error = await errorOf(await makeExampleFile());
+    expect(error.message.startsWith('site-kit: angaben.json: '), error.message).toBe(true);
+    expect(error.message).not.toContain('"name"');
+    expect(error.message).not.toContain('Studio');
+    expectNoValues(error.message);
+  });
+
+  it('AK-18 wirft, wenn angaben.json fehlt', async () => {
+    vi.stubEnv('SITE_PRIVATE_DIR', await makeRawPrivateDir());
+    vi.stubEnv('CI', '');
+    const error = await errorOf(await makeExampleFile());
+    expect(error.message.startsWith('site-kit: angaben.json: '), error.message).toBe(true);
   });
 });
 
@@ -229,5 +268,47 @@ describe('AK-18 siteKit() mit SITE_PRIVATE_DIR', { timeout: 60_000 }, () => {
 
   it('AK-18 bricht den Build ab, wenn der private Ordner über einen Verweis in einem Git-Repo liegt', async () => {
     await expectFailedBuild(await makeLinkToRepoDir());
+  });
+});
+
+// Seite, die loadDetails mit dem absoluten Pfad der Beispieldatei aufruft und den Namen zeigt
+async function buildDetailsPage(env: Record<string, string>) {
+  const file = join(await makeTempDir(), 'angaben.beispiel.json');
+  await writeJson(file, example);
+  const page = [
+    '---',
+    "import { loadDetails } from '@codeslage/site-kit/private';",
+    `const details = await loadDetails(${JSON.stringify(file)});`,
+    '---',
+    '<html lang="en"><head><title>Test</title></head><body><h1>{details.name}</h1></body></html>',
+    '',
+  ].join('\n');
+  return buildSite({ options: { theme }, files: { ...pageFiles, 'src/pages/index.astro': page }, env });
+}
+
+describe('AK-18 loadDetails im echten Build', { timeout: 60_000 }, () => {
+  it('AK-18 zeigt mit SITE_PRIVATE_DIR den echten Wert nur in <privater Ordner>/build/', async () => {
+    const dir = await makePrivateDir();
+    const result = await buildDetailsPage({ SITE_PRIVATE_DIR: dir, CI: '' });
+    try {
+      expect(result.ok, result.output).toBe(true);
+      const html = await readFile(join(dir, 'build', 'index.html'), 'utf8');
+      expect(html).toContain('Lantern Harbor Studio');
+      expect(html).not.toContain('Sample Studio');
+      expect(await result.built('index.html')).toBeUndefined();
+    } finally {
+      await result.cleanup();
+    }
+  });
+
+  it('AK-18 zeigt ohne SITE_PRIVATE_DIR den Beispielwert', async () => {
+    vi.stubEnv('SITE_PRIVATE_DIR', undefined);
+    const result = await buildDetailsPage({ CI: '' });
+    try {
+      expect(result.ok, result.output).toBe(true);
+      expect(await result.built('index.html')).toContain('Sample Studio');
+    } finally {
+      await result.cleanup();
+    }
   });
 });
