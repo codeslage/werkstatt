@@ -1,6 +1,6 @@
 # codeslage – Constitution
 
-> Version: **1.4.0** · Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-27 (Artikel VIII: Dienstleister außerhalb der EU mit AVV und Grundlage für die Übermittlung, eigene Daten des Inhabers; Ausnahme für öffentliche und freigegebene Inhalte)
+> Version: **1.5.0** · Status: **Freigegeben** am 2026-11-05 · Stand: 2026-12-27 (Artikel III: private Repos ohne Branch-Schutz; Artikel VIII: Dienstleister außerhalb der EU, freigegebene Inhalte, eigene Daten des Inhabers)
 > Diese Constitution gilt für **alle** codeslage-Repos, Specs, Pläne, PRs und KI-Sitzungen.
 > Rangfolge bei Widersprüchen: **Constitution > Prozesse > Spec > Plan > Tasks > Code** (siehe `docs/prozess/governance.md`).
 
@@ -20,7 +20,7 @@ Jedes Akzeptanzkriterium wird durch einen Test abgedeckt, automatisiert wo mögl
 
 ## III. Kleine, überprüfbare Schritte
 
-Ein PR = eine oder wenige Tasks = ein überprüfbares Ergebnis. `main` ist geschützt und wird nur per PR geändert.
+Ein PR = eine oder wenige Tasks = ein überprüfbares Ergebnis. `main` ist geschützt und wird nur per PR geändert. Kann der Tarif `main` in einem privaten Repo nicht schützen, sperrt ein Git-Hook direkte Pushes; gemergt wird nur per PR mit grüner CI. In privaten Repos, die es am 2026-12-27 schon gab, ist der Git-Hook ab 2027-02-01 Pflicht.
 
 ## IV. Fragen statt raten
 
