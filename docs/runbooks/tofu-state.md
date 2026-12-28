@@ -4,7 +4,7 @@
 
 ## Überblick
 
-- Alle Tofu-Wurzeln (`infra/tofu/bootstrap`, `infra/tofu/live`) speichern ihren State im R2-Bucket **`codeslage-tofu-state`**, ein Objekt je Wurzel (`bootstrap.tfstate`, `live.tfstate`).
+- Alle Tofu-Wurzeln (`infra/tofu/bootstrap`, `infra/tofu/live`, `infra/tofu/previews`) speichern ihren State im R2-Bucket **`codeslage-tofu-state`**, ein Objekt je Wurzel (`bootstrap.tfstate`, `live.tfstate`, `previews.tfstate`).
 - Der Bucket liegt im **EU-Rechtsraum** von R2 (Constitution VIII). Dafür gibt es einen eigenen Endpoint: `https://<konto-id>.eu.r2.cloudflarestorage.com`.
 - State und Pläne sind **immer verschlüsselt** (AES-GCM, Schlüssel per PBKDF2 aus `TF_ENCRYPTION_PASSPHRASE`). Ohne Passphrase sind sie unlesbar, deshalb liegt sie zusätzlich im Passwortmanager des Inhabers.
 - `tofu apply` führt nur der Inhaber lokal aus, nach einem gemeinsam geprüften `plan` (ADR 0002, Constitution V).
@@ -61,6 +61,10 @@ Der Bucket für den State muss existieren, bevor ein State darin liegen kann. De
 3. `backend.tf` anlegen und `tofu init -migrate-state -force-copy -backend-config=…` ausführen: Der State wandert in den Bucket.
 4. Prüfen: `tofu state list` zeigt den Bucket, `tofu plan -detailed-exitcode` endet mit 0, das Objekt im Bucket enthält nur `encrypted_data`.
 5. Lokale Reste (`terraform.tfstate`, `.backup`, `*.tfplan`) löschen. Ab dann gibt es nur noch die Kopie in R2.
+
+## Vorschauen für Kunden
+
+`infra/tofu/previews` läuft nur lokal: Die Mail-Adressen der Kunden stehen weder in GitHub Secrets noch in der CI. Der Drift-Check prüft sie deshalb nicht; der Inhaber führt `tofu plan` nach jeder Änderung am Zugang aus (`kundenseite.md`, Abschnitt 4).
 
 ## Rechte
 

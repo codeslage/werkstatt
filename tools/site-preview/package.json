@@ -1,0 +1,12 @@
+{
+  "name": "@codeslage/site-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "devDependencies": {
+    "@codeslage/config": "workspace:*",
+    "wrangler": "4.168.0"
+  }
+}
