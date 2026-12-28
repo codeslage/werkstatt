@@ -47,7 +47,7 @@ Dazu kommt der Zugangsschutz für die Vorschau der Entwürfe (AK-17). Er ist kei
 
 - Umstellung von `codeslage.de` auf das Kit; dort läuft die Neupositionierung (Vorhaben 10)
 - Kontaktformular, Newsletter, Shop, Bezahlung, Login für Besucher der öffentlichen Seite, eingebettete Karten oder Social-Media-Feeds
-- Kundenstimmen und Geschenk-Konfigurator; sie kommen erst, wenn ein Kunde sie braucht
+- Kundenstimmen, Geschenk-Konfigurator und eigenes Buchungswerkzeug; sie kommen erst, wenn ein Kunde sie braucht
 - Redaktionssystem zum Bearbeiten im Browser
 - automatische Änderungs-Pipeline für Kundenwünsche
 - Livegang der Pilotseiten mit eigener Domain; er folgt je Seite als eigener Schritt nach der Freigabe (Frage 2)

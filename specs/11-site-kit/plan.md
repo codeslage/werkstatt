@@ -90,6 +90,33 @@ Module, die eine Kundenseite direkt aus `node_modules` lädt (`astro.config`, Pl
 
 **Gemeinsame Prüfungen** (`@codeslage/site-kit/testing`): `defineSiteChecks({ paths, menuLabel })` legt Playwright-Tests für jede Seite an, ohne Wissen über die Musterseite: AK-6 (375 px und 1280 px), AK-7 (axe mit WCAG 2.1 A und AA, Tastatur mit Menü und Sprunglink) und AK-9 (Cookies, Speicher, alle Anfragen).
 
+### Festgelegter Vertrag für PR-02
+
+Es gelten die Regeln aus dem Vertrag für PR-01 (Meldungen, Links, unbekannte Angaben, keine festen sichtbaren Texte). Import je Bauteil: `@codeslage/site-kit/<Name>.astro`.
+
+| Bauteil | `data-kit` | Angaben (Pflicht) | Angaben (optional) |
+| --- | --- | --- | --- |
+| `Hero` | `hero` | `title` (als `h1`) | `text`, `image`, `action` (Link mit `label`, `href`), `id` |
+| `Services` | `services` | `title` (als `h2`), `items` | `id` |
+| `Gallery` | `gallery` | `images` | `title` (als `h2`), `id` |
+| `Occasions` | `occasions` | `items` (Liste von Texten) | `title` (als `h2`), `intro`, `id` |
+
+- Ein Eintrag in `Services.items` hat `title` (als `h3`) und optional `text`, `price`, `duration`, `image`. `price` und `duration` sind fertige Texte, das Kit rechnet und ergänzt nichts.
+- Ein Bild hat `src` (Pfad der eigenen Seite) und `alt`, beide Pflicht. In `Gallery.images` kommt optional `caption` dazu.
+- `id` macht den Abschnitt zum Ziel für Links im Menü. Erlaubt sind Kleinbuchstaben, Ziffern und Bindestrich, beginnend mit einem Buchstaben. Ohne `id` hat das Element mit `data-kit` kein `id`-Attribut.
+- `Services.items`, `Gallery.images` und `Occasions.items` haben mindestens einen Eintrag, werden als Liste (`ul` mit je einem `li`) in der gelieferten Reihenfolge ausgegeben.
+- Fehlt eine optionale Angabe, gibt es ihr Element nicht: ohne `image` kein `img`, ohne `action` kein `a`, ohne `title` keine Überschrift, ohne `caption` kein `figcaption`.
+- Bilder ragen nicht aus ihrem Abschnitt und verschieben beim Laden nichts.
+
+**Musterseite:** `/` zeigt in dieser Reihenfolge:
+
+- `Hero` mit `title` „Papier mit Muster“, `text`, `image` (Alternativtext „Bunt bedruckte Karten“) und `action` „Angebot ansehen“ → `#angebot`.
+- `Services` mit `id` `angebot`, `title` „Unser Angebot“ und den Einträgen „Karten“ (alle Angaben, `price` „ab 4 €“, `duration` „3 Tage“, Bild mit Alternativtext „Karte mit Wellen“), „Hefte“ (`text` und `price` „ab 9 €“) und „Beratung“ (nur `title`).
+- `Gallery` mit `title` „Aus der Werkstatt“ und drei Bildern mit den Alternativtexten „Heft mit Punkten“, „Karte mit Linien“ und „Bogen mit Wellen“; nur das erste hat eine `caption`: „Punkte in zwei Farben“.
+- `Occasions` mit `title` „Passt zu“, `intro` und den Stichworten „Geburtstag“, „Hochzeit“, „Einzug“.
+
+`/minimal/` zeigt die vier Bauteile vor `LegalPage` nur mit Pflichtangaben: `Hero` „Muster aus der Natur“, `Services` „Was wir machen“ mit dem Eintrag „Karten“, `Gallery` mit einem Bild (Alternativtext „Karte mit Linien“), `Occasions` mit „Geburtstag“. Weil dort `Hero` und `LegalPage` zusammenkommen, hat diese Testseite ausnahmsweise zwei `h1`.
+
 ### Echte Angaben
 
 - Im Kundenrepo: `angaben.beispiel.json` mit erfundenen Werten und Inhalte mit Platzhaltern wie `{{name}}`.
