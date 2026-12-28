@@ -113,6 +113,9 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt; gena
 - `cd729e5`: 🔴 Ausnahme von der Löschpflicht weiter als Art. 28 → auf Recht der EU und der Mitgliedstaaten begrenzen. Umsetzung: ✅
 - `91aba18`: 🔴 Anlage 1 nennt für die Vorschau keine Entwurfsinhalte → ergänzen. Umsetzung: ✅
 - `91aba18`: 🔴 Speicherort der Zweitkopie offen → EU, Dienstleister nur mit AVV. Umsetzung: ✅
+- `3b8067c`: 🔴 Ersatzanbieter ohne Nachweise möglich → dieselben Nachweise verlangen. Umsetzung: ✅
+- `3b8067c`: 🔴 Erinnerung kann die Löschfrist verlängern → Fristen für Erinnerung und Löschung nennen. Umsetzung: ✅ § 10
+- `3b8067c`: 🟡 § 1 sagt Hosting auch beim Kundenkonto zu → streichbar machen. Umsetzung: ✅
 
 ## Freigabe
 
