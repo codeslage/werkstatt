@@ -199,7 +199,7 @@ Ablauf, Über mich, Häufige Fragen, Kontakt. Dazu das Laden der echten Angaben 
 
 ### Schritt 4 – Pilotseite A (PR-04)
 
-Neues privates Repo mit Beispielwerten. Inhalte und Theme nach dem Flyer, Sperre für Suchmaschinen aktiv. Mehrere Seiten statt einer langen (Vorgabe in der Spec); oben auf jeder Seite steht `Hero` als Überschrift. Den Seitenplan legt Claude dem Inhaber vor dem Bau vor. Die Musterseite bleibt ein Katalog aller Bauteile auf einer Seite.
+Neues privates Repo mit Beispielwerten. Inhalte und Theme nach dem Flyer, Sperre für Suchmaschinen aktiv. Mehrere Seiten statt einer langen (Vorgabe in der Spec); oben auf jeder Seite steht `Hero` als Überschrift, außer bei Impressum und Datenschutz: Dort bringt `LegalPage` sie mit. Den Seitenplan legt Claude dem Inhaber vor dem Bau vor. Die Musterseite bleibt ein Katalog aller Bauteile auf einer Seite.
 
 ### Schritt 5 – Geschützte Vorschau und Anleitung (PR-05)
 
