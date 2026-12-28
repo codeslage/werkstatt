@@ -30,8 +30,9 @@ function compareShape(example, real, path, problems) {
       if (Object.hasOwn(real, key)) compareShape(example[key], real[key], joinPath(path, key), problems);
       else problems.push(`${joinPath(path, key)}: fehlt`);
     }
-    for (const key of Object.keys(real)) {
-      if (!Object.hasOwn(example, key)) problems.push(`${joinPath(path, key)}: unbekannt`);
+    // Der Name einer unbekannten Angabe kann selbst eine echte Angabe sein und fehlt darum in der Meldung
+    if (Object.keys(real).some((key) => !Object.hasOwn(example, key))) {
+      problems.push(path ? `${path}: unbekannte Angabe` : 'unbekannte Angabe');
     }
   }
 }

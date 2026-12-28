@@ -37,12 +37,12 @@ function valueAt(root, path) {
 }
 
 /**
- * Eine Telefonnummer wird auch mit anderen Trennzeichen und mit `+49` oder `0049` statt `0` gefunden.
+ * Eine Telefonnummer wird auch als `tel:`-Link, mit anderen Trennzeichen und mit `+49` oder `0049` statt `0` gefunden.
  * @param {string} value
  * @returns {RegExp | undefined}
  */
 function phonePattern(value) {
-  const trimmed = value.trim();
+  const trimmed = value.trim().replace(/^tel:/i, '');
   if (!/^[+\d][\d\s\-/().]*$/.test(trimmed)) return undefined;
   const digits = trimmed.replace(/\D/g, '');
   const national = /^(?:\+|00)49/.test(trimmed) ? digits.replace(/^(?:00)?49/, '') : digits.replace(/^0/, '');
