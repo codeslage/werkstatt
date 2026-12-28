@@ -18,6 +18,9 @@ const REMOVE = Symbol('remove');
 // Jede Zeile der Meldung: site-kit: <Bauteil oder theme>.<Angabe>: <Grund>
 const LINE_FORMAT = /^site-kit: [A-Za-z]+(\.\w+)*: \S/;
 const SECRET = 'geheim-4711';
+// Fremder Name für unbekannte Angaben; darf in keiner Meldung stehen
+const FOREIGN = 'zusatzfeld';
+const THEME_COLOR_NAMES = ['background', 'surface', 'text', 'textMuted', 'accent', 'onAccent', 'border'];
 
 const theme: Data = {
   colors: {
@@ -85,6 +88,20 @@ function props(component: Component, data: Data): unknown {
   return parseProps(component, data);
 }
 
+// Unbekannte Angabe: eine Zeile nennt den bekannten Pfad und mindestens einen dort erlaubten Namen,
+// die Meldung nennt weder den fremden Namen noch seinen Wert
+function expectUnknownRejected(run: () => unknown, known: string, allowed: string[]): void {
+  const prefix = `site-kit: ${known}: `;
+  const lines = expectFailure(run, prefix);
+  const named = lines.some(
+    (line) => line.startsWith(prefix) && allowed.some((name) => line.slice(prefix.length).includes(name)),
+  );
+  expect(named, lines.join('\n')).toBe(true);
+  const message = lines.join('\n');
+  expect(message).not.toContain(FOREIGN);
+  expect(message).not.toContain(SECRET);
+}
+
 describe('AK-4 parseTheme', () => {
   it('AK-4 gültiges Theme wird geprüft zurückgegeben', () => {
     expect(parseTheme(theme)).toEqual(theme);
@@ -115,13 +132,12 @@ describe('AK-4 parseTheme', () => {
     expectFailure(() => parseTheme(changed(theme, path, value)), `site-kit: theme.${path}: `);
   });
 
-  it('AK-4 unbekannte Theme-Angabe wird abgelehnt, ohne den Wert zu nennen', () => {
-    const lines = failureLines(() => parseTheme(changed(theme, 'colors.extra', SECRET)));
-    expect(
-      lines.some((line) => line.startsWith('site-kit: theme.colors') && line.includes('extra')),
-      lines.join('\n'),
-    ).toBe(true);
-    expect(lines.join('\n')).not.toContain(SECRET);
+  it('AK-4 unbekannte Theme-Angabe wird abgelehnt, die Meldung nennt nur Pfad und erlaubte Namen', () => {
+    expectUnknownRejected(
+      () => parseTheme(changed(theme, `colors.${FOREIGN}`, SECRET)),
+      'theme.colors',
+      THEME_COLOR_NAMES,
+    );
   });
 
   it('AK-4 mehrere Fehler im Theme ergeben je eine Zeile, ohne eingegebene Werte', () => {
@@ -198,20 +214,6 @@ describe('AK-4 parseProps mit fehlenden oder ungültigen Angaben', () => {
     expectFailure(() => props(c.component, changed(c.base, c.path, c.value)), `site-kit: ${c.component}.${c.path}: `);
   });
 
-  it.each([
-    { component: 'SiteLayout', base: layout, path: 'extra' },
-    { component: 'SiteHeader', base: header, path: 'extra' },
-    { component: 'SiteHeader', base: header, path: 'links.0.extra' },
-    { component: 'SiteFooter', base: fullFooter, path: 'logo.extra' },
-  ] satisfies PropsCase[])('AK-4 unbekannte Angabe $component.$path wird abgelehnt, ohne den Wert zu nennen', (c) => {
-    const lines = failureLines(() => props(c.component, changed(c.base, c.path, SECRET)));
-    expect(
-      lines.some((line) => line.startsWith(`site-kit: ${c.component}`) && line.includes('extra')),
-      lines.join('\n'),
-    ).toBe(true);
-    expect(lines.join('\n')).not.toContain(SECRET);
-  });
-
   it('AK-4 mehrere Fehler ergeben je eine Zeile', () => {
     const broken = changed(changed(header, 'name', REMOVE), 'menuLabel', REMOVE);
     const lines = expectFailure(() => props('SiteHeader', broken), 'site-kit: SiteHeader.name: ');
@@ -253,4 +255,43 @@ describe('AK-4 erlaubte und verbotene Links', () => {
       'site-kit: SiteHeader.links.0.href: ',
     );
   });
+});
+
+describe('AK-4 parseProps mit unbekannten Angaben', () => {
+  it.each([
+    {
+      component: 'SiteLayout',
+      base: layout,
+      path: FOREIGN,
+      known: 'SiteLayout',
+      allowed: ['title', 'description', 'siteName', 'skipLabel'],
+    },
+    {
+      component: 'SiteHeader',
+      base: header,
+      path: FOREIGN,
+      known: 'SiteHeader',
+      allowed: ['name', 'links', 'menuLabel'],
+    },
+    {
+      component: 'SiteHeader',
+      base: header,
+      path: `links.0.${FOREIGN}`,
+      known: 'SiteHeader.links.0',
+      allowed: ['label', 'href'],
+    },
+    {
+      component: 'SiteFooter',
+      base: fullFooter,
+      path: `logo.${FOREIGN}`,
+      known: 'SiteFooter.logo',
+      allowed: ['src', 'alt'],
+    },
+    { component: 'LegalPage', base: legal, path: FOREIGN, known: 'LegalPage', allowed: ['title', 'text', 'updated'] },
+  ] satisfies (PropsCase & { known: string; allowed: string[] })[])(
+    'AK-4 unbekannte Angabe unter $known wird abgelehnt, die Meldung nennt nur Pfad und erlaubte Namen',
+    (c) => {
+      expectUnknownRejected(() => props(c.component, changed(c.base, c.path, SECRET)), c.known, c.allowed);
+    },
+  );
 });

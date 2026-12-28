@@ -142,6 +142,16 @@ const failures: FailureCase[] = [
     line: 'LegalPage.text',
   },
   {
+    name: 'versteckter Text (hidden)',
+    files: index({ body: '<LegalPage title="Impressum"><p hidden>Erfundener Text.</p></LegalPage>' }),
+    line: 'LegalPage.text',
+  },
+  {
+    name: 'versteckter Text (template)',
+    files: index({ body: '<LegalPage title="Impressum"><template><p>Erfundener Text.</p></template></LegalPage>' }),
+    line: 'LegalPage.text',
+  },
+  {
     name: 'fehlende Pflichtangabe',
     files: index({ body: '<LegalPage><p>Text.</p></LegalPage>' }),
     line: 'LegalPage.title',
