@@ -68,7 +68,7 @@ Ausführendes Modell Claude Opus 5.6, Ausweichmodell Claude Sonnet 5.5 (deutsche
 | Geplanter Wechsel zu Claude Team  | Claude Opus 5.6 | 17:31 | 17:31 | 0:00  |
 | Ausnahme für Pilotseiten          | Claude Opus 5.6 | 17:44 | 17:45 | 0:01  |
 | Abgleich mit #142 bis #144        | Claude Opus 5.6 | 01:44 | 01:44 | 0:00  |
-| Befunde aus dem Review umsetzen   | Claude Opus 5.6 | 02:04 | 02:13 | 0:09  |
+| Befunde aus dem Review umsetzen   | Claude Opus 5.6 | 02:04 | 02:17 | 0:13  |
 
 ## Constitution-Kurzcheck
 
@@ -105,6 +105,8 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt; gena
 - `e341dbd`: 🔴 Fassung 1 lässt Claude Pro für bezahlte Aufträge zu → erlaubte Dienste je Auftrag nennen. Umsetzung: ✅
 - `e341dbd`: 🔴 Aussetzen ohne Grundlage nur als Hinweis geregelt → in den Vertrag. Umsetzung: ✅ § 5 Absatz 6
 - `e341dbd`: 🟡 Claude Team verlangt zwei Mitglieder → als offene Voraussetzung festhalten. Umsetzung: ✅ auf der Hilfeseite bestätigt
+- `b781fec`: 🔴 Aussetzen gilt nicht bei weggefallenem AVV → ergänzen. Umsetzung: ✅ § 5 Absatz 6
+- `b781fec`: 🟡 Spalte „Grundlage“ nennt bei GitHub noch den AVV → entfernen. Umsetzung: ✅
 
 ## Freigabe
 
