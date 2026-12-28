@@ -102,6 +102,9 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt; gena
 - `ff0c570`: 🔴 Livegang ohne dokumentierte Nachweise möglich → Sperre auch für das Hosting. Umsetzung: ✅
 - `07c4670`: 🔴 Freigabe durch Inhaber und Kunde nur für KI-Ergebnisse geregelt → für jede Fassung. Umsetzung: ✅
 - `07c4670`: 🔴 Weiterbetrieb bei weggefallener Grundlage offen → Verarbeitung aussetzen. Umsetzung: ✅
+- `e341dbd`: 🔴 Fassung 1 lässt Claude Pro für bezahlte Aufträge zu → erlaubte Dienste je Auftrag nennen. Umsetzung: ✅
+- `e341dbd`: 🔴 Aussetzen ohne Grundlage nur als Hinweis geregelt → in den Vertrag. Umsetzung: ✅ § 5 Absatz 6
+- `e341dbd`: 🟡 Claude Team verlangt zwei Mitglieder → als offene Voraussetzung festhalten. Umsetzung: ✅ auf der Hilfeseite bestätigt
 
 ## Freigabe
 
