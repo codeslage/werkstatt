@@ -3,7 +3,7 @@ import { ownPath, text, webLink } from './fields.js';
 
 // International mit Plus und nur Ziffern, so wie schema.org es für Telefonnummern erwartet.
 const telephone = z.string().regex(/^\+\d+$/, { error: 'muss international sein, z. B. +4930123456' });
-const email = z.string().regex(/^[^\s@]+@[^\s@]+$/, { error: 'braucht eine gültige Mailadresse' });
+const email = z.email({ error: 'braucht eine gültige Mailadresse' });
 const minimum = { error: 'braucht mindestens einen Eintrag' };
 
 const address = z.strictObject({ street: text, postalCode: text, city: text });
