@@ -1,0 +1,139 @@
+---
+import { live } from 'virtual:site-kit/config';
+import { parseProps } from '../schema/index.js';
+
+const { title, description, siteName, skipLabel, image } = parseProps('SiteLayout', Astro.props);
+const base = Astro.site ?? Astro.url;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {image && <meta property="og:image" content={new URL(image, base).href} />}
+    <link rel="canonical" href={new URL(Astro.url.pathname, base)} />
+    <link rel="stylesheet" href="/theme.css" />
+    {!live && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <a class="skip" href="#inhalt">
+      {skipLabel}
+    </a>
+    <slot name="header" />
+    <main id="inhalt" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>
+
+<style is:global>
+  body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    background: var(--kit-color-background);
+    color: var(--kit-color-text);
+    font: 1.125rem/1.65 var(--kit-font-body);
+    overflow-wrap: anywhere;
+  }
+  main,
+  .kit-row {
+    width: min(68rem, 100% - 2 * var(--kit-space-gap));
+    margin-inline: auto;
+  }
+  main {
+    flex: 1;
+    padding-block: var(--kit-space-section);
+  }
+  main > * {
+    max-width: 65ch;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--kit-font-heading);
+    line-height: 1.12;
+    text-wrap: balance;
+    margin: 0 0 var(--kit-space-gap);
+  }
+  h1 {
+    font-size: clamp(2rem, 6vw, 4.75rem);
+    letter-spacing: -0.035em;
+    max-width: 20ch;
+  }
+  h1::before {
+    content: '';
+    display: block;
+    width: 1em;
+    height: 0.09em;
+    background: var(--kit-color-accent);
+    margin-bottom: var(--kit-space-gap);
+    border-radius: var(--kit-radius);
+  }
+  p {
+    margin: var(--kit-space-gap) 0;
+  }
+  a {
+    color: var(--kit-color-accent);
+    text-underline-offset: 0.25em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--kit-color-accent);
+    outline-offset: 3px;
+  }
+  .skip {
+    position: absolute;
+    top: var(--kit-space-gap);
+    left: var(--kit-space-gap);
+    transform: translateY(calc(-100% - var(--kit-space-gap)));
+  }
+  .skip:focus {
+    transform: none;
+  }
+  .skip,
+  [data-kit='header'] summary {
+    background: var(--kit-color-accent);
+    color: var(--kit-color-on-accent);
+    padding-inline: var(--kit-space-gap);
+    border-radius: var(--kit-radius);
+    line-height: 44px;
+  }
+  .kit-row,
+  .kit-row a,
+  .kit-row div,
+  .kit-row nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--kit-space-gap);
+  }
+  .kit-row {
+    justify-content: space-between;
+    padding-block: var(--kit-space-gap);
+  }
+  .kit-row a {
+    min-height: 44px;
+    min-width: 44px;
+    text-decoration: none;
+  }
+  .kit-row a:is(:hover, [aria-current]) {
+    text-decoration: underline;
+  }
+  .kit-row > :first-child {
+    font: bold 1.3rem var(--kit-font-heading);
+    color: var(--kit-color-text);
+  }
+  .kit-row img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+  }
+</style>
