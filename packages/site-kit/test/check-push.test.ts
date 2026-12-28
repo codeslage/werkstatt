@@ -189,6 +189,24 @@ describe('AK-18 check-push: Treffer in Dateien', () => {
     expectNoValues(result.output);
   });
 
+  it('AK-18 erkennt Bilder aus bilder/ am unveränderten Dateiinhalt', async () => {
+    const sha = await commit({ 'public/photo.jpg': PORTRAIT });
+    const result = runHook(updateLine(sha));
+    expect(result.status).toBe(1);
+    expect(result.lines).toContain('site-kit: bilder/portrait.jpg steht in public/photo.jpg');
+  });
+
+  it('AK-18 findet Treffer auf einem neuen Branch bei bekanntem origin/main', async () => {
+    git(fx.repo, 'checkout', '-q', '-b', 'feature');
+    const sha = await commit({ 'src/pages/index.astro': 'lantern@example.com\n' });
+    const result = runHook(newBranchLine(sha));
+    expect(result.status).toBe(1);
+    expect(result.lines).toContain('site-kit: kontakt.email steht in src/pages/index.astro');
+    expectNoValues(result.output);
+  });
+});
+
+describe('AK-18 check-push: Telefonnummern und Ziffern in Dateien', () => {
   it('AK-18 findet Telefonnummern in anderer Schreibweise', async () => {
     const sha = await commit({ 'contact-a.txt': '+49 30 23125417\n', 'contact-b.txt': 'Call 030/23125-417\n' });
     const result = runHook(updateLine(sha));
@@ -215,22 +233,6 @@ describe('AK-18 check-push: Treffer in Dateien', () => {
     expect(result.status).toBe(1);
     expect(result.lines).toContain('site-kit: kontakt.plz steht in src/pages/contact.astro');
     expect(result.output).not.toContain('10999');
-    expectNoValues(result.output);
-  });
-
-  it('AK-18 erkennt Bilder aus bilder/ am unveränderten Dateiinhalt', async () => {
-    const sha = await commit({ 'public/photo.jpg': PORTRAIT });
-    const result = runHook(updateLine(sha));
-    expect(result.status).toBe(1);
-    expect(result.lines).toContain('site-kit: bilder/portrait.jpg steht in public/photo.jpg');
-  });
-
-  it('AK-18 findet Treffer auf einem neuen Branch bei bekanntem origin/main', async () => {
-    git(fx.repo, 'checkout', '-q', '-b', 'feature');
-    const sha = await commit({ 'src/pages/index.astro': 'lantern@example.com\n' });
-    const result = runHook(newBranchLine(sha));
-    expect(result.status).toBe(1);
-    expect(result.lines).toContain('site-kit: kontakt.email steht in src/pages/index.astro');
     expectNoValues(result.output);
   });
 });
