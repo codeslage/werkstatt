@@ -1,9 +1,7 @@
 ---
 import { parseProps } from '../schema/index.js';
-import { visibleText } from '../visible-text.js';
 const content = (await Astro.slots.render('default')) ?? '';
-const text = visibleText(content);
-const { title, updated } = parseProps('LegalPage', { ...Astro.props, text });
+const { title, updated } = parseProps('LegalPage', { ...Astro.props, text: content });
 ---
 
 <article data-kit="legal">

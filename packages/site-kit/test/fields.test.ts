@@ -118,25 +118,31 @@ describe('Unbekannte Schlüssel', () => {
     return '';
   };
 
-  it.each(['extra1', 'textMuted', `a${'b'.repeat(29)}`])(
-    'nennt den Schlüssel "%s", der wie eine Angabe des Kits aussieht',
+  it.each(['extra1', 'textMuted', 'kunde@example.com', '+49 30 1234567', 'Max Muster wohnt in Berlin'])(
+    'nennt den Schlüssel "%s" nicht, nur den bekannten Pfad und die erlaubten Namen',
     (key) => {
-      expect(messageFor(key)).toBe(`site-kit: LegalPage.${key}: unbekannte Angabe`);
+      const message = messageFor(key);
+      expect(message).toBe('site-kit: LegalPage: unbekannte Angabe, erlaubt sind title, text, updated');
+      expect(message).not.toContain(key);
     },
   );
 
-  it.each([
-    'kunde@example.com',
-    '+49 30 1234567',
-    '030123456',
-    'Max Muster wohnt in Berlin',
-    'Anna-Musterfrau',
-    'anna-musterfrau',
-    'anna_musterfrau',
-    `a${'b'.repeat(30)}`,
-  ])('nennt den Schlüssel "%s" nicht, nur den bekannten Pfad', (key) => {
-    const message = messageFor(key);
-    expect(message).toBe('site-kit: LegalPage: unbekannte Angabe mit ungültigem Namen');
-    expect(message).not.toContain(key);
+  it('nennt die erlaubten Namen eines Listeneintrags aus dem Schema', () => {
+    const header = { name: 'Name', menuLabel: 'Menü', links: [{ label: 'Start', href: '/', extra: 'x' }] };
+    expect(() => parseProps('SiteHeader', header)).toThrow(
+      'site-kit: SiteHeader.links.0: unbekannte Angabe, erlaubt sind label, href',
+    );
+  });
+
+  it('nennt die erlaubten Namen im Theme', () => {
+    const theme = { ...baseTheme, colors: { ...baseTheme.colors, extra: '#000000' } };
+    expect(() => parseTheme(theme)).toThrow(
+      'site-kit: theme.colors: unbekannte Angabe, erlaubt sind background, surface, text, textMuted, accent, onAccent, border',
+    );
+  });
+
+  it('gibt für mehrere unbekannte Schlüssel eines Objekts nur eine Zeile aus', () => {
+    const input = { title: 'Impressum', text: 'Text', eins: 'x', zwei: 'y' };
+    expect(() => parseProps('LegalPage', input)).toThrow(/^[^\n]+$/);
   });
 });

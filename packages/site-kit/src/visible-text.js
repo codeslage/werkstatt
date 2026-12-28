@@ -41,14 +41,34 @@ function decodeNumeric(digits, radix) {
   return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : '�';
 }
 
+/** @param {string} html */
+function withoutCode(html) {
+  return html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, ' ');
+}
+
+// Start-Tag mit Namen und Attributen; Anführungszeichen dürfen ein `>` enthalten.
+const START_TAG = /<([a-z][^\s/>]*)((?:"[^"]*"|'[^']*'|[^'">])*)>/gi;
+const ATTRIBUTE_VALUE = /=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+)/g;
+const HIDDEN_ATTRIBUTE = /(?:^|[\s/])hidden(?=[\s/]|$)/i;
+
+/**
+ * Prüft, ob Inhalt per `hidden` oder `<template>` vor Besuchern verborgen sein kann.
+ * Nur Tags zählen: `hidden` im Text, in Werten oder in Namen wie `aria-hidden` löst nicht aus.
+ * @param {string} html
+ */
+export function hasHiddenContent(html) {
+  return [...withoutCode(html).matchAll(START_TAG)].some(
+    ([, name = '', attributes = '']) =>
+      name.toLowerCase() === 'template' || HIDDEN_ATTRIBUTE.test(attributes.replace(ATTRIBUTE_VALUE, '')),
+  );
+}
+
 /**
  * Gibt den Text zurück, den ein Besucher sieht: ohne Kommentare, Skripte, Stile, Tags, Leerraum und unsichtbare Zeichen.
  * @param {string} html
  */
 export function visibleText(html) {
-  return html
-    .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, ' ')
+  return withoutCode(html)
     .replace(/<[^>]*>/g, ' ')
     .replace(/&#x([0-9a-f]+);/gi, (_, hex) => decodeNumeric(hex, 16))
     .replace(/&#(\d+);/g, (_, dec) => decodeNumeric(dec, 10))

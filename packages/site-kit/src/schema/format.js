@@ -16,30 +16,42 @@ function label(prefix, path) {
   return [...prefix, ...path.map(String)].join('.') || 'siteKit';
 }
 
-// Ein unbekannter Schlüssel kann versehentlich Kundendaten enthalten (Mailadresse, Telefonnummer, Name); nur Namen, die wie eine Angabe des Kits geschrieben sind, dürfen ins Protokoll.
-const IDENTIFIER = /^[a-z][A-Za-z0-9]{0,29}$/;
-
+// Der Name einer unbekannten Angabe kann Kundendaten enthalten (Mailadresse, Name); darum nennt die Meldung nur die erlaubten Namen aus dem Schema selbst.
+// Optionale Angaben packen Objekt oder Liste ein; eine Liste (mit `element`) bleibt dagegen stehen.
 /**
- * @param {string[]} prefix
- * @param {PropertyKey[]} path
- * @param {string} key
+ * @param {any} node
+ * @returns {any}
  */
-function unknownKeyLine(prefix, path, key) {
-  if (IDENTIFIER.test(key)) return `site-kit: ${label(prefix, [...path, key])}: unbekannte Angabe`;
-  return `site-kit: ${label(prefix, path)}: unbekannte Angabe mit ungültigem Namen`;
+function unwrapOptional(node) {
+  return node.element === undefined && typeof node.unwrap === 'function' ? unwrapOptional(node.unwrap()) : node;
 }
 
 /**
+ * @param {unknown} schema
+ * @param {PropertyKey[]} path
+ */
+function allowedNames(schema, path) {
+  /** @type {any} */
+  let node = schema;
+  for (const segment of path) {
+    node = unwrapOptional(node);
+    node = node.element ?? node.shape[segment];
+  }
+  return Object.keys(unwrapOptional(node).shape).join(', ');
+}
+
+/**
+ * @param {unknown} schema
  * @param {string[]} prefix
  * @param {import('astro/zod').z.core.$ZodIssue[]} issues
  * @returns {string[]}
  */
-function lines(prefix, issues) {
-  return issues.flatMap((issue) => {
+function lines(schema, prefix, issues) {
+  return issues.map((issue) => {
     if (issue.code === 'unrecognized_keys') {
-      return issue.keys.map((key) => unknownKeyLine(prefix, issue.path, key));
+      return `site-kit: ${label(prefix, issue.path)}: unbekannte Angabe, erlaubt sind ${allowedNames(schema, issue.path)}`;
     }
-    return [`site-kit: ${label(prefix, issue.path)}: ${reason(issue)}`];
+    return `site-kit: ${label(prefix, issue.path)}: ${reason(issue)}`;
   });
 }
 
@@ -54,5 +66,5 @@ function lines(prefix, issues) {
 export function parseWith(schema, input, prefix) {
   const result = schema.safeParse(input);
   if (result.success) return result.data;
-  throw new Error(lines(prefix, result.error.issues).join('\n'));
+  throw new Error(lines(schema, prefix, result.error.issues).join('\n'));
 }
