@@ -80,7 +80,7 @@ Cloud-KI sind KI-Dienste, die Eingaben auf Servern eines Anbieters verarbeiten. 
 3. **Personenbezug entfernen:** Vor der Eingabe ersetzt der Auftragnehmer von Hand oder mit einem lokalen Modell alle Angaben, die eine Person erkennen lassen, durch Platzhalter. Dazu gehören Namen, Firmenname mit Personennamen, Anschrift, Kontaktdaten, Internetadressen und Profile. Die echten Angaben setzt er danach ohne Cloud-KI ein.
 4. **Nie in die Cloud-KI** kommen, auch wenn sie öffentlich oder freigegeben sind: Porträts und andere Fotos mit Personen, Texte über Personen (z. B. „Über mich“), Zitate und Kundenstimmen, Impressum, Anfragen, Daten von Kunden des Auftraggebers oder von Besuchern der Webseite, Zugangsdaten sowie Daten nach Art. 9 und Art. 10 DSGVO. Lässt sich der Personenbezug nicht sicher entfernen, gilt dasselbe.
 5. **Hinweis:** Die Anbieter verarbeiten Eingaben nach ihren eigenen Bedingungen, auch in den USA. Der Auftragnehmer schaltet das Training mit Eingaben ab und gibt keine Rückmeldungen an den Anbieter, die Kundeninhalte enthalten.
-6. **Widerruf:** Der Auftraggeber kann die Weisung oder einzelne Freigaben jederzeit in Textform für die Zukunft widerrufen. Nach einem Widerruf der Weisung gibt der Auftragnehmer keine Kundeninhalte mehr in Cloud-KI ein und bearbeitet sie nur noch von Hand oder mit lokalen Modellen.
+6. **Widerruf:** Der Auftraggeber kann die Weisung oder einzelne Freigaben jederzeit in Textform für die Zukunft widerrufen. Ein Inhalt mit widerrufener Freigabe kommt nicht mehr in Cloud-KI, auch wenn er weiter veröffentlicht ist. Nach einem Widerruf der Weisung gibt der Auftragnehmer keine Kundeninhalte mehr in Cloud-KI ein und bearbeitet sie nur noch von Hand oder mit lokalen Modellen.
 
 #### Fassung 2: ohne Cloud-KI
 
@@ -88,7 +88,7 @@ Cloud-KI sind KI-Dienste, die Eingaben auf Servern eines Anbieters verarbeiten. 
 2. **Erlaubt** ist Cloud-KI für Technik und Gestaltung, wenn sie dabei nur Platzhalter oder erfundene Inhalte sieht. Die Kundeninhalte setzt der Auftragnehmer danach ohne Cloud-KI ein.
 3. **Trennung:** Cloud-KI hat keinen Zugriff auf die lokale Kundenablage, die Vorschau, Mails und Dateien mit Kundeninhalten. Das gilt auch für automatische Code-Prüfungen und Fehlersuche.
 4. **KI-Funktionen anderer Dienste:** Unterauftragnehmer aus Anlage 3 bieten teilweise eigene KI-Funktionen an und nennen dafür KI-Anbieter als weitere Unterauftragnehmer. Der Auftragnehmer nutzt diese Funktionen nicht für Kundeninhalte und schaltet sie ab, soweit das möglich ist.
-5. **Wechsel:** Sollen Kundeninhalte später mit Cloud-KI bearbeitet werden, vereinbaren die Parteien das vorher ausdrücklich in Textform.
+5. **Wechsel:** Sollen Kundeninhalte später mit Cloud-KI bearbeitet werden, ersetzen die Parteien vorher in Textform diese Fassung durch Fassung 1 samt Anlage 4. Danach braucht jeder Inhalt eine eigene dokumentierte Freigabe.
 
 #### Für beide Fassungen: versehentliche Eingabe
 

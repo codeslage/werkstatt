@@ -8,7 +8,7 @@
 
 ## Ziel
 
-Für Kundenseiten braucht codeslage einen AVV mit dem Kunden und AVVs mit den eigenen Dienstleistern. Dieser Change klärt, in welchen Tarifen Anthropic, OpenAI, Cloudflare und GitHub einen AVV anbieten, und legt eine Vertragsvorlage an. Der Kunde wählt zwischen einer Fassung mit und einer ohne Cloud-KI (Ergänzung des Inhabers vom 2026-12-27). Der Inhaber hat am selben Tag entschieden, dass alle Tarife vorerst bleiben und Claude Pro durch Claude Team ersetzt wird, sobald es Einnahmen gibt. Dienste ohne AVV bekommen deshalb keine personenbezogenen Kundendaten, und der Vertrag legt das offen. Die vorläufige Ausnahme für die zwei Pilotseiten (#142) bleibt unverändert.
+Für Kundenseiten braucht codeslage einen AVV mit dem Kunden und AVVs mit den eigenen Dienstleistern. Dieser Change klärt, in welchen Tarifen Anthropic, OpenAI, Cloudflare und GitHub einen AVV anbieten, und legt eine Vertragsvorlage an. Der Kunde wählt zwischen einer Fassung mit und einer ohne Cloud-KI (Ergänzung des Inhabers vom 2026-12-27). Der Inhaber hat am selben Tag entschieden, dass alle Tarife vorerst bleiben und Claude Pro durch Claude Team ersetzt werden soll, bevor Claude für einen bezahlten Auftrag arbeitet. Dienste ohne AVV bekommen deshalb keine personenbezogenen Kundendaten, und der Vertrag legt das offen. Die vorläufige Ausnahme für die zwei Pilotseiten (#142) bleibt unverändert.
 
 ## Änderung
 
@@ -119,6 +119,9 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt; gena
 - `6e4a441`: 🔴 Entzug des Zugangs wirkt nicht erkennbar auf laufende Sitzungen → festschreiben. Umsetzung: ✅
 - `6e4a441`: 🔴 Volle Nachweise beim Ersatzanbieter stehen nur in den Hinweisen → in den Vertrag. Umsetzung: ✅ § 5 Absatz 7
 - `6e4a441`: 🟡 Zwei verschiedene Auslöser für Claude Team → nur noch einer. Umsetzung: ✅
+- `ec783c3`: 🔴 Wechsel von Fassung 2 zu Fassung 1 unklar → Fassung 1 samt Anlage 4 übernehmen. Umsetzung: ✅
+- `ec783c3`: 🔴 Widerruf einzelner Freigaben wirkt nicht bei veröffentlichten Inhalten → sperren. Umsetzung: ✅
+- `ec783c3`: 🟡 Auslöser auf dieser Seite weicht ab → angleichen. Umsetzung: ✅
 
 ## Freigabe
 
