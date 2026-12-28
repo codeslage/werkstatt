@@ -71,6 +71,9 @@ describe('Schriftlisten', () => {
     '"Open Sans", Arial, sans-serif',
     "'Open Sans', serif",
     'Open Sans, serif',
+    '-apple-system, sans-serif',
+    'Georgia, "inherit"',
+    'Default Font, serif',
   ])('akzeptiert %s', (body) => {
     expect(() => parseTheme(withBody(body))).not.toThrow();
   });
@@ -89,6 +92,17 @@ describe('Schriftlisten', () => {
     '1Georgia',
     'Source Serif 4',
     'Georgia, 2x',
+    '-1',
+    '-',
+    'Georgia, -',
+    'Georgia, -2x',
+    'inherit, serif',
+    'Georgia, INHERIT',
+    'Initial',
+    'unset',
+    'Revert',
+    'revert-layer, serif',
+    'Georgia, Default',
   ])('lehnt "%s" ab', (body) => {
     expect(() => parseTheme(withBody(body))).toThrow(/^site-kit: theme\.fonts\.body: \S/);
   });
