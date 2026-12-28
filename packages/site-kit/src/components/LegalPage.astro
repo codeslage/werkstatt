@@ -9,7 +9,9 @@ const { title, updated } = parseProps('LegalPage', { ...Astro.props, text });
 <article data-kit="legal">
   <h1>{title}</h1>
   {updated && <p>{updated}</p>}
-  <Fragment set:html={content} />
+  <div data-kit-part="text">
+    <Fragment set:html={content} />
+  </div>
 </article>
 <style>
   p {

@@ -16,8 +16,8 @@ function label(prefix, path) {
   return [...prefix, ...path.map(String)].join('.') || 'siteKit';
 }
 
-// Ein unbekannter Schlüssel kann versehentlich Kundendaten enthalten (Mailadresse, Telefonnummer); nur Bezeichner dürfen ins Protokoll.
-const IDENTIFIER = /^[A-Za-z][A-Za-z0-9_-]{0,39}$/;
+// Ein unbekannter Schlüssel kann versehentlich Kundendaten enthalten (Mailadresse, Telefonnummer, Name); nur Namen, die wie eine Angabe des Kits geschrieben sind, dürfen ins Protokoll.
+const IDENTIFIER = /^[a-z][A-Za-z0-9]{0,29}$/;
 
 /**
  * @param {string[]} prefix

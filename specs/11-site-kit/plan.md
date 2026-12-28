@@ -82,7 +82,7 @@ Module, die eine Kundenseite direkt aus `node_modules` lädt (`astro.config`, Pl
 
 - Links haben `label` und `href`, Listen mindestens einen Eintrag. Erlaubt sind `https:`, `mailto:`, `tel:`, Pfade ab `/` (nicht `//`) und `#anker`.
 - `SiteLayout` setzt `lang="de"`, den Seitentitel genau wie `title`, die Beschreibung, `og:site_name` und einen Sprunglink mit `skipLabel` zu `#inhalt` als erstes fokussierbares Element.
-- `SiteHeader`, `SiteFooter` und `LegalPage` tragen `data-kit="header"`, `"footer"` und `"legal"`. Im Kopf verweist der Name (oder das Logo) auf `/`.
+- `SiteHeader`, `SiteFooter` und `LegalPage` tragen `data-kit="header"`, `"footer"` und `"legal"`. In `LegalPage` steht der Text aus dem Slot in einem Element mit `data-kit-part="text"`, getrennt von Titel und Stand. Im Kopf verweist der Name (oder das Logo) auf `/`.
 - Menü: Unter 768 px sind die Links verborgen, bis das Bedienelement mit dem Namen `menuLabel` ausgelöst wird, per Klick, Enter oder Leertaste; erneutes Auslösen schließt, der Fokus bleibt darauf. Ab 768 px sind die Links immer sichtbar, das Bedienelement nicht.
 - Fehlt das Logo, gibt es kein `img` im Bauteil.
 
