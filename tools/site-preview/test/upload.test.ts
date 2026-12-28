@@ -25,6 +25,8 @@ const ACCESS_PATH = '/cdn-cgi/access/login';
 const LOGIN = `https://codeslage.cloudflareaccess.com${ACCESS_PATH}/vorschau-a.codeslage.de?kid=1`;
 const HTML = '<!doctype html><html><head><meta name="robots" content="noindex"><title>T</title></head></html>';
 const HTML_WITHOUT_NOINDEX = '<!doctype html><html><head><title>T</title></head></html>';
+const COMMENTED_NOINDEX = '<!-- <meta name="robots" content="noindex"> -->';
+const HTML_COMMENTED_NOINDEX = HTML_WITHOUT_NOINDEX.replace('<title>', `${COMMENTED_NOINDEX}<title>`);
 const HEADERS = '/*\n  X-Robots-Tag: noindex\n';
 const HEADERS_WITHOUT_ROBOTS = '/*\n  X-Frame-Options: DENY\n';
 const HEADERS_OTHER_BLOCK = `${HEADERS_WITHOUT_ROBOTS}/a/*\n  X-Robots-Tag: noindex\n`;
@@ -71,7 +73,7 @@ const status = (code: number, location?: string): Response =>
 
 const locked: Responder = () => status(302, LOGIN);
 
-function setup(respond: Responder = locked, accept = true) {
+function setup(respond: Responder = locked, accept = true, onDeploy?: (args: DeployArgs) => Promise<void>) {
   const events: string[] = [];
   const fetched: Fetched[] = [];
   let afterDeploy = false;
@@ -87,10 +89,11 @@ function setup(respond: Responder = locked, accept = true) {
     events.push('confirm');
     return accept;
   });
-  const deploy = vi.fn<(args: DeployArgs) => Promise<string>>(async ({ project }) => {
+  const deploy = vi.fn<(args: DeployArgs) => Promise<string>>(async (args) => {
     events.push('deploy');
     afterDeploy = true;
-    return `https://abc123.${project}.pages.dev`;
+    await onDeploy?.(args);
+    return `https://abc123.${args.project}.pages.dev`;
   });
   return { events, fetched, env: { fetch: fetchMock, pagesHost, confirm, deploy } };
 }
@@ -103,6 +106,9 @@ const pathsOf = (fetched: Fetched[], after: boolean): string[] =>
   fetched.filter((f) => f.afterDeploy === after).map((f) => `${f.url.host}${f.url.pathname}`);
 
 const trimSlash = (url: string): string => url.replace(/\/$/, '');
+
+// Simuliert ein deploy, das den Build-Ordner nach dem Upload entfernt.
+const removeDir = async ({ dir }: DeployArgs): Promise<void> => rm(dir, { recursive: true, force: true });
 
 async function failure(promise: Promise<unknown>): Promise<Error> {
   try {
@@ -139,6 +145,7 @@ describe('checkBuild', () => {
     ['fehlende index.html', { 'index.html': null }, 'index.html'],
     ['index.html ohne noindex', { 'index.html': HTML_WITHOUT_NOINDEX }, 'index.html'],
     ['index.html mit robots index', { 'index.html': HTML.replace('noindex', 'index') }, 'index.html'],
+    ['noindex nur im HTML-Kommentar', { 'index.html': HTML_COMMENTED_NOINDEX }, 'index.html'],
     ['fehlende _headers', { _headers: null }, '_headers'],
     ['_headers ohne X-Robots-Tag', { _headers: HEADERS_WITHOUT_ROBOTS }, '_headers'],
     ['X-Robots-Tag nur außerhalb von /*', { _headers: HEADERS_OTHER_BLOCK }, '_headers'],
@@ -187,7 +194,7 @@ describe('upload: Eingaben und Build', () => {
     },
   );
 
-  it.each(['Creme', 'creme_1', 'creme.evil', 'creme/x', 'crème', ' creme'])(
+  it.each(['main', 'Creme', 'creme_1', 'creme.evil', 'creme/x', 'crème', ' creme'])(
     'AK-17 lehnt den ungültigen Stil "%s" vor jedem Netzaufruf ab',
     async (style) => {
       const { env } = setup();
@@ -255,6 +262,20 @@ describe('upload: Prüfung nach dem Upload', () => {
     await upload({ id: 'a', dir: await makeBuild({ 'bild.png': 'png' }) }, env);
     expect(fetched.length).toBeGreaterThan(0);
     expect(fetched.every((f) => f.redirect === 'manual' && f.url.protocol === 'https:')).toBe(true);
+  });
+
+  it('AK-17 prüft / und das Bild nach dem Upload, auch wenn deploy den Ordner gelöscht hat', async () => {
+    const { fetched, env } = setup(locked, true, removeDir);
+    await upload({ id: 'a', dir: await makeBuild({ 'bild.png': 'png' }) }, env);
+    expect(pathsOf(fetched, true)).toEqual(
+      expect.arrayContaining([`${DEPLOYED_HOST}/`, `${DEPLOYED_HOST}/bild.png`, `${DOMAIN}/`, `${DOMAIN}/bild.png`]),
+    );
+  });
+
+  it('AK-17 meldet ACHTUNG für ein offenes Bild, auch wenn deploy den Ordner gelöscht hat', async () => {
+    const isOpen = (url: URL, after: boolean): boolean => after && url.host === DOMAIN && url.pathname === '/bild.png';
+    const { env } = setup((url, after) => (isOpen(url, after) ? status(200) : status(302, LOGIN)), true, removeDir);
+    expectAlarm(await failure(upload({ id: 'a', dir: await makeBuild({ 'bild.png': 'png' }) }, env)), DOMAIN);
   });
 });
 
