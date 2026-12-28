@@ -100,6 +100,8 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt; gena
 - `316d4fb`: 🔴 Verbindliche Maßnahmen lassen sich streichen → nur bei nicht vereinbarter Verarbeitung. Umsetzung: ✅
 - `316d4fb`: 🔴 Löschung nach versehentlicher Eingabe in Cloud-KI fehlt → regeln. Umsetzung: ✅ § 6
 - `ff0c570`: 🔴 Livegang ohne dokumentierte Nachweise möglich → Sperre auch für das Hosting. Umsetzung: ✅
+- `07c4670`: 🔴 Freigabe durch Inhaber und Kunde nur für KI-Ergebnisse geregelt → für jede Fassung. Umsetzung: ✅
+- `07c4670`: 🔴 Weiterbetrieb bei weggefallener Grundlage offen → Verarbeitung aussetzen. Umsetzung: ✅
 
 ## Freigabe
 
