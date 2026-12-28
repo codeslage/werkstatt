@@ -152,6 +152,7 @@ Der Inhaber hakt vor der Unterschrift nur ab, was nachweislich gilt. Nicht Abgeh
 | Verfügbarkeit        | verschlüsselte zweite Kopie der Kundenablage außerhalb des Rechners, Wiederherstellung getestet                                                                        | ☐       |
 | KI-Nutzung           | Cloud-KI nur nach § 6; kein Zugriff von Cloud-KI-Werkzeugen und ihren Konnektoren auf Kundenablage, Mails und Vorschau; Training abgeschaltet                          | ☐       |
 | KI-Kosten            | Cloud-KI nur mit Festpreis ohne kostenpflichtige Zusatznutzung oder mit gesetztem Kostenlimit, in beiden Fassungen vor der ersten Nutzung geprüft                      | ☐       |
+| KI-Nachweis          | je Sitzung ein dauerhafter Eintrag mit Datum, Modell, Zweck und Zahl der Aufrufe, ohne Kundeninhalte; angelegt, bevor das Sitzungsprotokoll gelöscht wird              | ☐       |
 | Lokale KI-Protokolle | Sitzungsprotokolle von KI-Werkzeugen auf dem Rechner werden nach höchstens 30 Tagen gelöscht                                                                           | ☐       |
 | Regelmäßige Prüfung  | Maßnahmen und Listen der Unterauftragnehmer mindestens einmal im Jahr und bei jedem neuen Dienst                                                                       | ☐       |
 

@@ -93,6 +93,8 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt; gena
 - `9be1624`: 🔴 Löschfrist für übrige Kopien bei Cloudflare offen → Pflichtfeld vor dem Hosting. Umsetzung: ✅
 - `9be1624`: 🔴 Kostenlimit für Cloud-KI fehlt → Maßnahme in Anlage 2. Umsetzung: ✅
 - `9be1624`: 🟡 Rechtschreibprüfung rot → korrigieren. Umsetzung: ✅
+- `6957204`: 🔴 Dauerhafter Nachweis je KI-Sitzung fehlt → Maßnahme in Anlage 2. Umsetzung: ✅
+- `6957204`: 🟡 ChatGPT Business mit 1 Platz nur für manche Kunden → kennzeichnen. Umsetzung: ✅ auf der Hilfeseite bestätigt
 
 ## Freigabe
 
