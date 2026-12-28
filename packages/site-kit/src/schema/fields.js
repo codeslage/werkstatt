@@ -4,9 +4,34 @@ import { z } from 'astro/zod';
 export const text = z.string().refine((value) => value.trim() !== '', { error: 'darf nicht leer sein' });
 
 // Nur eigene Pfade: `//host` und `/\host` würde der Browser als fremde Adresse lesen.
-export const ownPath = z.string().regex(/^\/(?![/\\])\S*$/, { error: 'muss ein Pfad der eigenen Seite sein' });
+const OWN_PATH = /^\/(?![/\\])\S*$/;
+export const ownPath = z.string().regex(OWN_PATH, { error: 'muss ein Pfad der eigenen Seite sein' });
 
-const href = z.string().regex(/^((https:\/\/|mailto:|tel:)\S+|#\S+|\/(?![/\\])\S*)$/, {
+const ANCHOR = /^#\S+$/;
+const MAIL = /^mailto:[^\s@?#]+@[^\s@?#]+(\?\S*)?$/;
+// Mindestens eine Ziffer, sonst nur Trennzeichen ohne Leerzeichen (RFC 3966)
+const PHONE = /^tel:(?=\D*\d)\+?[\d().-]+$/;
+// Gleich nach `//` muss der Host beginnen: `new URL` läse `https:///pfad` sonst als Host `pfad`.
+const WEB_START = /^https:\/\/[^\s/?#]/;
+
+// Ein https-Link braucht einen Host und keine Zugangsdaten.
+/** @param {string} value */
+function isWebLink(value) {
+  if (!WEB_START.test(value) || /\s/.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return url.hostname !== '' && url.username === '' && url.password === '';
+  } catch {
+    return false;
+  }
+}
+
+/** @param {string} value */
+function isLink(value) {
+  return [OWN_PATH, ANCHOR, MAIL, PHONE].some((pattern) => pattern.test(value)) || isWebLink(value);
+}
+
+const href = z.string().refine(isLink, {
   error: 'erlaubt sind nur https:, mailto:, tel:, Pfade ab / und #anker',
 });
 

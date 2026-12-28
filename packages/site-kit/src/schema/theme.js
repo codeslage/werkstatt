@@ -5,9 +5,13 @@ const color = z
   .regex(/^#[0-9a-fA-F]{6}$/, { error: 'muss eine Farbe mit sechs Hex-Stellen sein, z. B. #1a2b3c' });
 
 // Die Werte landen unverändert in einer CSS-Datei: Zeichen wie ; { } würden daraus ausbrechen.
-const fontList = z
-  .string()
-  .regex(/^[\p{L}\p{N} ,.'"_-]+$/u, { error: 'muss eine Schriftliste aus Namen und Kommas sein' });
+// Jeder Eintrag ist ein Name in Anführungszeichen oder eine Folge von Wörtern, die nicht mit einer Ziffer beginnen.
+const QUOTED = String.raw`("[\p{L}\p{N} ._-]+"|'[\p{L}\p{N} ._-]+')`;
+const WORD = String.raw`[\p{L}_-][\p{L}\p{N}_-]*`;
+const FONT_ENTRY = new RegExp(`^(${QUOTED}|${WORD}( ${WORD})*)$`, 'u');
+const fontList = z.string().refine((value) => value.split(',').every((entry) => FONT_ENTRY.test(entry.trim())), {
+  error: 'muss eine Schriftliste aus Namen und Kommas sein',
+});
 
 const LENGTH = '\\d+(\\.\\d+)?(rem|px)';
 const length = z.string().regex(new RegExp(`^${LENGTH}$`), { error: 'muss eine Zahl mit rem oder px sein' });
