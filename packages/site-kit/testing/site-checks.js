@@ -4,9 +4,10 @@
 // ob der Kopf ein Logo oder nur den Namen zeigt, spielt keine Rolle.
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { definePrivacyCheck } from './privacy-checks.js';
+import { DESKTOP, MOBILE } from './viewports.js';
 
 /** @typedef {import('@playwright/test').Page} Page */
-/** @typedef {import('@playwright/test').Request} Request */
 
 /**
  * @typedef {object} SiteCheckOptions
@@ -23,21 +24,9 @@ import AxeBuilder from '@axe-core/playwright';
  * @property {number} headerLinkIndex Index unter den Links im Kopf, sonst -1
  */
 
-const MOBILE = { width: 375, height: 812 };
-const DESKTOP = { width: 1280, height: 800 };
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const HEADER = '[data-kit="header"]';
 const MAX_TABS = 100;
-// Statische Seiten brauchen nur diese Arten von Anfragen; fetch, xhr, websocket oder beacon deuten auf Tracking hin
-const ALLOWED_RESOURCE_TYPES = ['document', 'stylesheet', 'script', 'image', 'font', 'media', 'manifest'];
-const EMPTY_STORAGE = {
-  cookie: '',
-  localStorage: 0,
-  sessionStorage: 0,
-  indexedDb: 0,
-  cacheStorage: 0,
-  serviceWorkers: 0,
-};
 
 /**
  * Legt die gemeinsamen Prüfungen für jede angegebene Seite an.
@@ -312,67 +301,5 @@ function defineDesktopMenuCheck(path, menuLabel) {
     expect(walk.triggerReached, 'Menü-Bedienelement bekommt am Desktop keinen Fokus').toBe(false);
     expect(walk.invisibleFocus, 'Fokus liegt nie auf unsichtbaren Elementen').toBe(0);
     expect([...walk.headerLinkIndexes].sort((a, b) => a - b)).toEqual([...Array(total).keys()]);
-  });
-}
-
-/**
- * Liest alles, was eine Seite im Browser speichern kann.
- * @param {Page} page
- */
-function readBrowserStorage(page) {
-  return page.evaluate(async () => ({
-    cookie: document.cookie,
-    localStorage: localStorage.length,
-    sessionStorage: sessionStorage.length,
-    indexedDb: (await indexedDB.databases()).length,
-    cacheStorage: (await caches.keys()).length,
-    serviceWorkers: (await navigator.serviceWorker.getRegistrations()).length,
-  }));
-}
-
-/**
- * Beschreibt, was an einer Anfrage gegen AK-9 verstößt, oder undefined.
- * @param {Request} request
- * @param {string} origin
- * @returns {string | undefined}
- */
-function requestProblem(request, origin) {
-  const url = new URL(request.url());
-  if (url.protocol === 'data:' || url.protocol === 'blob:') return undefined;
-  const label = `${request.method()} ${request.resourceType()} ${request.url()}`;
-  if (url.origin !== origin) return `fremder Server: ${label}`;
-  if (request.method() !== 'GET' || !ALLOWED_RESOURCE_TYPES.includes(request.resourceType())) {
-    return `kein reiner Seitenabruf: ${label}`;
-  }
-  // Parameter in der Adresse braucht eine statische Seite nicht; sie sind typisch für Zählpixel
-  if (url.search !== '') return `Parameter in der Adresse: ${label}`;
-  return undefined;
-}
-
-/**
- * @param {string} path
- */
-function definePrivacyCheck(path) {
-  test(`AK-9 ${path}: keine Cookies, kein Browser-Speicher, nur eigene Anfragen, kein Tracking`, async ({
-    page,
-    context,
-  }) => {
-    /** @type {Request[]} */
-    const requests = [];
-    page.on('request', (request) => {
-      requests.push(request);
-    });
-    await page.goto(path, { waitUntil: 'networkidle' });
-    const origin = new URL(page.url()).origin;
-    await page.mouse.wheel(0, 5000);
-    // Tracking lädt oft verzögert oder erst beim Scrollen nach
-    await page.waitForTimeout(2000);
-    await page.waitForLoadState('networkidle');
-    expect(await context.cookies()).toEqual([]);
-    expect(await readBrowserStorage(page)).toEqual(EMPTY_STORAGE);
-    // Beim Verlassen der Seite fallen auch Abmelde-Beacons auf
-    await page.goto('about:blank');
-    const problems = requests.map((request) => requestProblem(request, origin)).filter((problem) => problem);
-    expect(problems).toEqual([]);
   });
 }
