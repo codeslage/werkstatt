@@ -1,30 +1,9 @@
-// cspell:ignore apos ensp emsp thinsp hairsp zwnj zerowidthspace
-// Zeichenreferenzen, die Leerraum oder Unsichtbares ergeben, dazu die Zeichen des Markups.
-// Jede andere benannte Referenz bleibt bewusst sichtbarer Text: Eine vollständige Tabelle wäre unnötiger Code.
-const NAMED = {
-  amp: '&',
-  lt: '<',
-  gt: '>',
-  quot: '"',
-  apos: "'",
-  nbsp: ' ',
-  ensp: ' ',
-  emsp: ' ',
-  thinsp: ' ',
-  hairsp: ' ',
-  shy: '­',
-  zwj: '‍',
-  zwnj: '‌',
-  lrm: '‎',
-  rlm: '‏',
-  nobreak: '⁠',
-  zerowidthspace: '​',
-  newline: '\n',
-  tab: '\t',
-};
-
 // Leerraum, Steuer- und Formatzeichen (U+200B, U+00AD, U+FEFF …) zeigt kein Browser als Text.
 const INVISIBLE = /[\p{White_Space}\p{Cc}\p{Cf}]/gu;
+
+// Auch ohne Semikolon: Browser lesen `&#160` und `&nbsp` trotzdem als Referenz.
+const CHARACTER_REFERENCE = /&(?:#x[0-9a-f]*|#[0-9]*|[a-z][a-z0-9]*);?/gi;
+const READABLE = /[\p{L}\p{N}]/u;
 
 /**
  * Prüft, ob ein Text nur aus Leerraum und unsichtbaren Zeichen besteht.
@@ -32,21 +11,6 @@ const INVISIBLE = /[\p{White_Space}\p{Cc}\p{Cf}]/gu;
  */
 export function isBlank(value) {
   return value.replace(INVISIBLE, '') === '';
-}
-
-/** @param {string} name */
-function decodeNamed(name) {
-  return NAMED[/** @type {keyof typeof NAMED} */ (name.toLowerCase())] ?? '?';
-}
-
-/**
- * @param {string} digits
- * @param {number} radix
- */
-function decodeNumeric(digits, radix) {
-  const code = Number.parseInt(digits, radix);
-  // Unzulässige Werte zeigt der Browser als Ersatzzeichen, also als sichtbaren Text.
-  return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : '�';
 }
 
 // Ein Durchlauf von links nach rechts: Kommentar, anderes Markup, Start-Tag oder End-Tag.
@@ -92,15 +56,15 @@ export function hasHiddenContent(html) {
 }
 
 /**
- * Gibt den Text zurück, den ein Besucher sieht: ohne Kommentare, Skripte, Stile, Tags, Leerraum und unsichtbare Zeichen.
+ * Prüft, ob ein Pflichttext einen Buchstaben oder eine Ziffer hat, und zwar außerhalb von Markup und
+ * von allen Zeichenreferenzen. Referenzen werden nicht ausgewertet: Eine Tabelle wäre nie vollständig,
+ * und ein echter Pflichttext besteht immer auch aus normalen Zeichen.
  * @param {string} html
  */
-export function visibleText(html) {
-  return tokenize(html)
-    .map(({ text }) => text)
+export function hasReadableText(html) {
+  const text = tokenize(html)
+    .map((token) => token.text)
     .join('')
-    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => decodeNumeric(hex, 16))
-    .replace(/&#(\d+);/g, (_, dec) => decodeNumeric(dec, 10))
-    .replace(/&([a-z][a-z0-9]*);/gi, (_, name) => decodeNamed(name))
-    .replace(INVISIBLE, '');
+    .replace(CHARACTER_REFERENCE, '');
+  return READABLE.test(text);
 }
