@@ -1,6 +1,6 @@
 # ADR 0020 – Geschützte Vorschau: Cloudflare Pages und Access, Upload vom Rechner des Inhabers
 
-> Status: **Vorgeschlagen** · Stand: 2026-12-27
+> Status: **Vorgeschlagen** · Stand: 2026-12-28 (eine Schranke statt zwei, Upload mit kleinem Skript)
 > Bezug: `specs/11-site-kit/spec.md` (AK-9, AK-16 bis AK-18), `specs/11-site-kit/plan.md`, ADR 0004, ADR 0013, ADR 0015, Constitution VII, VIII, IX
 
 ## Kontext
@@ -20,8 +20,8 @@ Kunden sollen ihren Entwurf auf dem eigenen Handy sehen, sonst niemand. Echte Ku
 
 - Je Kundenseite ein eigenes Pages-Projekt und eine eigene Access-Anwendung mit eigener Mail-Liste. Adressen heißen neutral `vorschau-a.codeslage.de` und `vorschau-b.codeslage.de`.
 - Geschützt sind Domain, `pages.dev`-Adresse und jede Adresse alter Stände. Anmeldung per Einmal-Code, Sitzung 7 Tage.
-- **Zwei Schranken:** Access vor dem Projekt und zusätzlich eine feste Pages Function in jedem Stand, die das signierte Access-Token prüft. So bleibt ein Stand auch dann gesperrt, wenn eine Access-Regel fehlt.
-- **Der Upload ist die Freigabe.** Neue Stände bleiben auf dem Rechner des Inhabers. Nur der Inhaber führt das Upload-Werkzeug aus. Es friert den Stand ein und verlangt die Eingabe seiner Prüfsumme. Was nicht freigegeben ist, liegt nicht bei Cloudflare.
+- **Eine Schranke:** Nur Access schützt den Entwurf. Eine zweite Prüfung in jedem Stand wäre für zwei kleine Pilotseiten zu viel Aufwand. Das Restrisiko einer falsch eingestellten Regel hat der Inhaber am 2026-12-28 akzeptiert; vor bezahlten Aufträgen wird neu entschieden.
+- **Der Upload ist die Freigabe.** Nur der Inhaber führt das Upload-Skript aus. Es prüft vorher und nachher, dass ohne Anmeldung nichts abrufbar ist. Was nicht freigegeben ist, liegt nicht bei Cloudflare.
 - Der Upload kommt nicht aus der CI, damit echte Angaben dort nie ankommen.
 
 ## Folgen
@@ -29,4 +29,4 @@ Kunden sollen ihren Entwurf auf dem eigenen Handy sehen, sonst niemand. Echte Ku
 - Constitution 1.4.0 (Artikel VIII) ist Voraussetzung. Dienst, AVV, Grundlage und Löschfristen stehen vor dem ersten Kundenzugang in `docs/dsgvo.md`.
 - Entzug braucht zwei Schritte: Adresse aus der Liste nehmen und die Sitzung beenden. Beides steht im Runbook und wird mit einer Test-Adresse geprüft.
 - Das Löschen einer Vorschau entfernt das ganze Projekt samt alten Ständen. Es ist zerstörerisch und braucht jedes Mal die Freigabe des Inhabers (Artikel V).
-- Neuer Token mit „Cloudflare Pages: Edit“ und nur lesend „Access: Apps“ und „Access: Policies“, weil das Upload-Werkzeug die Access-Regel vorher prüft. „Pages: Edit“ reicht auch, um einen offen erreichbaren Stand sofort zu löschen. Er liegt nur im Schlüsselbund des Inhabers, mit Freigabe bei jeder Nutzung. Kann das Werkzeug die Regel nicht lesen, bricht es ab. Wie in ADR 0015 gelten die Rechte für das ganze Konto.
+- Neuer Token nur mit „Cloudflare Pages: Edit“. Er liegt im Schlüsselbund des Inhabers. Wie in ADR 0015 gelten die Rechte für das ganze Konto.
