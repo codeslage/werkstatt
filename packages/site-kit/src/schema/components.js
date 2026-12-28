@@ -1,6 +1,6 @@
 import { z } from 'astro/zod';
 import { hasHiddenContent, hasReadableText } from '../visible-text.js';
-import { id, image, link, links, ownPath, text } from './fields.js';
+import { id, image, link, links, mail, ownPath, phone, text } from './fields.js';
 
 // Der Slot-Inhalt ist HTML: Ohne sichtbaren Text oder mit versteckten Teilen (`hidden`, `<template>`) gilt der Pflichttext als nicht vorhanden.
 const legalText = z
@@ -8,9 +8,10 @@ const legalText = z
   .refine((html) => hasReadableText(html), { error: 'darf nicht leer sein' })
   .refine((html) => !hasHiddenContent(html), { error: 'darf keine versteckten Inhalte enthalten' });
 
-const service = z.strictObject({
-  title: text,
-  text: text.optional(),
+const step = z.strictObject({ title: text, text: text.optional() });
+const question = z.strictObject({ question: text, answer: text });
+const section = { title: text.optional(), intro: text.optional(), id };
+const service = step.extend({
   price: text.optional(),
   duration: text.optional(),
   image: image.optional(),
@@ -23,12 +24,18 @@ export const componentSchemas = {
   Hero: z.strictObject({ title: text, text: text.optional(), image: image.optional(), action: link.optional(), id }),
   Services: z.strictObject({ title: text, items: z.array(service).min(1, minimum), id }),
   Gallery: z.strictObject({ images: z.array(galleryImage).min(1, minimum), title: text.optional(), id }),
-  Occasions: z.strictObject({
-    items: z.array(text).min(1, minimum),
+  Occasions: z.strictObject({ items: z.array(text).min(1, minimum), ...section }),
+  Steps: z.strictObject({ items: z.array(step).min(1, minimum), ...section }),
+  About: z.strictObject({
+    paragraphs: z.array(text).min(1, minimum),
     title: text.optional(),
-    intro: text.optional(),
+    image: image.optional(),
     id,
   }),
+  Faq: z.strictObject({ items: z.array(question).min(1, minimum), ...section }),
+  Contact: z
+    .strictObject({ phone: phone.optional(), mail: mail.optional(), ...section, links: links.optional() })
+    .refine((data) => data.phone || data.mail, { error: 'braucht mindestens phone oder mail' }),
   SiteLayout: z.strictObject({
     title: text,
     description: text,

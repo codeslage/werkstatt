@@ -37,6 +37,8 @@ const href = z.string().refine(isLink, {
 });
 
 export const link = z.strictObject({ label: text, href });
+export const phone = link.extend({ href: z.string().regex(PHONE, { error: 'braucht einen gültigen tel: Link' }) });
+export const mail = link.extend({ href: z.string().regex(MAIL, { error: 'braucht einen gültigen mailto: Link' }) });
 export const links = z.array(link).min(1, { error: 'braucht mindestens einen Eintrag' });
 
 export const image = z.strictObject({ src: ownPath, alt: text });

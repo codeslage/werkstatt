@@ -1,7 +1,9 @@
 import { existsSync } from 'node:fs';
-import { readFile, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { cp, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { withNoindexHeader } from './headers.js';
+import { resolvePrivateDir } from './private/dir.js';
 import { parseOptions } from './schema/index.js';
 import { themeToCss } from './theme-css.js';
 
@@ -34,6 +36,16 @@ async function addNoindexHeader(dir) {
 }
 
 /**
+ * Die echten Bilder ersetzen gleichnamige Beispielbilder.
+ * @param {string} privateDir
+ * @param {URL} dir Ausgabeordner des Builds
+ */
+async function copyPrivateImages(privateDir, dir) {
+  const source = join(privateDir, 'bilder');
+  if (existsSync(source)) await cp(source, fileURLToPath(new URL('bilder/', dir)), { recursive: true, force: true });
+}
+
+/**
  * Ungültige Optionen werfen schon beim Laden der Konfiguration, damit kein Build mit falschem Theme entsteht.
  * @param {unknown} options `{ theme, live }`
  * @returns {import('astro').AstroIntegration}
@@ -41,16 +53,20 @@ async function addNoindexHeader(dir) {
 export function siteKit(options) {
   const { theme, live = false } = parseOptions(options);
   const themeCss = themeToCss(theme);
+  const privateDir = resolvePrivateDir();
   return {
     name: '@codeslage/site-kit',
     hooks: {
       'astro:config:setup': ({ updateConfig, injectRoute }) => {
         updateConfig({
           vite: { plugins: [configModule({ live, themeCss })], ssr: { noExternal: ['@codeslage/site-kit'] } },
+          // Echte Angaben landen nie im Projekt, sondern nur im privaten Ordner
+          ...(privateDir && { outDir: pathToFileURL(`${join(privateDir, 'build')}/`) }),
         });
         injectRoute({ pattern: '/theme.css', entrypoint: new URL('./theme-route.js', import.meta.url) });
       },
       'astro:build:done': async ({ dir }) => {
+        if (privateDir) await copyPrivateImages(privateDir, dir);
         if (!live) await addNoindexHeader(dir);
       },
     },

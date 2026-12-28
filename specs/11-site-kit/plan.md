@@ -117,6 +117,45 @@ Es gelten die Regeln aus dem Vertrag für PR-01 (Meldungen, Links, unbekannte An
 
 `/minimal/` zeigt die vier Bauteile vor `LegalPage` nur mit Pflichtangaben: `Hero` „Muster aus der Natur“, `Services` „Was wir machen“ mit dem Eintrag „Karten“, `Gallery` mit einem Bild (Alternativtext „Karte mit Linien“), `Occasions` mit „Geburtstag“. Weil dort `Hero` und `LegalPage` zusammenkommen, hat diese Testseite ausnahmsweise zwei `h1`.
 
+### Festgelegter Vertrag für PR-03
+
+Es gelten die Regeln aus PR-01 und PR-02, auch für `id`, Bilder und Überschriften (`title` als `h2`).
+
+| Bauteil   | `data-kit` | Angaben (Pflicht)               | Angaben (optional)              |
+| --------- | ---------- | ------------------------------- | ------------------------------- |
+| `Steps`   | `steps`    | `items`                         | `title`, `intro`, `id`          |
+| `About`   | `about`    | `paragraphs` (Liste von Texten) | `title`, `image`, `id`          |
+| `Faq`     | `faq`      | `items`                         | `title`, `intro`, `id`          |
+| `Contact` | `contact`  | mindestens `phone` oder `mail`  | `title`, `intro`, `links`, `id` |
+
+- `Steps.items`: Eintrag mit `title` (als `h3`) und optional `text`, ausgegeben als nummerierte Liste (`ol` mit `li`).
+- `About.paragraphs`: je Text ein `p`.
+- `Faq.items`: Eintrag mit `question` und `answer`, je ein `details` mit `summary`. Anfangs sind alle zu. Klick, Enter und Leertaste öffnen und schließen, der Fokus bleibt auf der Frage.
+- `Contact`: `phone` und `mail` haben `label` und `href`. `phone.href` ist nur mit `tel:` gültig, `mail.href` nur mit `mailto:`. `links` ist eine Liste von Links wie im Kopf. Fehlen `phone` und `mail`, lautet die Meldung `site-kit: Contact: braucht mindestens phone oder mail`. Ausgabe als `ul`, je Weg ein `li` mit einem `a`, Reihenfolge Telefon, Mail, weitere Links.
+
+**Musterseite:** `/` zeigt nach `Occasions` in dieser Reihenfolge:
+
+- `Steps` mit `title` „So läuft es ab“, `intro` und den Schritten „Anfragen“, „Gestalten“, „Abholen“; nur die ersten beiden haben einen `text`.
+- `About` mit `title` „Über den Musterladen“, zwei Absätzen und Bild (Alternativtext „Tisch mit Papier“).
+- `Faq` mit `title` „Häufige Fragen“, `intro` und den Fragen „Wie lange dauert es?“ und „Kann ich Muster ansehen?“.
+- `Contact` mit `title` „Kontakt“, `intro`, Telefon „030 23125 000“ → `tel:+493023125000`, Mail „hallo@example.com“ → `mailto:hallo@example.com` und einem Link „Profil“ → `https://beispiel.example/profil`.
+
+`/minimal/` zeigt sie nach `Occasions` und vor `LegalPage` nur mit Pflichtangaben: Schritt „Anfragen“, ein Absatz, eine Frage „Wie lange dauert es?“, nur das Telefon wie oben.
+
+**Echte Angaben** (Umgebungsvariable `SITE_PRIVATE_DIR`, im Folgenden „privater Ordner“ mit `angaben.json` und optional `bilder/`):
+
+- `loadDetails(pfad)` aus `@codeslage/site-kit/private` liest ohne `SITE_PRIVATE_DIR` die JSON-Datei unter `pfad` (relativ zum Arbeitsverzeichnis) und gibt ihren Inhalt zurück, sonst den Inhalt von `angaben.json`. Der Aufruf ist synchron.
+- Beide Dateien müssen genau dieselben Angaben haben. Fehlende und überzählige führen zu einem `Error` mit je einer Zeile `site-kit: angaben.json: <Pfad mit Punkten>: fehlt` oder `site-kit: angaben.json: <Elternpfad>: unbekannte Angabe`, ohne den fremden Namen, weil er selbst eine echte Angabe sein kann. Listenplätze stehen als Zahl im Pfad (`services.1.text`). Bei Listen zählt nur, dass jeder Eintrag die Angaben des ersten Beispieleintrags hat; die Länge ist frei. Werte stehen nie in der Meldung.
+- Mit `SITE_PRIVATE_DIR` schreibt `siteKit()` den Build nur nach `<privater Ordner>/build/` und legt `bilder/` als `/bilder/` darüber. Gleichnamige Beispielbilder werden ersetzt. Im Projekt entsteht kein `dist/`.
+- `loadDetails` und `siteKit()` werfen einen Fehler, wenn `SITE_PRIVATE_DIR` gesetzt ist und `CI` nicht leer ist, der Ordner fehlt oder in einem Git-Repo liegt (auch über einen Verweis). Es entsteht kein Build.
+
+**Prüfung vor dem Push:** `site-kit-check-push` (Datei `packages/site-kit/src/private/check-push.js`) ist der `pre-push`-Hook eines Kundenrepos. Git startet ihn im Repo mit Name und Adresse des Ziels als Argumente und je Zeile `<lokaler Ref> <lokaler Commit> <Ziel-Ref> <Ziel-Commit>` auf der Standardeingabe.
+
+- Er bricht mit Exit-Code 1 ab bei einem Ziel `refs/heads/main`, ohne gültigen privaten Ordner und bei einem Treffer; sonst Exit-Code 0. Das Löschen eines Branches (lokaler Commit nur Nullen) prüft er nicht auf Treffer.
+- Gesucht wird in allen Dateien aller Commits, die das Ziel noch nicht hat, auch wenn ein späterer Commit sie wieder entfernt, dazu in Commit-Nachrichten und Dateinamen.
+- Gesucht werden alle Texte aus `angaben.json` ab 4 Zeichen, die nicht auch in `angaben.beispiel.json` (im Hauptordner des Repos) an derselben Stelle stehen, ohne Rücksicht auf Groß- und Kleinschreibung. Telefonnummern werden auch in anderer Schreibweise gefunden (andere Trennzeichen, `+49` statt `0`). Bilder aus `bilder/` werden am unveränderten Dateiinhalt erkannt.
+- Die Meldung nennt je Treffer nur Angabe und Datei, z. B. `site-kit: kontakt.telefon steht in src/pages/index.astro` oder `site-kit: bilder/portrait.jpg steht in public/photo.jpg`; bei Nachrichten `Commit-Nachricht`. Enthält der Pfad selbst eine echte Angabe, nennt sie statt der Datei nur `einem Dateinamen`. Werte stehen nie darin.
+
 ### Echte Angaben
 
 - Im Kundenrepo: `angaben.beispiel.json` mit erfundenen Werten und Beispielbilder.
@@ -160,7 +199,7 @@ Ablauf, Über mich, Häufige Fragen, Kontakt. Dazu das Laden der echten Angaben 
 
 ### Schritt 4 – Pilotseite A (PR-04)
 
-Neues privates Repo mit Beispielwerten. Inhalte und Theme nach dem Flyer, Sperre für Suchmaschinen aktiv.
+Neues privates Repo mit Beispielwerten. Inhalte und Theme nach dem Flyer, Sperre für Suchmaschinen aktiv. Mehrere Seiten statt einer langen (Vorgabe in der Spec); oben auf jeder Seite steht `Hero` als Überschrift. Den Seitenplan legt Claude dem Inhaber vor dem Bau vor. Die Musterseite bleibt ein Katalog aller Bauteile auf einer Seite.
 
 ### Schritt 5 – Geschützte Vorschau und Anleitung (PR-05)
 

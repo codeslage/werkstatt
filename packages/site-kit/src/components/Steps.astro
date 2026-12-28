@@ -1,0 +1,35 @@
+---
+import { parseProps } from '../schema/index.js';
+const { id, title, intro, items } = parseProps('Steps', Astro.props);
+---
+
+<section data-kit="steps" id={id}>
+  {title && <h2>{title}</h2>}
+  {intro && <p>{intro}</p>}
+  <ol role="list">
+    {items.map((item) => (
+      <li>
+        <h3>{item.title}</h3>
+        {item.text && <p>{item.text}</p>}
+      </li>
+    ))}
+  </ol>
+</section>
+<style>
+  ol {
+    display: grid;
+    counter-reset: step;
+  }
+  li::before {
+    counter-increment: step;
+    content: counter(step);
+    display: block;
+    font: bold 3rem/1.3 var(--kit-font-heading);
+    color: var(--kit-color-accent);
+  }
+  @media (min-width: 768px) {
+    ol {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    }
+  }
+</style>

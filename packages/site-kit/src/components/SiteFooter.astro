@@ -1,6 +1,9 @@
 ---
 import { parseProps } from '../schema/index.js';
-const { name, legalLinks, links = [], logo } = parseProps('SiteFooter', Astro.props);
+// Astro reicht die Zuordnung zum Layout als eigene Angabe weiter.
+const props = { ...Astro.props };
+if (props.slot === 'footer') delete props.slot;
+const { name, legalLinks, links = [], logo } = parseProps('SiteFooter', props);
 ---
 
 <footer data-kit="footer">

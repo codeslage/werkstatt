@@ -3,6 +3,10 @@ import Hero from '@codeslage/site-kit/Hero.astro';
 import Services from '@codeslage/site-kit/Services.astro';
 import Gallery from '@codeslage/site-kit/Gallery.astro';
 import Occasions from '@codeslage/site-kit/Occasions.astro';
+import Steps from '@codeslage/site-kit/Steps.astro';
+import About from '@codeslage/site-kit/About.astro';
+import Faq from '@codeslage/site-kit/Faq.astro';
+import Contact from '@codeslage/site-kit/Contact.astro';
 import Page from '../Page.astro';
 import LegalPage from '@codeslage/site-kit/LegalPage.astro';
 const title = 'Über uns';
@@ -13,6 +17,10 @@ const title = 'Über uns';
   <Services title="Was wir machen" items={[{ title: 'Karten' }]} />
   <Gallery images={[{ src: '/lines.svg', alt: 'Karte mit Linien' }]} />
   <Occasions items={['Geburtstag']} />
+  <Steps items={[{ title: 'Anfragen' }]} />
+  <About paragraphs={['Wir drucken jede Karte von Hand.']} />
+  <Faq items={[{ question: 'Wie lange dauert es?', answer: 'Für Karten brauchen wir drei Tage.' }]} />
+  <Contact phone={{ label: '030 23125 000', href: 'tel:+493023125000' }} />
   <LegalPage title={title}>
     <p>Wir sammeln Muster aus der Natur und drucken sie auf Papier.</p>
   </LegalPage>

@@ -1,0 +1,46 @@
+---
+import { parseProps } from '../schema/index.js';
+const { id, title, intro, items } = parseProps('Faq', Astro.props);
+---
+
+<section data-kit="faq" id={id}>
+  {title && <h2>{title}</h2>}
+  {intro && <p>{intro}</p>}
+  {items.map(({ question, answer }) => (
+    <details>
+      <summary>{question}</summary>
+      <p>{answer}</p>
+    </details>
+  ))}
+</section>
+<style>
+  details {
+    border-bottom: 1px solid var(--kit-color-border);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kit-space-gap);
+    min-height: 44px;
+    padding-block: 0.5rem;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '';
+    flex: none;
+    width: 0.6em;
+    height: 0.6em;
+    border: solid var(--kit-color-accent);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    margin-inline: 0.5em;
+  }
+  details[open] summary::after {
+    transform: rotate(225deg);
+  }
+</style>

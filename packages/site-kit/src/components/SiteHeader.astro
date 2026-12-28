@@ -1,6 +1,9 @@
 ---
 import { parseProps } from '../schema/index.js';
-const { name, links, menuLabel, logo } = parseProps('SiteHeader', Astro.props);
+// Astro reicht die Zuordnung zum Layout als eigene Angabe weiter.
+const props = { ...Astro.props };
+if (props.slot === 'header') delete props.slot;
+const { name, links, menuLabel, logo } = parseProps('SiteHeader', props);
 ---
 
 <header data-kit="header">

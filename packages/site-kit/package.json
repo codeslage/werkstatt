@@ -14,7 +14,15 @@
     "./Services.astro": "./src/components/Services.astro",
     "./Gallery.astro": "./src/components/Gallery.astro",
     "./Occasions.astro": "./src/components/Occasions.astro",
+    "./Steps.astro": "./src/components/Steps.astro",
+    "./About.astro": "./src/components/About.astro",
+    "./Faq.astro": "./src/components/Faq.astro",
+    "./Contact.astro": "./src/components/Contact.astro",
+    "./private": "./src/private/details.js",
     "./testing": "./testing/site-checks.js"
+  },
+  "bin": {
+    "site-kit-check-push": "./src/private/check-push.js"
   },
   "scripts": {
     "typecheck": "ASTRO_TELEMETRY_DISABLED=1 astro check"
