@@ -84,6 +84,9 @@ Geprüft hat GPT-6.2 Sol über Codex in frischem Kontext. Befunde gekürzt; gena
 - `9d08165`: 🔴 Vorlage lässt Kundenzugänge vor den Nachweisen aus AK-17 zu → sperren, bis der Eintrag in `docs/dsgvo.md` steht. Umsetzung: ✅
 - `9d08165`: 🔴 Freigabe je Vorschaustand und Löschung alter Stände fehlen → ergänzen. Umsetzung: ✅
 - `9d08165`: 🔴 Ende der Pilot-Ausnahme missverständlich → denselben Endpunkt nennen. Umsetzung: ✅
+- `7a95815`: 🔴 Fassung 1 geht über AK-18 hinaus → Geltungsbereich festlegen. Umsetzung: ✅ nicht für Vorhaben 11; dort gilt nur die Ausnahme.
+- `7a95815`: 🔴 Löschfrist alter Vorschaustände widersprüchlich → kürzere Frist geht vor, Nachweis vor dem ersten Zugang. Umsetzung: ✅
+- `7a95815`: 🔴 Rechtswidrige Weisung nach Bestätigung ausführbar → ausschließen. Umsetzung: ✅
 
 ## Freigabe
 
