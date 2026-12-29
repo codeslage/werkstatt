@@ -78,6 +78,6 @@ export async function upload(input: UploadInput, environment: UploadEnvironment)
   if (!(await environment.confirm(`Ordner ${input.dir} nach ${target} hochladen?`))) throw new Error('Abgebrochen');
 
   const deployed = await environment.deploy({ project, dir: input.dir, branch: input.style ?? MAIN_BRANCH });
-  await checkLockAfterUpload(environment, paths, [...new Set([new URL(deployed).host, targetHost])]);
+  await checkLockAfterUpload(environment, paths, [...new Set([new URL(deployed).host, targetHost, domain])]);
   return { url: target };
 }

@@ -13,7 +13,7 @@ const DEPLOY_TIMEOUT_MS = 10 * 60_000;
 const WRANGLER = join(import.meta.dirname, '..', 'node_modules', '.bin', 'wrangler');
 const ACCOUNT_ID = /^[0-9a-f]{32}$/;
 const PAGES_HOST = /^[a-z0-9-]+\.pages\.dev$/;
-const PREVIEW_DOMAIN = /^vorschau-[a-z0-9-]+\.codeslage\.de$/;
+const PREVIEW_DOMAIN = /^vorschau-[a-z0-9]([a-z0-9-]{0,50}[a-z0-9])?\.codeslage\.de$/;
 const DEPLOYED_URL = /https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev/;
 
 interface Credentials {
@@ -55,9 +55,15 @@ function pagesHostFrom(body: unknown): string {
 /** Genau eine Vorschau-Adresse, sonst wäre unklar, welche Sperre zu prüfen ist. */
 export function domainFrom(body: unknown): string {
   const domains = (body as { result?: { domains?: unknown } } | null)?.result?.domains;
-  const matches = Array.isArray(domains) ? domains.filter((name) => PREVIEW_DOMAIN.test(String(name))) : [];
-  if (matches.length !== 1) throw new Error('Das Projekt braucht genau eine Adresse vorschau-<name>.codeslage.de.');
-  return String(matches[0]);
+  if (!Array.isArray(domains) || !domains.every((name) => typeof name === 'string')) {
+    throw new Error('Cloudflare lieferte keine gültige Liste der Adressen für das Projekt.');
+  }
+  const matches = domains.filter((name) => PREVIEW_DOMAIN.test(name));
+  const [domain] = matches;
+  if (domain === undefined || matches.length > 1) {
+    throw new Error('Das Projekt braucht genau eine Adresse vorschau-<name>.codeslage.de.');
+  }
+  return domain;
 }
 
 async function fetchProject(credentials: Credentials, project: string): Promise<unknown> {

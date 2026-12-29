@@ -48,6 +48,14 @@ jobs:
       - name: Gegenbeispiele für fmt und tflint (Negativtests, AK-18, AK-30)
         run: pnpm test:infra hcl.test.ts
 
+      # Der Provider ist eine Attrappe: keine Zugangsdaten, keine Änderung bei Cloudflare.
+      - name: Adressen der Vorschauen (AK-17)
+        env:
+          TF_VAR_state_passphrase: nur-fuer-den-test-ohne-state
+        run: |
+          tofu -chdir=infra/tofu/previews init -backend=false -input=false
+          tofu -chdir=infra/tofu/previews test
+
       # Geplante und wiederverwendbare Workflows (AK-5, AK-24, Plan 05 AK-3): Auslöser, Rechte, gleiche Tool-Versionen.
       - name: Workflows
         run: pnpm test:infra drift.test.ts history-scan.test.ts simulate-failure.test.ts cwk-workflows.test.ts deploy-web.test.ts

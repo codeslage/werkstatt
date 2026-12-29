@@ -57,7 +57,7 @@ tofu -chdir=infra/tofu/previews plan -out=previews.tfplan
 tofu -chdir=infra/tofu/previews apply previews.tfplan
 ```
 
-Den Plan lesen, bevor er angewendet wird. Er darf nur Vorschauen betreffen.
+Den Plan lesen, bevor er angewendet wird. Er darf nur Vorschauen betreffen. Löscht oder ersetzt er etwas, etwa Domain und DNS-Eintrag bei einer Umbenennung: anhalten, die betroffenen Einträge nennen und erst nach ausdrücklicher Freigabe des Inhabers für genau diese Löschung anwenden (Constitution V).
 
 **Probe vor den ersten echten Daten**, mit Beispielwerten und einer Test-Adresse:
 

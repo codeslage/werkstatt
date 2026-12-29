@@ -32,7 +32,7 @@ Projekt, Access-Anwendung und Mail-Liste behalten die Kennung. Bestehende Vorsch
 | Prüfung                                                      | Testart                         | Ergebnis |
 | ------------------------------------------------------------ | ------------------------------- | -------- |
 | Upload prüft die Sperre am eigenen Namen, vorher und nachher | automatisiert                   | ✅       |
-| Ohne Namen unveränderte Adressen, ungültige Namen abgelehnt  | `tofu test` mit Attrappe, lokal | ✅       |
+| Ohne Namen unveränderte Adressen, ungültige Namen abgelehnt  | `tofu test` mit Attrappe, CI    | ✅       |
 | Plan ändert nichts an der bestehenden Vorschau               | manuell, Inhaber liest den Plan | offen    |
 
 ## Modell und Arbeitszeit
@@ -51,7 +51,22 @@ Projekt, Access-Anwendung und Mail-Liste behalten die Kennung. Bestehende Vorsch
 
 ## Review
 
-Offen.
+### PR #154, Head dcd0a52 · ❌ blockiert
+
+- 🔴 GPT-6.2 Sol · `infra/tofu/previews/pages.tf:9` · `preview_names = { b = "vorschau-a" }` gibt zwei Projekten dieselbe Adresse → berechnete Namen auf Eindeutigkeit prüfen, mit Regressionstest
+  Umsetzung: Standardname einer anderen Kennung wird abgelehnt; `tofu test` im Repo und in der CI
+- 🔴 GPT-6.2 Sol · `tools/site-preview/src/cloudflare.ts:58` · verschachtelte Listen und `vorschau--` werden akzeptiert → als Liste von Texten prüfen, gleiche Grenzen wie in OpenTofu
+  Umsetzung: beides geprüft, mit Tests
+- 🔴 GPT-6.2 Sol · `tools/site-preview/src/upload.ts:81` · beim Stil-Upload wird die eigene Domain danach nicht geprüft → in die Nachprüfung aufnehmen
+  Umsetzung: Domain wird immer nachgeprüft, mit Alarmtest
+- 🔴 GPT-6.2 Sol · `docs/runbooks/kundenseite.md:57` · eine Umbenennung kann einen DNS-Eintrag löschen, die Freigabe fehlt im Ablauf → Freigabe vor `apply` aufnehmen
+  Umsetzung: im Runbook ergänzt
+- 🔴 GPT-6.2 Sol · Change-Seite · Plan-Auszug und Freigabe fehlen → vor dem Merge festhalten
+  Umsetzung: offen, der Inhaber führt den Plan aus
+- 🔴 GPT-6.2 Sol · `specs/11-site-kit/plan.md:171` · der Vertrag nennt noch die feste Domain → anpassen
+  Umsetzung: Variable, Schnittstelle und Nachprüfung ergänzt
+
+Checkliste 1–12: ✅ 1, 6, 7, 9 · 🔴 2, 3, 4, 5, 8, 11, 12 · – 10
 
 ## Freigabe
 

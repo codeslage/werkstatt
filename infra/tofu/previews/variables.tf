@@ -35,7 +35,9 @@ variable "preview_names" {
   validation {
     condition = alltrue([
       for id, name in var.preview_names :
-      contains(["a", "b"], id) && can(regex("^vorschau-[a-z0-9]([a-z0-9-]{0,50}[a-z0-9])?$", name))
+      contains(["a", "b"], id) && can(regex("^vorschau-[a-z0-9]([a-z0-9-]{0,50}[a-z0-9])?$", name)) &&
+      # Der Standardname einer anderen Kennung würde zwei Projekten dieselbe Adresse geben.
+      !contains([for other in ["a", "b"] : "vorschau-${other}" if other != id], name)
     ]) && length(distinct(values(var.preview_names))) == length(var.preview_names)
     error_message = "preview_names erlaubt nur a und b, je mit einem eigenen Namen der Form vorschau-<name> (Kleinbuchstaben, Ziffern, Bindestrich)."
   }
