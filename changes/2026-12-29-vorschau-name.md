@@ -24,6 +24,7 @@ Projekt, Access-Anwendung und Mail-Liste behalten die Kennung. Bestehende Vorsch
 
 - Der Name ist über DNS und Zertifikatslisten öffentlich sichtbar. Deshalb höchstens ein Vorname, mit Einverständnis des Kunden.
 - Fehlt die Variable bei einem späteren Lauf, plant OpenTofu die Rückbenennung. Der Plan wird vor jeder Anwendung gelesen.
+- Bei einer Umbenennung könnte die neue Adresse vor der Sperre erreichbar sein. Deshalb wird nur leer angelegt, nie mit Inhalt umbenannt (Runbook).
 - Hat ein Projekt keine oder mehrere Vorschau-Adressen, bricht der Upload ab.
 - Rückweg: Revert; ein Name wird durch Entfernen aus der privaten Datei zurückgenommen.
 
@@ -67,6 +68,19 @@ Projekt, Access-Anwendung und Mail-Liste behalten die Kennung. Bestehende Vorsch
   Umsetzung: Variable, Schnittstelle und Nachprüfung ergänzt
 
 Checkliste 1–12: ✅ 1, 6, 7, 9 · 🔴 2, 3, 4, 5, 8, 11, 12 · – 10
+
+### Nachprüfung, Head 1dc6543 · ❌ blockiert
+
+Befunde 1, 2, 3 und 6 behoben, 4 teilweise, 5 offen. Neu:
+
+- 🔴 GPT-6.2 Sol · `infra/tofu/previews/pages.tf:36` · beim Umbenennen kann die neue Adresse einen vorhandenen Entwurf ausliefern, bevor Access greift → Wechsel absichern, neue Adresse erst nach nachgewiesener Sperre mit Kundeninhalten nutzen
+  Umsetzung: Umbenennen mit Inhalt im Runbook ausgeschlossen; neue Namen nur für leere Projekte, danach die Probe. Keine feste Reihenfolge im Code, weil Access vor der Domain deren Einrichtung stören kann
+- 🔴 GPT-6.2 Sol · `docs/runbooks/kundenseite.md:56` · der Befehlsblock führt von `plan` direkt zu `apply` → trennen
+  Umsetzung: `apply` steht getrennt nach Prüfung und Freigabe
+- 🔴 GPT-6.2 Sol · `infra/tofu/previews/variables.tf:30` · `preview_names = null` bricht ab → `nullable = false`
+  Umsetzung: ergänzt, mit Test
+
+Checkliste 1–12: ✅ 1, 9 · 🔴 2–8, 11, 12 · – 10
 
 ## Freigabe
 

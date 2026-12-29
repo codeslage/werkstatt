@@ -16,6 +16,19 @@ run "standardadressen" {
   }
 }
 
+run "null_wie_leer" {
+  command = plan
+
+  variables {
+    preview_names = null
+  }
+
+  assert {
+    condition     = local.preview_domains["b"] == "vorschau-b.codeslage.de"
+    error_message = "null muss wie eine fehlende Angabe wirken."
+  }
+}
+
 run "eigener_name_nur_fuer_b" {
   command = plan
 

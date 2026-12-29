@@ -31,6 +31,7 @@ variable "preview_names" {
   description = "Eigener Name der Adresse je Kennung aus dem privaten Ordner, z. B. vorschau-beispiel."
   type        = map(string)
   default     = {}
+  nullable    = false
 
   validation {
     condition = alltrue([
