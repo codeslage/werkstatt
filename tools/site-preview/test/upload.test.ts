@@ -85,6 +85,7 @@ function setup(respond: Responder = locked, accept = true, onDeploy?: (args: Dep
     return respond(url, afterDeploy);
   });
   const pagesHost = vi.fn<(project: string) => Promise<string>>(async (project) => `${project}.pages.dev`);
+  const domain = vi.fn(async (project: string) => `${project.replace('codeslage-', '')}.codeslage.de`);
   const confirm = vi.fn<(text: string) => Promise<boolean>>(async () => {
     events.push('confirm');
     return accept;
@@ -95,7 +96,7 @@ function setup(respond: Responder = locked, accept = true, onDeploy?: (args: Dep
     await onDeploy?.(args);
     return `https://abc123.${args.project}.pages.dev`;
   });
-  return { events, fetched, env: { fetch: fetchMock, pagesHost, confirm, deploy } };
+  return { events, fetched, env: { fetch: fetchMock, pagesHost, domain, confirm, deploy } };
 }
 
 const hostsOf = (fetched: Fetched[], after: boolean): string[] => [
@@ -284,6 +285,14 @@ describe('upload: Stil und Kennung', () => {
       expect.arrayContaining(['vorschau-b.codeslage.de', 'codeslage-vorschau-b.pages.dev']),
     );
     expect(trimSlash(result.url)).toBe('https://vorschau-b.codeslage.de');
+  });
+
+  it('AK-17 prüft bei eigenem Namen dessen Adresse vor und nach dem Upload', async () => {
+    const { fetched, env } = setup();
+    env.domain.mockResolvedValue('vorschau-beispiel.codeslage.de');
+    const result = await upload({ id: 'b', dir: await makeBuild() }, env);
+    for (const after of [false, true]) expect(hostsOf(fetched, after)).toContain('vorschau-beispiel.codeslage.de');
+    expect(trimSlash(result.url)).toBe('https://vorschau-beispiel.codeslage.de');
   });
 });
 

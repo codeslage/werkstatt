@@ -1,6 +1,6 @@
 # ADR 0020 – Geschützte Vorschau: Cloudflare Pages und Access, Upload vom Rechner des Inhabers
 
-> Status: **Vorgeschlagen** · Stand: 2026-12-28 (eine Schranke statt zwei, Upload mit kleinem Skript)
+> Status: **Vorgeschlagen** · Stand: 2026-12-29 (eigener Name der Adresse möglich)
 > Bezug: `specs/11-site-kit/spec.md` (AK-9, AK-16 bis AK-18), `specs/11-site-kit/plan.md`, ADR 0004, ADR 0013, ADR 0015, Constitution VII, VIII, IX
 
 ## Kontext
@@ -18,7 +18,7 @@ Kunden sollen ihren Entwurf auf dem eigenen Handy sehen, sonst niemand. Echte Ku
 
 ## Entscheidung
 
-- Je Kundenseite ein eigenes Pages-Projekt und eine eigene Access-Anwendung mit eigener Mail-Liste. Adressen heißen neutral `vorschau-a.codeslage.de` und `vorschau-b.codeslage.de`.
+- Je Kundenseite ein eigenes Pages-Projekt und eine eigene Access-Anwendung mit eigener Mail-Liste. Adressen heißen neutral `vorschau-a.codeslage.de` und `vorschau-b.codeslage.de`. Der Inhaber kann je Kennung einen eigenen Namen `vorschau-<name>` setzen; er steht nur im privaten Ordner, ist aber über DNS und Zertifikatslisten öffentlich sichtbar.
 - Geschützt sind Domain, `pages.dev`-Adresse und jede Adresse alter Stände. Anmeldung per Einmal-Code, Sitzung 7 Tage.
 - **Eine Schranke:** Nur Access schützt den Entwurf. Eine zweite Prüfung in jedem Stand wäre für zwei kleine Pilotseiten zu viel Aufwand. Das Restrisiko einer falsch eingestellten Regel hat der Inhaber am 2026-12-28 akzeptiert; vor bezahlten Aufträgen wird neu entschieden.
 - **Der Upload ist die Freigabe.** Nur der Inhaber führt das Upload-Skript aus. Es prüft vorher und nachher, dass ohne Anmeldung nichts abrufbar ist. Was nicht freigegeben ist, liegt nicht bei Cloudflare.

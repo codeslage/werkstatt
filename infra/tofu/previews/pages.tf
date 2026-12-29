@@ -3,6 +3,11 @@ locals {
 
   # Nur die Kennungen werden für die Adressen der Ressourcen benötigt.
   preview_ids = nonsensitive(toset(keys(coalesce(var.preview_emails, {}))))
+
+  # Ohne eigenen Namen heißt die Adresse vorschau-<Kennung>.
+  preview_domains = {
+    for id in local.preview_ids : id => "${lookup(var.preview_names, id, "vorschau-${id}")}.${local.zone_name}"
+  }
 }
 
 data "cloudflare_zone" "main" {
@@ -25,7 +30,7 @@ resource "cloudflare_pages_domain" "preview" {
 
   account_id   = var.account_id
   project_name = cloudflare_pages_project.preview[each.key].name
-  name         = "vorschau-${each.key}.${local.zone_name}"
+  name         = local.preview_domains[each.key]
 }
 
 resource "cloudflare_dns_record" "preview" {

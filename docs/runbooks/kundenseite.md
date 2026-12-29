@@ -43,12 +43,15 @@ security add-generic-password -U -s codeslage-vorschau -a "$CLOUDFLARE_ACCOUNT_I
 
 **Mail-Liste:** eine Datei außerhalb jedes Repos, je Kennung die Adressen mit Zugang, der Inhaber eingeschlossen: `{"a": ["person@example.com"]}`.
 
+**Eigener Name (freiwillig):** Ohne Angabe heißt die Adresse `vorschau-<kennung>.codeslage.de`. Eine zweite private Datei gibt ihr einen anderen Namen: `{"b": "vorschau-beispiel"}`. Der Name ist öffentlich sichtbar (DNS, Zertifikatslisten), also höchstens ein Vorname und nur mit Einverständnis des Kunden. Vor dem ersten Anlegen festlegen: Eine spätere Änderung ersetzt die Adresse.
+
 **Anlegen und ändern** (`tofu-state.md` beschreibt State und Passphrase):
 
 ```bash
 set -a; . ./.env; set +a
 export TF_VAR_account_id="$CLOUDFLARE_ACCOUNT_ID" TF_VAR_state_passphrase="$TF_ENCRYPTION_PASSPHRASE"
 export TF_VAR_preview_emails="$(cat <mail-liste>)"
+export TF_VAR_preview_names="$(cat <name-datei>)"   # nur mit eigenem Namen, dann bei jedem Lauf
 tofu -chdir=infra/tofu/previews init -backend-config="endpoints={s3=\"$R2_ENDPOINT\"}"
 tofu -chdir=infra/tofu/previews plan -out=previews.tfplan
 tofu -chdir=infra/tofu/previews apply previews.tfplan

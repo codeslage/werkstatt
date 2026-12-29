@@ -26,3 +26,17 @@ variable "preview_emails" {
     error_message = "preview_emails erlaubt nur a und b und braucht je Kennung mindestens eine gültige Mail-Adresse."
   }
 }
+
+variable "preview_names" {
+  description = "Eigener Name der Adresse je Kennung aus dem privaten Ordner, z. B. vorschau-beispiel."
+  type        = map(string)
+  default     = {}
+
+  validation {
+    condition = alltrue([
+      for id, name in var.preview_names :
+      contains(["a", "b"], id) && can(regex("^vorschau-[a-z0-9]([a-z0-9-]{0,50}[a-z0-9])?$", name))
+    ]) && length(distinct(values(var.preview_names))) == length(var.preview_names)
+    error_message = "preview_names erlaubt nur a und b, je mit einem eigenen Namen der Form vorschau-<name> (Kleinbuchstaben, Ziffern, Bindestrich)."
+  }
+}
