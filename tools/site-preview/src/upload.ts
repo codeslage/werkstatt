@@ -14,6 +14,7 @@ export interface UploadInput {
 export interface UploadEnvironment {
   fetch: typeof fetch;
   pagesHost: (project: string) => Promise<string>;
+  domain: (project: string) => Promise<string>;
   confirm: (text: string) => Promise<boolean>;
   deploy: (target: { project: string; dir: string; branch: string }) => Promise<string>;
 }
@@ -68,7 +69,7 @@ export async function upload(input: UploadInput, environment: UploadEnvironment)
 
   const project = `codeslage-vorschau-${input.id}`;
   const pagesHost = await environment.pagesHost(project);
-  const domain = `vorschau-${input.id}.codeslage.de`;
+  const domain = await environment.domain(project);
   const targetHost = input.style === undefined ? domain : `${input.style}.${pagesHost}`;
   // Die erfundene Unteradresse belegt, dass die Platzhalter-Regel der Access-Anwendung greift.
   await checkLockBeforeUpload(environment, [domain, pagesHost, `probe-${randomUUID()}.${pagesHost}`]);
@@ -77,6 +78,6 @@ export async function upload(input: UploadInput, environment: UploadEnvironment)
   if (!(await environment.confirm(`Ordner ${input.dir} nach ${target} hochladen?`))) throw new Error('Abgebrochen');
 
   const deployed = await environment.deploy({ project, dir: input.dir, branch: input.style ?? MAIN_BRANCH });
-  await checkLockAfterUpload(environment, paths, [...new Set([new URL(deployed).host, targetHost])]);
+  await checkLockAfterUpload(environment, paths, [...new Set([new URL(deployed).host, targetHost, domain])]);
   return { url: target };
 }

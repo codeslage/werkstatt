@@ -13,6 +13,7 @@ const DEPLOY_TIMEOUT_MS = 10 * 60_000;
 const WRANGLER = join(import.meta.dirname, '..', 'node_modules', '.bin', 'wrangler');
 const ACCOUNT_ID = /^[0-9a-f]{32}$/;
 const PAGES_HOST = /^[a-z0-9-]+\.pages\.dev$/;
+const PREVIEW_DOMAIN = /^vorschau-[a-z0-9]([a-z0-9-]{0,50}[a-z0-9])?\.codeslage\.de$/;
 const DEPLOYED_URL = /https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev/;
 
 interface Credentials {
@@ -51,14 +52,28 @@ function pagesHostFrom(body: unknown): string {
   return subdomain;
 }
 
-async function fetchPagesHost(credentials: Credentials, project: string): Promise<string> {
+/** Genau eine Vorschau-Adresse, sonst wäre unklar, welche Sperre zu prüfen ist. */
+export function domainFrom(body: unknown): string {
+  const domains = (body as { result?: { domains?: unknown } } | null)?.result?.domains;
+  if (!Array.isArray(domains) || !domains.every((name) => typeof name === 'string')) {
+    throw new Error('Cloudflare lieferte keine gültige Liste der Adressen für das Projekt.');
+  }
+  const matches = domains.filter((name) => PREVIEW_DOMAIN.test(name));
+  const [domain] = matches;
+  if (domain === undefined || matches.length > 1) {
+    throw new Error('Das Projekt braucht genau eine Adresse vorschau-<name>.codeslage.de.');
+  }
+  return domain;
+}
+
+async function fetchProject(credentials: Credentials, project: string): Promise<unknown> {
   const response = await fetch(`${API}/accounts/${credentials.accountId}/pages/projects/${project}`, {
     headers: { authorization: `Bearer ${credentials.token}` },
     signal: AbortSignal.timeout(API_TIMEOUT_MS),
   });
   if (!response.ok)
     throw new Error(`Cloudflare-Abfrage zum Projekt ${project} fehlgeschlagen (HTTP ${response.status}).`);
-  return pagesHostFrom(await response.json());
+  return response.json();
 }
 
 async function runWrangler(credentials: Credentials, project: string, dir: string, branch: string): Promise<string> {
@@ -97,9 +112,12 @@ async function deployWithWrangler(
   return url;
 }
 
-export function cloudflareEnvironment(credentials: Credentials): Pick<UploadEnvironment, 'pagesHost' | 'deploy'> {
+export function cloudflareEnvironment(
+  credentials: Credentials,
+): Pick<UploadEnvironment, 'pagesHost' | 'domain' | 'deploy'> {
   return {
-    pagesHost: async (project) => fetchPagesHost(credentials, project),
+    pagesHost: async (project) => pagesHostFrom(await fetchProject(credentials, project)),
+    domain: async (project) => domainFrom(await fetchProject(credentials, project)),
     deploy: async (target) => deployWithWrangler(credentials, target),
   };
 }
