@@ -1,6 +1,6 @@
 # Change: Eigener Name für die Vorschau-Adresse
 
-> Klasse: **K** · Status: **Entwurf** · Stand: 2026-12-29
+> Klasse: **K** · Status: **Freigegeben** · Stand: 2026-12-29
 > Bezug: `CONSTITUTION.md`, `docs/adr/0020-geschuetzte-vorschau.md`, `specs/11-site-kit/spec.md` (AK-17)
 > Notfall: nein
 
@@ -94,4 +94,4 @@ Checkliste 1–12: ✅ 1, 9 · 🔴 2–8, 11, 12 · – 10
 
 ## Freigabe
 
-Offen.
+Freigegeben durch den Inhaber am: 2026-12-29 (im Chat, nach Vorlage des Plan-Auszugs; Merge bei grüner CI)
