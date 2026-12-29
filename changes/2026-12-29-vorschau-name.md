@@ -20,6 +20,16 @@ Der Inhaber möchte einer Vorschau einen sprechenden Namen geben, statt `vorscha
 
 Projekt, Access-Anwendung und Mail-Liste behalten die Kennung. Bestehende Vorschauen ohne eigenen Namen ändern sich nicht.
 
+**Plan-Auszug** (Inhaber, 2026-12-29, Kennung `b` mit eigenem Namen, bereinigt): `Plan: 5 to add, 0 to change, 0 to destroy.`
+
+```text
+cloudflare_dns_record.preview["b"]: create
+cloudflare_pages_domain.preview["b"]: create
+cloudflare_pages_project.preview["b"]: create
+cloudflare_zero_trust_access_application.preview["b"]: create
+cloudflare_zero_trust_access_policy.preview["b"]: create
+```
+
 ## Risiko & Rückweg
 
 - Der Name ist über DNS und Zertifikatslisten öffentlich sichtbar. Deshalb höchstens ein Vorname, mit Einverständnis des Kunden.
@@ -34,7 +44,7 @@ Projekt, Access-Anwendung und Mail-Liste behalten die Kennung. Bestehende Vorsch
 | ------------------------------------------------------------ | ------------------------------- | -------- |
 | Upload prüft die Sperre am eigenen Namen, vorher und nachher | automatisiert                   | ✅       |
 | Ohne Namen unveränderte Adressen, ungültige Namen abgelehnt  | `tofu test` mit Attrappe, CI    | ✅       |
-| Plan ändert nichts an der bestehenden Vorschau               | manuell, Inhaber liest den Plan | offen    |
+| Plan ändert nichts an der bestehenden Vorschau               | manuell, Inhaber liest den Plan | ✅       |
 
 ## Modell und Arbeitszeit
 
@@ -63,7 +73,7 @@ Projekt, Access-Anwendung und Mail-Liste behalten die Kennung. Bestehende Vorsch
 - 🔴 GPT-6.2 Sol · `docs/runbooks/kundenseite.md:57` · eine Umbenennung kann einen DNS-Eintrag löschen, die Freigabe fehlt im Ablauf → Freigabe vor `apply` aufnehmen
   Umsetzung: im Runbook ergänzt
 - 🔴 GPT-6.2 Sol · Change-Seite · Plan-Auszug und Freigabe fehlen → vor dem Merge festhalten
-  Umsetzung: offen, der Inhaber führt den Plan aus
+  Umsetzung: Plan-Auszug steht unter „Änderung“, die Freigabe unter „Freigabe“
 - 🔴 GPT-6.2 Sol · `specs/11-site-kit/plan.md:171` · der Vertrag nennt noch die feste Domain → anpassen
   Umsetzung: Variable, Schnittstelle und Nachprüfung ergänzt
 
