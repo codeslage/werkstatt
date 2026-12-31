@@ -48,6 +48,11 @@ GPT-6.2 Sol zu `d4dea1f`, 2 🔴 und 1 ⚪. Umsetzung: Claude Opus 5.6.
 - 🔴 Fehlalarm bei `49` vor einer Postleitzahl: behoben, Test vorher rot.
 - ⚪ Version der Constitution: korrigiert.
 
+Nachprüfung zu `215d34f`, 2 🔴. Danach gab es kein weiteres Review.
+
+- 🔴 Nummer mit getrenntem `00 49` in den Angaben: behoben, Test vorher rot.
+- 🔴 Ein Feld, das nur aus einer Referenz wie `49-1234567` besteht, gilt als Telefonnummer: bleibt so. Der Push-Schutz kennt keine festen Feldnamen und kann die Fälle nicht unterscheiden. Ein seltener Fehlalarm hält nur einen Push an, eine übersehene Nummer wäre veröffentlicht.
+
 ## Freigabe
 
 Freigegeben durch den Inhaber am: steht aus

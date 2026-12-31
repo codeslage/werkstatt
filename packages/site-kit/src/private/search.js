@@ -43,9 +43,11 @@ function valueAt(root, path) {
  * @returns {string}
  */
 function nationalDigits(phone) {
-  const digits = phone.replace(/\D/g, '').replace(/^00/, '');
-  const hasPrefix = /^(?:\+|00)49/.test(phone) || (/^49/.test(phone) && digits.length >= MIN_PHONE_LENGTH + 2);
-  return hasPrefix ? digits.slice(2) : digits.replace(/^0/, '');
+  const compact = phone.replace(/[^\d+]/g, '');
+  const digits = compact.replace(/\D/g, '');
+  if (/^(?:\+|00)49/.test(compact)) return digits.replace(/^(?:00)?49/, '');
+  if (digits.startsWith('49') && digits.length >= MIN_PHONE_LENGTH + 2) return digits.slice(2);
+  return digits.replace(/^0/, '');
 }
 
 /**

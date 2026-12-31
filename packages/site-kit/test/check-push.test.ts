@@ -226,6 +226,13 @@ describe('AK-18 check-push: Landesvorwahl ohne Plus', () => {
     expect(result.lines).toContain('site-kit: kontakt.telefon steht in b.txt');
   });
 
+  it('AK-18 findet die Nummer, wenn 00 und 49 in angaben.json getrennt stehen', async () => {
+    const spaced = { ...real, kontakt: { ...real.kontakt, telefon: '00 49 30 23125 417' } };
+    await writeFile(join(fx.privateDir, 'angaben.json'), JSON.stringify(spaced, null, 2));
+    const sha = await commit({ 'a.txt': 'tel:00493023125417\n' });
+    expect(runHook(updateLine(sha)).lines).toContain('site-kit: kontakt.telefon steht in a.txt');
+  });
+
   it('AK-18 hält 49 vor einer Postleitzahl nicht für eine Vorwahl', async () => {
     const sha = await commit({ 'id.txt': 'Referenz: 49-10-999\n' });
     expect(runHook(updateLine(sha)).status).toBe(0);
