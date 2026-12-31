@@ -225,6 +225,21 @@ describe('AK-18 check-push: Telefonnummern und Ziffern in Dateien', () => {
     expectNoValues(result.output);
   });
 
+  it('AK-18 findet die Nummer im WhatsApp-Link auch, wenn sie in angaben.json mit 49 ohne Plus steht', async () => {
+    const plain = { ...real, kontakt: { ...real.kontakt, telefon: '49 30 23125 417' } };
+    await writeFile(join(fx.privateDir, 'angaben.json'), JSON.stringify(plain, null, 2));
+    const sha = await commit({ 'a.txt': 'https://wa.me/493023125417\n', 'b.txt': '030 23125 417\n' });
+    const result = runHook(updateLine(sha));
+    expect(result.status).toBe(1);
+    expect(result.lines).toContain('site-kit: kontakt.telefon steht in a.txt');
+    expect(result.lines).toContain('site-kit: kontakt.telefon steht in b.txt');
+  });
+
+  it('AK-18 hält 49 vor einer Postleitzahl nicht für eine Vorwahl', async () => {
+    const sha = await commit({ 'id.txt': 'Referenz: 49-10-999\n' });
+    expect(runHook(updateLine(sha)).status).toBe(0);
+  });
+
   it('AK-18 hält eine längere Ziffernfolge nicht für die Telefonnummer', async () => {
     const sha = await commit({ 'id.txt': '1493023125417 4930231254170\n' });
     expect(runHook(updateLine(sha)).status).toBe(0);

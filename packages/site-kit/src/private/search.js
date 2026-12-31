@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const MIN_LENGTH = 4;
+const MIN_PHONE_LENGTH = 7;
 const SEPARATORS = String.raw`[\s\-/().]*`;
 
 /**
@@ -37,18 +38,31 @@ function valueAt(root, path) {
 }
 
 /**
- * Eine Telefonnummer wird auch als `tel:`-Link, mit anderen Trennzeichen und mit `+49`, `0049` oder
- * `49` (wie in `wa.me`-Links) statt `0` gefunden.
+ * Nummer ohne Vorwahl des Landes und ohne führende 0. `49` ohne Plus zählt nur bei der Länge einer Telefonnummer.
+ * @param {string} phone
+ * @returns {string}
+ */
+function nationalDigits(phone) {
+  const digits = phone.replace(/\D/g, '').replace(/^00/, '');
+  const hasPrefix = /^(?:\+|00)49/.test(phone) || (/^49/.test(phone) && digits.length >= MIN_PHONE_LENGTH + 2);
+  return hasPrefix ? digits.slice(2) : digits.replace(/^0/, '');
+}
+
+/**
+ * Eine Telefonnummer wird auch als `tel:`-Link, mit anderen Trennzeichen und mit `+49` oder `0049` statt `0` gefunden,
+ * dazu mit `49` ohne Plus und ohne Trennzeichen wie in `wa.me`-Links. Diese Form gilt nicht für kurze Ziffernfolgen
+ * wie Postleitzahlen.
  * @param {string} value
  * @returns {RegExp | undefined}
  */
 function phonePattern(value) {
   const trimmed = value.trim().replace(/^tel:/i, '');
   if (!/^[+\d][\d\s\-/().]*$/.test(trimmed)) return undefined;
-  const digits = trimmed.replace(/\D/g, '');
-  const national = /^(?:\+|00)49/.test(trimmed) ? digits.replace(/^(?:00)?49/, '') : digits.replace(/^0/, '');
+  const national = nationalDigits(trimmed);
   if (national.length < 5) return undefined;
-  return new RegExp(String.raw`(?<!\d)(?:\+?49|0049|0)${SEPARATORS}${[...national].join(SEPARATORS)}(?!\d)`);
+  const spaced = String.raw`(?:\+49|0049|0)${SEPARATORS}${[...national].join(SEPARATORS)}`;
+  const forms = national.length >= MIN_PHONE_LENGTH ? `(?:${spaced}|49${national})` : spaced;
+  return new RegExp(String.raw`(?<!\d)${forms}(?!\d)`);
 }
 
 /**

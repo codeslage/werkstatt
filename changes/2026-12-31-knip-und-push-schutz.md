@@ -1,7 +1,7 @@
 # Change: Knip kennt die Projektdateien wieder, Push-Schutz erkennt WhatsApp-Links
 
 > Klasse: **K** · Status: **Entwurf** · Stand: 2026-12-31
-> Bezug: `CONSTITUTION.md` (v1.2.1), `docs/prozess/aenderungsklassen.md`, `specs/11-site-kit/` (AK-18)
+> Bezug: `CONSTITUTION.md` (v1.5.0), `docs/prozess/aenderungsklassen.md`, `specs/11-site-kit/` (AK-18)
 > Notfall: nein
 
 ## Ziel
@@ -14,7 +14,7 @@ Zwei Fehler beheben, die beim Anbinden einer Kundenseite aufgefallen sind:
 ## Änderung
 
 - `knip.json`: `entry` steht jetzt unter `workspaces` → `.`. Die Datei gehört zum CWK und kommt per Sync in die Projekte.
-- `packages/site-kit/src/private/search.js`: `49` gilt neben `+49`, `0049` und `0` als Beginn der Nummer. Version 0.2.1.
+- `packages/site-kit/src/private/search.js`: `49` ohne Plus gilt als Vorwahl, wenn die Nummer ohne Trennzeichen folgt und mindestens 7 Ziffern hat. Steht die Nummer in den Angaben selbst mit `49` ohne Plus, wird sie genauso erkannt. Version 0.2.1.
 
 ## Risiko & Rückweg
 
@@ -42,7 +42,11 @@ Der Push-Schutz schlägt etwas öfter an, aber nur bei der vollständigen eigene
 
 ## Review
 
-Steht aus.
+GPT-6.2 Sol zu `d4dea1f`, 2 🔴 und 1 ⚪. Umsetzung: Claude Opus 5.6.
+
+- 🔴 Nummer steht in den Angaben mit `49` ohne Plus: behoben, Test vorher rot.
+- 🔴 Fehlalarm bei `49` vor einer Postleitzahl: behoben, Test vorher rot.
+- ⚪ Version der Constitution: korrigiert.
 
 ## Freigabe
 
