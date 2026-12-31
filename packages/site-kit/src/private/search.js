@@ -37,7 +37,8 @@ function valueAt(root, path) {
 }
 
 /**
- * Eine Telefonnummer wird auch als `tel:`-Link, mit anderen Trennzeichen und mit `+49` oder `0049` statt `0` gefunden.
+ * Eine Telefonnummer wird auch als `tel:`-Link, mit anderen Trennzeichen und mit `+49`, `0049` oder
+ * `49` (wie in `wa.me`-Links) statt `0` gefunden.
  * @param {string} value
  * @returns {RegExp | undefined}
  */
@@ -47,7 +48,7 @@ function phonePattern(value) {
   const digits = trimmed.replace(/\D/g, '');
   const national = /^(?:\+|00)49/.test(trimmed) ? digits.replace(/^(?:00)?49/, '') : digits.replace(/^0/, '');
   if (national.length < 5) return undefined;
-  return new RegExp(String.raw`(?<!\d)(?:\+49|0049|0)${SEPARATORS}${[...national].join(SEPARATORS)}(?!\d)`);
+  return new RegExp(String.raw`(?<!\d)(?:\+?49|0049|0)${SEPARATORS}${[...national].join(SEPARATORS)}(?!\d)`);
 }
 
 /**

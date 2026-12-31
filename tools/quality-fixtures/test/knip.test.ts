@@ -69,4 +69,11 @@ describe('knip findet ungenutzten Code (AK-18)', () => {
   it('lässt ein sauberes Projekt durch', () => {
     expect(knip(project()).exitCode).toBe(0);
   });
+
+  it.each(['eslint.project.js', 'prettier.project.js'])('kennt die Projektdatei %s aus dem CWK', (name) => {
+    const dir = project();
+    writeFileSync(join(dir, 'knip.json'), JSON.stringify(REPO_KNIP_CONFIG));
+    writeFileSync(join(dir, name), 'export default [];\n');
+    expect(knip(dir)).toEqual({ exitCode: 0, found: { files: [], exports: [], dependencies: [] } });
+  });
 });

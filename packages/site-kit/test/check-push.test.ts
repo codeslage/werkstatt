@@ -216,6 +216,20 @@ describe('AK-18 check-push: Telefonnummern und Ziffern in Dateien', () => {
     expectNoValues(result.output);
   });
 
+  it('AK-18 findet eine Telefonnummer im WhatsApp-Link, dort steht die Landesvorwahl ohne Plus', async () => {
+    const sha = await commit({ 'a.txt': 'https://wa.me/493023125417\n', 'b.txt': 'phone=493023125417&text=Hallo\n' });
+    const result = runHook(updateLine(sha));
+    expect(result.status).toBe(1);
+    expect(result.lines).toContain('site-kit: kontakt.telefon steht in a.txt');
+    expect(result.lines).toContain('site-kit: kontakt.telefon steht in b.txt');
+    expectNoValues(result.output);
+  });
+
+  it('AK-18 hält eine längere Ziffernfolge nicht für die Telefonnummer', async () => {
+    const sha = await commit({ 'id.txt': '1493023125417 4930231254170\n' });
+    expect(runHook(updateLine(sha)).status).toBe(0);
+  });
+
   it('AK-18 findet eine Telefonnummer, die in angaben.json als tel:-Link steht, in anderer Schreibweise', async () => {
     const linked = { ...real, kontakt: { ...real.kontakt, telefon: 'tel:+493023125417' } };
     await writeFile(join(fx.privateDir, 'angaben.json'), JSON.stringify(linked, null, 2));
